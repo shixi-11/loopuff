@@ -67,7 +67,7 @@ const arcadeModel={};let accountIdentity=null;
 const arcade=createArcadeClient({url:location.href});
 let guideView='guide',diagnosticReturn=false,dispatchMission=null;
 let chaseLab=new URL(location.href).searchParams.get('mode')==='lab';
-const account=createAccountClient({url:location.href,onChange:()=>{if(accountIdentity!==account.user?.id){accountIdentity=account.user?.id;arcade.reset?.();}if(messages){updateAccountEntry();accountPage?.refresh();savesPage?.refresh();leaderboardPage?.refresh();rankedGame?.refresh();rewardView?.refresh();}}});
+const account=createAccountClient({url:location.href,onChange:()=>{if(accountIdentity!==account.user?.id){accountIdentity=account.user?.id;arcade.reset?.();}if(messages){updateAccountEntry();accountPage?.refresh();savesPage?.refresh();leaderboardPage?.refresh();rankedGame?.refresh();rewardView?.refresh();if(guideView==='arena')guidePage?.refresh?.();}}});
 let messages, languageRequest=0, languageController, notice='', lastResult=null, feedbackState=null;
 const initialCatalog=document.getElementById('initial-catalog');
 const catalogs=new Map(initialCatalog?[[initialCatalog.dataset.locale,JSON.parse(initialCatalog.textContent)]]:[]);
