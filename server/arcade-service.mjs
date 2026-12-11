@@ -14,6 +14,7 @@ import {createFlight,stepFlight} from '../src/handheld-flight.js';
 import {createSnake,stepSnake} from '../src/handheld-snake.js';
 import {createBreakout,stepBreakout} from '../src/handheld-breakout.js';
 import {createSokoban,stepSokoban} from '../src/handheld-sokoban.js';
+import {ladderScore,strategyDuel} from '../src/arena.js';
 
 export const arcadeBodyBytes=2*1024*1024;
 export const arcadePaths=new Set(['/api/arcade','/loopuff/api/arcade']);
@@ -75,6 +76,32 @@ export function replayArcadeIsolated(game,seed,steps,{timeoutMs=8000}={}){
     worker.once('exit',()=>finish(new ArcadeError('REPLAY_FAILED',422)));
   });
 }
+// Strategy matches run the learner's program on the real cartridges; they get
+// the same isolated worker, timeout and memory ceiling as a replay.
+export function judgeStrategy(job){
+  if(!arcadeGameIds.includes(job?.game))throw new ArcadeError('INVALID_GAME');
+  if(job.kind==='ladder')return ladderScore(job.game,job.source);
+  if(job.kind==='duel')return strategyDuel(job.game,job.mine,job.rival);
+  throw new ArcadeError('INVALID_ACTION');
+}
+export function judgeStrategyIsolated(job,{timeoutMs=8000}={}){
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker(new URL(import.meta.url),{workerData:{kind:'loopuff-strategy',job},execArgv:[],resourceLimits:{maxOldGenerationSizeMb:96,maxYoungGenerationSizeMb:16,stackSizeMb:4}});
+    let settled=false;
+    const finish=(error,result)=>{
+      if(settled)return;settled=true;clearTimeout(timer);
+      void worker.terminate().then(()=>{if(error)reject(error);else resolve(result);},()=>reject(new ArcadeError('STRATEGY_FAILED',422)));
+    };
+    const timer=setTimeout(()=>finish(new ArcadeError('STRATEGY_TIMEOUT',422)),timeoutMs);
+    worker.once('message',message=>message.ok?finish(null,message.result):finish(new ArcadeError(message.code||'STRATEGY_FAILED',422)));
+    worker.once('error',()=>finish(new ArcadeError('STRATEGY_RESOURCE_LIMIT',422)));
+    worker.once('exit',()=>finish(new ArcadeError('STRATEGY_FAILED',422)));
+  });
+}
+if(!isMainThread&&workerData?.kind==='loopuff-strategy'){
+  try{parentPort.postMessage({ok:true,result:judgeStrategy(workerData.job)});}
+  catch(error){parentPort.postMessage({ok:false,code:error instanceof ArcadeError?error.code:'STRATEGY_FAILED'});}
+}
 if(!isMainThread&&workerData?.kind==='loopuff-arcade-replay'){
   try{parentPort.postMessage({ok:true,result:replayArcade(workerData.game,workerData.seed,workerData.steps)});}
   catch(error){parentPort.postMessage({ok:false,code:error instanceof ArcadeError?error.code:'INVALID_REPLAY'});}
@@ -95,7 +122,7 @@ function fields(input,allowed){
 
 // The host supplies its existing BetterAuth session resolver, origin set,
 // durable limiter, streaming JSON reader and response/cookie helpers.
-export function createArcadeService({store,session,origins,limiter,address,readJSON,respond,replay=replayArcadeIsolated}){
+export function createArcadeService({store,session,origins,limiter,address,readJSON,respond,replay=replayArcadeIsolated,judge=judgeStrategyIsolated}){
   let pending=inFlightReplays.get(store);
   if(!pending){pending=new Map();inFlightReplays.set(store,pending);}
   function finish(userId,run,steps){
@@ -111,6 +138,13 @@ export function createArcadeService({store,session,origins,limiter,address,readJ
     });
     pending.set(run.id,task);return task;
   }
+  // Matches share the replay slots: at most two CPU jobs at once, no queue.
+  async function judged(userId,job){
+    if(activeReplays>=2)throw new ArcadeError('REPLAY_BUSY',429);
+    limiter('arcade-strategy',userId,60,6);
+    activeReplays++;
+    try{return await judge(job);}finally{activeReplays--;}
+  }
   return async request=>{
     if(!['GET','POST'].includes(request.method))return respond(405,{error:{code:'METHOD_NOT_ALLOWED'}});
     const origin=request.headers.get('origin');
@@ -119,7 +153,8 @@ export function createArcadeService({store,session,origins,limiter,address,readJ
       limiter('arcade-ip',address(request),60,60);
       const account=await session(request),userId=account?.userId,cookies=account?.cookies||[];
       if(request.method==='GET'){
-        const game=new URL(request.url).searchParams.get('game')||'blocks';
+        const query=new URL(request.url).searchParams,game=query.get('game')||'blocks';
+        if(query.get('board')==='strategy')return respond(200,store.strategyBoard(game,userId),cookies);
         return respond(200,{game,leaderboard:store.leaderboard(game),profile:userId?store.profile(userId):null},cookies);
       }
       if(!userId)throw new ArcadeError('AUTH_REQUIRED',401);
@@ -145,6 +180,26 @@ export function createArcadeService({store,session,origins,limiter,address,readJ
         if(!inspectArcadeLesson(input.lessonId,input.source))throw new ArcadeError('LESSON_NOT_PASSED',422);
         const hash=createHash('sha256').update(input.source).digest('hex');
         return respond(200,store.claimLesson(userId,input.lessonId,hash),cookies);
+      }
+      if(input?.action==='strategy-submit'){
+        fields(input,['action','game','source']);
+        if(!arcadeGameIds.includes(input.game))throw new ArcadeError('INVALID_GAME');
+        if(typeof input.source!=='string'||!input.source.trim()||input.source.length>4096)throw new ArcadeError('INVALID_STRATEGY');
+        const result=await judged(userId,{kind:'ladder',game:input.game,source:input.source});
+        if(!result.ok)throw new ArcadeError('STRATEGY_NOT_RANKED',422);
+        const saved=store.submitStrategy(userId,input.game,input.source,result.total);
+        return respond(200,{...saved,scores:result.scores,board:store.strategyBoard(input.game,userId)},cookies);
+      }
+      if(input?.action==='strategy-duel'){
+        fields(input,['action','game','opponent']);
+        const mine=store.strategyEntry(userId,input.game);
+        if(!mine)throw new ArcadeError('STRATEGY_REQUIRED',409);
+        const rival=store.strategyOpponent(input.game,input.opponent);
+        if(rival.userId===userId)throw new ArcadeError('SELF_DUEL',422);
+        const duel=await judged(userId,{kind:'duel',game:input.game,mine:mine.source,rival:rival.source});
+        if(duel.outcome==='win')store.recordDuel(mine.id,rival.id);
+        if(duel.outcome==='loss')store.recordDuel(rival.id,mine.id);
+        return respond(200,{game:input.game,opponent:rival.nickname,rounds:duel.rounds,outcome:duel.outcome,board:store.strategyBoard(input.game,userId)},cookies);
       }
       throw new ArcadeError('INVALID_ACTION');
     }catch(error){

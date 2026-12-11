@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {createArcadeStore,arcadeGameIds,ArcadeError} from './arcade-store.mjs';
 import {arcadeTickUs,arcadeActionCooldown,isDiscreteGame} from '../src/arcade-protocol.js';
-import {createArcadeService,validateArcadeSteps,replayArcade,replayArcadeIsolated,inspectArcadeLesson,arcadeBodyBytes} from './arcade-service.mjs';
+import {createArcadeService,validateArcadeSteps,replayArcade,replayArcadeIsolated,inspectArcadeLesson,arcadeBodyBytes,judgeStrategy} from './arcade-service.mjs';
+import {arenaRivals,ladderScore} from '../src/arena.js';
 import {createAccountService} from './account-service.mjs';
 import {course} from '../src/course.js';
 import {arcadeLearningSteps} from '../src/arcade-learning.js';
@@ -174,4 +175,39 @@ test('real BetterAuth session, origin, method and 2MB streaming body boundaries 
   assert.equal((await req('POST',{action:'profile',extra:'a'.repeat(arcadeBodyBytes)},a.cookies)).status,413);
   const leaderboard=await data(await req('GET',null,'',{},'/api/arcade?game=blocks'));assert.equal(leaderboard.body.profile,null);assert.equal(leaderboard.body.leaderboard.length,1);
   assert.doesNotMatch(JSON.stringify(leaderboard.body),new RegExp(a.id+'|'+b.id+'|private.invalid'));
+});
+
+test('strategy ladder judges on the server, keeps each personal best and never publishes source or account ids',async t=>{
+ const f=fixture(t),{coach,rookie}=arenaRivals.flight,get=async user=>data(await f.service(new Request(base+'/api/arcade?game=flight&board=strategy',{headers:{'x-test-user':user}})));
+ assert.equal((await post(f.service,{action:'strategy-submit',game:'flight',source:coach},'')).status,401);
+ assert.equal((await data(await post(f.service,{action:'strategy-submit',game:'flight',source:'fire('}))).body.error.code,'STRATEGY_NOT_RANKED');
+ assert.equal((await post(f.service,{action:'strategy-submit',game:'flight',source:coach,score:999999})).status,400);
+ const first=await data(await post(f.service,{action:'strategy-submit',game:'flight',source:coach}));
+ assert.equal(first.status,200);assert.equal(first.body.score,ladderScore('flight',coach).total);assert.equal(first.body.improved,true);
+ const worse=await data(await post(f.service,{action:'strategy-submit',game:'flight',source:'wait()'}));
+ assert.equal(worse.status,422,'a strategy that scores nothing is not ranked');
+ const weaker=await data(await post(f.service,{action:'strategy-submit',game:'flight',source:rookie}));
+ if(weaker.status===200){assert.equal(weaker.body.improved,weaker.body.score>first.body.score);assert.equal(weaker.body.best,Math.max(weaker.body.score,first.body.score));}
+ const board=await get('private-a');
+ assert.equal(board.body.ladder.length,1);assert.equal(board.body.mine.rank,1);
+ const text=JSON.stringify(board.body);assert.ok(!text.includes('private-a')&&!text.includes('fire()')&&!text.includes('enemyX'),text);
+ assert.deepEqual(Object.keys(board.body.ladder[0]).sort(),['id','nickname','rank','score','wins']);
+ assert.equal((await get('private-b')).body.mine,null);
+});
+
+test('strategy duel needs your own entry, refuses yourself and counts each beaten opponent once',async t=>{
+ const f=fixture(t),{coach,rookie}=arenaRivals.flight;
+ await post(f.service,{action:'strategy-submit',game:'flight',source:coach},'private-a');
+ const board=(await data(await post(f.service,{action:'strategy-submit',game:'flight',source:rookie},'private-b'))).body.board;
+ const a=board.ladder.find(row=>row.score===ladderScore('flight',coach).total),b=board.ladder.find(row=>row.id!==a.id);
+ assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:a.id},'private-a'))).body.error.code,'SELF_DUEL');
+ assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'snake',opponent:a.id},'private-a'))).body.error.code,'STRATEGY_REQUIRED');
+ assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:'missing'},'private-a'))).status,404);
+ const duel=await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:b.id},'private-a'));
+ assert.equal(duel.status,200);assert.deepEqual(duel.body.rounds,judgeStrategy({kind:'duel',game:'flight',mine:coach,rival:rookie}).rounds);
+ assert.equal(duel.body.outcome,'win');assert.ok(!JSON.stringify(duel.body).includes('fire()'));
+ await post(f.service,{action:'strategy-duel',game:'flight',opponent:b.id},'private-a');
+ const after=(await data(await f.service(new Request(base+'/api/arcade?game=flight&board=strategy')))).body;
+ assert.equal(after.ladder.find(row=>row.id===a.id).wins,1,'repeat wins over the same opponent count once');
+ assert.equal(after.mine,null);
 });

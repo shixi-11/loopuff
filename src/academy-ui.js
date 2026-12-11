@@ -2,7 +2,7 @@
 // and simulations live in academy.js and arena.js.
 import {academyGames, academyTracks, academyTrack, academyStep, assembleRules, checkRule, runRule, commandTable, cartridgeOf} from './academy.js';
 import {arenaRivals, arenaRivalIds, arenaSeeds, checkStrategy, createStrategyRun, strategyGoals, strategyTick, measure} from './arena.js';
-import {loadAcademy, saveAcademy, passedCount} from './academy-work.js';
+import {loadAcademy, updateAcademy, passedCount} from './academy-work.js';
 import {mountAcademyDevice} from './academy-device.js';
 import {cartridges, handheldInput, newHandheld} from './handheld.js';
 import {cartridgeArt} from './cartridge-art.js';
@@ -54,9 +54,12 @@ function hero(text, active, urls) {
 }
 
 /** /guide/build/ with optional ?game=&step= */
+const saveNote = (root, text, ok) => { const note = root.querySelector('[data-save-note]'); if (note) { note.hidden = ok; note.textContent = ok ? '' : text.ui.saveFailed; } };
+
 export function mountWorkshop(root, {text, handheld, uiErrors, urls, onNavigate, onPassed = () => {}}) {
   const {title, stepText} = context(text, handheld);
   let work = loadAcademy(), device = null, disposed = false, timer = 0;
+  const persist = change => updateAcademy(change).then(ok => { if (!disposed) saveNote(root, text, ok); });
   const href = (game, step) => { const url = new URL(urls.build, location.href); if (game) url.searchParams.set('game', game); if (step) url.searchParams.set('step', step); return url.pathname + url.search; };
   function navigate(target) { onNavigate(target); render(); }
   function render() {
@@ -96,7 +99,7 @@ export function mountWorkshop(root, {text, handheld, uiErrors, urls, onNavigate,
 <article class="academy-brief"><section><h2>${esc(text.ui.story)}</h2><p>${esc(copy.story)}</p></section><section class="academy-task"><h2>${esc(text.ui.task)}</h2><p>${esc(task)}</p></section>${strategy ? `<section><h2>${esc(text.ui.observations)}</h2>${varList}</section>` : vars.length || outputs ? `<section>${vars.length ? `<h2>${esc(text.ui.vars)}</h2>${varList}` : ''}${outputs}</section>` : ''}${commands}<details class="academy-hint"><summary>${esc(text.ui.hint)}</summary><p>${esc(copy.hint)}</p></details><details class="academy-reference" data-reference hidden><summary>${esc(text.ui.showReference)}</summary><pre dir="ltr">${esc(reference)}</pre><p>${esc(text.ui.referenceNote)}</p></details></article>
 <section class="academy-work"><label class="editor-label" for="academy-editor">${esc(text.ui.editor)}</label><textarea id="academy-editor" class="academy-editor" rows="${Math.min(16, Math.max(7, draft.split('\n').length + 2))}" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="4096">${esc(draft)}</textarea><div class="academy-actions"><button type="button" class="primary" data-run="check">${esc(text.ui.check)} <span aria-hidden="true">▶</span></button><button type="button" class="text-button" data-run="reset">${esc(text.ui.reset)}</button>${strategy ? `<button type="button" class="text-button" data-run="watch">${esc(text.ui.watch)}</button>` : ''}</div>
 ${track.id === 'controller' && step.kind === 'signal' ? `<section class="academy-recorder"><div class="academy-recorder-head"><label><input type="checkbox" data-record> ${esc(text.ui.record)}</label><span data-record-note></span></div><pre dir="ltr" data-recorded aria-label="${esc(text.ui.recorded)}"></pre><div class="academy-actions"><button type="button" class="text-button" data-run="replay">${esc(text.ui.replay)}</button><button type="button" class="text-button" data-run="use-recording">${esc(text.ui.useRecording)}</button><button type="button" class="text-button" data-run="clear-recording">${esc(text.ui.clear)}</button></div></section>` : ''}
-<div class="academy-result" data-result role="status" aria-live="polite"></div></section>
+<div class="academy-result" data-result role="status" aria-live="polite"></div><p class="academy-save-note" data-save-note role="alert" hidden></p></section>
 <aside class="academy-machine"><div data-device></div><p class="academy-device-error" data-device-error role="alert" hidden></p>${strategy || step.kind === 'signal' ? '' : `<section class="academy-rules"><h2>${esc(text.ui.live)}</h2><ul data-rules></ul><p>${esc(step.kind === 'wire' ? copy.after : text.ui.liveNote)}</p></section>`}</aside>
 </div>
 <nav class="academy-pager">${prev ? `<a href="${esc(href(track.id, prev.id))}" data-academy-link><span class="academy-arrow" aria-hidden="true">←</span> ${esc(text.ui.prev)}</a>` : `<a href="${esc(urls.build)}" data-academy-link><span class="academy-arrow" aria-hidden="true">←</span> ${esc(text.ui.allGames)}</a>`}<span></span>${next ? `<a class="academy-next" href="${esc(href(track.id, next.id))}" data-academy-link>${esc(text.ui.next)} <span class="academy-arrow" aria-hidden="true">→</span></a>` : `<a class="academy-next" href="${esc(urls.arena)}" data-academy-link>${esc(text.ui.toArena)} <span class="academy-arrow" aria-hidden="true">→</span></a>`}</nav>
@@ -135,7 +138,7 @@ ${track.id === 'controller' && step.kind === 'signal' ? `<section class="academy
       result.innerHTML = `<p class="academy-verdict" data-ok="${report.ok}">${esc(report.ok ? fill(text.ui.allPassed, {total: report.total}) : fill(text.ui.somePassed, {passed: report.passed, total: report.total}))}</p>${report.error ? `<p class="academy-error">${esc(errorMessage(report.error, text, uiErrors))}</p>` : ''}<div class="academy-cases"><table><thead><tr><th scope="col">${esc(text.ui.input)}</th><th scope="col">${esc(text.ui.yours)}</th><th scope="col">${esc(text.ui.machine)}</th><th scope="col"><span class="sr-only">${esc(text.ui.pass)}</span></th></tr></thead><tbody>${cases.map(item => `<tr data-ok="${item.passed}"><td dir="ltr"><code>${names.length ? names.map((name, at) => `<span>${esc(name)}=${esc(item.values[at])}</span>`).join('') : '—'}</code></td><td dir="ltr"><code>${esc(item.actual?.length ? item.actual.join(' ') : item.error ? '!' : text.ui.noOutput)}</code></td><td dir="ltr"><code>${esc(item.expected.join(' '))}</code></td><td><span aria-hidden="true">${item.passed ? '✓' : '✗'}</span><span class="sr-only">${esc(item.passed ? text.ui.pass : text.ui.fail)}</span></td></tr>`).join('')}</tbody></table></div>`;
     }
     function edited() {
-      draft = editor.value; work.drafts[id] = draft; saveAcademy(work);
+      draft = editor.value; work.drafts[id] = draft; const saved = draft; persist(stored => { stored.drafts[id] = saved; });
       if (report) report = {stale: true};
       clearTimeout(timer);
       timer = setTimeout(() => { if (disposed) return; rules = assembleRules(game, liveSources(work, game, step.id, draft)); deviceError.hidden = true; device?.restart(); }, 400);
@@ -145,7 +148,7 @@ ${track.id === 'controller' && step.kind === 'signal' ? `<section class="academy
       draft = editor.value;
       report = strategy ? checkStrategy(game, draft) : checkRule(track.id, step.id, draft);
       if (report.ok) { work.passed[id] = draft; onPassed(id); } else failures++;
-      saveAcademy(work); showReport(); showRules(); refreshStepper();
+      const saved = draft, passed = report.ok; persist(stored => { stored.drafts[id] = saved; if (passed) stored.passed[id] = saved; }); showReport(); showRules(); refreshStepper();
       root.querySelector('[data-finish]').hidden = !track.steps.every(item => typeof work.passed[`${track.id}.${item.id}`] === 'string');
     }
     function refreshStepper() {
@@ -190,11 +193,12 @@ ${track.id === 'controller' && step.kind === 'signal' ? `<section class="academy
 }
 
 /** /guide/arena/ with optional ?game= */
-export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate}) {
+export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, client = null, account = null, accountUrl = ''}) {
   const t = text.arena;
   let work = loadAcademy(), disposed = false, raf = 0;
+  const persist = change => updateAcademy(change).then(ok => { if (!disposed) saveNote(root, text, ok); });
   let game = arcadeGameIds.includes(new URL(location.href).searchParams.get('game')) ? new URL(location.href).searchParams.get('game') : 'snake';
-  let rival = 'rookie', battle = null;
+  let rival = 'rookie', battle = null, ladder = null, ladderBusy = false, ladderNote = null, duel = null, ladderSerial = 0;
   const sourceFor = id => work.passed[`${id}.auto`] ?? work.drafts[`${id}.auto`] ?? academyStep(id, 'auto').starter;
   let source = sourceFor(game);
   function render() {
@@ -203,8 +207,54 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate}) {
 <div class="arena-setup"><section><h2>${esc(t.game)}</h2><div class="arena-games" role="radiogroup" aria-label="${esc(t.game)}">${academyGames.map(({id}) => cartridgeOf(id)).map(cart => `<button type="button" role="radio" aria-checked="${cart.id === game}" data-game="${cart.id}"><span class="arena-game-art">${art(cart.id)}</span><span>${esc(handheld.games[gameIndex(cart.id)])}</span>${arenaRivalIds.every(id => work.arena[cart.id]?.[id]) ? `<em>${esc(t.beaten)}</em>` : ''}</button>`).join('')}</div></section>
 <section><h2>${esc(t.rival)}</h2><div class="arena-rivals" role="radiogroup" aria-label="${esc(t.rival)}">${arenaRivalIds.map(id => `<button type="button" role="radio" aria-checked="${id === rival}" data-rival="${id}"><strong>${esc(t.rivals[id])}</strong><span>${esc(t.rivalNotes[id])}</span>${work.arena[game]?.[id] ? `<em>${esc(t.beaten)}</em>` : ''}</button>`).join('')}</div><details class="arena-rival-code"><summary>${esc(t.rivalCode)}</summary><pre dir="ltr">${esc(arenaRivals[game][rival])}</pre></details></section>
 <section class="arena-editor"><label class="editor-label" for="arena-editor">${esc(t.strategy)}</label>${typeof work.passed[`${game}.auto`] === 'string' ? `<p class="academy-muted">${esc(t.fromWorkshop)}</p>` : ''}<textarea id="arena-editor" class="academy-editor" rows="9" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="4096">${esc(source)}</textarea><details><summary>${esc(text.ui.observations)}</summary><p class="academy-note">${esc(handheld.inputNotes[gameIndex(game)])}</p></details><div class="academy-actions"><button type="button" class="primary" data-arena="fight">${esc(t.fight)} <span aria-hidden="true">▶</span></button><button type="button" class="text-button" data-arena="skip">${esc(t.skip)}</button><span class="academy-muted">${esc(fill(t.seconds, {seconds: strategyGoals[game].seconds}))}</span></div></section></div>
-<section class="arena-stage" aria-live="polite"><div class="arena-screens"><figure><figcaption><span>${esc(t.you)}</span><b dir="ltr" data-score="mine">0</b></figcaption><canvas width="320" height="240" data-screen="mine"></canvas></figure><span class="arena-versus" aria-hidden="true">VS</span><figure><figcaption><span>${esc(t.rivals[rival])}</span><b dir="ltr" data-score="rival">0</b></figcaption><canvas width="320" height="240" data-screen="rival"></canvas></figure></div><ol class="arena-rounds" data-rounds>${arenaSeeds.map((seed, index) => `<li><span>${esc(fill(t.round, {n: index + 1}))}</span><b dir="ltr">—</b></li>`).join('')}</ol><p class="arena-verdict" data-verdict></p></section></section>`;
+<section class="arena-stage" aria-live="polite"><div class="arena-screens"><figure><figcaption><span>${esc(t.you)}</span><b dir="ltr" data-score="mine">0</b></figcaption><canvas width="320" height="240" data-screen="mine"></canvas></figure><span class="arena-versus" aria-hidden="true">VS</span><figure><figcaption><span>${esc(t.rivals[rival])}</span><b dir="ltr" data-score="rival">0</b></figcaption><canvas width="320" height="240" data-screen="rival"></canvas></figure></div><ol class="arena-rounds" data-rounds>${arenaSeeds.map((seed, index) => `<li><span>${esc(fill(t.round, {n: index + 1}))}</span><b dir="ltr">—</b></li>`).join('')}</ol><p class="arena-verdict" data-verdict></p><p class="academy-save-note" data-save-note role="alert" hidden></p></section>${client ? '<section class="arena-ladder" data-ladder aria-live="polite"></section>' : ''}</section>`;
     for (const name of ['mine', 'rival']) { const ctx = root.querySelector(`[data-screen="${name}"]`).getContext('2d'); ctx.imageSmoothingEnabled = false; const cart = cartridgeOf(game); cart.draw(ctx, cart.create(arenaSeeds[0]), 320, 240); }
+    renderLadder();
+  }
+  // Player ladder: the server judges every entry on the same openings; the
+  // page only ever sees nicknames, scores and an opaque entry id.
+  const ladderError = code => { const e = t.ladder.errors; return code === 'AUTH_REQUIRED' ? t.ladder.signIn : e[code] || (['REPLAY_BUSY', 'RATE_LIMITED', 'TOO_MANY_REQUESTS'].includes(code) ? e.REPLAY_BUSY : e.default); };
+  function renderLadder() {
+    const box = root.querySelector('[data-ladder]'); if (!box) return;
+    const l = t.ladder, signedIn = !!account?.user, mine = ladder?.game === game ? ladder.mine : null;
+    const rows = ladder?.game === game ? ladder.ladder : null;
+    const head = `<header><h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p></header>`;
+    const actions = signedIn
+      ? `<div class="arena-ladder-actions"><button type="button" class="primary" data-ladder-submit ${ladderBusy ? 'disabled' : ''}>${esc(l.submit)}</button><span class="academy-muted">${esc(mine ? fill(l.mine, {rank: mine.rank, score: mine.score}) : l.none)}</span></div>`
+      : `<div class="arena-ladder-actions"><a class="text-button" href="${esc(accountUrl)}">${esc(l.signIn)}</a></div>`;
+    const note = ladderNote ? `<p class="arena-ladder-note" data-tone="${ladderNote.tone}" role="status">${esc(ladderNote.text)}</p>` : '';
+    const duelBox = duel && duel.game === game ? `<div class="arena-ladder-duel"><p data-result="${duel.outcome}">${esc(fill(l[duel.outcome === 'win' ? 'duelWin' : duel.outcome === 'loss' ? 'duelLoss' : 'duelDraw'], {name: duel.opponent, wins: duel.rounds.filter(r => r.result === 'win').length, losses: duel.rounds.filter(r => r.result !== 'win' && r.result !== 'draw').length}))}</p><ol class="arena-rounds">${duel.rounds.map((r, i) => `<li data-result="${r.result}"><span>${esc(fill(t.round, {n: i + 1}))}</span><b dir="ltr">${r.mine} : ${r.rival} · ${esc(t.results[r.result])}</b></li>`).join('')}</ol></div>` : '';
+    const table = rows === null ? `<p class="academy-muted">${esc(l.loading)}</p>` : !rows.length ? `<p class="academy-muted">${esc(l.empty)}</p>`
+      : `<table class="arena-ladder-table"><thead><tr><th scope="col">${esc(l.rank)}</th><th scope="col">${esc(l.player)}</th><th scope="col">${esc(l.score)}</th><th scope="col">${esc(l.wins)}</th><th scope="col"><span class="sr-only">${esc(l.challenge)}</span></th></tr></thead><tbody>${rows.map(row => {
+        const me = mine && row.id === mine.id;
+        return `<tr${me ? ' data-me' : ''}><td dir="ltr">${row.rank}</td><td><bdi>${esc(row.nickname)}</bdi>${me ? ` <em>${esc(l.you)}</em>` : ''}</td><td dir="ltr">${row.score}</td><td dir="ltr">${row.wins}</td><td>${signedIn && !me ? `<button type="button" class="text-button" data-ladder-duel="${esc(row.id)}" ${ladderBusy ? 'disabled' : ''}>${esc(l.challenge)}</button>` : ''}</td></tr>`;
+      }).join('')}</tbody></table>`;
+    box.innerHTML = head + actions + note + duelBox + table;
+  }
+  function loadLadder() {
+    if (!client) return;
+    const serial = ++ladderSerial, wanted = game;
+    renderLadder();
+    client.getStrategyBoard(wanted).then(board => { if (!disposed && serial === ladderSerial && wanted === game) { ladder = board; renderLadder(); } },
+      caught => { if (!disposed && serial === ladderSerial && wanted === game && caught.code !== 'ABORTED') { ladder = {game: wanted, ladder: [], mine: null}; ladderNote = {tone: 'warn', text: ladderError(caught.code)}; renderLadder(); } });
+  }
+  function ladderAction(work) {
+    if (ladderBusy) return;
+    const wanted = game; ladderBusy = true; renderLadder();
+    work().then(result => { if (disposed || wanted !== game) return; ladderBusy = false; ladderNote = result.note; if (result.board) ladder = result.board; duel = result.duel ?? duel; renderLadder(); },
+      caught => { if (disposed || wanted !== game) return; ladderBusy = false; ladderNote = {tone: 'warn', text: ladderError(caught.code)}; renderLadder(); });
+  }
+  function submitLadder() {
+    const code = root.querySelector('#arena-editor').value, l = t.ladder;
+    ladderNote = {tone: 'info', text: l.submitting}; duel = null;
+    ladderAction(() => client.submitStrategy(game, code).then(result => ({board: result.board,
+      note: {tone: 'ok', text: fill(result.improved ? l.submitted : l.kept, {score: result.score, best: result.best, scores: result.scores.join(' + ')})}})));
+  }
+  function duelLadder(id) {
+    const l = t.ladder, row = ladder?.ladder.find(item => item.id === id);
+    if (!ladder?.mine) { ladderNote = {tone: 'warn', text: l.needEntry}; renderLadder(); return; }
+    ladderNote = {tone: 'info', text: fill(l.dueling, {name: row?.nickname ?? ''})};
+    ladderAction(() => client.duelStrategy(game, id).then(result => ({board: result.board, duel: result, note: null})));
   }
   function draw(run, name) { const ctx = root.querySelector(`[data-screen="${name}"]`)?.getContext('2d'); if (!ctx) return; run.cart.draw(ctx, run.session.world, 320, 240); root.querySelector(`[data-score="${name}"]`).textContent = run.session.world.score ?? 0; }
   function settle(round) {
@@ -220,10 +270,10 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate}) {
     if (battle.results.includes('error')) { box.dataset.result = 'error'; box.textContent = t.error; return; }
     box.dataset.result = wins >= 2 ? 'win' : wins > losses ? 'win' : wins === losses ? 'draw' : 'loss';
     box.textContent = wins > losses ? fill(t.victory, {wins}) : wins === losses ? t.even : fill(t.defeat, {wins, losses});
-    if (wins > losses) { work = loadAcademy(); work.arena[game] = {...work.arena[game], [rival]: true}; saveAcademy(work); }
+    if (wins > losses) { work.arena[game] = {...work.arena[game], [rival]: true}; const won = game, against = rival; persist(stored => { stored.arena[won] = {...stored.arena[won], [against]: true}; }); }
   }
   function start(instant) {
-    source = root.querySelector('#arena-editor').value; work = loadAcademy(); work.drafts[`${game}.auto`] = source; saveAcademy(work);
+    source = root.querySelector('#arena-editor').value; work.drafts[`${game}.auto`] = source; const saved = source, key = `${game}.auto`; persist(stored => { stored.drafts[key] = saved; });
     cancelAnimationFrame(raf);
     const limit = Math.round(strategyGoals[game].seconds / strategyTick);
     battle = {round: 0, results: [], mine: null, rival: null};
@@ -248,16 +298,18 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate}) {
     };
     raf = requestAnimationFrame(loop);
   }
-  function select() { const url = new URL(location.href); url.searchParams.set('game', game); history.replaceState(null, '', url); render(); }
+  function select() { const url = new URL(location.href); url.searchParams.set('game', game); history.replaceState(null, '', url); ladderNote = null; duel = null; render(); loadLadder(); }
   root.addEventListener('click', event => {
     const link = event.target.closest('a[data-academy-link]');
     if (link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); cancelAnimationFrame(raf); onNavigate(link.href, new URL(link.href).pathname === new URL(urls.arena, location.href).pathname ? 'arena' : 'build'); return; }
     const pick = event.target.closest('[data-game]'); if (pick) { game = pick.dataset.game; source = sourceFor(game); select(); return; }
     const who = event.target.closest('[data-rival]'); if (who) { source = root.querySelector('#arena-editor').value; rival = who.dataset.rival; render(); root.querySelector('#arena-editor').value = source; return; }
     const action = event.target.closest('[data-arena]')?.dataset.arena;
-    if (action) start(action === 'skip');
+    if (action) { start(action === 'skip'); return; }
+    if (event.target.closest('[data-ladder-submit]')) { submitLadder(); return; }
+    const challenge = event.target.closest('[data-ladder-duel]'); if (challenge) duelLadder(challenge.dataset.ladderDuel);
   });
-  render();
+  render(); loadLadder();
   return {dispose() { disposed = true; cancelAnimationFrame(raf); }};
 }
 

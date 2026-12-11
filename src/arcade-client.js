@@ -17,6 +17,12 @@ function boardValid(data, game) {
       object(row) && row.rank === i + 1 && text(row.nickname, 96) && integer(row.score) && row.score > 0 &&
       Number.isFinite(row.durationMs) && row.durationMs > 0 && row.durationMs <= 1800000 && typeof row.won === 'boolean');
 }
+const ladderRowValid = (row, rank) => object(row) && integer(row.rank) && row.rank > 0 && (rank === undefined || row.rank === rank) &&
+  text(row.id, 80) && text(row.nickname, 96) && integer(row.score) && row.score > 0 && integer(row.wins);
+function strategyBoardValid(data, game) {
+  return object(data) && data.game === game && Array.isArray(data.ladder) && data.ladder.length <= 20 &&
+    data.ladder.every((row, i) => ladderRowValid(row, i + 1)) && (data.mine === null || ladderRowValid(data.mine));
+}
 function replayValid(steps) {
   return Array.isArray(steps) && steps.length > 0 && steps.length <= 90000 &&
     steps.every(item => Array.isArray(item) && item.length === 3 && item[0] === arcadeTickUs &&
@@ -40,12 +46,14 @@ export function createArcadeClient({url, fetchImpl = globalThis.fetch, onChange 
     const timer = setTimeout(abort, 15000);
     try {
       const target = new URL(endpoint);
-      if (action === 'leaderboard') target.searchParams.set('game', body.game);
+      const read = action === 'leaderboard' || action === 'strategy-board';
+      if (read) target.searchParams.set('game', body.game);
+      if (action === 'strategy-board') target.searchParams.set('board', 'strategy');
       let response;
       try {
         response = await fetchImpl(target, {
-          method: action === 'leaderboard' ? 'GET' : 'POST', credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
-          ...(action === 'leaderboard' ? {} : {headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action, ...body})})
+          method: read ? 'GET' : 'POST', credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
+          ...(read ? {} : {headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action, ...body})})
         });
       } catch (cause) { throw error(controller.signal.aborted || cause?.name === 'AbortError' ? 'ABORTED' : 'NETWORK'); }
       if (controller.signal.aborted) throw error('ABORTED');
@@ -126,6 +134,26 @@ export function createArcadeClient({url, fetchImpl = globalThis.fetch, onChange 
     const {data, order} = await request('claim', {lessonId, source}, options);
     requireValid(object(data) && data.passed === true && integer(data.awarded) && profileValid(data.profile));
     acceptMutation(data, order, scope); return data;
+  };
+  client.getStrategyBoard = async (game, options) => {
+    if (!gameValid(game)) throw error('INVALID_GAME');
+    const {data} = await request('strategy-board', {game}, options);
+    requireValid(strategyBoardValid(data, game)); return data;
+  };
+  client.submitStrategy = async (game, source, options) => {
+    if (!gameValid(game) || typeof source !== 'string' || !source.trim() || source.length > 4096) throw error('INVALID_STRATEGY');
+    const {data} = await request('strategy-submit', {game, source}, options);
+    requireValid(object(data) && data.game === game && integer(data.score) && integer(data.best) && typeof data.improved === 'boolean' &&
+      Array.isArray(data.scores) && data.scores.length <= 3 && data.scores.every(integer) && strategyBoardValid(data.board, game));
+    return data;
+  };
+  client.duelStrategy = async (game, opponent, options) => {
+    if (!gameValid(game) || !text(opponent, 80)) throw error('INVALID_OPPONENT');
+    const {data} = await request('strategy-duel', {game, opponent}, options);
+    requireValid(object(data) && data.game === game && text(data.opponent, 96) && ['win', 'loss', 'draw'].includes(data.outcome) &&
+      Array.isArray(data.rounds) && data.rounds.length <= 3 && data.rounds.every(round => object(round) && integer(round.mine) && integer(round.rival) &&
+      ['win', 'loss', 'draw', 'error'].includes(round.result)) && strategyBoardValid(data.board, game));
+    return data;
   };
   client.saveNickname = async (nickname, options) => {
     if (typeof nickname !== 'string') throw error('INVALID_NICKNAME');

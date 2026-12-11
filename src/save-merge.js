@@ -3,6 +3,9 @@ import {course} from './course.js';
 import {lessonWork,rememberLesson} from './progress.js';
 import {guideStationIds,guideWorkIds,startStepIds,startWorkKey,arcadeNewStepIds,arcadeWorkKey} from './guide-work.js';
 import {diagnosticIds} from '../server/diagnostic-format.mjs';
+import {academyStepIds} from './academy.js';
+import {arenaRivalIds} from './arena.js';
+import {arcadeGameIds} from './arcade-protocol.js';
 
 const lessonIds=courseLessonIds,tasks=['branch','manifest','fuel','relay'];
 const workFields=['fragment','typed','draft','rewriteDraft','assessedSource','score','errors','keys'];
@@ -31,6 +34,9 @@ export function supportedSave(value){
   if(!workPhases.includes(effective)&&!state.lessonWork?.[currentId]&&workPhases.includes(state.resumePhase))checkFragment({...state,phase:state.resumePhase},state.lesson??0);
   for(const [id,work] of Object.entries(state.lessonWork||{}))checkFragment(work,lessonIds.indexOf(id));
  }
+ const academy=snapshot.data.academy;
+ // Steps, games or rivals from a newer release cannot be shown or replayed here.
+ if(academy&&([...Object.keys(academy.drafts),...Object.keys(academy.passed)].some(id=>!academyStepIds.includes(id))||Object.entries(academy.arena).some(([game,rivals])=>!arcadeGameIds.includes(game)||Object.keys(rivals).some(rival=>!arenaRivalIds.includes(rival)))))throw new SaveError('SAVE_NEW_LESSONS');
  return snapshot;
 }
 // Migrate the old current-lesson mirror before comparing two devices. A menu's
@@ -142,12 +148,24 @@ function merge(local,incoming,choose){
   }
   return value;
  }
- const mergers={course:mergeCourse,vault:mergeVault,chase:mergeChase,dispatch:mergeDispatch,pursuit:(a,b)=>pick('pursuit',null,'run',a,b),heist:(a,b)=>pick('heist',null,'run',a,b)};
+ // Workshop drafts are chosen per step. A passing source is history: once a
+ // step passed on either device it stays passed. Arena victories combine.
+ function mergeAcademy(a,b){
+  const value={drafts:{},passed:{...b.passed,...a.passed},arena:{}};
+  for(const id of academyStepIds){
+   const x=a.drafts[id],y=b.drafts[id];
+   if(x!==undefined&&y!==undefined)value.drafts[id]=pick('academy',id,'workshop',x,y);
+   else if(x!==undefined||y!==undefined)value.drafts[id]=x??y;
+  }
+  for(const game of arcadeGameIds){const won={...b.arena[game],...a.arena[game]};if(Object.keys(won).length)value.arena[game]=won;}
+  return value;
+ }
+ const mergers={course:mergeCourse,vault:mergeVault,chase:mergeChase,dispatch:mergeDispatch,pursuit:(a,b)=>pick('pursuit',null,'run',a,b),heist:(a,b)=>pick('heist',null,'run',a,b),academy:mergeAcademy};
  for(const domain of Object.keys(mergers)){
   const a=local.data[domain],b=incoming.data[domain];
   data[domain]=a===null?clone(b):b===null?clone(a):mergers[domain](a,b);
  }
- return supportedSave({format:'loopuff-save',version:3,data});
+ return supportedSave({format:'loopuff-save',version:4,data});
 }
 export function createMergePlan(local,incoming){
  const left=supportedSave(local),right=supportedSave(incoming),conflicts=[];

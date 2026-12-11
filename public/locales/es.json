@@ -1129,6 +1129,77 @@
     "background": "Explora el contexto",
     "sameIdea": "Un objetivo, código distinto",
     "comparisonScope": "Estos ejemplos producen los mismos resultados numéricos simples. Aquí solo se ejecuta Tolang. Que los resultados coincidan no significa que los tipos, la planificación o los modelos de ejecución sean idénticos.",
+    "stack": {
+        "title": "La misma funcionalidad, muchas menos capas",
+        "intro": "Una aplicación Web2 conecta sus datos mediante servidores, API y bases de datos. Cada capa se desarrolla y se despliega por separado. Tolang incorpora los estados y los mensajes en el propio lenguaje. Los programas se ejecutan directamente en la red ALUX, que se encarga de esas capas intermedias.",
+        "web2Title": "Web2 tradicional",
+        "tolangTitle": "Tolang en ALUX",
+        "web2Layers": [
+            [
+                "Páginas y componentes",
+                "Formularios, gestión del estado, encapsulación de solicitudes"
+            ],
+            [
+                "Capa de API",
+                "Rutas, validación de entradas, autenticación"
+            ],
+            [
+                "Servidor de aplicaciones",
+                "Lógica de lectura y escritura, concurrencia, transacciones"
+            ],
+            [
+                "Base de datos",
+                "Tablas, migraciones, copias de seguridad"
+            ],
+            [
+                "Sincronización en tiempo real",
+                "Colas de mensajes, notificaciones push, caché"
+            ],
+            [
+                "Puesta en producción y operaciones",
+                "Transpilación, empaquetado, imágenes, despliegue, monitorización"
+            ]
+        ],
+        "tolangLayers": [
+            [
+                "Página",
+                "Solo muestra información y recibe entradas"
+            ],
+            [
+                "Programa Tolang",
+                "Los canales conservan el estado; enviar un mensaje equivale a realizar una llamada"
+            ],
+            [
+                "Red ALUX",
+                "Almacenamiento mediante consenso, sincronización de nodos y posibilidad de reproducir y verificar las ejecuciones"
+            ]
+        ],
+        "exampleTitle": "Ejemplo: una puntuación máxima compartida",
+        "exampleIntro": "Un jugador envía una puntuación. Si supera la máxima actual, la reemplaza. Ambas implementaciones realizan la misma tarea y muestran la nueva puntuación máxima: 120.",
+        "web2Files": [
+            "Tabla de la base de datos",
+            "Endpoint del servidor",
+            "Llamada desde el cliente"
+        ],
+        "tolangFile": "Programa Tolang",
+        "tolangNote": "best y submit son dos canales. Enviar una puntuación consiste en enviar un mensaje a submit. La recepción conjunta obtiene simultáneamente la puntuación enviada y la máxima actual, las compara y devuelve el valor mayor a best. Cambia el valor 120 y vuelve a ejecutar el código.",
+        "run": "Ejecutar este código Tolang",
+        "output": "Salida",
+        "error": "Este código aún no se puede ejecutar. Revisa los paréntesis, las llaves y los nombres de los canales.",
+        "buildTitle": "Del código terminado a producción",
+        "web2Build": [
+            "Transpilar TypeScript a JavaScript",
+            "Empaquetar los recursos del frontend",
+            "Construir una imagen del servidor",
+            "Desplegar el servidor y migrar la base de datos",
+            "Configurar el dominio, los certificados y la monitorización"
+        ],
+        "tolangBuild": [
+            "Compilar a bytecode TVM con toc build",
+            "Enviar el bytecode en una transacción para ejecutarlo en la red ALUX"
+        ],
+        "scope": "La parte de Web2 muestra una versión simplificada del enfoque habitual. Los proyectos reales también deben gestionar la autenticación, los conflictos de escritura, el despliegue y las operaciones."
+    },
     "reference": "Documentación oficial del lenguaje",
     "difference": "Ten esto en cuenta al cambiar de lenguaje",
     "messageDifference": "El envío y la recepción de mensajes, la recepción conjunta y las respuestas de funciones de Tolang no tienen un sustituto literal único en Python, JavaScript y Rust. Ejecuta primero el ejemplo de Tolang de arriba y luego explora dependencias de datos reales en una tarea de coordinación.",
@@ -2377,13 +2448,13 @@
         "summary": "Direcciones, empujar cajas, superar niveles y premios: escribe la física del almacén."
       },
       "breakout": {
-        "summary": "Velocidad del saque, puntos por bloque, vidas perdidas al fallar y premio por limpiar el muro."
+        "summary": "Velocidad del saque, puntos por bloque, vidas perdidas al fallar y premio por destruir todos los bloques."
       },
       "blocks": {
         "summary": "Premio por caída, filas completas, puntos por eliminar filas y subida de nivel."
       },
       "tanks": {
-        "summary": "Puntos por derribo, muros de ladrillo y de acero, daño y escudo, enemigos por oleada."
+        "summary": "Puntos por destruir enemigos, muros de ladrillo y de acero, daño y escudo, enemigos por oleada."
       },
       "flight": {
         "summary": "Puntos por derribo, blindaje enemigo, velocidad en diagonal, daño y escudo."
@@ -2414,10 +2485,11 @@
       "machine": "Regla de la consola real",
       "pass": "Aprobado",
       "fail": "No aprobado",
-      "allPassed": "Los {total} casos de prueba están aprobados. La regla ya está instalada en la consola y los próximos juegos usarán tu versión.",
-      "somePassed": "{passed} / {total} casos de prueba aprobados. Mira las entradas que fallan y vuelve a cambiar el código.",
+      "allPassed": "Tu programa ha superado los {total} casos de prueba. La regla ya está instalada en la consola y, a partir de ahora, el juego usará tu versión.",
+      "somePassed": "{passed} / {total} casos de prueba superados. Revisa las entradas con las que ha fallado tu programa y ajusta el código.",
       "seedsPassed": "{passed} / {total} partidas alcanzan el objetivo. Mira cuál se quedó corta y ajusta tu estrategia.",
       "seedsAllPassed": "Las {total} partidas alcanzan el objetivo. Ve a la arena y enfréntate a un rival.",
+      "saveFailed": "Este cambio no se guardó. Copia tu código y abre la página de progreso para resolverlo.",
       "stale": "El código ha cambiado. Vuelve a comprobarlo para ver el resultado.",
       "unchecked": "Cuando termines, haz clic en «Comprobar»: cada caso se compara con la regla de la consola real.",
       "noOutput": "Sin salida",
@@ -2432,7 +2504,7 @@
       "toArena": "Ir a la arena de estrategias",
       "commandTable": "Tabla de instrucciones",
       "commandNote": "Cada una de estas funciones de la consola hace una sola cosa: mostrar un número.",
-      "record": "Grabar las teclas como código",
+      "record": "Grabar las pulsaciones de teclas como código",
       "recording": "Grabando: cada tecla que pulses añade una instrucción.",
       "recorded": "Programa grabado",
       "replay": "Reproducir en una partida nueva",
@@ -2446,16 +2518,16 @@
       "observations": "Valores que puede leer la estrategia",
       "metrics": {
         "score": "Puntos",
-        "eaten": "Comida",
+        "eaten": "Alimentos comidos",
         "level": "Nivel alcanzado",
-        "kills": "Derribos",
+        "kills": "Enemigos destruidos",
         "pieces": "Bloques"
       },
       "goalText": "{metric}: al menos {n} ({seconds} segundos por partida)"
     },
     "device": {
       "device": "Consola del taller",
-      "screen": "Pantalla de juego. Las flechas o WASD mueven; Z o Space es A, X es B.",
+      "screen": "Pantalla de juego. Usa las teclas de dirección o WASD para moverte; Z o la barra espaciadora equivalen a A, y X equivale a B.",
       "score": "Puntos",
       "keys": [
         "Izquierda",
@@ -2463,7 +2535,7 @@
         "Arriba",
         "Abajo"
       ],
-      "keysHelp": "Toca la pantalla una vez para jugar con las flechas o WASD; Z o Space es A, X es B.",
+      "keysHelp": "Haz clic en la pantalla y usa las teclas de dirección o WASD para jugar; Z o la barra espaciadora equivalen a A, y X equivale a B.",
       "start": "Empezar",
       "pause": "Pausa",
       "restart": "Nueva partida",
@@ -2493,21 +2565,21 @@
       "controller.wire": {
         "title": "Cablear los botones",
         "story": "Cuando pulsas un botón del mando, la consola lo convierte primero en un número de tecla y luego un pequeño programa decide qué instrucción enviar. Ahora ese programa lo escribes tú.",
-        "task": "En Bloques en caída, las flechas envían la instrucción con el mismo número que la tecla, A gira (instrucción 6) y B deja caer de golpe (instrucción 7). Muestra una instrucción para cada tecla.",
+        "task": "En Bloques en caída, cada tecla de dirección envía la instrucción con su mismo número, A gira el bloque (instrucción 6) y B lo deja caer de golpe (instrucción 7). Muestra una instrucción para cada tecla.",
         "hint": "En las flechas, el número de tecla y el de instrucción son iguales, así que basta con mostrar key. A y B hay que comprobarlas por separado.",
-        "after": "Una vez cableado, los botones de la consola de la derecha funcionan con tu programa. Prueba a cambiar B para que primero gire y luego deje caer: muestra 6 y después 7.",
+        "after": "Una vez conectados los botones, la consola de la derecha seguirá tu programa. Prueba a cambiar B para que primero gire el bloque y luego lo deje caer: muestra 6 y después 7.",
         "vars": {
           "key": "Tecla pulsada: 1 izquierda, 2 derecha, 3 arriba, 4 abajo, 5 A, 6 B"
         }
       },
       "snake.grow": {
         "title": "Comer hace crecer",
-        "story": "Cuando la cabeza de la serpiente toca la comida, el juego tiene que hacer dos cosas: sumar puntos y anotar que se ha comido una más.",
-        "task": "Cada comida vale 10 puntos. Muestra en orden la nueva puntuación y la nueva cantidad de comida.",
-        "hint": "Las dos salidas parten del valor anterior: puntos más 10, comida más 1.",
+        "story": "Cuando la cabeza de la serpiente toca la comida, el juego tiene que hacer dos cosas: sumar puntos y aumentar en uno el número de alimentos comidos.",
+        "task": "Cada alimento que comes vale 10 puntos. Muestra en orden la nueva puntuación y el nuevo número de alimentos comidos.",
+        "hint": "Las dos salidas parten de los valores anteriores: suma 10 a los puntos y 1 al número de alimentos comidos.",
         "vars": {
           "score": "Puntos antes de comer",
-          "eaten": "Cuántas comidas llevaba antes"
+          "eaten": "Número de alimentos comidos antes de este"
         }
       },
       "snake.move": {
@@ -2531,33 +2603,33 @@
           "y": "Fila a la que va la cabeza",
           "columns": "Columnas del tablero (20)",
           "rows": "Filas del tablero (14)",
-          "body": "1 si en esa casilla hay cuerpo de la serpiente, 0 si no"
+          "body": "1 si esa casilla está ocupada por el cuerpo de la serpiente, 0 si no"
         }
       },
       "snake.turn": {
-        "title": "Nada de media vuelta directa",
-        "story": "Al pulsar una flecha, la serpiente no gira en el acto: primero apunta la dirección del siguiente paso. El código inicial acepta cualquier dirección: si al probarlo pulsas la contraria, la serpiente choca consigo misma.",
-        "task": "Muestra la dirección apuntada para el siguiente paso. Apunta pressed solo si todavía no hay ninguna dirección apuntada y la pulsada no es ni la actual ni justo la contraria. Si no, deja pending igual.",
+        "title": "No se puede cambiar directamente al sentido contrario",
+        "story": "Al pulsar una tecla de dirección, la serpiente no gira en el acto: primero guarda la dirección del siguiente movimiento. El código inicial acepta cualquier dirección: si al probarlo pulsas la contraria, la serpiente choca consigo misma.",
+        "task": "Muestra la dirección guardada para el siguiente movimiento. Guarda pressed solo si todavía no hay ninguna dirección guardada y la dirección pulsada no es ni la actual ni la opuesta. En los demás casos, deja pending sin cambios.",
         "hint": "Escribe primero una función que calcule la dirección contraria: 1 y 2 son contrarias, y 3 y 4 también. En la condición, une los tres requisitos con and.",
         "vars": {
           "direction": "Dirección actual",
-          "pending": "Dirección ya apuntada para el siguiente paso, 0 si todavía no hay",
+          "pending": "Dirección ya guardada para el siguiente movimiento, 0 si todavía no hay ninguna",
           "pressed": "Dirección que se acaba de pulsar"
         }
       },
       "snake.speed": {
         "title": "Cuanto más come, más rápido va",
-        "story": "La serpiente avanza una casilla cada cierto tiempo. El tiempo se cuenta en ticks, y 1 segundo son 120 ticks. Al empezar avanza una casilla cada 28 ticks, y cada comida le quita 1 tick de espera.",
+        "story": "La serpiente avanza una casilla cada cierto tiempo. El tiempo se cuenta en ticks, y 1 segundo son 120 ticks. Al empezar avanza una casilla cada 28 ticks, y cada alimento que come reduce la espera en 1 tick.",
         "task": "Muestra cuántos ticks espera por casilla. Como mínimo 10: más rápido sería injugable. El código inicial no tiene límite; come unas cuantas veces y mira qué pasa.",
         "hint": "Calcula primero 28 - eaten; si da menos de 10, muestra 10.",
         "vars": {
-          "eaten": "Comida que lleva hasta ahora"
+          "eaten": "Número de alimentos comidos hasta ahora"
         }
       },
       "snake.auto": {
         "title": "Que la serpiente busque la comida",
         "story": "En este paso juega un programa de estrategia: cada 0,25 segundos, la consola le pasa la situación actual a tu programa, que llama a left(), right(), up() o down() para elegir la dirección.",
-        "task": "En tres inicios distintos, come al menos {n} veces en {seconds} segundos en cada partida.",
+        "task": "En tres partidas con condiciones iniciales distintas, come al menos {n} alimentos en un máximo de {seconds} segundos por partida.",
         "hint": "Ve primero hacia la comida; si esa dirección es peligrosa (dangerLeft u otra vale 1), cambia a una dirección segura."
       },
       "sokoban.reward": {
@@ -2573,7 +2645,7 @@
         "title": "De dirección a movimiento",
         "story": "En cada paso, la columna o la fila del personaje cambia en 1. En Empuja cajas, las direcciones se numeran así: 1 arriba, 2 derecha, 3 abajo, 4 izquierda. El código inicial solo gestiona la derecha.",
         "task": "Muestra en orden el cambio de columna dx y el cambio de fila dy.",
-        "hint": "Escribe dos funciones, una para dx y otra para dy. Hacia arriba la fila baja en 1 y hacia la izquierda la columna baja en 1; lo que no cambia se muestra como 0.",
+        "hint": "Escribe dos funciones, una para dx y otra para dy. Al ir hacia arriba, resta 1 al número de fila; al ir hacia la izquierda, resta 1 al número de columna. Muestra 0 para el valor que no cambia.",
         "vars": {
           "direction": "Dirección: 1 arriba, 2 derecha, 3 abajo, 4 izquierda"
         }
@@ -2590,42 +2662,42 @@
       },
       "sokoban.push": {
         "title": "Las reglas para empujar",
-        "story": "La casilla a la que quiere entrar el personaje se llama target, y la siguiente, beyond. Códigos de casilla: 0 suelo, 1 pared, 2 meta, 3 caja, 4 caja sobre meta. El código inicial solo bloquea las paredes: al probarlo, el personaje atraviesa las cajas.",
+        "story": "La casilla a la que se dirige el personaje se llama target, y la siguiente, beyond. Códigos de casilla: 0 suelo, 1 pared, 2 meta, 3 caja, 4 caja sobre una meta. El código inicial solo impide atravesar las paredes: al probarlo, el personaje atraviesa las cajas.",
         "task": "Muestra el resultado de este paso: 0 no puede moverse, 1 avanza, 2 avanza empujando la caja. Si delante hay una caja, solo se puede empujar si la casilla siguiente está libre (suelo o meta).",
         "hint": "Escribe primero una función que diga si una casilla es sólida (pared o caja). Si target es una caja, mira beyond.",
         "vars": {
-          "target": "Casilla a la que quiere entrar",
+          "target": "Casilla a la que se dirige el personaje",
           "beyond": "La casilla siguiente"
         }
       },
       "sokoban.auto": {
         "title": "Superar el nivel 1 automáticamente",
-        "story": "La estrategia de Empuja cajas puede leer los códigos de las casillas vecinas: up, right, down, left. Ojo: el nombre right ya lo usa una observación, así que no se puede llamar a la función right(). En ese caso, muestra directamente el número de instrucción: derecha es 2.",
-        "task": "En tres inicios distintos, supera el nivel 1 en {seconds} segundos en cada partida.",
+        "story": "La estrategia de Empuja cajas puede leer los códigos de las casillas vecinas: up, right, down, left. Ojo: el nombre right ya corresponde a uno de los valores que puede leer la estrategia, así que no se puede llamar a la función right(). En ese caso, muestra directamente el número de instrucción: derecha es 2.",
+        "task": "En tres partidas con condiciones iniciales distintas, supera el nivel 1 en un máximo de {seconds} segundos por partida.",
         "hint": "En el nivel 1, la caja está justo a la derecha del personaje y la meta justo a la derecha de la caja. Si a la derecha hay una caja (código 3), muestra 2."
       },
       "breakout.serve": {
         "title": "Velocidad del saque",
-        "story": "Cada muro es más difícil que el anterior, y la pelota sale cada vez más rápido: en la oleada 1 la velocidad es 132, y luego sube 14 por oleada.",
-        "task": "Muestra la velocidad del saque en esta oleada.",
+        "story": "Cada muro es más difícil que el anterior y la pelota sale cada vez más rápido: en la primera ronda la velocidad es 132 y aumenta en 14 por cada ronda siguiente.",
+        "task": "Muestra la velocidad del saque en esta ronda.",
         "hint": "La velocidad es 132 + (wave - 1) * 14.",
         "vars": {
-          "wave": "Oleada actual (1 a 3)"
+          "wave": "Ronda actual (1 a 3)"
         }
       },
       "breakout.brick": {
         "title": "Puntos por golpear bloques",
-        "story": "Algunos bloques necesitan dos golpes para romperse. Golpear sin romper da 10 puntos; romper da 50 puntos multiplicados por la oleada.",
+        "story": "Algunos bloques necesitan dos golpes para romperse. Golpear un bloque sin romperlo da 10 puntos; romperlo da 50 puntos multiplicados por el número de la ronda.",
         "task": "Muestra los puntos de este golpe.",
         "hint": "Mira si hp es 0 después del golpe.",
         "vars": {
           "hp": "Resistencia que le queda al bloque tras el golpe",
-          "wave": "Oleada actual"
+          "wave": "Ronda actual"
         }
       },
       "breakout.miss": {
         "title": "Pelota perdida, vida perdida",
-        "story": "Si la pelota se sale por abajo, pierdes una vida; sin vidas, se acaba la partida. El código inicial no quita vidas: al probarlo puedes fallar la pelota sin fin.",
+        "story": "Si la pelota se sale por abajo, pierdes una vida; cuando te quedas sin vidas, se acaba la partida. El código inicial no quita vidas: al probarlo, puedes dejar escapar la pelota tantas veces como quieras.",
         "task": "Muestra en orden las vidas que quedan y si la partida ha terminado (1 si terminó, 0 si no).",
         "hint": "Las vidas que quedan son lives - 1; cuando llegan a 0, la partida termina.",
         "vars": {
@@ -2633,19 +2705,19 @@
         }
       },
       "breakout.cleared": {
-        "title": "Limpiar un muro",
-        "story": "Al romper todos los bloques de una oleada pasas a la siguiente y ganas 200 puntos de premio; al terminar la oleada 3 ganas 500 puntos y la partida. Con el código inicial no se puede ganar: después de la oleada 3 siguen saliendo muros nuevos.",
+        "title": "Destruir todos los bloques de una ronda",
+        "story": "Al romper todos los bloques de una ronda, pasas a la siguiente y ganas 200 puntos de premio; al terminar la tercera ronda, ganas 500 puntos y la partida. Con el código inicial no se puede ganar: después de la tercera ronda siguen apareciendo muros nuevos.",
         "task": "Muestra en orden los puntos de premio y si has ganado (1 si ganaste, 0 si no).",
         "hint": "Solo se gana cuando wave es igual a 3.",
         "vars": {
-          "wave": "Oleada que se acaba de limpiar"
+          "wave": "Ronda que se acaba de completar"
         }
       },
       "breakout.auto": {
         "title": "Devolver la pelota automáticamente",
         "story": "La estrategia puede leer el centro de la paleta paddleX, la posición horizontal de la pelota ballX y si la pelota sigue sobre la paleta (attached).",
-        "task": "En tres inicios distintos, consigue al menos {n} puntos en {seconds} segundos en cada partida.",
-        "hint": "Si la pelota está sobre la paleta, sácala primero. Después, mueve la paleta siguiendo la posición horizontal de la pelota; cuando esté muy cerca, espera un poco para que no tiemble de un lado a otro."
+        "task": "En tres partidas con condiciones iniciales distintas, consigue al menos {n} puntos en un máximo de {seconds} segundos por partida.",
+        "hint": "Si la pelota está sobre la paleta, haz el saque primero. Después, mueve la paleta siguiendo la posición horizontal de la pelota; cuando sus posiciones horizontales estén muy próximas, espera un poco para evitar que la paleta se mueva de un lado a otro."
       },
       "blocks.drop": {
         "title": "Premio por dejar caer",
@@ -2683,20 +2755,20 @@
         "vars": {
           "count": "Filas eliminadas esta vez (1 a 4)",
           "level": "Nivel actual",
-          "combo": "Número de combos, 0 en la primera eliminación"
+          "combo": "Contador de eliminaciones consecutivas, 0 en la primera eliminación"
         }
       },
       "blocks.auto": {
         "title": "Colocar bloques automáticamente",
         "story": "La estrategia puede leer la posición del bloque x y la columna targetX que la consola recomienda para colocarlo.",
-        "task": "En tres inicios distintos, consigue al menos {n} puntos en {seconds} segundos en cada partida.",
+        "task": "En tres partidas con condiciones iniciales distintas, consigue al menos {n} puntos en un máximo de {seconds} segundos por partida.",
         "hint": "Si x es menor que targetX, ve a la derecha; si es mayor, a la izquierda; si son iguales, déjalo caer de golpe."
       },
       "tanks.kill": {
         "title": "Destruir tanques enemigos",
         "story": "Cada oleada enemiga es más fuerte que la anterior, y el premio también sube: se multiplica por el número de la oleada.",
         "task": "Muestra los puntos por destruir un tanque enemigo.",
-        "hint": "100 por la oleada.",
+        "hint": "Multiplica 100 por el número de la oleada.",
         "vars": {
           "wave": "Oleada actual (1 a 3)"
         }
@@ -2722,7 +2794,7 @@
       },
       "tanks.quota": {
         "title": "¿Cuántos enemigos hay por oleada?",
-        "story": "La oleada 1 tiene 6 tanques enemigos, y cada oleada siguiente suma 2. En pantalla aparecen a la vez tantos enemigos como la oleada más 1, pero 4 como máximo.",
+        "story": "La primera oleada tiene 6 tanques enemigos y cada oleada siguiente tiene 2 más. El número de enemigos simultáneos en pantalla es el número de la oleada más 1, con un máximo de 4.",
         "task": "Muestra en orden el total de enemigos de esta oleada y el máximo a la vez en pantalla.",
         "hint": "El total es 4 + wave * 2; el máximo en pantalla es el menor entre wave + 1 y 4.",
         "vars": {
@@ -2732,7 +2804,7 @@
       "tanks.auto": {
         "title": "Enfrentarse a los enemigos automáticamente",
         "story": "La estrategia puede leer tu casilla x, y y la del enemigo más cercano enemyX, enemyY; si no hay enemigos, enemyX vale -1.",
-        "task": "En tres inicios distintos, destruye al menos {n} tanques enemigos en {seconds} segundos en cada partida.",
+        "task": "En tres partidas con condiciones iniciales distintas, destruye al menos {n} tanques enemigos en un máximo de {seconds} segundos por partida.",
         "hint": "Muévete primero a izquierda o derecha hasta la columna del enemigo y luego dispara hacia arriba."
       },
       "flight.kill": {
@@ -2759,8 +2831,8 @@
         "task": "Muestra la velocidad de vuelo en este momento.",
         "hint": "Solo vuela en diagonal si dx y dy son distintos de 0.",
         "vars": {
-          "dx": "Horizontal: -1 izquierda, 0 quieta, 1 derecha",
-          "dy": "Vertical: -1 arriba, 0 quieta, 1 abajo"
+          "dx": "Horizontal: -1 izquierda, 0 sin movimiento horizontal, 1 derecha",
+          "dy": "Vertical: -1 arriba, 0 sin movimiento vertical, 1 abajo"
         }
       },
       "flight.hurt": {
@@ -2776,13 +2848,13 @@
       "flight.auto": {
         "title": "Patrullar automáticamente",
         "story": "La estrategia puede leer la posición de la nave x, la del enemigo más cercano enemyX y si hay peligro cerca (danger).",
-        "task": "En tres inicios distintos, consigue al menos {n} puntos en {seconds} segundos en cada partida.",
-        "hint": "Si hay peligro, esquiva primero hacia abajo; si no, colócate en horizontal frente al enemigo y dispara sin parar."
+        "task": "En tres partidas con condiciones iniciales distintas, consigue al menos {n} puntos en un máximo de {seconds} segundos por partida.",
+        "hint": "Si hay peligro, esquiva primero hacia abajo; si no, muévete a izquierda o derecha hasta alinearte con el enemigo y dispara sin parar."
       }
     },
     "arena": {
       "title": "Arena de estrategias",
-      "intro": "Tu estrategia automática compite contra otro programa con el mismo inicio y el mismo tiempo. Gana quien se lleve dos de tres partidas.",
+      "intro": "Tu estrategia automática y el programa rival compiten por la mejor puntuación, con las mismas condiciones iniciales y el mismo tiempo de juego. Gana quien se lleve dos de tres partidas.",
       "game": "Elegir juego",
       "rival": "Elegir rival",
       "rivals": {
@@ -2794,7 +2866,7 @@
         "coach": "La estrategia de ejemplo del taller para este juego."
       },
       "strategy": "Tu estrategia",
-      "fromWorkshop": "Se ha cargado la estrategia que aprobaste en el taller.",
+      "fromWorkshop": "Se ha cargado tu estrategia que superó las pruebas del taller.",
       "fight": "¡A competir!",
       "skip": "Ver el resultado directamente",
       "rivalCode": "Ver el código del rival",
@@ -2807,13 +2879,47 @@
         "draw": "Empate",
         "error": "Error"
       },
-      "victory": "Has ganado {wins} partidas y te llevas la arena.",
+      "victory": "Has ganado {wins} partidas y te llevas la victoria.",
       "defeat": "Esta vez ha quedado {wins} : {losses}. Ajusta tu estrategia y vuelve a intentarlo.",
       "even": "Empate. Ajústala un poco más.",
       "beaten": "Derrotado",
       "seconds": "{seconds} segundos por partida",
       "running": "Compitiendo…",
-      "error": "Tu estrategia ha dado un error al ejecutarse. Corrígela y vuelve a competir."
+      "error": "Tu estrategia ha dado un error al ejecutarse. Corrígela y vuelve a competir.",
+      "ladder": {
+        "title": "Clasificación de jugadores",
+        "intro": "Envía tu estrategia al servidor: la juega en las mismas tres partidas iniciales y compara tu puntuación total con la de otros jugadores. La clasificación solo muestra apodos y puntuaciones; tu código no se publica.",
+        "submit": "Enviar mi estrategia",
+        "submitting": "El servidor está jugando tres partidas…",
+        "signIn": "Inicia sesión para entrar en la clasificación y retar a otros jugadores",
+        "mine": "Tu mejor marca: puesto {rank}, {score} puntos",
+        "none": "Todavía no estás en la clasificación.",
+        "loading": "Cargando la clasificación…",
+        "empty": "Nadie está clasificado todavía en este juego. Envía una estrategia y quédate con el primer puesto.",
+        "rank": "Puesto",
+        "player": "Jugador",
+        "score": "Total",
+        "wins": "Jugadores vencidos",
+        "challenge": "Retar",
+        "you": "Tú",
+        "submitted": "Partidas: {scores}. Total {score}, nueva mejor marca.",
+        "kept": "Esta vez sumas {score}, menos que tu mejor marca de {best}. En la clasificación se queda tu estrategia anterior.",
+        "dueling": "Jugando contra {name}…",
+        "duelWin": "Has vencido a {name}, {wins} : {losses}",
+        "duelLoss": "{name} gana esta vez, {wins} : {losses}",
+        "duelDraw": "Empate con {name}",
+        "needEntry": "Envía primero tu propia estrategia para retar a otros jugadores.",
+        "errors": {
+          "STRATEGY_NOT_RANKED": "Esta estrategia no ha sumado puntos en ninguna de las tres partidas, o se ha detenido con un error. Corrígela y vuelve a enviarla.",
+          "STRATEGY_REQUIRED": "Envía primero tu propia estrategia para retar a otros jugadores.",
+          "SELF_DUEL": "No puedes retarte a ti mismo.",
+          "OPPONENT_NOT_FOUND": "La estrategia de este jugador ya no está en la clasificación. Actualiza y vuelve a elegir.",
+          "REPLAY_BUSY": "El servidor está ocupado. Inténtalo de nuevo en un momento.",
+          "STRATEGY_TIMEOUT": "Esta estrategia ha tardado demasiado en terminar sus partidas.",
+          "INVALID_STRATEGY": "La estrategia no puede estar vacía y admite como máximo 4096 caracteres.",
+          "default": "Ahora mismo no se puede acceder a la clasificación. Inténtalo más tarde."
+        }
+      }
     },
     "map": {
       "title": "Ruta de aprendizaje",
@@ -2822,7 +2928,7 @@
       "stages": {
         "start": {
           "title": "La primera línea de código",
-          "summary": "Mostrar números, calcular, poner nombres, comprobar puntuaciones y luego elegir un cartucho, moverte y disparar con código."
+          "summary": "Mostrar números, calcular, dar nombres a los valores y comprobar puntuaciones; después, elegir un cartucho, moverte y disparar con código."
         },
         "controller": {
           "title": "Cablear la consola",
@@ -2830,7 +2936,7 @@
         },
         "build": {
           "title": "Taller de juegos",
-          "summary": "Las reglas reales de seis juegos, reescritas una a una en Tolang. En cuanto las escribes, se pueden jugar."
+          "summary": "Reescribe las reglas reales de seis juegos en Tolang, una a una. En cuanto termines una regla, podrás probarla jugando."
         },
         "arena": {
           "title": "Arena de estrategias",

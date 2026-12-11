@@ -180,3 +180,23 @@ test('secondary profile refresh is detached, identity-bound and never delays a s
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(client.profile, null);
 });
+
+test('strategy ladder reads with GET, submits and duels with POST, and rejects malformed boards', async () => {
+  const ladder = {game: 'flight', ladder: [{rank: 1, id: 'e1', nickname: 'Pilot', score: 800, wins: 0}], mine: null};
+  const calls = [];
+  const client = createArcadeClient({url: 'http://localhost:3000/zh/guide/arena/', fetchImpl: async (url, options) => {
+    calls.push({url, options, body: options.body && JSON.parse(options.body)});
+    if (options.method === 'GET') return Response.json(ladder);
+    if (calls.at(-1).body.action === 'strategy-submit') return Response.json({game: 'flight', score: 800, best: 800, improved: true, scores: [400, 200, 200], board: ladder});
+    return Response.json({game: 'flight', opponent: 'Pilot', outcome: 'draw', rounds: [{mine: 1, rival: 1, result: 'draw'}], board: ladder});
+  }});
+  assert.deepEqual(await client.getStrategyBoard('flight'), ladder);
+  assert.equal(calls[0].url.searchParams.get('board'), 'strategy'); assert.equal(calls[0].url.searchParams.get('game'), 'flight');
+  assert.equal((await client.submitStrategy('flight', 'fire()')).best, 800);
+  assert.deepEqual(calls[1].body, {action: 'strategy-submit', game: 'flight', source: 'fire()'});
+  assert.equal((await client.duelStrategy('flight', 'e1')).outcome, 'draw');
+  assert.deepEqual(calls[2].body, {action: 'strategy-duel', game: 'flight', opponent: 'e1'});
+  await assert.rejects(client.submitStrategy('flight', '  '), {code: 'INVALID_STRATEGY'});
+  const bad = createArcadeClient({url: 'http://localhost:3000/zh/', fetchImpl: async () => Response.json({...ladder, ladder: [{...ladder.ladder[0], rank: 2}]})});
+  await assert.rejects(bad.getStrategyBoard('flight'), {code: 'INVALID_RESPONSE'});
+});
