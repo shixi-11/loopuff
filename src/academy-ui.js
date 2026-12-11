@@ -310,7 +310,8 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
     const challenge = event.target.closest('[data-ladder-duel]'); if (challenge) duelLadder(challenge.dataset.ladderDuel);
   });
   render(); loadLadder();
-  return {dispose() { disposed = true; cancelAnimationFrame(raf); }};
+  // The account resolves after mount; a new identity also changes `mine`.
+  return {refresh() { if (!disposed) { ladderNote = null; duel = null; loadLadder(); } }, dispose() { disposed = true; cancelAnimationFrame(raf); }};
 }
 
 /** /guide/map/: the whole route, from the first line of code to messages. */
