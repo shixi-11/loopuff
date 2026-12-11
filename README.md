@@ -20,6 +20,8 @@ Thirteen missions cover programming foundations, Tolang conditions, loops, funct
 
 The playground includes a programmable pixel handheld with falling blocks, tank defence, a vertical shooter, Snake, brick breaking and box pushing. Run `choose(1); start();` to select and start a cartridge; `pause()` and `finish()` control its lifecycle. The main console sends ordered commands. Automatic strategies alone receive a fresh game-state snapshot every 250 ms. These functions belong to the handheld host, rather than the Tolang standard library. The six games keep their current round in this page session; course progress and existing game saves retain their established storage.
 
+The game workshop (`guide/build/`) rebuilds the six handheld games one Tolang rule at a time and runs the learner's rules on an on-page handheld; the strategy arena (`guide/arena/`) plays autopilot strategies against rookie and coach programs; `guide/map/` shows the five-stage learning route. See `docs/academy.md`.
+
 Independent challenges include a 100-point code assessment with execution, output and requirement feedback. Revise and resubmit; typing speed and matching an example do not affect the grade.
 
 The fourth mission turns program output into a plane’s flight distance. Run a program, watch where the plane lands, then change the calculation.

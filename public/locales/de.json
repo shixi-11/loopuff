@@ -2416,6 +2416,8 @@
       "fail": "Nicht bestanden",
       "allPassed": "Alle {total} Testfälle bestanden. Die Regel steckt jetzt im Handheld, und die Spiele laufen ab jetzt mit deiner Version.",
       "somePassed": "{passed} / {total} Testfälle bestanden. Sieh dir die fehlgeschlagenen Eingaben an und ändere deinen Code.",
+      "seedsPassed": "{passed} / {total} Starts haben das Ziel erreicht. Schau, welcher es nicht geschafft hat, und passe deine Strategie an.",
+      "seedsAllPassed": "Alle {total} Starts haben das Ziel erreicht. Tritt in der Arena gegen einen Gegner an.",
       "stale": "Der Code wurde geändert. Prüfe ihn erneut, um das Ergebnis zu sehen.",
       "unchecked": "Wenn du fertig bist, klicke auf „Prüfen“. Jeder Fall wird mit der Regel des echten Geräts verglichen.",
       "noOutput": "Keine Ausgabe",

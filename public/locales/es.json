@@ -2416,6 +2416,8 @@
       "fail": "No aprobado",
       "allPassed": "Los {total} casos de prueba están aprobados. La regla ya está instalada en la consola y los próximos juegos usarán tu versión.",
       "somePassed": "{passed} / {total} casos de prueba aprobados. Mira las entradas que fallan y vuelve a cambiar el código.",
+      "seedsPassed": "{passed} / {total} partidas alcanzan el objetivo. Mira cuál se quedó corta y ajusta tu estrategia.",
+      "seedsAllPassed": "Las {total} partidas alcanzan el objetivo. Ve a la arena y enfréntate a un rival.",
       "stale": "El código ha cambiado. Vuelve a comprobarlo para ver el resultado.",
       "unchecked": "Cuando termines, haz clic en «Comprobar»: cada caso se compara con la regla de la consola real.",
       "noOutput": "Sin salida",
