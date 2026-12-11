@@ -2349,5 +2349,499 @@
         "strategy": {"read": "x und targetX sind Eingaben aus dem aktuellen Spielzustand. Das kleine Beispiel verwendet right, wenn x < targetX gilt, lässt den Stein aber in jedem anderen Fall fallen; für ein Ziel links fehlt daher left. Der Handheld führt deine Strategie wiederholt mit neuen Eingaben aus; ein einzelner Durchlauf wählt die nächste Aktion.", "predict": "Nenne drei Fälle: Ziel rechts, Ziel links und bereits ausgerichtet. Welche Aktion gehört jeweils dazu: right, left oder drop?", "reflect": "Prüfe die verschiedenen Startfälle. Dieselbe Strategie muss right und left in beide Richtungen verwenden und nur bei Ausrichtung drop ausführen. Du hast Eingabe, Entscheidung und Aktion in einem Programm verbunden."}
       }
     }
+  },
+  "academy": {
+    "eyebrow": "Spielend lernen",
+    "title": "Spielewerkstatt",
+    "intro": "Die Regeln der sechs Handheld-Spiele im Viertel kannst du alle selbst in Tolang neu schreiben. Pro Schritt schreibst du eine Regel. Stimmt sie, kommt sie in den Handheld, und du spielst sofort dein selbst geschriebenes Spiel.",
+    "navBuild": "Spielewerkstatt",
+    "navArena": "Strategie-Arena",
+    "concepts": {
+      "calc": "Rechnen",
+      "if": "Bedingungen",
+      "compare": "Vergleichen",
+      "logic": "Und · Oder",
+      "function": "Funktionen",
+      "signal": "Anweisungsnummern",
+      "strategy": "Strategie"
+    },
+    "tracks": {
+      "controller": {
+        "title": "Den Handheld verkabeln",
+        "summary": "Was steckt hinter den Tasten? Gib dem Handheld zuerst direkt mit Zahlen Anweisungen und verkabele dann selbst die Tasten."
+      },
+      "snake": {
+        "summary": "Vorwärts, abbiegen, gegen die Wand, wachsen, schneller werden: Fünf Regeln machen eine Schlange."
+      },
+      "sokoban": {
+        "summary": "Richtungen, Kisten schieben, Level schaffen und Bonus: Schreib die Physik des Lagerhauses."
+      },
+      "breakout": {
+        "summary": "Ballgeschwindigkeit, Punkte für Steine, Lebensverlust bei verpassten Bällen und Bonus fürs Abräumen."
+      },
+      "blocks": {
+        "summary": "Fallbonus, volle Reihen erkennen, Punkte fürs Entfernen und Levelaufstieg."
+      },
+      "tanks": {
+        "summary": "Punkte für Abschüsse, Ziegel- und Stahlmauern, Treffer und Schild, Gegner pro Welle."
+      },
+      "flight": {
+        "summary": "Punkte für Abschüsse, Panzerung der Gegner, Tempo beim Schrägflug, Treffer und Schild."
+      }
+    },
+    "ui": {
+      "start": "Starten",
+      "continue": "Weiter",
+      "review": "Ansehen",
+      "progress": "{done} / {total} geschafft",
+      "step": "Schritt {n}",
+      "allGames": "Alle Spiele",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "story": "Was diese Regel im Spiel macht",
+      "task": "Das schreibst du",
+      "vars": "Namen, die dein Programm lesen kann",
+      "outputs": "Ausgaben der Reihe nach",
+      "hint": "Tipp",
+      "showReference": "Eine Lösung zeigen",
+      "referenceNote": "Das ist nur eine mögliche Lösung. Du darfst es anders schreiben: Wenn das Ergebnis zur Regel des echten Geräts passt, hast du bestanden.",
+      "editor": "Dein Tolang-Programm",
+      "check": "Prüfen",
+      "reset": "Startcode wiederherstellen",
+      "results": "Prüfergebnis",
+      "input": "Eingabe",
+      "yours": "Deine Ausgabe",
+      "machine": "Regel des echten Geräts",
+      "pass": "Bestanden",
+      "fail": "Nicht bestanden",
+      "allPassed": "Alle {total} Testfälle bestanden. Die Regel steckt jetzt im Handheld, und die Spiele laufen ab jetzt mit deiner Version.",
+      "somePassed": "{passed} / {total} Testfälle bestanden. Sieh dir die fehlgeschlagenen Eingaben an und ändere deinen Code.",
+      "stale": "Der Code wurde geändert. Prüfe ihn erneut, um das Ergebnis zu sehen.",
+      "unchecked": "Wenn du fertig bist, klicke auf „Prüfen“. Jeder Fall wird mit der Regel des echten Geräts verglichen.",
+      "noOutput": "Keine Ausgabe",
+      "live": "Regeln, die dieser Handheld gerade verwendet",
+      "mine": "Von dir",
+      "draft": "In Arbeit",
+      "original": "Original",
+      "liveNote": "Die Regel, an der du gerade schreibst, gilt sofort mit deinem Code. Auch mit Fehlern kannst du spielen und sehen, was im Spiel Seltsames passiert.",
+      "ruleBroke": "Regel {rule} hatte bei der Eingabe {values} ein Problem:",
+      "resume": "Wenn du es korrigiert hast, klicke auf „Starten“ und spiel weiter.",
+      "trackDone": "Alle Regeln dieses Spiels hast du selbst geschrieben. Geh in die Strategie-Arena und sieh nach, ob deine automatische Strategie gegen andere Programme gewinnt.",
+      "toArena": "Zur Strategie-Arena",
+      "commandTable": "Anweisungstabelle",
+      "commandNote": "Jede dieser Funktionen des Handhelds macht nur eine Sache: Sie gibt eine Zahl aus.",
+      "record": "Tastendrücke als Code aufnehmen",
+      "recording": "Aufnahme läuft: Jeder Tastendruck wird als Anweisung notiert.",
+      "recorded": "Aufgenommenes Programm",
+      "replay": "In einer neuen Runde abspielen",
+      "clear": "Leeren",
+      "useRecording": "In den Editor übernehmen",
+      "goal": "Ziel",
+      "seed": "Startaufstellung {n}",
+      "reached": "Erreicht",
+      "missed": "Nicht erreicht",
+      "watch": "Auf dem Handheld zusehen",
+      "observations": "Werte, die deine Strategie lesen kann",
+      "metrics": {
+        "score": "Punkte",
+        "eaten": "Gefressenes Futter",
+        "level": "Erreichtes Level",
+        "kills": "Abschüsse",
+        "pieces": "Blöcke"
+      },
+      "goalText": "{metric}: mindestens {n} (je Runde {seconds} Sekunden)"
+    },
+    "device": {
+      "device": "Werkstatt-Handheld",
+      "screen": "Spielbildschirm. Pfeiltasten oder WASD bewegen; Z oder Space ist A, X ist B.",
+      "score": "Punkte",
+      "keys": [
+        "Links",
+        "Rechts",
+        "Hoch",
+        "Runter"
+      ],
+      "keysHelp": "Tippe einmal auf den Bildschirm, dann steuerst du mit Pfeiltasten oder WASD; Z oder Space ist A, X ist B.",
+      "start": "Starten",
+      "pause": "Pause",
+      "restart": "Neue Runde",
+      "autopilot": "Automatische Strategie",
+      "states": {
+        "ready": "Zum Ausprobieren auf Starten drücken",
+        "running": "Läuft",
+        "paused": "Pausiert",
+        "ended": "Spiel vorbei",
+        "over": "Spiel vorbei",
+        "won": "Geschafft"
+      }
+    },
+    "errors": {
+      "count": "Es wurden {actual} Zahlen ausgegeben, diese Regel braucht {expected}.",
+      "notNumber": "Eine Regel darf nur ganze Zahlen ausgeben. Schreib das Ergebnis eines Vergleichs als 1 oder 0.",
+      "command": "Dieses Spiel hat keine Anweisung Nummer {command}.",
+      "waiting": "Das Programm wartet auf eine Nachricht und ist nicht fertig geworden."
+    },
+    "steps": {
+      "controller.signal": {
+        "title": "Anweisungen sind Zahlen",
+        "story": "Der Handheld versteht eigentlich nur Zahlen. right() ist eine Funktion des Handhelds und macht nur eine Sache: Sie gibt die Zahl 2 aus. Liest der Handheld eine 2, rückt der Block ein Feld nach rechts.",
+        "task": "In diesem Schritt gibt es keine Funktionen wie right() oder drop(). Gib nur mit .log() Zahlen aus, damit der Block zwei Felder nach rechts rückt und dann sofort fällt.",
+        "hint": "Schau in die Anweisungstabelle: Rechts ist 2, sofort fallen lassen ist 7. Gib jede Anweisung einmal aus."
+      },
+      "controller.wire": {
+        "title": "Die Tasten verkabeln",
+        "story": "Drückst du eine Taste am Controller, macht der Handheld daraus zuerst eine Tastennummer. Ein kleines Programm entscheidet dann, welche Anweisung gesendet wird. Dieses Programm schreibst jetzt du.",
+        "task": "Bei Fallende Blöcke senden die Pfeiltasten die Anweisung mit derselben Nummer wie die Taste, A dreht (Anweisung 6) und B lässt sofort fallen (Anweisung 7). Gib für jede Taste eine Anweisung aus.",
+        "hint": "Bei den Pfeiltasten sind Tastennummer und Anweisungsnummer gleich, du kannst also einfach key ausgeben. A und B musst du einzeln prüfen.",
+        "after": "Sobald alles verkabelt ist, arbeiten die Tasten des Handhelds rechts mit deinem Programm. Probier, B so zu ändern, dass erst gedreht und dann fallen gelassen wird: Gib nacheinander 6 und 7 aus.",
+        "vars": {
+          "key": "Gedrückte Taste: 1 links, 2 rechts, 3 hoch, 4 runter, 5 A, 6 B"
+        }
+      },
+      "snake.grow": {
+        "title": "Futter lässt die Schlange wachsen",
+        "story": "Berührt der Kopf der Schlange Futter, muss das Spiel zwei Dinge tun: Punkte geben und sich merken, dass noch ein Futter gefressen wurde.",
+        "task": "Jedes Futter bringt 10 Punkte. Gib der Reihe nach die neuen Punkte und die neue Anzahl gefressener Futter aus.",
+        "hint": "Beide Ausgaben bauen auf dem alten Wert auf: Punkte plus 10, Futter plus 1.",
+        "vars": {
+          "score": "Punkte vor dem Fressen",
+          "eaten": "Wie viel Futter vorher schon gefressen wurde"
+        }
+      },
+      "snake.move": {
+        "title": "Den Kopf ein Feld vorwärts bewegen",
+        "story": "Das Spielfeld hat 20 Spalten und 14 Zeilen, oben links ist (0, 0). Nach rechts wird die Spaltennummer größer, nach unten die Zeilennummer. Der Startcode kennt nur die Richtung rechts; in jede andere Richtung dreht sich die Schlange beim Ausprobieren auf der Stelle.",
+        "task": "Gib je nach Bewegungsrichtung der Reihe nach die neue Spalte und die neue Zeile des Kopfes aus.",
+        "hint": "Nach links: Spalte minus 1. Nach oben: Zeile minus 1. Nach unten: Zeile plus 1. Minus eins schreibst du in Tolang als 0 - 1.",
+        "vars": {
+          "headX": "Spalte des Kopfes",
+          "headY": "Zeile des Kopfes",
+          "direction": "Bewegungsrichtung: 1 links, 2 rechts, 3 hoch, 4 runter"
+        }
+      },
+      "snake.crash": {
+        "title": "Zusammenstoß beendet das Spiel",
+        "story": "Liegt das nächste Feld des Kopfes außerhalb des Spielfelds oder ist es schon vom Körper der Schlange belegt, ist die Runde vorbei. Der Startcode prüft nur die linke Wand; beim Ausprobieren verschwindet die Schlange an den anderen drei Seiten aus dem Bildschirm.",
+        "task": "Gib bei einem Zusammenstoß 1 aus, sonst 0.",
+        "hint": "Die Spalte muss zwischen 0 und columns - 1 liegen, die Zeile zwischen 0 und rows - 1. Verbinde alle Fälle eines Zusammenstoßes mit or.",
+        "vars": {
+          "x": "Spalte, in die der Kopf will",
+          "y": "Zeile, in die der Kopf will",
+          "columns": "Spalten des Spielfelds (20)",
+          "rows": "Zeilen des Spielfelds (14)",
+          "body": "1, wenn dort ein Teil der Schlange liegt, sonst 0"
+        }
+      },
+      "snake.turn": {
+        "title": "Kein direktes Umkehren",
+        "story": "Drückst du eine Pfeiltaste, biegt die Schlange nicht sofort ab. Sie merkt sich erst die Richtung für den nächsten Schritt. Der Startcode nimmt jede Richtung an; drückst du beim Ausprobieren die Gegenrichtung, beißt sich die Schlange selbst.",
+        "task": "Gib die gemerkte Richtung für den nächsten Schritt aus. Merke dir pressed nur, wenn noch keine Richtung gemerkt ist und die gedrückte Richtung weder die aktuelle noch die genau entgegengesetzte ist. Sonst bleibt pending unverändert.",
+        "hint": "Schreib zuerst eine Funktion, die die Gegenrichtung berechnet: 1 und 2 sind Gegenrichtungen, ebenso 3 und 4. Verbinde in der Bedingung die drei Anforderungen mit and.",
+        "vars": {
+          "direction": "Aktuelle Bewegungsrichtung",
+          "pending": "Gemerkte Richtung für den nächsten Schritt, 0 heißt noch keine",
+          "pressed": "Gerade gedrückte Richtung"
+        }
+      },
+      "snake.speed": {
+        "title": "Je mehr sie frisst, desto schneller",
+        "story": "Die Schlange rückt in festen Abständen ein Feld vor. Die Zeit wird in Ticks gezählt, 1 Sekunde hat 120 Ticks. Zu Beginn geht sie alle 28 Ticks ein Feld, mit jedem Futter wartet sie 1 Tick weniger.",
+        "task": "Gib aus, wie viele Ticks sie pro Feld wartet. Mindestens 10 Ticks, noch schneller wäre unspielbar. Der Startcode hat keine Untergrenze; friss ein paar Mal und sieh, was passiert.",
+        "hint": "Rechne zuerst 28 - eaten. Ist das kleiner als 10, gib 10 aus.",
+        "vars": {
+          "eaten": "Bisher gefressenes Futter"
+        }
+      },
+      "snake.auto": {
+        "title": "Die Schlange findet selbst Futter",
+        "story": "Ab jetzt spielt ein Strategieprogramm: Alle 0,25 Sekunden gibt der Handheld die aktuelle Lage an dein Programm, und das ruft left(), right(), up() oder down() auf, um die Richtung zu wählen.",
+        "task": "Friss in drei verschiedenen Startaufstellungen in jeweils {seconds} Sekunden mindestens {n} Futter.",
+        "hint": "Geh zuerst in Richtung Futter. Ist diese Richtung gefährlich (dangerLeft usw. ist 1), nimm eine sichere Richtung."
+      },
+      "sokoban.reward": {
+        "title": "Bonus fürs geschaffte Level",
+        "story": "Für jedes geschaffte Level gibt es einen Bonus nach Levelnummer: Level 1 bringt 100 Punkte, Level 2 bringt 200 und so weiter. Der Startcode gibt für jedes Level nur 100 Punkte.",
+        "task": "Gib den Bonus für dieses Level aus.",
+        "hint": "Multipliziere: Levelnummer mal 100.",
+        "vars": {
+          "level": "Nummer des gerade geschafften Levels"
+        }
+      },
+      "sokoban.step": {
+        "title": "Aus Richtungen werden Schritte",
+        "story": "Bei jedem Schritt ändert sich die Spalte oder die Zeile der Figur um 1. Bei Kisten schieben sind die Richtungen so nummeriert: 1 hoch, 2 rechts, 3 runter, 4 links. Der Startcode kennt nur rechts.",
+        "task": "Gib der Reihe nach die Änderung der Spalte dx und die Änderung der Zeile dy aus.",
+        "hint": "Schreib zwei Funktionen, eine für dx und eine für dy. Nach oben wird die Zeile um 1 kleiner, nach links die Spalte um 1 kleiner; was sich nicht ändert, gibst du als 0 aus.",
+        "vars": {
+          "direction": "Laufrichtung: 1 hoch, 2 rechts, 3 runter, 4 links"
+        }
+      },
+      "sokoban.solved": {
+        "title": "Wann ist ein Level geschafft?",
+        "story": "Erst wenn jede Kiste auf einem Zielfeld steht, ist das Level geschafft. Der Startcode gibt immer 0 aus; beim Ausprobieren kommst du auch nach dem letzten Schieben nicht ins nächste Level.",
+        "task": "Gib 1 aus, wenn alle Kisten auf Zielfeldern stehen, sonst 0.",
+        "hint": "Vergleiche, ob onGoals und boxes gleich sind.",
+        "vars": {
+          "boxes": "Anzahl der Kisten in diesem Level",
+          "onGoals": "Kisten, die schon auf einem Zielfeld stehen"
+        }
+      },
+      "sokoban.push": {
+        "title": "Die Regeln fürs Kistenschieben",
+        "story": "Das Feld, das die Figur betreten will, heißt target, das Feld dahinter beyond. Feldcodes: 0 Boden, 1 Wand, 2 Zielfeld, 3 Kiste, 4 Kiste auf Zielfeld. Der Startcode blockiert nur Wände; beim Ausprobieren läuft die Figur einfach durch Kisten hindurch.",
+        "task": "Gib das Ergebnis dieses Schritts aus: 0 kommt nicht weiter, 1 geht hin, 2 schiebt die Kiste mit. Steht vorne eine Kiste, lässt sie sich nur schieben, wenn das Feld dahinter frei ist (Boden oder Zielfeld).",
+        "hint": "Schreib zuerst eine Funktion, die prüft, ob ein Feld fest ist (Wand oder Kiste). Ist target eine Kiste, schau dir beyond an.",
+        "vars": {
+          "target": "Feld, das die Figur betreten will",
+          "beyond": "Das Feld dahinter"
+        }
+      },
+      "sokoban.auto": {
+        "title": "Level 1 automatisch lösen",
+        "story": "Die Strategie für Kisten schieben kann die Codes der Nachbarfelder lesen: up, right, down, left. Achtung: Der Name right ist schon von einem Messwert belegt, deshalb lässt sich die Funktion right() nicht aufrufen. Gib dann einfach direkt die Anweisungsnummer aus: Rechts ist 2.",
+        "task": "Schaffe in drei verschiedenen Startaufstellungen jeweils innerhalb von {seconds} Sekunden Level 1.",
+        "hint": "In Level 1 steht die Kiste direkt rechts neben der Figur, das Ziel rechts neben der Kiste. Ist rechts eine Kiste (Code 3), gib 2 aus."
+      },
+      "breakout.serve": {
+        "title": "Ballgeschwindigkeit",
+        "story": "Mit jeder Welle wird die Mauer schwerer, und der Ball kommt jedes Mal schneller: In Welle 1 ist die Geschwindigkeit 132, danach kommen pro Welle 14 dazu.",
+        "task": "Gib die Ballgeschwindigkeit für diese Welle aus.",
+        "hint": "Die Geschwindigkeit ist 132 + (wave - 1) * 14.",
+        "vars": {
+          "wave": "Aktuelle Welle (1 bis 3)"
+        }
+      },
+      "breakout.brick": {
+        "title": "Punkte für getroffene Steine",
+        "story": "Manche Steine brauchen zwei Treffer. Ein Treffer ohne Bruch bringt 10 Punkte, ein zerbrochener Stein 50 Punkte mal die Welle.",
+        "task": "Gib die Punkte für diesen Treffer aus.",
+        "hint": "Prüfe, ob hp nach dem Treffer 0 ist.",
+        "vars": {
+          "hp": "Haltbarkeit des Steins nach dem Treffer",
+          "wave": "Aktuelle Welle"
+        }
+      },
+      "breakout.miss": {
+        "title": "Verpasster Ball kostet ein Leben",
+        "story": "Fällt der Ball unten aus dem Bild, verlierst du ein Leben. Sind alle Leben weg, ist das Spiel vorbei. Der Startcode zieht keine Leben ab; beim Ausprobieren kannst du beliebig oft Bälle verpassen.",
+        "task": "Gib der Reihe nach die verbleibenden Leben aus und ob das Spiel vorbei ist (vorbei 1, sonst 0).",
+        "hint": "Die verbleibenden Leben sind lives - 1. Ist das 0, ist das Spiel vorbei.",
+        "vars": {
+          "lives": "Leben vor dem verpassten Ball"
+        }
+      },
+      "breakout.cleared": {
+        "title": "Eine Mauer abräumen",
+        "story": "Sind alle Steine einer Welle weg, geht es in die nächste Welle, und es gibt 200 Punkte Bonus. Nach Welle 3 gibt es 500 Punkte, und du hast gewonnen. Mit dem Startcode kannst du nicht gewinnen, nach Welle 3 kommen sogar weiter neue Mauern.",
+        "task": "Gib der Reihe nach den Bonus aus und ob gewonnen ist (gewonnen 1, sonst 0).",
+        "hint": "Gewonnen ist nur, wenn wave gleich 3 ist.",
+        "vars": {
+          "wave": "Gerade abgeräumte Welle"
+        }
+      },
+      "breakout.auto": {
+        "title": "Bälle automatisch fangen",
+        "story": "Die Strategie kann die Mitte des Schlägers paddleX lesen, die x-Position des Balls ballX und ob der Ball noch auf dem Schläger liegt (attached).",
+        "task": "Hol in drei verschiedenen Startaufstellungen in jeweils {seconds} Sekunden mindestens {n} Punkte.",
+        "hint": "Liegt der Ball auf dem Schläger, starte ihn zuerst. Danach folgt der Schläger der x-Position des Balls. Ist er schon ganz nah, warte kurz, damit er nicht hin und her zittert."
+      },
+      "blocks.drop": {
+        "title": "Bonus fürs sofortige Fallenlassen",
+        "story": "Drückst du B, fällt der Block sofort, und jedes gefallene Feld bringt 2 Punkte. Das belohnt schnelles Handeln.",
+        "task": "Gib den Bonus für diesen Fall aus.",
+        "hint": "Anzahl der gefallenen Felder mal 2.",
+        "vars": {
+          "distance": "Um wie viele Felder der Block gefallen ist"
+        }
+      },
+      "blocks.level": {
+        "title": "Alle 10 Reihen ein Level höher",
+        "story": "Das Level beginnt bei 1 und steigt mit jeweils 10 insgesamt entfernten Reihen um eins. Je höher das Level, desto schneller fallen die Blöcke und desto mehr Punkte gibt es.",
+        "task": "Gib das aktuelle Level aus.",
+        "hint": "Die Ganzzahldivision in Tolang lässt den Rest weg: 19 / 10 ergibt 1.",
+        "vars": {
+          "lines": "Insgesamt entfernte Reihen"
+        }
+      },
+      "blocks.full": {
+        "title": "Ist diese Reihe voll?",
+        "story": "Liegt ein Block fest, prüft das Spiel Reihe für Reihe: Sind alle 10 Felder einer Reihe gefüllt, wird sie entfernt. Der Startcode gibt immer 0 aus; beim Ausprobieren verschwindet keine einzige Reihe.",
+        "task": "Gib 1 aus, wenn die Reihe voll ist, sonst 0.",
+        "hint": "Vergleiche filled und width.",
+        "vars": {
+          "filled": "Gefüllte Felder in dieser Reihe",
+          "width": "Felder pro Reihe (10)"
+        }
+      },
+      "blocks.points": {
+        "title": "Punkte für entfernte Reihen",
+        "story": "Je mehr Reihen auf einmal verschwinden, desto schneller steigen die Punkte: 1 Reihe 100, 2 Reihen 300, 3 Reihen 500, 4 Reihen 800, jeweils mal Level. Für Reihen hintereinander gibt es einen Combo-Bonus: combo × 50 × Level.",
+        "task": "Gib die Gesamtpunkte für diese entfernten Reihen aus.",
+        "hint": "Schreib zuerst eine Funktion, die die Anzahl der Reihen in Grundpunkte umrechnet, und zähl dann den Combo-Bonus dazu.",
+        "vars": {
+          "count": "Diesmal entfernte Reihen (1 bis 4)",
+          "level": "Aktuelles Level",
+          "combo": "Anzahl der Combos, beim ersten Entfernen 0"
+        }
+      },
+      "blocks.auto": {
+        "title": "Blöcke automatisch platzieren",
+        "story": "Die Strategie kann die Position des Blocks x lesen und die Spalte targetX, die der Handheld zum Ablegen vorschlägt.",
+        "task": "Hol in drei verschiedenen Startaufstellungen in jeweils {seconds} Sekunden mindestens {n} Punkte.",
+        "hint": "Ist x kleiner als targetX, geh nach rechts, ist es größer, nach links. Sind beide gleich, lass den Block sofort fallen."
+      },
+      "tanks.kill": {
+        "title": "Gegnerische Panzer zerstören",
+        "story": "Die Gegner werden mit jeder Welle stärker, und der Bonus wächst mit: Er wird mit der Nummer der Welle multipliziert.",
+        "task": "Gib die Punkte für einen zerstörten gegnerischen Panzer aus.",
+        "hint": "100 mal die Welle.",
+        "vars": {
+          "wave": "Aktuelle Welle (1 bis 3)"
+        }
+      },
+      "tanks.wall": {
+        "title": "Ziegel- und Stahlmauern",
+        "story": "Auf der Karte gibt es zwei Arten von Mauern: Eine Ziegelmauer (1) zerbricht nach einem Schuss und wird zu freiem Boden (0); eine Stahlmauer (2) ist unzerstörbar. Im Startcode sind auch Ziegelmauern unzerstörbar.",
+        "task": "Gib aus, was nach dem Treffer aus diesem Feld wird.",
+        "hint": "Nur aus 1 wird 0, alles andere bleibt, wie es ist.",
+        "vars": {
+          "tile": "Getroffenes Feld: 1 Ziegelmauer, 2 Stahlmauer"
+        }
+      },
+      "tanks.hurt": {
+        "title": "Treffer und Schild",
+        "story": "Wirst du getroffen, während dein Schild leuchtet, passiert nichts. Sonst verlierst du ein Leben; sind alle weg, ist das Spiel vorbei. Im Startcode ist der Panzer unverwundbar.",
+        "task": "Gib der Reihe nach die Lebenspunkte nach dem Treffer aus und ob das Spiel vorbei ist (vorbei 1, sonst 0).",
+        "hint": "Prüfe zuerst den Schild. Ohne Schild sinkt das Leben um 1; prüfe dann, ob es kleiner oder gleich 0 ist.",
+        "vars": {
+          "health": "Lebenspunkte vor dem Treffer",
+          "shielded": "1, wenn der Schild leuchtet, sonst 0"
+        }
+      },
+      "tanks.quota": {
+        "title": "Wie viele Gegner pro Welle?",
+        "story": "Welle 1 hat 6 gegnerische Panzer, danach kommen pro Welle 2 dazu. Gleichzeitig auf dem Bildschirm sind Welle plus 1 Gegner, aber höchstens 4.",
+        "task": "Gib der Reihe nach die Gegner dieser Welle insgesamt und die Höchstzahl gleichzeitig auf dem Bildschirm aus.",
+        "hint": "Insgesamt sind es 4 + wave * 2. Die Höchstzahl ist der kleinere Wert von wave + 1 und 4.",
+        "vars": {
+          "wave": "Aktuelle Welle"
+        }
+      },
+      "tanks.auto": {
+        "title": "Gegnern automatisch begegnen",
+        "story": "Die Strategie kann dein eigenes Feld x, y lesen und das Feld des nächsten Gegners enemyX, enemyY. Gibt es keinen Gegner, ist enemyX -1.",
+        "task": "Zerstöre in drei verschiedenen Startaufstellungen in jeweils {seconds} Sekunden mindestens {n} gegnerische Panzer.",
+        "hint": "Fahr zuerst nach links oder rechts in die Spalte des Gegners und feuere dann nach oben."
+      },
+      "flight.kill": {
+        "title": "Punkte für Abschüsse",
+        "story": "In späteren Wellen haben die Gegner zwei Panzerungsschichten. Jeder Treffer nimmt eine weg, erst ohne Panzerung gilt der Gegner als abgeschossen, und das bringt 100 Punkte. Der Startcode gibt schon für jeden Treffer Punkte.",
+        "task": "Gib die Punkte für diesen Schuss aus.",
+        "hint": "hp ist die Panzerung nach dem Treffer. Nur bei 0 gibt es Punkte.",
+        "vars": {
+          "hp": "Panzerung nach dem Treffer"
+        }
+      },
+      "flight.armor": {
+        "title": "Panzerung der Gegner",
+        "story": "In den ersten 5 Wellen reicht ein Schuss pro Gegner, ab Welle 6 braucht es zwei.",
+        "task": "Gib aus, wie viele Panzerungsschichten die Gegner dieser Welle haben.",
+        "hint": "Ist wave größer als 5, gib 2 aus.",
+        "vars": {
+          "wave": "Aktuelle Welle"
+        }
+      },
+      "flight.speed": {
+        "title": "Schräg fliegen etwas langsamer",
+        "story": "Drückst du zwei Richtungen gleichzeitig, bewegt sich das Schiff waagerecht und senkrecht. Mit vollem Tempo in beide Richtungen wäre der Schrägflug viel schneller als der gerade, deshalb sinkt das Tempo schräg auf 88.",
+        "task": "Gib das Flugtempo in diesem Moment aus.",
+        "hint": "Schräg fliegt das Schiff nur, wenn dx und dy beide nicht 0 sind.",
+        "vars": {
+          "dx": "Waagerecht: -1 links, 0 still, 1 rechts",
+          "dy": "Senkrecht: -1 hoch, 0 still, 1 runter"
+        }
+      },
+      "flight.hurt": {
+        "title": "Treffer und Schild",
+        "story": "Wirst du getroffen, während dein Schild leuchtet, passiert nichts. Sonst verlierst du ein Leben. Das Leben sinkt höchstens auf 0, und bei 0 ist das Spiel vorbei. Im Startcode ist das Schiff unverwundbar.",
+        "task": "Gib der Reihe nach die Lebenspunkte nach dem Treffer aus und ob das Spiel vorbei ist (vorbei 1, sonst 0).",
+        "hint": "Ist das Leben nach minus 1 kleiner oder gleich 0, gib 0 und 1 aus.",
+        "vars": {
+          "health": "Lebenspunkte vor dem Treffer",
+          "shielded": "1, wenn der Schild leuchtet, sonst 0"
+        }
+      },
+      "flight.auto": {
+        "title": "Automatisch patrouillieren",
+        "story": "Die Strategie kann die Position des Schiffs x lesen, die Position des nächsten Gegners enemyX und ob Gefahr in der Nähe ist (danger).",
+        "task": "Hol in drei verschiedenen Startaufstellungen in jeweils {seconds} Sekunden mindestens {n} Punkte.",
+        "hint": "Bei Gefahr weich zuerst nach unten aus. Ohne Gefahr richte dich waagerecht auf den Gegner aus und feuere ununterbrochen."
+      }
+    },
+    "arena": {
+      "title": "Strategie-Arena",
+      "intro": "Deine automatische Strategie tritt mit derselben Startaufstellung und derselben Zeit gegen ein anderes Programm an. Wer zuerst zwei von drei Runden gewinnt, siegt.",
+      "game": "Spiel wählen",
+      "rival": "Gegner wählen",
+      "rivals": {
+        "rookie": "Anfängerprogramm",
+        "coach": "Trainerprogramm"
+      },
+      "rivalNotes": {
+        "rookie": "Kennt nur einen einfachen Trick.",
+        "coach": "Die Beispielstrategie aus der Werkstatt für dieses Spiel."
+      },
+      "strategy": "Deine Strategie",
+      "fromWorkshop": "Deine in der Werkstatt bestandene Strategie ist geladen.",
+      "fight": "Los geht’s",
+      "skip": "Direkt zum Ergebnis",
+      "rivalCode": "Code des Gegners ansehen",
+      "round": "Runde {n}",
+      "you": "Du",
+      "them": "Gegner",
+      "results": {
+        "win": "Sieg",
+        "loss": "Niederlage",
+        "draw": "Unentschieden",
+        "error": "Fehler"
+      },
+      "victory": "Du hast {wins} Runden gewonnen und die Arena für dich entschieden.",
+      "defeat": "Diesmal steht es {wins} : {losses}. Überarbeite deine Strategie und versuch es noch mal.",
+      "even": "Unentschieden. Feil noch ein bisschen weiter.",
+      "beaten": "Besiegt",
+      "seconds": "{seconds} Sekunden pro Runde",
+      "running": "Duell läuft…",
+      "error": "Beim Ausführen deiner Strategie ist ein Fehler aufgetreten. Korrigiere sie und starte dann neu."
+    },
+    "map": {
+      "title": "Lernroute",
+      "intro": "Von der ersten Codezeile über das Verkabeln des Handhelds, eigene Spielregeln und automatische Strategien bis zu Funktionen und Nachrichten. Du kannst jede Station direkt betreten.",
+      "stage": "Station {n}",
+      "stages": {
+        "start": {
+          "title": "Die erste Codezeile",
+          "summary": "Zahlen anzeigen, rechnen, Namen vergeben, Punkte prüfen und dann mit Code ein Spielmodul wählen, dich bewegen und feuern."
+        },
+        "controller": {
+          "title": "Den Handheld verkabeln",
+          "summary": "Der Handheld versteht nur Zahlen. Gib mit Anweisungsnummern direkt Befehle und verkabele dann selbst die Tasten."
+        },
+        "build": {
+          "title": "Spielewerkstatt",
+          "summary": "Die echten Regeln von sechs Spielen, eine nach der anderen in Tolang neu geschrieben. Fertig geschrieben, sofort spielbar."
+        },
+        "arena": {
+          "title": "Strategie-Arena",
+          "summary": "Schreib automatische Strategien, lass das Programm selbst spielen und tritt gegen das Anfänger- und das Trainerprogramm an."
+        },
+        "deep": {
+          "title": "Tolang vertiefen",
+          "summary": "Vergleiche, Verzweigungen, Schleifen, Funktionen, Antworten, Nachrichten und gemeinsamer Empfang."
+        }
+      },
+      "done": "Geschafft",
+      "next": "Empfohlene nächste Station",
+      "enter": "Betreten"
+    }
   }
 }
