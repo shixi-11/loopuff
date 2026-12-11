@@ -12,11 +12,13 @@
 
 实验代码保存在原课程存档的可选 `state.guideWork` 中，按概念区分；`guideSelected` 记住所选概念。报告不持久化，重载后需要重新运行。空草稿仍表示玩家确实清空过编辑器。它们不覆盖 `lessonWork`、既有草稿、成绩或完成记录。
 
-现行v3六域备份格式支持这些可选字段，无字段的旧存档继续可读，也兼容旧四域、五域文件。导出、账号存档和恢复包含实验草稿；两端同概念源码不同会要求逐项选择。保存和恢复沿用同一写锁与恢复记录。
+现行v4七域备份格式支持这些可选字段，无字段的旧存档继续可读，也兼容旧四域、五域文件。导出、账号存档和恢复包含实验草稿；两端同概念源码不同会要求逐项选择。保存和恢复沿用同一写锁与恢复记录。
 
 ## 语言对照子页面
 
 `/guide/compare/` 属于编程入门，主导航仍为首页、游乐场、编程入门。前六个概念展示固定的Tolang、Python、JavaScript、Rust示例与相同的数值输出；上方实验台可另行修改。只有Tolang在网页中执行，不对消息、回复和并发提供伪造的逐字翻译。示例和对照说明为本项目原创，没有引入第三方教程代码或素材。
+
+页首「同一个功能，少写好几层」（`src/stack-compare.js`）用多人共享的最高分对比Web2常见三层写法（数据表、服务器接口、前端调用）与一段Tolang程序：Tolang版可编辑并在网页中运行，2026-12-11在官方TVM（`tolang/run`）上核对过输出120，提交60时输出90。Web2一侧是简化示意，页面上写明实际项目还需处理登录、写入冲突和部署运维；构建步骤对比只列各自从写完到上线的必要环节。
 
 十八段Python、JavaScript、Rust对照已分别在本机Python 3.12.14、Node 24.19.0、Rust 1.97.0实际运行，输出与对应课程一致。内部运行证据在 `output/guide-language-check/evidence.json`，不据此宣称这些语言的类型、调用机制或调度相同。对照依据：[Python控制流教程](https://docs.python.org/3/tutorial/controlflow.html)、[JavaScript官方指南](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)、[Rust控制流](https://doc.rust-lang.org/book/ch03-05-control-flow.html)。
 
@@ -28,7 +30,7 @@ Grok三个调研任务已通过订阅路由派出。连续游戏子任务明确�
 
 ## 仍待完成
 
-学习路线（原概念地图）已改为五站路线，13项原有内容在第五站；造游戏工坊和策略擂台见[academy.md](academy.md)。连续追逐、九类多输入诊断及其兼容备份已接入主体验，十二项课程也加入[可回放的执行场景](program-scene.md)。按表现撤除支架、更多具体任务世界、跨场景迁移评估和零基础玩家盲测仍须推进；`docs/experience-direction.md` 的全部契约继续有效。本页和自动检查不能替代完整网站完成或玩家掌握语言的证据。
+学习路线（原概念地图）已改为五站路线，13项原有内容在第五站；造游戏工坊和策略擂台见[academy.md](academy.md)。连续追逐、九类多输入诊断及其兼容备份已接入主体验，十二项课程也加入[可回放的执行场景](program-scene.md)。玩家之间的策略排行和挑战见[strategy-ladder.md](strategy-ladder.md)。按表现撤除支架、更多具体任务世界、跨场景迁移评估和零基础玩家盲测仍须推进，盲测按[beginner-trial.md](beginner-trial.md)执行；`docs/experience-direction.md` 的全部契约继续有效。本页和自动检查不能替代完整网站完成或玩家掌握语言的证据。
 
 ## 2026-11-03 整段改写
 

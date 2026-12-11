@@ -2,10 +2,11 @@
 import {normalizePursuit} from './pursuit-format.mjs';
 import {normalizeDiagnostic} from './diagnostic-format.mjs';
 import {normalizeHeist} from './heist-format.mjs';
+import {normalizeAcademy} from './academy-format.mjs';
 export const saveLimit=256*1024;
 // Persisted lesson indices keep this order; new lessons append rather than move.
 export const courseLessonIds=Object.freeze(['signal','addition','names','leap','comparison','branch','repeat','counter','function','reply','message','join','coordination']);
-export const saveKeys=Object.freeze({course:'loopuff-v1',vault:'loopuff-vault-v1',chase:'loopuff-chase-v1',dispatch:'loopuff-dispatch-v1',pursuit:'loopuff-pursuit-v1',heist:'loopuff-heist-v1'});
+export const saveKeys=Object.freeze({course:'loopuff-v1',vault:'loopuff-vault-v1',chase:'loopuff-chase-v1',dispatch:'loopuff-dispatch-v1',pursuit:'loopuff-pursuit-v1',heist:'loopuff-heist-v1',academy:'loopuff-academy-v1'});
 export class SaveError extends Error{constructor(code='SAVE_INVALID'){super(code);this.code=code;}}
 const fail=()=>{throw new SaveError();};
 const own=(value,key)=>Object.prototype.hasOwnProperty.call(value,key);
@@ -86,11 +87,11 @@ function dispatch(value){
 }
 export function normalizeSave(value){
  record(value,['format','version','data'],['format','version','data']);
- if(value.format!=='loopuff-save'||![1,2,3].includes(value.version))throw new SaveError('SAVE_VERSION');
- const domains={course,vault,chase,dispatch,pursuit:value=>{try{return normalizePursuit(value);}catch{fail();}},heist:value=>{try{return normalizeHeist(value);}catch{fail();}}};
- const fields=Object.keys(domains).slice(0,value.version===1?4:value.version===2?5:6);record(value.data,fields,fields);
+ if(value.format!=='loopuff-save'||![1,2,3,4].includes(value.version))throw new SaveError('SAVE_VERSION');
+ const domains={course,vault,chase,dispatch,pursuit:value=>{try{return normalizePursuit(value);}catch{fail();}},heist:value=>{try{return normalizeHeist(value);}catch{fail();}},academy:value=>{try{return normalizeAcademy(value);}catch{fail();}}};
+ const fields=Object.keys(domains).slice(0,value.version+3);record(value.data,fields,fields);
  const data=Object.fromEntries(Object.entries(domains).map(([key,check])=>[key,!fields.includes(key)||value.data[key]===null?null:check(value.data[key])]));
- const result={format:'loopuff-save',version:3,data};
+ const result={format:'loopuff-save',version:4,data};
  if(new TextEncoder().encode(JSON.stringify(result)).length>saveLimit)throw new SaveError('SAVE_TOO_LARGE');
  return result;
 }
@@ -100,4 +101,4 @@ export function parseSave(raw){
  let value;try{value=JSON.parse(raw);}catch{throw new SaveError('SAVE_INVALID');}
  return normalizeSave(value);
 }
-export function emptySave(){return {format:'loopuff-save',version:3,data:{course:null,vault:null,chase:null,dispatch:null,pursuit:null,heist:null}};}
+export function emptySave(){return {format:'loopuff-save',version:4,data:{course:null,vault:null,chase:null,dispatch:null,pursuit:null,heist:null,academy:null}};}
