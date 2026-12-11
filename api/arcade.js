@@ -7,8 +7,27 @@ function profile(value){
  if(typeof value?.nickname!=='string'||!integer(value.coins)||!Array.isArray(value.achievements)||!value.achievements.every(key=>typeof key==='string'))throw Error('Invalid profile');
  return {nickname:value.nickname,coins:value.coins,achievements:value.achievements};
 }
+const nickname=value=>typeof value==='string'&&value.length>0&&value.length<=96;
+function ladderRow(row,rank){
+ if(!integer(row?.rank)||(rank!==undefined&&row.rank!==rank)||typeof row.id!=='string'||row.id.length>80||!nickname(row.nickname)||!integer(row.score)||!integer(row.wins))throw Error('Invalid ladder row');
+ return {rank:row.rank,id:row.id,nickname:row.nickname,score:row.score,wins:row.wins};
+}
+function strategyBoard(value){
+ if(!arcadeGameIds.includes(value?.game)||!Array.isArray(value.ladder)||value.ladder.length>20)throw Error('Invalid strategy board');
+ return {game:value.game,ladder:value.ladder.map((row,i)=>ladderRow(row,i+1)),mine:value.mine===null?null:ladderRow(value.mine)};
+}
+const outcomes=['win','loss','draw','error'];
 export function filterArcade(data){
  if(data?.error)return {error:{code:String(data.error.code||'ARCADE_UNAVAILABLE').slice(0,100)}};
+ if(Array.isArray(data?.ladder))return strategyBoard(data);
+ if(Array.isArray(data?.scores)&&'improved' in data){
+  if(!arcadeGameIds.includes(data.game)||!integer(data.score)||!integer(data.best)||typeof data.improved!=='boolean'||data.scores.length>3||!data.scores.every(integer))throw Error('Invalid strategy result');
+  return {game:data.game,score:data.score,best:data.best,improved:data.improved,scores:data.scores,board:strategyBoard(data.board)};
+ }
+ if(Array.isArray(data?.rounds)){
+  if(!arcadeGameIds.includes(data.game)||!nickname(data.opponent)||!['win','loss','draw'].includes(data.outcome)||data.rounds.length>3||!data.rounds.every(r=>integer(r?.mine)&&integer(r.rival)&&outcomes.includes(r.result)))throw Error('Invalid duel');
+  return {game:data.game,opponent:data.opponent,outcome:data.outcome,rounds:data.rounds.map(r=>({mine:r.mine,rival:r.rival,result:r.result})),board:strategyBoard(data.board)};
+ }
  if(data?.leaderboard){
   if(!arcadeGameIds.includes(data.game)||!Array.isArray(data.leaderboard))throw Error('Invalid leaderboard');
   return {game:data.game,leaderboard:data.leaderboard.map(row=>{
@@ -27,8 +46,9 @@ export function filterArcade(data){
 }
 export function createArcadeRelay({fetchImpl=fetch,target=upstream}={}){
  return (req,res)=>{
-  const game=new URL(req.url||'/', 'http://localhost').searchParams.get('game');
+  const query=new URL(req.url||'/', 'http://localhost').searchParams,game=query.get('game');
   const url=new URL(target);if(game!==null)url.searchParams.set('game',game);
+  if(query.get('board')==='strategy')url.searchParams.set('board','strategy');
   return createLoopuffRelay({target:url.href,fetchImpl,checkGetOrigin:true,bodyLimit:2*1024*1024,unavailable:{error:{code:'ARCADE_UNAVAILABLE'}},filter:filterArcade})(req,res);
  };
 }

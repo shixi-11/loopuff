@@ -1129,6 +1129,77 @@
     "background": "Hintergrund erkunden",
     "sameIdea": "Ein Ziel, unterschiedlicher Code",
     "comparisonScope": "Diese Beispiele liefern dieselben einfachen Zahlenergebnisse. Nur Tolang wird hier ausgeführt. Gleiche Ergebnisse bedeuten nicht, dass Typen, Ablaufplanung oder Ausführungsmodelle identisch sind.",
+    "stack": {
+        "title": "Gleiche Funktion, deutlich weniger Schichten",
+        "intro": "Eine Web2-App verknüpft ihre Daten über Server, APIs und Datenbanken. Jede Schicht muss separat entwickelt und bereitgestellt werden. Tolang integriert Zustände und Nachrichten direkt in die Sprache. Die Programme laufen unmittelbar im ALUX-Netzwerk, das die Aufgaben der Zwischenschichten übernimmt.",
+        "web2Title": "Klassisches Web2",
+        "tolangTitle": "Tolang auf ALUX",
+        "web2Layers": [
+            [
+                "Seiten und Komponenten",
+                "Formulare, Zustandsverwaltung, Kapselung von Anfragen"
+            ],
+            [
+                "API-Schicht",
+                "Routing, Eingabevalidierung, Authentifizierung"
+            ],
+            [
+                "Anwendungsserver",
+                "Lese- und Schreiblogik, Nebenläufigkeit, Transaktionen"
+            ],
+            [
+                "Datenbank",
+                "Tabellen, Migrationen, Backups"
+            ],
+            [
+                "Echtzeitsynchronisierung",
+                "Nachrichtenwarteschlangen, Push, Caching"
+            ],
+            [
+                "Bereitstellung und Betrieb",
+                "Transpilieren, Bündeln, Images, Deployment, Monitoring"
+            ]
+        ],
+        "tolangLayers": [
+            [
+                "Seite",
+                "Anzeige und Entgegennahme von Eingaben"
+            ],
+            [
+                "Tolang-Programm",
+                "Kanäle speichern den Zustand; das Senden einer Nachricht entspricht einem Aufruf"
+            ],
+            [
+                "ALUX-Netzwerk",
+                "Speicherung per Konsens, synchronisierte Knoten, reproduzierbare und überprüfbare Ausführungen"
+            ]
+        ],
+        "exampleTitle": "Beispiel: ein gemeinsamer Highscore",
+        "exampleIntro": "Ein Spieler übermittelt eine Punktzahl. Ist sie höher als der aktuelle Highscore, ersetzt sie diesen. Beide Implementierungen tun dasselbe und geben den neuen Highscore 120 aus.",
+        "web2Files": [
+            "Datenbanktabelle",
+            "Server-Endpunkt",
+            "Client-Aufruf"
+        ],
+        "tolangFile": "Tolang-Programm",
+        "tolangNote": "best und submit sind zwei Kanäle. Um eine Punktzahl zu übermitteln, wird eine Nachricht an submit gesendet. Der gemeinsame Empfang entnimmt die übermittelte Punktzahl und den aktuellen Highscore gleichzeitig, vergleicht sie und legt den größeren Wert zurück auf best. Ändere den Wert 120 und führe den Code erneut aus.",
+        "run": "Diesen Tolang-Code ausführen",
+        "output": "Ausgabe",
+        "error": "Dieser Code lässt sich noch nicht ausführen. Prüfe die Klammern und Kanalnamen.",
+        "buildTitle": "Vom fertigen Code zur Live-Anwendung",
+        "web2Build": [
+            "TypeScript in JavaScript transpilieren",
+            "Frontend bündeln",
+            "Server-Image erstellen",
+            "Server bereitstellen und Datenbank migrieren",
+            "Domain, Zertifikate und Monitoring einrichten"
+        ],
+        "tolangBuild": [
+            "Mit toc build zu TVM-Bytecode kompilieren",
+            "Als Transaktion zur Ausführung im ALUX-Netzwerk übermitteln"
+        ],
+        "scope": "Die Web2-Seite zeigt eine vereinfachte Variante der üblichen Implementierung. In realen Projekten kommen die Anmeldung, Schreibkonflikte, die Bereitstellung und der Betrieb hinzu."
+    },
     "reference": "Offizielle Sprachdokumentation",
     "difference": "Darauf beim Wechsel achten",
     "messageDifference": "Für das Senden und Empfangen von Nachrichten, das gemeinsame Empfangen und Funktionsantworten in Tolang gibt es in Python, JavaScript und Rust keinen einheitlichen Wort-für-Wort-Ersatz. Führe zuerst das Tolang-Beispiel oben aus und erkunde dann echte Datenabhängigkeiten in einer Koordinationsaufgabe.",
@@ -2391,7 +2462,7 @@
     },
     "ui": {
       "start": "Starten",
-      "continue": "Weiter",
+      "continue": "Fortsetzen",
       "review": "Ansehen",
       "progress": "{done} / {total} geschafft",
       "step": "Schritt {n}",
@@ -2416,8 +2487,9 @@
       "fail": "Nicht bestanden",
       "allPassed": "Alle {total} Testfälle bestanden. Die Regel steckt jetzt im Handheld, und die Spiele laufen ab jetzt mit deiner Version.",
       "somePassed": "{passed} / {total} Testfälle bestanden. Sieh dir die fehlgeschlagenen Eingaben an und ändere deinen Code.",
-      "seedsPassed": "{passed} / {total} Starts haben das Ziel erreicht. Schau, welcher es nicht geschafft hat, und passe deine Strategie an.",
-      "seedsAllPassed": "Alle {total} Starts haben das Ziel erreicht. Tritt in der Arena gegen einen Gegner an.",
+      "seedsPassed": "{passed} / {total} Startaufstellungen haben das Ziel erreicht. Schau, welche es nicht geschafft hat, und passe deine Strategie an.",
+      "seedsAllPassed": "Alle {total} Startaufstellungen haben das Ziel erreicht. Tritt in der Arena gegen einen Gegner an.",
+      "saveFailed": "Diese Änderung wurde nicht gespeichert. Kopiere deinen Code und öffne dann die Fortschrittsseite.",
       "stale": "Der Code wurde geändert. Prüfe ihn erneut, um das Ergebnis zu sehen.",
       "unchecked": "Wenn du fertig bist, klicke auf „Prüfen“. Jeder Fall wird mit der Regel des echten Geräts verglichen.",
       "noOutput": "Keine Ausgabe",
@@ -2455,7 +2527,7 @@
     },
     "device": {
       "device": "Werkstatt-Handheld",
-      "screen": "Spielbildschirm. Pfeiltasten oder WASD bewegen; Z oder Space ist A, X ist B.",
+      "screen": "Spielbildschirm. Pfeiltasten oder WASD bewegen; Z oder Leertaste ist A, X ist B.",
       "score": "Punkte",
       "keys": [
         "Links",
@@ -2463,7 +2535,7 @@
         "Hoch",
         "Runter"
       ],
-      "keysHelp": "Tippe einmal auf den Bildschirm, dann steuerst du mit Pfeiltasten oder WASD; Z oder Space ist A, X ist B.",
+      "keysHelp": "Tippe einmal auf den Bildschirm, dann steuerst du mit Pfeiltasten oder WASD; Z oder Leertaste ist A, X ist B.",
       "start": "Starten",
       "pause": "Pause",
       "restart": "Neue Runde",
@@ -2767,7 +2839,7 @@
         "title": "Treffer und Schild",
         "story": "Wirst du getroffen, während dein Schild leuchtet, passiert nichts. Sonst verlierst du ein Leben. Das Leben sinkt höchstens auf 0, und bei 0 ist das Spiel vorbei. Im Startcode ist das Schiff unverwundbar.",
         "task": "Gib der Reihe nach die Lebenspunkte nach dem Treffer aus und ob das Spiel vorbei ist (vorbei 1, sonst 0).",
-        "hint": "Ist das Leben nach minus 1 kleiner oder gleich 0, gib 0 und 1 aus.",
+        "hint": "Ist die Lebenspunktzahl minus 1 kleiner oder gleich 0, gib 0 und 1 aus.",
         "vars": {
           "health": "Lebenspunkte vor dem Treffer",
           "shielded": "1, wenn der Schild leuchtet, sonst 0"
@@ -2813,7 +2885,41 @@
       "beaten": "Besiegt",
       "seconds": "{seconds} Sekunden pro Runde",
       "running": "Duell läuft…",
-      "error": "Beim Ausführen deiner Strategie ist ein Fehler aufgetreten. Korrigiere sie und starte dann neu."
+      "error": "Beim Ausführen deiner Strategie ist ein Fehler aufgetreten. Korrigiere sie und starte dann neu.",
+      "ladder": {
+        "title": "Spieler-Rangliste",
+        "intro": "Schick deine Strategie an den Server. Er spielt dieselben drei Startaufstellungen, und deine Gesamtpunktzahl kommt in die Rangliste. Dort stehen nur Spitznamen und Punkte; dein Code bleibt privat.",
+        "submit": "Meine Strategie einreichen",
+        "submitting": "Der Server spielt drei Runden …",
+        "signIn": "Melde dich an, um in die Rangliste zu kommen und andere herauszufordern",
+        "mine": "Deine Bestleistung: Platz {rank}, {score} Punkte",
+        "none": "Du stehst noch nicht in der Rangliste.",
+        "loading": "Rangliste wird geladen …",
+        "empty": "In diesem Spiel steht noch niemand in der Rangliste. Reich eine Strategie ein und hol dir Platz 1.",
+        "rank": "Platz",
+        "player": "Spieler",
+        "score": "Gesamt",
+        "wins": "Besiegte",
+        "challenge": "Herausfordern",
+        "you": "Du",
+        "submitted": "Runden: {scores}. Gesamt {score} – neue Bestleistung.",
+        "kept": "Diesmal {score} Punkte, weniger als deine Bestleistung von {best}. In der Rangliste bleibt deine bisherige Strategie.",
+        "dueling": "Spiel gegen {name} läuft …",
+        "duelWin": "Du hast {name} besiegt, {wins} : {losses}",
+        "duelLoss": "{name} hat gewonnen, {wins} : {losses}",
+        "duelDraw": "Unentschieden gegen {name}",
+        "needEntry": "Reich zuerst deine eigene Strategie ein, bevor du andere herausforderst.",
+        "errors": {
+          "STRATEGY_NOT_RANKED": "Diese Strategie hat in keiner der drei Runden gepunktet oder ist mit einem Fehler abgebrochen. Korrigiere sie und reich sie erneut ein.",
+          "STRATEGY_REQUIRED": "Reich zuerst deine eigene Strategie ein, bevor du andere herausforderst.",
+          "SELF_DUEL": "Du kannst dich nicht selbst herausfordern.",
+          "OPPONENT_NOT_FOUND": "Die Strategie dieses Spielers steht nicht mehr in der Rangliste. Lade neu und wähle noch einmal.",
+          "REPLAY_BUSY": "Der Server ist gerade ausgelastet. Versuch es gleich noch einmal.",
+          "STRATEGY_TIMEOUT": "Diese Strategie hat zu lange gebraucht, um ihre Runden zu beenden.",
+          "INVALID_STRATEGY": "Eine Strategie darf nicht leer sein und höchstens 4096 Zeichen haben.",
+          "default": "Die Rangliste ist gerade nicht erreichbar. Versuch es später noch einmal."
+        }
+      }
     },
     "map": {
       "title": "Lernroute",

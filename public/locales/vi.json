@@ -1129,6 +1129,77 @@
     "background": "Tìm hiểu bối cảnh",
     "sameIdea": "Cùng một mục tiêu, mã khác nhau",
     "comparisonScope": "Các ví dụ này cho cùng những kết quả số đơn giản. Ở đây chỉ Tolang chạy được. Kết quả giống nhau không có nghĩa là kiểu dữ liệu, cách lập lịch hay mô hình thực thi giống hệt nhau.",
+    "stack": {
+        "title": "Cùng một tính năng, ít lớp hơn hẳn",
+        "intro": "Ứng dụng Web2 kết nối dữ liệu thông qua máy chủ, API và cơ sở dữ liệu. Mỗi lớp đều phải được phát triển và triển khai riêng. Tolang tích hợp trạng thái và thông điệp ngay trong ngôn ngữ. Chương trình chạy trực tiếp trên mạng ALUX, còn mạng đảm nhiệm vai trò của các lớp trung gian.",
+        "web2Title": "Web2 truyền thống",
+        "tolangTitle": "Tolang trên ALUX",
+        "web2Layers": [
+            [
+                "Trang và thành phần giao diện",
+                "Biểu mẫu, quản lý trạng thái, lớp bọc yêu cầu"
+            ],
+            [
+                "Lớp API",
+                "Định tuyến, kiểm tra dữ liệu đầu vào, xác thực đăng nhập"
+            ],
+            [
+                "Máy chủ ứng dụng",
+                "Logic đọc và ghi, xử lý đồng thời, giao dịch"
+            ],
+            [
+                "Cơ sở dữ liệu",
+                "Bảng, di chuyển cấu trúc dữ liệu, sao lưu"
+            ],
+            [
+                "Đồng bộ thời gian thực",
+                "Hàng đợi thông điệp, thông báo đẩy, bộ nhớ đệm"
+            ],
+            [
+                "Phát hành và vận hành",
+                "Chuyển mã, đóng gói, tạo image, triển khai, giám sát"
+            ]
+        ],
+        "tolangLayers": [
+            [
+                "Trang",
+                "Chỉ hiển thị và tiếp nhận dữ liệu đầu vào"
+            ],
+            [
+                "Chương trình Tolang",
+                "Kênh lưu giữ trạng thái; gửi thông điệp chính là thực hiện lời gọi"
+            ],
+            [
+                "Mạng ALUX",
+                "Lưu trữ thông qua đồng thuận, đồng bộ các nút, có thể tái hiện và kiểm chứng quá trình thực thi"
+            ]
+        ],
+        "exampleTitle": "Ví dụ: điểm cao nhất dùng chung cho nhiều người chơi",
+        "exampleIntro": "Người chơi gửi điểm số mới. Nếu điểm này cao hơn điểm cao nhất hiện tại, kỷ lục sẽ được cập nhật. Cả hai cách triển khai đều thực hiện cùng một công việc và xuất ra điểm cao nhất mới là 120.",
+        "web2Files": [
+            "Bảng cơ sở dữ liệu",
+            "Endpoint của máy chủ",
+            "Lời gọi từ phía máy khách"
+        ],
+        "tolangFile": "Chương trình Tolang",
+        "tolangNote": "best và submit là hai kênh. Gửi điểm số nghĩa là gửi một thông điệp đến submit. Thao tác nhận kết hợp lấy đồng thời điểm vừa gửi và điểm cao nhất hiện tại, so sánh rồi đưa giá trị lớn hơn trở lại best. Hãy thay đổi giá trị 120 và chạy lại.",
+        "run": "Chạy đoạn mã Tolang này",
+        "output": "Đầu ra",
+        "error": "Đoạn mã này chưa chạy được. Hãy kiểm tra các dấu ngoặc và tên kênh.",
+        "buildTitle": "Từ mã nguồn hoàn chỉnh đến khi đưa vào hoạt động",
+        "web2Build": [
+            "Chuyển mã TypeScript sang JavaScript",
+            "Đóng gói tài nguyên frontend",
+            "Tạo image máy chủ",
+            "Triển khai máy chủ và thực hiện migration cơ sở dữ liệu",
+            "Cấu hình tên miền, chứng chỉ và hệ thống giám sát"
+        ],
+        "tolangBuild": [
+            "Dùng toc build để biên dịch thành mã byte TVM",
+            "Gửi mã byte trong một giao dịch để mạng ALUX thực thi"
+        ],
+        "scope": "Phần Web2 là phiên bản rút gọn của cách triển khai phổ biến. Các dự án thực tế còn phải xử lý đăng nhập, xung đột ghi dữ liệu, triển khai và vận hành."
+    },
     "reference": "Tài liệu chính thức của ngôn ngữ",
     "difference": "Lưu ý khi chuyển ngôn ngữ",
     "messageDifference": "Việc gửi, nhận, nhận kết hợp thông điệp và phản hồi hàm trong Tolang không có một cách thay thế từng chữ duy nhất nào trong Python, JavaScript và Rust. Hãy chạy ví dụ Tolang ở trên, rồi khám phá các phụ thuộc dữ liệu thực tế trong một nhiệm vụ phối hợp.",
@@ -2419,7 +2490,7 @@
       "compare": "So sánh",
       "logic": "và · hoặc",
       "function": "Hàm",
-      "signal": "Số lệnh",
+      "signal": "Mã số lệnh",
       "strategy": "Chiến thuật"
     },
     "tracks": {
@@ -2434,7 +2505,7 @@
         "summary": "Hướng đi, đẩy thùng, qua màn và phần thưởng: viết ra luật vật lý trong nhà kho."
       },
       "breakout": {
-        "summary": "Tốc độ phát bóng, điểm khi phá gạch, mất mạng khi lọt bóng và thưởng khi dọn sạch màn."
+        "summary": "Tốc độ phát bóng, điểm khi bóng trúng gạch, mất mạng khi lọt bóng và thưởng khi dọn sạch màn."
       },
       "blocks": {
         "summary": "Thưởng khi thả rơi, kiểm tra hàng đầy, điểm khi xóa hàng và lên cấp."
@@ -2473,37 +2544,38 @@
       "fail": "Chưa đạt",
       "allPassed": "Cả {total} trường hợp kiểm thử đều đạt. Luật này đã được nạp vào máy cầm tay, từ giờ trò chơi sẽ dùng cách viết của bạn.",
       "somePassed": "{passed} / {total} trường hợp kiểm thử đạt. Xem lại những đầu vào chưa đạt rồi sửa thêm.",
-      "seedsPassed": "{passed} / {total} ván đạt mục tiêu. Xem ván nào chưa đạt rồi chỉnh lại chiến lược.",
+      "seedsPassed": "{passed} / {total} ván đạt mục tiêu. Xem ván nào chưa đạt rồi chỉnh lại chiến thuật.",
       "seedsAllPassed": "Cả {total} ván đều đạt mục tiêu. Vào đấu trường và thử sức với đối thủ nhé.",
+      "saveFailed": "Thay đổi này chưa được lưu. Hãy sao chép mã rồi mở trang tiến độ để xử lý.",
       "stale": "Mã đã thay đổi. Hãy kiểm tra lại để xem kết quả.",
       "unchecked": "Viết xong thì bấm “Kiểm tra” để đối chiếu từng trường hợp với kết quả của luật máy thật.",
-      "noOutput": "Không có kết quả",
+      "noOutput": "Không có dữ liệu đầu ra",
       "live": "Các luật máy cầm tay này đang dùng",
       "mine": "Của bạn",
       "draft": "Đang viết",
       "original": "Bản gốc",
-      "liveNote": "Luật bạn đang viết có hiệu lực ngay theo mã của bạn. Viết sai vẫn chơi được, hãy xem trò chơi gặp chuyện lạ gì.",
+      "liveNote": "Luật bạn đang viết có hiệu lực ngay khi bạn sửa mã. Viết sai vẫn chơi được, hãy thử xem có chuyện gì lạ xảy ra trong trò chơi.",
       "ruleBroke": "Luật {rule} gặp lỗi với đầu vào {values}:",
       "resume": "Sửa xong thì bấm “Bắt đầu” để chơi tiếp.",
       "trackDone": "Bạn đã tự viết xong mọi luật của trò chơi này. Hãy đến Đấu trường chiến thuật, xem chiến thuật tự động của bạn có thắng được các chương trình khác không.",
       "toArena": "Đến Đấu trường chiến thuật",
       "commandTable": "Bảng lệnh",
       "commandNote": "Mỗi hàm mà máy cầm tay cung cấp chỉ làm một việc: xuất ra một con số.",
-      "record": "Ghi phím bấm thành mã",
+      "record": "Ghi thao tác bấm phím thành mã",
       "recording": "Đang ghi: mỗi lần bấm phím sẽ viết ra một lệnh.",
       "recorded": "Chương trình đã ghi",
       "replay": "Phát lại trong ván mới",
       "clear": "Xóa hết",
       "useRecording": "Đưa vào trình soạn thảo",
       "goal": "Mục tiêu",
-      "seed": "Khởi đầu {n}",
+      "seed": "Tình huống {n}",
       "reached": "Đạt",
       "missed": "Chưa đạt",
       "watch": "Xem nó chơi trên máy cầm tay",
       "observations": "Các giá trị quan sát mà chiến thuật đọc được",
       "metrics": {
         "score": "Điểm",
-        "eaten": "Thức ăn đã ăn",
+        "eaten": "Số miếng thức ăn đã ăn",
         "level": "Màn đã tới",
         "kills": "Tiêu diệt",
         "pieces": "Khối"
@@ -2549,9 +2621,9 @@
       },
       "controller.wire": {
         "title": "Nối dây cho nút bấm",
-        "story": "Khi bạn bấm một nút trên tay cầm, máy cầm tay trước hết đổi nó thành số phím, rồi giao cho một đoạn chương trình quyết định gửi lệnh nào. Giờ đoạn chương trình đó do bạn viết.",
-        "task": "Trong trò Khối rơi, phím mũi tên gửi lệnh có cùng số với số phím, A xoay (lệnh 6), B thả rơi thẳng (lệnh 7). Với mỗi phím, xuất ra một lệnh.",
-        "hint": "Số phím của phím mũi tên trùng với số lệnh, cứ xuất thẳng key là được; A và B phải kiểm tra riêng.",
+        "story": "Khi bạn bấm một nút trên tay cầm, máy cầm tay trước hết chuyển nút đó thành mã số phím, rồi đưa mã này vào một đoạn chương trình để quyết định gửi lệnh nào. Giờ bạn sẽ viết đoạn chương trình đó.",
+        "task": "Trong trò Khối rơi, mỗi phím mũi tên gửi lệnh có mã số trùng với mã số của phím đó; A xoay (lệnh 6), B thả rơi thẳng (lệnh 7). Với mỗi phím, xuất ra một lệnh.",
+        "hint": "Mã số của mỗi phím mũi tên trùng với mã số lệnh tương ứng, cứ xuất thẳng key là được; A và B phải kiểm tra riêng.",
         "after": "Nối xong, các nút của máy cầm tay bên phải sẽ chạy theo chương trình của bạn. Thử đổi B thành xoay rồi mới thả: lần lượt xuất 6 và 7.",
         "vars": {
           "key": "Phím được bấm: 1 trái, 2 phải, 3 lên, 4 xuống, 5 A, 6 B"
@@ -2560,8 +2632,8 @@
       "snake.grow": {
         "title": "Ăn mồi thì dài ra",
         "story": "Khi đầu rắn chạm vào thức ăn, trò chơi phải làm hai việc: cộng điểm, rồi ghi nhận đã ăn thêm một miếng.",
-        "task": "Mỗi miếng thức ăn được 10 điểm. Lần lượt xuất điểm mới và số thức ăn mới.",
-        "hint": "Cả hai đều cộng thêm vào giá trị cũ: điểm cộng 10, số thức ăn cộng 1.",
+        "task": "Mỗi miếng thức ăn được 10 điểm. Lần lượt xuất điểm mới và số miếng thức ăn đã ăn sau lần này.",
+        "hint": "Cả hai đều cộng thêm vào giá trị cũ: điểm cộng 10, số miếng thức ăn đã ăn cộng 1.",
         "vars": {
           "score": "Điểm trước khi ăn",
           "eaten": "Số miếng đã ăn trước lần này"
@@ -2569,9 +2641,9 @@
       },
       "snake.move": {
         "title": "Cho đầu rắn tiến một ô",
-        "story": "Bàn chơi có 20 cột, 14 hàng, góc trên bên trái là (0, 0). Sang phải thì số cột tăng, xuống dưới thì số hàng tăng. Mã ban đầu chỉ xử lý hướng phải, nên khi chơi thử, rắn đi hướng khác sẽ xoay tại chỗ.",
-        "task": "Dựa vào hướng đi, lần lượt xuất số cột mới và số hàng mới của đầu rắn.",
-        "hint": "Sang trái thì số cột trừ 1, lên trên thì số hàng trừ 1, xuống dưới thì số hàng cộng 1. Trong Tolang, âm một có thể viết là 0 - 1.",
+        "story": "Bàn chơi có 20 cột, 14 hàng, góc trên bên trái là (0, 0). Sang phải thì chỉ số cột tăng, xuống dưới thì chỉ số hàng tăng. Mã ban đầu chỉ xử lý hướng phải, nên khi chơi thử, rắn đi hướng khác sẽ xoay tại chỗ.",
+        "task": "Dựa vào hướng đi, lần lượt xuất chỉ số cột mới và chỉ số hàng mới của đầu rắn.",
+        "hint": "Sang trái thì chỉ số cột trừ 1, lên trên thì chỉ số hàng trừ 1, xuống dưới thì chỉ số hàng cộng 1. Trong Tolang, âm một có thể viết là 0 - 1.",
         "vars": {
           "headX": "Cột của đầu rắn",
           "headY": "Hàng của đầu rắn",
@@ -2582,7 +2654,7 @@
         "title": "Đâm vào là thua",
         "story": "Nếu ô mà đầu rắn sắp đi vào nằm ngoài bàn chơi, hoặc đã bị thân rắn chiếm chỗ, ván chơi kết thúc. Mã ban đầu chỉ kiểm tra tường bên trái, nên khi chơi thử, rắn sẽ chui ra khỏi màn hình qua ba cạnh còn lại.",
         "task": "Đâm vào thì xuất 1, an toàn thì xuất 0.",
-        "hint": "Số cột phải nằm trong khoảng từ 0 đến columns - 1, số hàng trong khoảng từ 0 đến rows - 1. Dùng or nối các trường hợp đâm vào lại với nhau.",
+        "hint": "Chỉ số cột phải nằm trong khoảng từ 0 đến columns - 1, chỉ số hàng trong khoảng từ 0 đến rows - 1. Dùng or nối các trường hợp đâm vào lại với nhau.",
         "vars": {
           "x": "Cột mà đầu rắn sắp đi vào",
           "y": "Hàng mà đầu rắn sắp đi vào",
@@ -2608,29 +2680,29 @@
         "task": "Xuất số nhịp phải chờ để đi một ô. Ít nhất là 10 nhịp, nhanh hơn nữa thì không chơi nổi. Mã ban đầu không có giới hạn dưới, thử ăn thêm vài miếng xem chuyện gì xảy ra.",
         "hint": "Tính 28 - eaten trước, nếu nhỏ hơn 10 thì xuất 10.",
         "vars": {
-          "eaten": "Số thức ăn đã ăn"
+          "eaten": "Số miếng thức ăn đã ăn"
         }
       },
       "snake.auto": {
         "title": "Để rắn tự tìm thức ăn",
-        "story": "Bước này đổi sang để chương trình chiến thuật chơi: cứ mỗi 0,25 giây, máy cầm tay giao tình hình hiện tại cho chương trình của bạn, chương trình gọi left(), right(), up(), down() để chọn hướng.",
-        "task": "Trong ba khởi đầu khác nhau, mỗi ván đều phải ăn được ít nhất {n} miếng thức ăn trong vòng {seconds} giây.",
+        "story": "Ở bước này, chương trình chiến thuật sẽ chơi thay bạn: cứ mỗi 0,25 giây, máy cầm tay cung cấp trạng thái hiện tại của trò chơi cho chương trình của bạn. Chương trình gọi left(), right(), up() hoặc down() để chọn hướng.",
+        "task": "Chơi ba ván với các tình huống ban đầu khác nhau. Mỗi ván đều phải ăn được ít nhất {n} miếng thức ăn trong vòng {seconds} giây.",
         "hint": "Trước hết đi về phía thức ăn; nếu hướng đó nguy hiểm (dangerLeft và các giá trị tương tự bằng 1) thì đổi sang một hướng an toàn."
       },
       "sokoban.reward": {
         "title": "Thưởng qua màn",
-        "story": "Mỗi màn hoàn thành được thưởng theo số màn: màn 1 được 100 điểm, màn 2 được 200 điểm, cứ thế tiếp tục. Mã ban đầu màn nào cũng chỉ cho 100 điểm.",
+        "story": "Mỗi màn hoàn thành được thưởng theo thứ tự của màn đó: màn 1 được 100 điểm, màn 2 được 200 điểm, cứ thế tiếp tục. Mã ban đầu màn nào cũng chỉ cho 100 điểm.",
         "task": "Xuất điểm thưởng của màn này.",
-        "hint": "Dùng phép nhân: số màn nhân 100.",
+        "hint": "Dùng phép nhân: số thứ tự của màn vừa hoàn thành nhân với 100.",
         "vars": {
           "level": "Số của màn vừa hoàn thành"
         }
       },
       "sokoban.step": {
         "title": "Từ hướng đi thành dịch chuyển",
-        "story": "Mỗi bước nhân vật đi, số cột hoặc số hàng thay đổi 1. Trong trò Đẩy thùng, các hướng được đánh số: 1 lên, 2 phải, 3 xuống, 4 trái. Mã ban đầu chỉ xử lý hướng phải.",
+        "story": "Mỗi bước nhân vật đi, chỉ số cột hoặc chỉ số hàng thay đổi 1. Trong trò Đẩy thùng, các hướng được đánh số: 1 lên, 2 phải, 3 xuống, 4 trái. Mã ban đầu chỉ xử lý hướng phải.",
         "task": "Lần lượt xuất độ thay đổi cột dx và độ thay đổi hàng dy.",
-        "hint": "Viết hai hàm, một hàm tính dx, một hàm tính dy. Đi lên thì số hàng trừ 1, sang trái thì số cột trừ 1; giá trị nào không đổi thì xuất 0.",
+        "hint": "Viết hai hàm, một hàm tính dx, một hàm tính dy. Đi lên thì chỉ số hàng trừ 1, sang trái thì chỉ số cột trừ 1; giá trị nào không đổi thì xuất 0.",
         "vars": {
           "direction": "Hướng đi: 1 lên, 2 phải, 3 xuống, 4 trái"
         }
@@ -2649,7 +2721,7 @@
         "title": "Luật đẩy thùng",
         "story": "Ô mà nhân vật sắp bước vào gọi là target, ô tiếp theo phía trước nữa gọi là beyond. Mã ô: 0 nền, 1 tường, 2 điểm đích, 3 thùng, 4 thùng trên điểm đích. Mã ban đầu chỉ chặn tường, nên khi chơi thử, nhân vật đi xuyên qua thùng.",
         "task": "Xuất kết quả của bước này: 0 không đi được, 1 bước sang, 2 đẩy thùng cùng tiến lên. Khi phía trước là thùng, chỉ đẩy được nếu ô tiếp theo phía trước nữa còn trống (nền hoặc điểm đích).",
-        "hint": "Trước hết viết một hàm kiểm tra một ô có phải ô đặc (tường hoặc thùng) không. Khi target là thùng thì xem tiếp beyond.",
+        "hint": "Trước hết viết một hàm kiểm tra xem ô đó có vật cản (tường hoặc thùng) hay không. Khi target là thùng thì xem tiếp beyond.",
         "vars": {
           "target": "Ô sắp bước vào",
           "beyond": "Ô tiếp theo phía trước nữa"
@@ -2657,8 +2729,8 @@
       },
       "sokoban.auto": {
         "title": "Tự động hoàn thành màn 1",
-        "story": "Chiến thuật Đẩy thùng đọc được mã của các ô xung quanh: up, right, down, left. Lưu ý: tên right đã được dùng cho giá trị quan sát, nên không gọi được hàm right() nữa. Lúc này có thể xuất thẳng số lệnh: dịch phải là 2.",
-        "task": "Trong ba khởi đầu khác nhau, mỗi ván đều phải hoàn thành màn 1 trong vòng {seconds} giây.",
+        "story": "Chiến thuật trong trò Đẩy thùng đọc được mã của các ô xung quanh: up, right, down, left. Lưu ý: tên right đã được dùng cho giá trị quan sát, nên không gọi được hàm right() nữa. Lúc này có thể xuất thẳng mã số lệnh: dịch phải là 2.",
+        "task": "Chơi ba ván với các tình huống ban đầu khác nhau. Mỗi ván đều phải hoàn thành màn 1 trong vòng {seconds} giây.",
         "hint": "Ở màn 1, thùng nằm ngay bên phải nhân vật, điểm đích nằm bên phải thùng. Khi bên phải là thùng (mã 3) thì xuất 2."
       },
       "breakout.serve": {
@@ -2672,7 +2744,7 @@
       },
       "breakout.brick": {
         "title": "Đánh trúng gạch được điểm",
-        "story": "Có những viên gạch phải đánh hai lần mới vỡ. Đánh trúng mà chưa vỡ được 10 điểm, đánh vỡ được 50 điểm nhân với số vòng.",
+        "story": "Có những viên gạch phải đánh hai lần mới vỡ. Đánh trúng mà chưa vỡ được 10 điểm; đánh vỡ được 50 điểm nhân với số thứ tự của vòng hiện tại.",
         "task": "Xuất số điểm của lần đánh trúng này.",
         "hint": "Xem sau khi trúng, hp có bằng 0 không.",
         "vars": {
@@ -2695,22 +2767,22 @@
         "task": "Lần lượt xuất điểm thưởng và đã thắng chưa (thắng là 1, ngược lại là 0).",
         "hint": "Chỉ thắng khi wave bằng 3.",
         "vars": {
-          "wave": "Vòng vừa dọn sạch"
+          "wave": "Vòng vừa hoàn thành"
         }
       },
       "breakout.auto": {
         "title": "Tự động đỡ bóng",
         "story": "Chiến thuật đọc được tâm thanh đỡ paddleX, tọa độ ngang của bóng ballX, và bóng có còn nằm trên thanh đỡ không (attached).",
-        "task": "Trong ba khởi đầu khác nhau, mỗi ván đều phải đạt ít nhất {n} điểm trong vòng {seconds} giây.",
+        "task": "Chơi ba ván với các tình huống ban đầu khác nhau. Mỗi ván đều phải đạt ít nhất {n} điểm trong vòng {seconds} giây.",
         "hint": "Khi bóng còn trên thanh đỡ thì phát bóng trước; sau đó cho thanh đỡ đi theo tọa độ ngang của bóng, khi đã rất gần thì chờ một chút để khỏi rung qua rung lại."
       },
       "blocks.drop": {
         "title": "Thả rơi thẳng có thưởng",
         "story": "Khi bấm B để thả rơi thẳng, khối rơi mỗi ô được cộng 2 điểm, khuyến khích bạn ra tay dứt khoát.",
         "task": "Xuất điểm thưởng của lần thả rơi này.",
-        "hint": "Số ô đã rơi nhân 2.",
+        "hint": "Lấy số ô khối rơi xuống nhân với 2.",
         "vars": {
-          "distance": "Số ô đã rơi trong lần này"
+          "distance": "Số ô mà khối đã rơi xuống trong lần này"
         }
       },
       "blocks.level": {
@@ -2740,20 +2812,20 @@
         "vars": {
           "count": "Số hàng xóa trong lần này (1 đến 4)",
           "level": "Cấp hiện tại",
-          "combo": "Số lần combo, lần xóa hàng đầu tiên là 0"
+          "combo": "Số lần xóa hàng liên tiếp, tính từ 0 ở lần xóa hàng đầu tiên"
         }
       },
       "blocks.auto": {
         "title": "Tự động xếp khối",
         "story": "Chiến thuật đọc được vị trí x của khối, và cột targetX mà máy cầm tay gợi ý đặt khối.",
-        "task": "Trong ba khởi đầu khác nhau, mỗi ván đều phải đạt ít nhất {n} điểm trong vòng {seconds} giây.",
+        "task": "Chơi ba ván với các tình huống ban đầu khác nhau. Mỗi ván đều phải đạt ít nhất {n} điểm trong vòng {seconds} giây.",
         "hint": "x nhỏ hơn targetX thì dịch phải, lớn hơn thì dịch trái, bằng nhau thì thả rơi thẳng."
       },
       "tanks.kill": {
         "title": "Tiêu diệt xe tăng địch",
         "story": "Quân địch mỗi đợt một mạnh hơn, phần thưởng tiêu diệt cũng tăng theo: đợt thứ mấy thì nhân với số đó.",
         "task": "Xuất số điểm khi tiêu diệt một xe tăng địch.",
-        "hint": "100 nhân với số đợt.",
+        "hint": "100 nhân với số thứ tự của đợt hiện tại.",
         "vars": {
           "wave": "Đợt hiện tại (1 đến 3)"
         }
@@ -2769,7 +2841,7 @@
       },
       "tanks.hurt": {
         "title": "Trúng đạn và khiên",
-        "story": "Khi bị bắn trúng, nếu khiên vẫn đang sáng thì không có gì xảy ra; nếu không thì mất 1 máu, hết máu thì trò chơi kết thúc. Mã ban đầu khiến xe tăng bắn mãi không chết.",
+        "story": "Khi bị bắn trúng, nếu khiên vẫn đang sáng thì không có gì xảy ra; nếu không thì mất 1 máu, hết máu thì trò chơi kết thúc. Mã ban đầu khiến xe tăng không thể bị tiêu diệt.",
         "task": "Lần lượt xuất lượng máu sau khi bị trúng và trò chơi đã kết thúc chưa (kết thúc là 1, ngược lại là 0).",
         "hint": "Xem khiên trước; không có khiên thì máu trừ 1, rồi xem có nhỏ hơn hoặc bằng 0 không.",
         "vars": {
@@ -2779,8 +2851,8 @@
       },
       "tanks.quota": {
         "title": "Mỗi đợt có bao nhiêu kẻ địch",
-        "story": "Đợt 1 có tổng cộng 6 xe tăng địch, sau đó mỗi đợt thêm 2 chiếc. Số kẻ địch cùng xuất hiện trên màn hình là số đợt cộng 1, nhưng tối đa 4 chiếc.",
-        "task": "Lần lượt xuất tổng số kẻ địch của đợt này và giới hạn cùng lúc trên màn hình.",
+        "story": "Đợt 1 có tổng cộng 6 xe tăng địch, sau đó mỗi đợt thêm 2 chiếc. Số xe tăng địch xuất hiện cùng lúc trên màn hình bằng số thứ tự của đợt hiện tại cộng 1, nhưng tối đa 4 chiếc.",
+        "task": "Lần lượt xuất tổng số kẻ địch của đợt này và số kẻ địch tối đa có thể xuất hiện cùng lúc trên màn hình.",
         "hint": "Tổng số là 4 + wave * 2; giới hạn trên màn hình lấy số nhỏ hơn giữa wave + 1 và 4.",
         "vars": {
           "wave": "Đợt hiện tại"
@@ -2789,16 +2861,16 @@
       "tanks.auto": {
         "title": "Tự động nghênh chiến",
         "story": "Chiến thuật đọc được ô mình đang đứng x, y, và ô của kẻ địch gần nhất enemyX, enemyY; khi không có kẻ địch, enemyX là -1.",
-        "task": "Trong ba khởi đầu khác nhau, mỗi ván đều phải tiêu diệt ít nhất {n} xe tăng địch trong vòng {seconds} giây.",
+        "task": "Chơi ba ván với các tình huống ban đầu khác nhau. Mỗi ván đều phải tiêu diệt ít nhất {n} xe tăng địch trong vòng {seconds} giây.",
         "hint": "Trước hết di chuyển sang trái hoặc phải đến cột của kẻ địch, rồi bắn lên trên."
       },
       "flight.kill": {
         "title": "Bắn rơi được điểm",
         "story": "Máy bay địch ở các đợt sau có hai lớp giáp, mỗi viên đạn trúng trừ một lớp, bắn hết giáp mới tính là bắn rơi, bắn rơi được 100 điểm. Mã ban đầu cứ bắn trúng là cho điểm.",
         "task": "Xuất số điểm của viên đạn này.",
-        "hint": "hp là lớp giáp còn lại sau khi trúng, bằng 0 mới được điểm.",
+        "hint": "hp là số lớp giáp còn lại sau khi trúng đạn; chỉ khi bằng 0 mới được điểm.",
         "vars": {
-          "hp": "Giáp còn lại sau khi trúng"
+          "hp": "Số lớp giáp còn lại sau khi trúng đạn"
         }
       },
       "flight.armor": {
@@ -2822,7 +2894,7 @@
       },
       "flight.hurt": {
         "title": "Trúng đạn và khiên",
-        "story": "Khi bị bắn trúng, khiên đang sáng thì không sao; nếu không thì mất 1 máu. Máu thấp nhất là 0, về 0 thì trò chơi kết thúc. Mã ban đầu khiến phi thuyền bắn mãi không chết.",
+        "story": "Khi bị bắn trúng, khiên đang sáng thì không sao; nếu không thì mất 1 máu. Máu không thể giảm xuống dưới 0, về 0 thì trò chơi kết thúc. Mã ban đầu khiến phi thuyền không thể bị phá hủy.",
         "task": "Lần lượt xuất lượng máu sau khi bị trúng và trò chơi đã kết thúc chưa (kết thúc là 1, ngược lại là 0).",
         "hint": "Nếu máu trừ 1 mà nhỏ hơn hoặc bằng 0 thì xuất 0 và 1.",
         "vars": {
@@ -2833,13 +2905,13 @@
       "flight.auto": {
         "title": "Tự động tuần tra",
         "story": "Chiến thuật đọc được vị trí x của phi thuyền, enemyX của máy bay địch gần nhất, và gần đó có nguy hiểm không (danger).",
-        "task": "Trong ba khởi đầu khác nhau, mỗi ván đều phải đạt ít nhất {n} điểm trong vòng {seconds} giây.",
+        "task": "Chơi ba ván với các tình huống ban đầu khác nhau. Mỗi ván đều phải đạt ít nhất {n} điểm trong vòng {seconds} giây.",
         "hint": "Có nguy hiểm thì né xuống dưới trước; không có nguy hiểm thì canh ngang cho thẳng hàng với máy bay địch và bắn liên tục."
       }
     },
     "arena": {
       "title": "Đấu trường chiến thuật",
-      "intro": "Chiến thuật tự động của bạn và chương trình đối thủ chơi cùng một khởi đầu, trong cùng một khoảng thời gian rồi so điểm, thắng hai trong ba ván.",
+      "intro": "Chiến thuật tự động của bạn và chương trình đối thủ chơi với cùng một tình huống ban đầu, trong cùng một khoảng thời gian, rồi so điểm. Thắng hai trong ba ván là thắng trận.",
       "game": "Chọn trò chơi",
       "rival": "Chọn đối thủ",
       "rivals": {
@@ -2851,7 +2923,7 @@
         "coach": "Chiến thuật mẫu của xưởng cho bài này."
       },
       "strategy": "Chiến thuật của bạn",
-      "fromWorkshop": "Đã nạp chiến thuật bạn làm đạt trong xưởng.",
+      "fromWorkshop": "Chiến thuật của bạn đã vượt qua kiểm tra trong xưởng và được nạp vào đây.",
       "fight": "Vào trận",
       "skip": "Xem kết quả luôn",
       "rivalCode": "Xem mã của đối thủ",
@@ -2870,7 +2942,41 @@
       "beaten": "Đã đánh bại",
       "seconds": "Mỗi ván {seconds} giây",
       "running": "Đang thi đấu…",
-      "error": "Chiến thuật của bạn gặp lỗi khi chạy, sửa xong rồi vào trận lại."
+      "error": "Chiến thuật của bạn gặp lỗi khi chạy, sửa xong rồi vào trận lại.",
+      "ladder": {
+        "title": "Bảng xếp hạng người chơi",
+        "intro": "Gửi chiến thuật của bạn lên máy chủ: máy chủ cho nó chơi cùng ba tình huống ban đầu rồi xếp hạng tổng điểm của bạn với những người chơi khác. Bảng chỉ hiện biệt danh và điểm số, mã của bạn được giữ kín.",
+        "submit": "Gửi chiến thuật của tôi",
+        "submitting": "Máy chủ đang chơi ba ván…",
+        "signIn": "Đăng nhập để lên bảng xếp hạng và thách đấu người chơi khác",
+        "mine": "Thành tích tốt nhất của bạn: hạng {rank}, {score} điểm",
+        "none": "Bạn chưa có tên trên bảng xếp hạng.",
+        "loading": "Đang tải bảng xếp hạng…",
+        "empty": "Trò này chưa có ai trên bảng xếp hạng. Gửi chiến thuật để giành hạng nhất.",
+        "rank": "Hạng",
+        "player": "Người chơi",
+        "score": "Tổng điểm",
+        "wins": "Đã thắng",
+        "challenge": "Thách đấu",
+        "you": "Bạn",
+        "submitted": "Điểm từng ván: {scores}. Tổng {score}, kỷ lục mới của bạn.",
+        "kept": "Lần này được {score} điểm, chưa vượt kỷ lục {best} của bạn. Bảng xếp hạng vẫn giữ chiến thuật trước đó.",
+        "dueling": "Đang đấu với {name}…",
+        "duelWin": "Bạn đã thắng {name}, {wins} : {losses}",
+        "duelLoss": "{name} thắng trận này, {wins} : {losses}",
+        "duelDraw": "Hòa với {name}",
+        "needEntry": "Hãy gửi chiến thuật của bạn trước rồi mới thách đấu người khác.",
+        "errors": {
+          "STRATEGY_NOT_RANKED": "Chiến thuật này không ghi được điểm nào trong cả ba ván, hoặc đã dừng vì lỗi. Sửa lại rồi gửi lần nữa.",
+          "STRATEGY_REQUIRED": "Hãy gửi chiến thuật của bạn trước rồi mới thách đấu người khác.",
+          "SELF_DUEL": "Bạn không thể tự thách đấu chính mình.",
+          "OPPONENT_NOT_FOUND": "Chiến thuật của người chơi này không còn trên bảng xếp hạng. Hãy tải lại rồi chọn lại.",
+          "REPLAY_BUSY": "Máy chủ đang bận. Thử lại sau giây lát nhé.",
+          "STRATEGY_TIMEOUT": "Chiến thuật này chạy quá lâu, không xong các ván trong thời gian cho phép.",
+          "INVALID_STRATEGY": "Chiến thuật không được để trống và dài tối đa 4096 ký tự.",
+          "default": "Hiện chưa kết nối được bảng xếp hạng. Thử lại sau nhé."
+        }
+      }
     },
     "map": {
       "title": "Lộ trình học",
@@ -2883,7 +2989,7 @@
         },
         "controller": {
           "title": "Nối dây máy cầm tay",
-          "summary": "Máy cầm tay chỉ hiểu con số. Dùng số lệnh để ra lệnh trực tiếp, rồi tự tay nối dây cho các nút."
+          "summary": "Máy cầm tay chỉ hiểu con số. Dùng mã số lệnh để ra lệnh trực tiếp, rồi tự tay nối dây cho các nút."
         },
         "build": {
           "title": "Xưởng làm game",
@@ -2899,7 +3005,7 @@
         }
       },
       "done": "Đã xong",
-      "next": "Trạm nên đi tiếp",
+      "next": "Gợi ý trạm tiếp theo",
       "enter": "Vào"
     }
   }

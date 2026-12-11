@@ -6,6 +6,7 @@ import {course} from './course.js';
 import {diagnosticIds,diagnosticPuzzle} from './diagnostic.js';
 import {arcadeLearningIds} from './arcade-learning.js';
 import {arcadeLearningProgress} from './arcade-learning-work.js';
+import {academyStepIds} from './academy.js';
 
 const html=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const code=source=>`<pre class="exercise-code" dir="ltr">${html(source)}</pre>`;
@@ -19,7 +20,7 @@ function download(value,filename){
  const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
  const link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,locale,name,pursuitText,heistText,diagnosticText,rewriteText,pathText,arcadeText,model={}}){
+export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,locale,name,pursuitText,heistText,diagnosticText,rewriteText,pathText,arcadeText,academyText,model={}}){
  let disposed=false,busy=false,local=null,localError=null,recovery=null,focusComparison=false;
  setSaveAccount(model,account.user?.id??null);
  const access=progressStorage(),cloud=createCloudProgress({url:location.href,getAccount:()=>account.user});
@@ -37,8 +38,9 @@ export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,local
    ['chase',`${(d.chase?.work.police.cleared.length??0)+(d.chase?.work.thief.cleared.length??0)} / 6`],
    ['dispatch',`${d.dispatch?.stamps.length??0} / 4`],
    ['pursuit',d.pursuit?`${topics[d.pursuit.current.role]} · ${Math.floor(d.pursuit.current.activeMs/60000)}:${String(Math.floor(d.pursuit.current.activeMs/1000)%60).padStart(2,'0')}`:''],
+   ['academy',d.academy?`${Object.keys(d.academy.passed).length} / ${academyStepIds.length}`:''],
    ['heist',d.heist?`${Math.floor(d.heist.current.activeMs/60000)}:${String(Math.floor(d.heist.current.activeMs/1000)%60).padStart(2,'0')} · #${d.heist.current.seed}`:'']
-  ].filter(([domain])=>['course','arcade'].includes(domain)||d[domain]!==null).map(([domain,count])=>`<div><dt>${html(domain==='arcade'?arcadeText.title:domainName(domain))}</dt><dd>${d[domain]===null?html(t.noProgress):`<bdi dir="ltr">${count}</bdi>${domain==='course'&&d.course?.state?.diagnostic?`<small>${html(t.diagnosticDrafts)}: <bdi dir="ltr">${diagnosticIds.filter(id=>d.course.state.diagnostic.drafts[id].trim()).length} / ${diagnosticIds.length}</bdi></small>`:''}`}</dd></div>`).join('')}</dl>`;
+  ].filter(([domain])=>['course','arcade'].includes(domain)||d[domain]!==null).map(([domain,count])=>`<div><dt>${html(domain==='arcade'?arcadeText.title:domain==='academy'?academyText.navBuild:domainName(domain))}</dt><dd>${d[domain]===null?html(t.noProgress):`<bdi dir="ltr">${count}</bdi>${domain==='course'&&d.course?.state?.diagnostic?`<small>${html(t.diagnosticDrafts)}: <bdi dir="ltr">${diagnosticIds.filter(id=>d.course.state.diagnostic.drafts[id].trim()).length} / ${diagnosticIds.length}</bdi></small>`:''}`}</dd></div>`).join('')}</dl>`;
  }
  function diagnosticTask(value){return code(value.draft||t.emptyDraft)+`<p>${html(t.diagnosticHints)}: <bdi dir="ltr">${value.hint} / 2</bdi></p><p>${html(value.submitted===null?t.diagnosticPending:t.diagnosticSubmitted)}</p>`;}
  function previewValue(item,value){
@@ -65,6 +67,7 @@ export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,local
   return code((typeof value==='string'?value:value.draft??value.checked)||t.emptyDraft);
  }
  function conflictTitle(item){
+  if(item.domain==='academy')return academyText.navBuild+' · '+(academyText.steps[item.item]?.title||academyText.arena.title||item.item);
   if(item.kind==='arcade')return (arcadeText?.title||pathText?.beginnerTitle||topics.course)+' · '+(arcadeText?.steps[item.item]?.title||item.item);
   if(item.kind==='start')return pathText.beginnerTitle+' · '+pathText.steps[item.item].title;
   if(item.kind==='diagnostic-run')return t.diagnosticTitle;

@@ -53,6 +53,22 @@ export function createArcadeStore(db,{now=Date.now,newId=randomUUID,newSeed=()=>
       passed_at INTEGER NOT NULL,
       PRIMARY KEY(user_id,lesson_id)
     );
+    CREATE TABLE IF NOT EXISTS loopuff_strategy_entries (
+      id TEXT PRIMARY KEY NOT NULL,
+      user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+      game TEXT NOT NULL,
+      source TEXT NOT NULL,
+      score INTEGER NOT NULL CHECK(score>0),
+      submitted_at INTEGER NOT NULL,
+      UNIQUE(user_id,game)
+    );
+    CREATE INDEX IF NOT EXISTS loopuff_strategy_ranking ON loopuff_strategy_entries(game,score DESC,submitted_at ASC);
+    CREATE TABLE IF NOT EXISTS loopuff_strategy_wins (
+      winner TEXT NOT NULL REFERENCES loopuff_strategy_entries(id) ON DELETE CASCADE,
+      loser TEXT NOT NULL REFERENCES loopuff_strategy_entries(id) ON DELETE CASCADE,
+      won_at INTEGER NOT NULL,
+      PRIMARY KEY(winner,loser)
+    );
   `);
   const ensure=db.prepare('INSERT INTO loopuff_arcade_profiles(user_id,nickname) VALUES (?,?) ON CONFLICT(user_id) DO NOTHING');
   const readProfile=db.prepare('SELECT nickname FROM loopuff_arcade_profiles WHERE user_id=?');
@@ -109,6 +125,44 @@ export function createArcadeStore(db,{now=Date.now,newId=randomUUID,newSeed=()=>
         const awarded=give(userId,`lesson:${lessonId}`,10);
         return {passed:true,awarded,profile:profile(userId)};
       });
+    },
+    // Strategy source stays private to the server judge: public projections
+    // carry only the opaque entry id, nickname, score and distinct wins.
+    strategyEntry(userId,game){
+      if(!arcadeGameIds.includes(game))throw new ArcadeError('INVALID_GAME');
+      return db.prepare('SELECT id,source,score FROM loopuff_strategy_entries WHERE user_id=? AND game=?').get(userId,game)??null;
+    },
+    strategyOpponent(game,entryId){
+      if(typeof entryId!=='string'||entryId.length>80)throw new ArcadeError('INVALID_OPPONENT');
+      const row=db.prepare('SELECT e.id,e.user_id AS userId,e.source,p.nickname FROM loopuff_strategy_entries e JOIN loopuff_arcade_profiles p ON p.user_id=e.user_id WHERE e.id=? AND e.game=?').get(entryId,game);
+      if(!row)throw new ArcadeError('OPPONENT_NOT_FOUND',404);
+      return row;
+    },
+    submitStrategy(userId,game,source,score){
+      if(!arcadeGameIds.includes(game))throw new ArcadeError('INVALID_GAME');
+      if(typeof source!=='string'||source.length>4096||!Number.isSafeInteger(score)||score<1)throw new ArcadeError('STRATEGY_NOT_RANKED',422);
+      return transaction(()=>{
+        profile(userId);
+        const current=db.prepare('SELECT id,score FROM loopuff_strategy_entries WHERE user_id=? AND game=?').get(userId,game);
+        // Keep the personal best; the stored source is the one that earned it.
+        if(!current)db.prepare('INSERT INTO loopuff_strategy_entries(id,user_id,game,source,score,submitted_at) VALUES (?,?,?,?,?,?)').run(newId(),userId,game,source,score,now());
+        else if(score>current.score)db.prepare('UPDATE loopuff_strategy_entries SET source=?,score=?,submitted_at=? WHERE id=?').run(source,score,now(),current.id);
+        const best=db.prepare('SELECT score FROM loopuff_strategy_entries WHERE user_id=? AND game=?').get(userId,game).score;
+        return {game,score,best,improved:!current||score>current.score};
+      });
+    },
+    recordDuel(winner,loser){
+      if(winner===loser)return;
+      db.prepare('INSERT INTO loopuff_strategy_wins(winner,loser,won_at) VALUES (?,?,?) ON CONFLICT(winner,loser) DO NOTHING').run(winner,loser,now());
+    },
+    strategyBoard(game,userId=null){
+      if(!arcadeGameIds.includes(game))throw new ArcadeError('INVALID_GAME');
+      const rows=db.prepare(`SELECT e.id,e.user_id AS userId,p.nickname,e.score,(SELECT COUNT(*) FROM loopuff_strategy_wins w WHERE w.winner=e.id) AS wins
+        FROM loopuff_strategy_entries e JOIN loopuff_arcade_profiles p ON p.user_id=e.user_id
+        WHERE e.game=? ORDER BY e.score DESC,e.submitted_at ASC,e.id ASC`).all(game);
+      const index=userId?rows.findIndex(row=>row.userId===userId):-1;
+      const project=(row,i)=>({rank:i+1,id:row.id,nickname:row.nickname,score:row.score,wins:row.wins});
+      return {game,ladder:rows.slice(0,20).map(project),mine:index<0?null:project(rows[index],index)};
     },
     leaderboard(game){
       if(!arcadeGameIds.includes(game))throw new ArcadeError('INVALID_GAME');

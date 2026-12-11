@@ -1129,6 +1129,77 @@
     "background": "想多了解一点？",
     "sameIdea": "同一个目标，不同的写法",
     "comparisonScope": "下方展示同一组简单数值结果。这里只有Tolang可以运行；其他语言是对照示例，不表示类型、调度与执行模型完全相同。",
+    "stack": {
+        "title": "同一个功能，少写好几层",
+        "intro": "Web2 应用靠服务器、接口和数据库把数据串起来，每一层都要单独写、单独部署。Tolang 把状态和消息写进语言本身，程序直接在 ALUX 网络上运行，这些中间层由网络承担。",
+        "web2Title": "传统 Web2",
+        "tolangTitle": "Tolang 在 ALUX 上",
+        "web2Layers": [
+            [
+                "页面与组件",
+                "表单、状态管理、请求封装"
+            ],
+            [
+                "接口层",
+                "路由、参数校验、登录鉴权"
+            ],
+            [
+                "业务服务器",
+                "读写逻辑、并发与事务"
+            ],
+            [
+                "数据库",
+                "建表、迁移、备份"
+            ],
+            [
+                "实时同步",
+                "消息队列、推送、缓存"
+            ],
+            [
+                "上线与运维",
+                "转译、打包、镜像、部署、监控"
+            ]
+        ],
+        "tolangLayers": [
+            [
+                "页面",
+                "只负责显示和输入"
+            ],
+            [
+                "Tolang 程序",
+                "通道保存状态，发一条消息就是调用"
+            ],
+            [
+                "ALUX 网络",
+                "共识保存、各节点同步、可回放核对"
+            ]
+        ],
+        "exampleTitle": "例子：多人共享的最高分",
+        "exampleIntro": "玩家提交一个分数，比当前最高分高就替换。两边写的是同一件事，最后都输出新的最高分 120。",
+        "web2Files": [
+            "数据库表",
+            "服务器接口",
+            "前端调用"
+        ],
+        "tolangFile": "Tolang 程序",
+        "tolangNote": "best 和 submit 是两个通道。提交分数就是向 submit 发一条消息；联合接收同时取出提交的分和当前最高分，比较后把较大的放回 best。改一改 120 再运行看看。",
+        "run": "运行这段 Tolang",
+        "output": "输出",
+        "error": "这段代码还没跑通，检查一下括号和通道名。",
+        "buildTitle": "从写完到上线",
+        "web2Build": [
+            "把 TypeScript 转译成 JavaScript",
+            "打包前端资源",
+            "构建服务器镜像",
+            "部署服务器，迁移数据库",
+            "配置域名、证书与监控"
+        ],
+        "tolangBuild": [
+            "toc build 编译成 TVM 字节码",
+            "随交易提交到 ALUX 网络执行"
+        ],
+        "scope": "Web2 一侧是常见写法的精简版，实际项目通常还要处理登录、并发冲突和部署运维。"
+    },
     "reference": "官方语言文档",
     "difference": "迁移时留意",
     "messageDifference": "Tolang的消息发送、接收、联合接收与函数回复，没有一条通用于Python、JavaScript和Rust的逐字替换。先在上方运行Tolang例子，再进入协作任务观察实际的数据依赖。",
@@ -2475,6 +2546,7 @@
       "somePassed": "{passed} / {total} 个用例通过。看看没通过的输入，再改一改。",
       "seedsPassed": "{passed} / {total} 个开局达标。看看哪一局没达到，再改改策略。",
       "seedsAllPassed": "{total} 个开局全部达标。去擂台和对手比一比吧。",
+      "saveFailed": "这次没能保存。请先复制代码，再打开进度页处理。",
       "stale": "代码改过了。重新检查后再看结果。",
       "unchecked": "写好后点“检查”，用真机规则的结果逐个核对。",
       "noOutput": "没有输出",
@@ -2870,7 +2942,41 @@
       "beaten": "已击败",
       "seconds": "每局 {seconds} 秒",
       "running": "对战中……",
-      "error": "你的策略在运行时出错了，改好后再开战。"
+      "error": "你的策略在运行时出错了，改好后再开战。",
+      "ladder": {
+        "title": "玩家排行榜",
+        "intro": "把策略交给服务器，在同样的三个开局里跑分，和其他玩家比总分。榜上只显示昵称和分数，你的代码不会公开。",
+        "submit": "提交我的策略",
+        "submitting": "服务器正在跑三局……",
+        "signIn": "登录后就能上榜，挑战其他玩家",
+        "mine": "你的最好成绩：第 {rank} 名，{score} 分",
+        "none": "你还没有上榜。",
+        "loading": "正在读取排行榜……",
+        "empty": "这款游戏还没有人上榜，提交策略就能拿下第一名。",
+        "rank": "名次",
+        "player": "玩家",
+        "score": "总分",
+        "wins": "击败玩家",
+        "challenge": "挑战",
+        "you": "你",
+        "submitted": "三局得分 {scores}，总分 {score}，已刷新你的最好成绩。",
+        "kept": "这次总分 {score}，没有超过你的最好成绩 {best}，榜上保留原来的策略。",
+        "dueling": "正在和 {name} 对战……",
+        "duelWin": "你赢了 {name}，{wins} : {losses}",
+        "duelLoss": "{name} 赢了这场，{wins} : {losses}",
+        "duelDraw": "和 {name} 打平",
+        "needEntry": "先提交你的策略，才能挑战其他玩家。",
+        "errors": {
+          "STRATEGY_NOT_RANKED": "这段策略三局都没得分，或者运行时出错了。改好再提交。",
+          "STRATEGY_REQUIRED": "先提交你的策略，才能挑战其他玩家。",
+          "SELF_DUEL": "不能挑战自己。",
+          "OPPONENT_NOT_FOUND": "这位玩家的策略已经不在榜上了，刷新一下再选。",
+          "REPLAY_BUSY": "服务器正忙，稍等一会儿再试。",
+          "STRATEGY_TIMEOUT": "这段策略跑得太久，没能在时限内算完。",
+          "INVALID_STRATEGY": "策略不能为空，最多 4096 个字符。",
+          "default": "暂时连不上排行榜，稍后再试。"
+        }
+      }
     },
     "map": {
       "title": "学习路线",

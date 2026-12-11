@@ -1129,6 +1129,77 @@
     "background": "Explore the background",
     "sameIdea": "One goal, different code",
     "comparisonScope": "These examples produce the same simple numeric results. Only Tolang runs here. Matching results do not mean identical types, scheduling or execution models.",
+    "stack": {
+        "title": "Same feature, far fewer layers",
+        "intro": "A Web2 app wires its data together through servers, APIs and databases, and each layer is written and deployed on its own. Tolang builds state and messages into the language itself. Programs run directly on the ALUX network, which takes over those middle layers.",
+        "web2Title": "Traditional Web2",
+        "tolangTitle": "Tolang on ALUX",
+        "web2Layers": [
+            [
+                "Pages and components",
+                "Forms, state management, request wrappers"
+            ],
+            [
+                "API layer",
+                "Routes, input validation, sign-in"
+            ],
+            [
+                "Application server",
+                "Read and write logic, concurrency, transactions"
+            ],
+            [
+                "Database",
+                "Tables, migrations, backups"
+            ],
+            [
+                "Real-time sync",
+                "Message queues, push, caching"
+            ],
+            [
+                "Release and operations",
+                "Transpile, bundle, images, deploy, monitor"
+            ]
+        ],
+        "tolangLayers": [
+            [
+                "Page",
+                "Shows things and takes input"
+            ],
+            [
+                "Tolang program",
+                "Channels hold state; sending a message is the call"
+            ],
+            [
+                "ALUX network",
+                "Consensus stores it, nodes stay in sync, runs can be replayed"
+            ]
+        ],
+        "exampleTitle": "Example: a shared high score",
+        "exampleIntro": "A player submits a score, and it replaces the current best if it is higher. Both sides do the same thing and print the new best, 120.",
+        "web2Files": [
+            "Database table",
+            "Server endpoint",
+            "Client call"
+        ],
+        "tolangFile": "Tolang program",
+        "tolangNote": "best and submit are two channels. Submitting a score sends one message to submit; the joint receive takes the submitted score and the current best together, compares them and puts the larger one back on best. Change 120 and run it again.",
+        "run": "Run this Tolang",
+        "output": "Output",
+        "error": "This code does not run yet. Check the brackets and channel names.",
+        "buildTitle": "From finished code to live",
+        "web2Build": [
+            "Transpile TypeScript to JavaScript",
+            "Bundle the front end",
+            "Build a server image",
+            "Deploy the server and migrate the database",
+            "Set up the domain, certificates and monitoring"
+        ],
+        "tolangBuild": [
+            "toc build compiles to TVM bytecode",
+            "Submit it in a transaction for the ALUX network to run"
+        ],
+        "scope": "The Web2 side is a trimmed version of the usual approach. Real projects also handle sign-in, write conflicts, deployment and operations."
+    },
     "reference": "Official language documentation",
     "difference": "Watch for this when switching",
     "messageDifference": "Tolang message sends, receives, joins and function replies have no single word-for-word replacement across Python, JavaScript and Rust. Run the Tolang example above, then explore real data dependencies in a coordination task.",
@@ -2475,6 +2546,7 @@
       "somePassed": "{passed} / {total} test cases passed. Look at the inputs that failed and try again.",
       "seedsPassed": "{passed} / {total} openings reached the goal. Check which one fell short and adjust your strategy.",
       "seedsAllPassed": "All {total} openings reached the goal. Take it to the arena and face a rival.",
+      "saveFailed": "This change was not saved. Copy your code, then open the progress page to sort it out.",
       "stale": "Your code has changed. Check it again to see new results.",
       "unchecked": "When you're ready, press “Check” to compare your output with the handheld's rule, one case at a time.",
       "noOutput": "No output",
@@ -2870,7 +2942,41 @@
       "beaten": "Beaten",
       "seconds": "{seconds} seconds per round",
       "running": "Match in progress…",
-      "error": "Your strategy hit an error while running. Fix it, then start the match again."
+      "error": "Your strategy hit an error while running. Fix it, then start the match again.",
+      "ladder": {
+        "title": "Player ladder",
+        "intro": "Send your strategy to the server. It plays the same three openings, and your total score is ranked against other players. The ladder shows only nicknames and scores; your code stays private.",
+        "submit": "Submit my strategy",
+        "submitting": "The server is playing three rounds…",
+        "signIn": "Sign in to join the ladder and challenge other players",
+        "mine": "Your best: #{rank}, {score} points",
+        "none": "You're not on the ladder yet.",
+        "loading": "Loading the ladder…",
+        "empty": "Nobody is on this game's ladder yet. Submit a strategy to take first place.",
+        "rank": "Rank",
+        "player": "Player",
+        "score": "Total",
+        "wins": "Players beaten",
+        "challenge": "Challenge",
+        "you": "You",
+        "submitted": "Rounds: {scores}. Total {score}, a new personal best.",
+        "kept": "This time you scored {score}, short of your best of {best}. Your earlier strategy stays on the ladder.",
+        "dueling": "Playing against {name}…",
+        "duelWin": "You beat {name}, {wins} : {losses}",
+        "duelLoss": "{name} won this one, {wins} : {losses}",
+        "duelDraw": "A draw with {name}",
+        "needEntry": "Submit your own strategy before challenging other players.",
+        "errors": {
+          "STRATEGY_NOT_RANKED": "This strategy scored nothing in all three rounds, or stopped with an error. Fix it and submit again.",
+          "STRATEGY_REQUIRED": "Submit your own strategy before challenging other players.",
+          "SELF_DUEL": "You can't challenge yourself.",
+          "OPPONENT_NOT_FOUND": "That player's strategy is no longer on the ladder. Refresh and pick again.",
+          "REPLAY_BUSY": "The server is busy. Try again in a moment.",
+          "STRATEGY_TIMEOUT": "This strategy took too long to finish its rounds.",
+          "INVALID_STRATEGY": "A strategy can't be empty and can be at most 4096 characters.",
+          "default": "The ladder can't be reached right now. Try again later."
+        }
+      }
     },
     "map": {
       "title": "Learning path",

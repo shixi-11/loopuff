@@ -65,7 +65,7 @@ test('progress writes use both account identity and compare-and-swap revisions',
 test('invalid or oversized progress cannot replace an existing snapshot',async t=>{
  const service=await serviceFor(t),a=await account(service,'progress-a'),input={expectedAccountId:a.id,expectedRevision:0,snapshot:emptySave()};
  await request(service,'POST',input,a.cookies);
- assert.equal((await request(service,'POST',{...input,expectedRevision:1,snapshot:{...emptySave(),version:4}},a.cookies)).status,400);
+ assert.equal((await request(service,'POST',{...input,expectedRevision:1,snapshot:{...emptySave(),version:5}},a.cookies)).status,400);
  assert.equal((await request(service,'POST',{...input,expectedRevision:1},a.cookies,{'Content-Length':'999999'})).status,413);
  const final=await (await request(service,'GET',null,a.cookies)).json();assert.equal(final.revision,1);assert.deepEqual(final.snapshot,emptySave());
 });
@@ -82,7 +82,7 @@ test('v1 cloud writes migrate safely and cannot erase a pursuit even with the cu
  const service=await serviceFor(t),a=await account(service,'progress-v2');
  const legacy={format:'loopuff-save',version:1,data:{course:null,vault:null,chase:null,dispatch:null}},input={expectedAccountId:a.id,expectedRevision:0,snapshot:legacy};
  assert.equal((await request(service,'POST',input,a.cookies)).status,200);
- const migrated=await (await request(service,'GET',null,a.cookies)).json();assert.equal(migrated.revision,1);assert.equal(migrated.snapshot.version,3);assert.equal(migrated.snapshot.data.pursuit,null);
+ const migrated=await (await request(service,'GET',null,a.cookies)).json();assert.equal(migrated.revision,1);assert.equal(migrated.snapshot.version,4);assert.equal(migrated.snapshot.data.pursuit,null);
  const actor=road=>({road,section:0,distance:0,path:0,direction:1,energy:100,delayMs:0,jumpMs:0,cooldownMs:0,recoverJump:false,pendingJump:false,obstacle:0,collected:[],travelled:0,collisions:0,clears:0});
  const snapshot=emptySave();snapshot.data.pursuit={version:1,current:{version:1,seed:7,id:'test-7',role:'police',difficulty:'standard',status:'ready',activeMs:0,remainderMs:0,nextRoute:0,actors:{police:actor('police'),thief:actor('thief')},strategy:'1.log()',draft:'1.log()',queue:[],mode:1,nextDecisionMs:0,events:[],eventSerial:0,outcome:null},history:[]};
  assert.equal((await request(service,'POST',{...input,expectedRevision:1,snapshot},a.cookies)).status,200);
@@ -106,4 +106,12 @@ test('old v2 writers cannot erase diagnostic work through missing course, state 
  const updated=structuredClone(snapshot);updated.data.course.state.diagnostic.seed=43;updated.data.course.state.diagnostic.hints.names=0;
  assert.equal((await request(service,'POST',{...input,expectedRevision:1,snapshot:updated},a.cookies)).status,200);
  current=await (await request(service,'GET',null,a.cookies)).json();assert.equal(current.revision,2);assert.deepEqual(current.snapshot,updated);
+});
+test('version 3 cloud writes cannot erase workshop progress',async t=>{
+ const service=await serviceFor(t),a=await account(service,'progress-academy');
+ const current=emptySave();current.data.academy={drafts:{'snake.grow':'(score + 10).log()'},passed:{},arena:{snake:{rookie:true}}};
+ assert.equal((await request(service,'POST',{expectedAccountId:a.id,expectedRevision:0,snapshot:current},a.cookies)).status,200);
+ const old=emptySave();delete old.data.academy;old.version=3;
+ const refused=await request(service,'POST',{expectedAccountId:a.id,expectedRevision:1,snapshot:old},a.cookies);assert.equal(refused.status,400);assert.equal((await refused.json()).error.code,'SAVE_VERSION');
+ const kept=await (await request(service,'GET',null,a.cookies)).json();assert.equal(kept.revision,1);assert.deepEqual(kept.snapshot.data.academy,current.data.academy);
 });

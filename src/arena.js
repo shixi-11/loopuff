@@ -95,3 +95,26 @@ export function arenaRound(game, mine, rival, seed, seconds = 45) {
   const a = simulateStrategy(game, mine, seed, seconds), b = simulateStrategy(game, rival, seed, seconds);
   return {seed, mine: a, rival: b, result: a.error ? 'error' : a.score > b.score ? 'win' : a.score < b.score ? 'loss' : 'draw'};
 }
+
+/** Ladder score: the same openings and time as the arena, summed. Shared by the arena page and the server judge. */
+export function ladderScore(game, source) {
+  if (typeof source !== 'string' || !source.trim() || source.length > 4096) return {ok: false, total: 0, scores: [], error: {code: 'limit', position: 0}};
+  const scores = [];
+  for (const seed of arenaSeeds) {
+    const result = simulateStrategy(game, source, seed, strategyGoals[game].seconds);
+    if (result.error) return {ok: false, total: 0, scores, error: result.error};
+    scores.push(result.score);
+  }
+  const total = scores.reduce((sum, value) => sum + value, 0);
+  return {ok: total > 0, total, scores, error: null};
+}
+
+/** Two players' strategies, every opening played to the end: more round wins takes the match. */
+export function strategyDuel(game, mine, rival) {
+  const rounds = arenaSeeds.map(seed => {
+    const round = arenaRound(game, mine, rival, seed, strategyGoals[game].seconds);
+    return {mine: round.mine.score, rival: round.rival.score, result: round.rival.error && !round.mine.error ? 'win' : round.result};
+  });
+  const wins = rounds.filter(item => item.result === 'win').length, losses = rounds.filter(item => item.result !== 'win' && item.result !== 'draw').length;
+  return {rounds, wins, losses, outcome: wins > losses ? 'win' : wins < losses ? 'loss' : 'draw'};
+}
