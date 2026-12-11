@@ -2406,5 +2406,499 @@
         }
       }
     }
+  },
+  "academy": {
+    "eyebrow": "Learn by playing",
+    "title": "Game Workshop",
+    "intro": "All six handheld games in the district run on rules you can rewrite in Tolang. Each step asks for one rule. Get it right and it goes into the handheld, so you can play the game you wrote straight away.",
+    "navBuild": "Game Workshop",
+    "navArena": "Strategy Arena",
+    "concepts": {
+      "calc": "Calculation",
+      "if": "Conditions",
+      "compare": "Comparison",
+      "logic": "and · or",
+      "function": "Functions",
+      "signal": "Command numbers",
+      "strategy": "Strategy"
+    },
+    "tracks": {
+      "controller": {
+        "title": "Wire the handheld",
+        "summary": "What's behind the buttons? First give the handheld commands as plain numbers, then wire up the buttons yourself."
+      },
+      "snake": {
+        "summary": "Move, turn, crash, grow and speed up: five rules make a snake."
+      },
+      "sokoban": {
+        "summary": "Directions, pushing, clearing levels and bonuses: write the physics of the warehouse."
+      },
+      "breakout": {
+        "summary": "Serve speed, brick points, losing lives and the clear bonus."
+      },
+      "blocks": {
+        "summary": "Drop bonus, full-row checks, line points and levelling up."
+      },
+      "tanks": {
+        "summary": "Points for kills, brick and steel walls, damage and shields, enemies per wave."
+      },
+      "flight": {
+        "summary": "Points for shooting down, enemy armour, diagonal speed, damage and shields."
+      }
+    },
+    "ui": {
+      "start": "Start",
+      "continue": "Continue",
+      "review": "Review",
+      "progress": "{done} / {total} done",
+      "step": "Step {n}",
+      "allGames": "All games",
+      "prev": "Previous",
+      "next": "Next",
+      "story": "What this rule does in the game",
+      "task": "Your task",
+      "vars": "Names your program can read",
+      "outputs": "Output in this order",
+      "hint": "Hint",
+      "showReference": "Show one solution",
+      "referenceNote": "This is just one way to write it. Yours can look different: it passes as long as the results match the handheld's rule.",
+      "editor": "Your Tolang program",
+      "check": "Check",
+      "reset": "Restore starter code",
+      "results": "Check results",
+      "input": "Input",
+      "yours": "Your output",
+      "machine": "Handheld rule",
+      "pass": "Passed",
+      "fail": "Failed",
+      "allPassed": "All {total} test cases passed. This rule is now in the handheld, and the game will use your version from here on.",
+      "somePassed": "{passed} / {total} test cases passed. Look at the inputs that failed and try again.",
+      "stale": "Your code has changed. Check it again to see new results.",
+      "unchecked": "When you're ready, press “Check” to compare your output with the handheld's rule, one case at a time.",
+      "noOutput": "No output",
+      "live": "Rules this handheld is using",
+      "mine": "Yours",
+      "draft": "Editing",
+      "original": "Original",
+      "liveNote": "The rule you're editing takes effect as you type. The game still runs even with mistakes, so see what strange things happen.",
+      "ruleBroke": "Rule {rule} went wrong with input {values}:",
+      "resume": "Fix it, then press “Start” to keep playing.",
+      "trackDone": "You've written every rule for this game. Head to the Strategy Arena and see whether your auto strategy can beat other programs.",
+      "toArena": "Go to the Strategy Arena",
+      "commandTable": "Command table",
+      "commandNote": "Each of these functions from the handheld does just one thing: output a number.",
+      "record": "Record key presses as code",
+      "recording": "Recording: each key press writes one command.",
+      "recorded": "Recorded program",
+      "replay": "Replay in a new game",
+      "clear": "Clear",
+      "useRecording": "Put it in the editor",
+      "goal": "Goal",
+      "seed": "Setup {n}",
+      "reached": "Reached",
+      "missed": "Not reached",
+      "watch": "Watch it play on the handheld",
+      "observations": "Values your strategy can read",
+      "metrics": {
+        "score": "Score",
+        "eaten": "Food eaten",
+        "level": "Level reached",
+        "kills": "Enemies destroyed",
+        "pieces": "Pieces"
+      },
+      "goalText": "{metric}: at least {n} ({seconds} seconds per game)"
+    },
+    "device": {
+      "device": "Workshop handheld",
+      "screen": "Game screen. Arrow keys or WASD move; Z or Space is A, X is B.",
+      "score": "Score",
+      "keys": [
+        "Left",
+        "Right",
+        "Up",
+        "Down"
+      ],
+      "keysHelp": "Click the screen, then use the arrow keys or WASD; Z or Space is A, X is B.",
+      "start": "Start",
+      "pause": "Pause",
+      "restart": "New game",
+      "autopilot": "Auto strategy",
+      "states": {
+        "ready": "Press Start to play",
+        "running": "Playing",
+        "paused": "Paused",
+        "ended": "Game over",
+        "over": "Game over",
+        "won": "All clear!"
+      }
+    },
+    "errors": {
+      "count": "Your program output {actual} numbers, but this rule needs {expected}.",
+      "notNumber": "A rule can only output whole numbers. Write the result of a comparison as 1 or 0.",
+      "command": "This game has no command {command}.",
+      "waiting": "The program is waiting for a message and didn't finish."
+    },
+    "steps": {
+      "controller.signal": {
+        "title": "Commands are numbers",
+        "story": "The handheld only understands numbers. right() is a function the handheld provides, and it does just one thing: output the number 2. When the handheld reads 2, the block moves one cell right.",
+        "task": "This step doesn't provide right(), drop() or the other functions. Use only .log() to output numbers: move the block right twice, then drop it.",
+        "hint": "Check the command table: move right is 2, drop is 7. Output each command once."
+      },
+      "controller.wire": {
+        "title": "Wire up the buttons",
+        "story": "When you press a button on the controller, the handheld first turns it into a key number, then passes it to a program that decides which command to send. Now you write that program.",
+        "task": "In Falling blocks, each arrow key sends the command with the same number as the key, A rotates (command 6) and B drops (command 7). Output one command for each key.",
+        "hint": "Arrow keys have the same number as their command, so just output key. A and B need their own checks.",
+        "after": "Once wired, the handheld on the right follows your program. Try making B rotate and then drop: output 6, then 7.",
+        "vars": {
+          "key": "The key pressed: 1 left, 2 right, 3 up, 4 down, 5 A, 6 B"
+        }
+      },
+      "snake.grow": {
+        "title": "Eat food, grow longer",
+        "story": "When the snake's head reaches food, the game does two things: adds points and counts one more food eaten.",
+        "task": "Each food is worth 10 points. Output the new score, then the new food count.",
+        "hint": "Both outputs build on the old values: score plus 10, food count plus 1.",
+        "vars": {
+          "score": "Score before eating",
+          "eaten": "Food eaten before this one"
+        }
+      },
+      "snake.move": {
+        "title": "Move the head one cell",
+        "story": "The board has 20 columns and 14 rows, with (0, 0) at the top left. Going right increases the column; going down increases the row. The starter code only handles moving right, so in other directions the snake stays stuck in place.",
+        "task": "Based on the direction, output the head's new column, then its new row.",
+        "hint": "Left: column minus 1. Up: row minus 1. Down: row plus 1. In Tolang, minus one can be written as 0 - 1.",
+        "vars": {
+          "headX": "Column of the head",
+          "headY": "Row of the head",
+          "direction": "Direction: 1 left, 2 right, 3 up, 4 down"
+        }
+      },
+      "snake.crash": {
+        "title": "Hit something, game over",
+        "story": "If the cell the head is moving into is off the board or already taken by the body, the game ends. The starter code only checks the left wall, so the snake slips out through the other three edges.",
+        "task": "Output 1 for a crash, 0 if it's safe.",
+        "hint": "The column must be between 0 and columns - 1, and the row between 0 and rows - 1. Join the crash cases with or.",
+        "vars": {
+          "x": "Column the head is moving into",
+          "y": "Row the head is moving into",
+          "columns": "Number of columns (20)",
+          "rows": "Number of rows (14)",
+          "body": "1 if the body is in that cell, otherwise 0"
+        }
+      },
+      "snake.turn": {
+        "title": "No U-turns",
+        "story": "Pressing an arrow key doesn't turn the snake right away. It first remembers the direction for the next move. The starter code accepts any direction, so pressing the opposite way makes the snake run into itself.",
+        "task": "Output the remembered next direction. Store pressed only if no direction is stored yet and pressed is neither the current direction nor directly behind it; otherwise keep pending as it is.",
+        "hint": "First write a function that finds the direction directly behind: 1 and 2 are opposites, and so are 3 and 4. Join the three conditions with and.",
+        "vars": {
+          "direction": "Current direction",
+          "pending": "Next direction already stored, 0 if none",
+          "pressed": "Direction just pressed"
+        }
+      },
+      "snake.speed": {
+        "title": "Faster with every bite",
+        "story": "The snake moves one cell at regular intervals. Time is counted in ticks: 120 ticks make 1 second. At the start it moves every 28 ticks, and each food eaten cuts the wait by 1 tick.",
+        "task": "Output how many ticks to wait per move. The minimum is 10; any faster and the game is unplayable. The starter code has no minimum, so eat a few and see what happens.",
+        "hint": "Work out 28 - eaten. If it's less than 10, output 10.",
+        "vars": {
+          "eaten": "Food eaten so far"
+        }
+      },
+      "snake.auto": {
+        "title": "Let the snake find food",
+        "story": "In this step a strategy program plays: every 0.25 seconds, the handheld gives the current game state to your program, which calls left(), right(), up() or down() to choose a direction.",
+        "task": "In three different setups, eat at least {n} food within {seconds} seconds each game.",
+        "hint": "Head toward the food. If that direction is dangerous (dangerLeft and the others are 1), switch to a safe one."
+      },
+      "sokoban.reward": {
+        "title": "Level bonus",
+        "story": "Each finished level earns a bonus based on its number: 100 points for level 1, 200 for level 2, and so on. The starter code gives only 100 for every level.",
+        "task": "Output the bonus for this level.",
+        "hint": "Multiply: the level number times 100.",
+        "vars": {
+          "level": "Number of the level just finished"
+        }
+      },
+      "sokoban.step": {
+        "title": "From direction to movement",
+        "story": "Each step changes the player's column or row by 1. In Box pusher, directions are numbered 1 up, 2 right, 3 down, 4 left. The starter code only handles right.",
+        "task": "Output the column change dx, then the row change dy.",
+        "hint": "Write two functions, one for dx and one for dy. Up subtracts 1 from the row, left subtracts 1 from the column; output 0 for whichever doesn't change.",
+        "vars": {
+          "direction": "Direction: 1 up, 2 right, 3 down, 4 left"
+        }
+      },
+      "sokoban.solved": {
+        "title": "When is a level solved?",
+        "story": "A level is finished only when every box is on a goal. The starter code always outputs 0, so you can't reach the next level even after pushing every box into place.",
+        "task": "Output 1 if every box is on a goal, otherwise 0.",
+        "hint": "Check whether onGoals equals boxes.",
+        "vars": {
+          "boxes": "Total boxes in this level",
+          "onGoals": "Boxes already on goals"
+        }
+      },
+      "sokoban.push": {
+        "title": "Rules for pushing boxes",
+        "story": "The cell the player is moving into is called target, and the one after it is beyond. Cell codes: 0 floor, 1 wall, 2 goal, 3 box, 4 box on a goal. The starter code only blocks walls, so the player walks straight through boxes.",
+        "task": "Output the result of this step: 0 can't move, 1 walk in, 2 push the box forward. When a box is ahead, it can only be pushed if the cell after it is free (floor or goal).",
+        "hint": "First write a function that checks whether a cell is solid (a wall or a box). When target is a box, look at beyond.",
+        "vars": {
+          "target": "Cell to move into",
+          "beyond": "The cell after that"
+        }
+      },
+      "sokoban.auto": {
+        "title": "Solve level 1 automatically",
+        "story": "A Box pusher strategy can read the codes of the neighbouring cells: up, right, down, left. Note that the name right is taken by an observation, so the right() function can't be called. Output the command number directly instead: move right is 2.",
+        "task": "In three different setups, finish level 1 within {seconds} seconds each game.",
+        "hint": "In level 1 the box is just right of the player, and the goal is right of the box. Output 2 when the cell on the right is a box (code 3)."
+      },
+      "breakout.serve": {
+        "title": "Serve speed",
+        "story": "Each round of bricks is harder than the last, and the ball is served faster each time: speed 132 in round 1, then 14 more each round.",
+        "task": "Output the serve speed for this round.",
+        "hint": "The speed is 132 + (wave - 1) * 14.",
+        "vars": {
+          "wave": "Current round (1 to 3)"
+        }
+      },
+      "breakout.brick": {
+        "title": "Points for hitting bricks",
+        "story": "Some bricks take two hits to break. A hit that doesn't break the brick is worth 10 points; breaking it is worth 50 times the round.",
+        "task": "Output the points for this hit.",
+        "hint": "Check whether hp is 0 after the hit.",
+        "vars": {
+          "hp": "Brick's durability left after the hit",
+          "wave": "Current round"
+        }
+      },
+      "breakout.miss": {
+        "title": "Miss the ball, lose a life",
+        "story": "When the ball falls past the bottom, you lose a life; when you run out of lives, the game ends. The starter code never takes a life, so you can miss as often as you like.",
+        "task": "Output the lives left, then whether the game is over (1 if over, otherwise 0).",
+        "hint": "Lives left is lives - 1. When that is 0, the game is over.",
+        "vars": {
+          "lives": "Lives before the miss"
+        }
+      },
+      "breakout.cleared": {
+        "title": "Clear a round of bricks",
+        "story": "Clear every brick in a round to move on to the next one and earn 200 points. Clearing round 3 earns 500 points and wins the game. The starter code never lets you win and keeps building new walls after round 3.",
+        "task": "Output the bonus, then whether you won (1 for a win, otherwise 0).",
+        "hint": "You win only when wave equals 3.",
+        "vars": {
+          "wave": "Round just cleared"
+        }
+      },
+      "breakout.auto": {
+        "title": "Auto paddle",
+        "story": "The strategy can read the paddle's centre paddleX, the ball's horizontal position ballX, and whether the ball is still resting on the paddle (attached).",
+        "task": "In three different setups, score at least {n} points within {seconds} seconds each game.",
+        "hint": "While the ball is on the paddle, serve it. After that, make the paddle follow the ball's horizontal position, and wait when they're very close so it doesn't jitter back and forth."
+      },
+      "blocks.drop": {
+        "title": "Bonus for dropping",
+        "story": "When you press B to drop a piece, it earns 2 points for every cell it falls, to reward quick decisions.",
+        "task": "Output the bonus for this drop.",
+        "hint": "The number of cells fallen times 2.",
+        "vars": {
+          "distance": "Cells fallen in this drop"
+        }
+      },
+      "blocks.level": {
+        "title": "Level up every 10 lines",
+        "story": "The level starts at 1 and goes up by one for every 10 lines cleared in total. The higher the level, the faster pieces fall and the more points you score.",
+        "task": "Output the current level.",
+        "hint": "Integer division in Tolang drops the remainder: 19 / 10 gives 1.",
+        "vars": {
+          "lines": "Total lines cleared"
+        }
+      },
+      "blocks.full": {
+        "title": "Is this row full?",
+        "story": "Once a piece lands, the game checks each row: if all 10 cells in a row are filled, that row is cleared. The starter code always outputs 0, so no rows ever clear.",
+        "task": "Output 1 if this row is full, otherwise 0.",
+        "hint": "Compare filled with width.",
+        "vars": {
+          "filled": "Filled cells in this row",
+          "width": "Cells per row (10)"
+        }
+      },
+      "blocks.points": {
+        "title": "Points for clearing lines",
+        "story": "The more lines you clear at once, the faster the score climbs: 1 line 100, 2 lines 300, 3 lines 500, 4 lines 800, times the level. Clearing lines back to back adds a combo bonus: combo × 50 × level.",
+        "task": "Output the total points for this clear.",
+        "hint": "First write a function that turns the line count into base points, then add the combo bonus.",
+        "vars": {
+          "count": "Lines cleared this time (1 to 4)",
+          "level": "Current level",
+          "combo": "Combo count, 0 on the first clear"
+        }
+      },
+      "blocks.auto": {
+        "title": "Auto placement",
+        "story": "The strategy can read the piece's position x and targetX, the column the handheld suggests.",
+        "task": "In three different setups, score at least {n} points within {seconds} seconds each game.",
+        "hint": "If x is less than targetX, move right; if it's greater, move left; if they're equal, drop."
+      },
+      "tanks.kill": {
+        "title": "Destroy enemy tanks",
+        "story": "Each wave of enemies is stronger than the last, and so is the reward: multiply by the wave number.",
+        "task": "Output the points for destroying one enemy tank.",
+        "hint": "100 times the wave.",
+        "vars": {
+          "wave": "Current wave (1 to 3)"
+        }
+      },
+      "tanks.wall": {
+        "title": "Brick and steel walls",
+        "story": "The map has two kinds of wall: a brick wall (1) breaks with one shot and becomes open ground (0); a steel wall (2) can't be destroyed. The starter code makes brick walls indestructible too.",
+        "task": "Output what this cell becomes after it's hit.",
+        "hint": "Only 1 becomes 0; everything else stays the same.",
+        "vars": {
+          "tile": "Cell that was hit: 1 brick wall, 2 steel wall"
+        }
+      },
+      "tanks.hurt": {
+        "title": "Damage and shields",
+        "story": "When you're hit, nothing happens if your shield is on; otherwise you lose one health, and when health runs out the game ends. The starter code makes the tank invincible.",
+        "task": "Output health after the hit, then whether the game is over (1 if over, otherwise 0).",
+        "hint": "Check the shield first. Without it, health drops by 1; then check whether it's 0 or less.",
+        "vars": {
+          "health": "Health before the hit",
+          "shielded": "1 if the shield is on, otherwise 0"
+        }
+      },
+      "tanks.quota": {
+        "title": "How many enemies per wave",
+        "story": "Wave 1 has 6 enemy tanks in total, and each wave after that has 2 more. The number on screen at once is the wave plus 1, up to 4.",
+        "task": "Output this wave's total enemies, then the on-screen limit.",
+        "hint": "The total is 4 + wave * 2; the on-screen limit is the smaller of wave + 1 and 4.",
+        "vars": {
+          "wave": "Current wave"
+        }
+      },
+      "tanks.auto": {
+        "title": "Auto defence",
+        "story": "The strategy can read your own cell x, y and the nearest enemy's cell enemyX, enemyY. When there are no enemies, enemyX is -1.",
+        "task": "In three different setups, destroy at least {n} enemy tanks within {seconds} seconds each game.",
+        "hint": "Move left or right to the enemy's column, then fire upward."
+      },
+      "flight.kill": {
+        "title": "Points for shooting down",
+        "story": "In later waves, enemy ships have two layers of armour. Each hit removes one layer, and a ship only goes down when all of them are gone, earning 100 points. The starter code gives points for any hit.",
+        "task": "Output the points for this bullet.",
+        "hint": "hp is the armour left after the hit. You only score when it's 0.",
+        "vars": {
+          "hp": "Armour left after the hit"
+        }
+      },
+      "flight.armor": {
+        "title": "Enemy armour",
+        "story": "In the first 5 waves, enemy ships go down in one hit. From wave 6 on, they take two.",
+        "task": "Output how many layers of armour enemy ships have in this wave.",
+        "hint": "Output 2 when wave is greater than 5.",
+        "vars": {
+          "wave": "Current wave"
+        }
+      },
+      "flight.speed": {
+        "title": "Slower on the diagonal",
+        "story": "When you hold two directions at once, the ship moves both horizontally and vertically. At full speed in both, flying diagonally would be much faster than flying straight, so diagonal speed drops to 88.",
+        "task": "Output the flight speed at this moment.",
+        "hint": "The ship is flying diagonally only when dx and dy are both not 0.",
+        "vars": {
+          "dx": "Horizontal: -1 left, 0 still, 1 right",
+          "dy": "Vertical: -1 up, 0 still, 1 down"
+        }
+      },
+      "flight.hurt": {
+        "title": "Damage and shields",
+        "story": "When you're hit, nothing happens if your shield is on; otherwise you lose one health. Health can't drop below 0, and at 0 the game ends. The starter code makes the ship invincible.",
+        "task": "Output health after the hit, then whether the game is over (1 if over, otherwise 0).",
+        "hint": "If health minus 1 is 0 or less, output 0 and 1.",
+        "vars": {
+          "health": "Health before the hit",
+          "shielded": "1 if the shield is on, otherwise 0"
+        }
+      },
+      "flight.auto": {
+        "title": "Auto patrol",
+        "story": "The strategy can read the ship's position x, the nearest enemy's enemyX, and whether there is danger nearby (danger).",
+        "task": "In three different setups, score at least {n} points within {seconds} seconds each game.",
+        "hint": "When there's danger, dodge downward first. Otherwise line up horizontally with the enemy and keep firing."
+      }
+    },
+    "arena": {
+      "title": "Strategy Arena",
+      "intro": "Your auto strategy and a rival program play the same setup for the same time and compare scores. Best of three.",
+      "game": "Choose a game",
+      "rival": "Choose a rival",
+      "rivals": {
+        "rookie": "Rookie program",
+        "coach": "Coach program"
+      },
+      "rivalNotes": {
+        "rookie": "Knows only the simplest move.",
+        "coach": "The workshop's sample strategy for this game."
+      },
+      "strategy": "Your strategy",
+      "fromWorkshop": "Loaded the strategy you passed in the workshop.",
+      "fight": "Start match",
+      "skip": "Skip to results",
+      "rivalCode": "View rival's code",
+      "round": "Round {n}",
+      "you": "You",
+      "them": "Rival",
+      "results": {
+        "win": "Win",
+        "loss": "Loss",
+        "draw": "Draw",
+        "error": "Error"
+      },
+      "victory": "You won {wins} rounds and took the match.",
+      "defeat": "This time it's {wins} : {losses}. Tweak your strategy and try again.",
+      "even": "It's a tie. Tune it a little more.",
+      "beaten": "Beaten",
+      "seconds": "{seconds} seconds per round",
+      "running": "Match in progress…",
+      "error": "Your strategy hit an error while running. Fix it, then start the match again."
+    },
+    "map": {
+      "title": "Learning path",
+      "intro": "Start with your first line of code, then wire up the handheld, write game rules yourself and build auto strategies, before moving on to functions and messages. You can jump into any stop.",
+      "stage": "Stop {n}",
+      "stages": {
+        "start": {
+          "title": "Your first line of code",
+          "summary": "Display numbers, calculate, name values and check scores, then use code to choose a cartridge, move and fire."
+        },
+        "controller": {
+          "title": "Wire the handheld",
+          "summary": "The handheld only understands numbers. Give it commands by number, then wire up the buttons yourself."
+        },
+        "build": {
+          "title": "Game Workshop",
+          "summary": "Rewrite the real rules of six games in Tolang, one at a time. Once a rule is written, you can play it."
+        },
+        "arena": {
+          "title": "Strategy Arena",
+          "summary": "Write auto strategies so your program plays by itself, then compete against the rookie and coach programs."
+        },
+        "deep": {
+          "title": "Deeper into Tolang",
+          "summary": "Comparisons, branches, loops, functions, replies, messages and joint receive."
+        }
+      },
+      "done": "Completed",
+      "next": "Suggested next stop",
+      "enter": "Enter"
+    }
   }
 }

@@ -3,19 +3,27 @@ const W=320,H=240,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function random(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
 function wave(s){
  s.wave++;s.waveWait=0;
- for(let row=0;row<2;row++)for(let col=0;col<6;col++)s.enemies.push({x:40+col*47,y:25+row*28,homeX:40+col*47,homeY:25+row*28,phase:random(s)*6.28,dive:0,hp:s.wave>5?2:1,fire:1.8+random(s)*3});
+ for(let row=0;row<2;row++)for(let col=0;col<6;col++)s.enemies.push({x:40+col*47,y:25+row*28,homeX:40+col*47,homeY:25+row*28,phase:random(s)*6.28,dive:0,hp:rules.armor({wave:s.wave})[0],fire:1.8+random(s)*3});
 }
 export function createFlight(seed=1){
  const s={seed:Number(seed)>>>0,time:0,score:0,health:3,over:false,won:false,wave:0,waveWait:0,player:{x:160,y:208,shield:2,cooldown:0},enemies:[],bullets:[],effects:[],stars:[]};
  for(let i=0;i<48;i++)s.stars.push({x:random(s)*W,y:random(s)*H,speed:10+random(s)*30});
  wave(s);return s;
 }
+/** Game rules as integer functions; the workshop may supply Tolang versions. */
+export const flightRules=Object.freeze({
+ kill:({hp})=>[hp===0?100:0],
+ armor:({wave})=>[wave>5?2:1],
+ speed:({dx,dy})=>[dx!==0&&dy!==0?88:124],
+ hurt:({health,shielded})=>shielded?[health,0]:health-1<=0?[0,1]:[health-1,0]
+});
+let rules=flightRules;
 function burst(s,x,y,color){s.effects.push({x,y,color,life:.36});}
-function hurt(s,x,y){if(s.player.shield>0)return;s.health--;s.player.shield=1.8;burst(s,x,y,'#ffca75');if(s.health<=0){s.health=0;s.over=true;}}
+function hurt(s,x,y){const [health,over]=rules.hurt({health:s.health,shielded:Number(s.player.shield>0)});if(health===s.health&&!over)return;s.health=health;s.player.shield=1.8;burst(s,x,y,'#ffca75');if(over)s.over=true;}
 function tick(s,dt,actions){
  s.time+=dt;const p=s.player;
  p.cooldown=Math.max(0,p.cooldown-dt);p.shield=Math.max(0,p.shield-dt);
- const keys=new Set(actions),dx=Number(keys.has(2))-Number(keys.has(1)),dy=Number(keys.has(5))-Number(keys.has(4)),speed=dx&&dy?88:124;
+ const keys=new Set(actions),dx=Number(keys.has(2))-Number(keys.has(1)),dy=Number(keys.has(5))-Number(keys.has(4)),speed=rules.speed({dx,dy})[0];
  p.x=clamp(p.x+dx*speed*dt,9,W-9);p.y=clamp(p.y+dy*speed*dt,104,H-11);
  if(keys.has(3)&&p.cooldown<=0){s.bullets.push({x:p.x,y:p.y-10,vy:-220,enemy:false});p.cooldown=.18;}
  for(const star of s.stars)star.y=(star.y+star.speed*dt)%H;
@@ -31,13 +39,17 @@ function tick(s,dt,actions){
  for(const b of s.bullets){
   b.y+=b.vy*dt;
   if(b.enemy){if(Math.abs(b.x-p.x)<7&&Math.abs(b.y-p.y)<8){hurt(s,p.x,p.y);b.dead=true;}}
-  else for(const e of s.enemies)if(e.hp>0&&Math.abs(b.x-e.x)<11&&Math.abs(b.y-e.y)<10){b.dead=true;e.hp--;burst(s,b.x,b.y,'#9fffee');if(e.hp===0)s.score+=100;break;}
+  else for(const e of s.enemies)if(e.hp>0&&Math.abs(b.x-e.x)<11&&Math.abs(b.y-e.y)<10){b.dead=true;e.hp--;burst(s,b.x,b.y,'#9fffee');s.score+=rules.kill({hp:e.hp})[0];break;}
  }
  s.bullets=s.bullets.filter(b=>!b.dead&&b.y>-12&&b.y<H+12);s.enemies=s.enemies.filter(e=>e.hp>0);
  if(!s.enemies.length){s.waveWait+=dt;if(s.waveWait>1.1){s.bullets=s.bullets.filter(b=>!b.enemy);p.shield=Math.max(p.shield,1);wave(s);}}
 }
 // Substeps prevent tunnelling. Long suspended frames advance at most half a second.
-export function stepFlight(s,dtSeconds,actions=[]){
+export function stepFlight(s,dtSeconds,actions=[],gameRules=flightRules){
+ rules=gameRules;
+ try{return stepWith(s,dtSeconds,actions);}finally{rules=flightRules;}
+}
+function stepWith(s,dtSeconds,actions){
  if(s.over||!Number.isFinite(dtSeconds)||dtSeconds<=0)return s;
  let remaining=Math.min(dtSeconds,.5);while(remaining>1e-8&&!s.over){const dt=Math.min(remaining,1/120);tick(s,dt,Array.isArray(actions)?actions:[]);remaining-=dt;}return s;
 }

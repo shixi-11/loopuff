@@ -33,10 +33,19 @@ function sweep(b,box,dt){
   if(enter< -1e-10||leave<0||enter>dt+1e-10)return null;
   return {t:Math.max(0,enter),nx,ny};
 }
+/** Game rules as integer functions; the workshop may supply Tolang versions. */
+export const breakoutRules=Object.freeze({
+  serve:({wave})=>[132+(wave-1)*14],
+  brick:({hp,wave})=>[hp===0?50*wave:10],
+  miss:({lives})=>[lives-1,Number(lives-1===0)],
+  cleared:({wave})=>wave===3?[500,1]:[200,0]
+});
+let rules=breakoutRules;
 function spark(s,x,y,color){s.effects.push({x,y,color,life:.28});}
 function nextWave(s){
-  if(s.wave===3){s.won=true;s.over=true;s.score+=500;return;}
-  s.wave++;s.score+=200;layout(s);attach(s);
+  const [bonus,won]=rules.cleared({wave:s.wave});s.score+=bonus;
+  if(won){s.won=true;s.over=true;return;}
+  s.wave++;layout(s);attach(s);
 }
 function advanceBall(s,dt){
   const b=s.ball;let left=dt;
@@ -56,7 +65,7 @@ function advanceBall(s,dt){
     for(let i=0;i<s.bricks.length;i++){const collision=sweep(b,s.bricks[i],left);if(collision)offer({...collision,brick:i});}
     if(!hit){b.x+=b.vx*left;b.y+=b.vy*left;break;}
     b.x+=b.vx*hit.t;b.y+=b.vy*hit.t;left=Math.max(0,left-hit.t);
-    if(hit.lose){s.lives--;spark(s,b.x,H-4,'#c38a80');if(s.lives===0)s.over=true;else attach(s);return;}
+    if(hit.lose){const [lives,over]=rules.miss({lives:s.lives});s.lives=lives;spark(s,b.x,H-4,'#c38a80');if(over)s.over=true;else attach(s);return;}
     if(hit.paddle){
       const offset=clamp((b.x-s.paddle.x)/PADDLE_HALF,-1,1),speed=Math.min(210,Math.hypot(b.vx,b.vy)+2);
       // A small sideways component prevents a centre hit from producing an
@@ -67,7 +76,7 @@ function advanceBall(s,dt){
     }else{
       if(hit.nx)b.vx=-b.vx;if(hit.ny)b.vy=-b.vy;
       if(hit.brick!==undefined){
-        const brick=s.bricks[hit.brick];brick.hp--;s.score+=brick.hp===0?50*s.wave:10;
+        const brick=s.bricks[hit.brick];brick.hp--;s.score+=rules.brick({hp:brick.hp,wave:s.wave})[0];
         spark(s,brick.x+brick.w/2,brick.y+brick.h/2,COLORS[brick.color]);
         if(brick.hp===0)s.bricks.splice(hit.brick,1);
         if(s.bricks.length===0){nextWave(s);return;}
@@ -83,14 +92,18 @@ function tick(s,actions){
   const serve=actions.includes(3);
   if(s.ball.attached){
     s.ball.x=s.paddle.x;
-    if(serve&&!s.launchHeld){const speed=132+(s.wave-1)*14;s.ball.attached=false;s.ball.vx=s.serveDirection*40;s.ball.vy=-Math.sqrt(speed*speed-1600);s.serveDirection*=-1;}
+    if(serve&&!s.launchHeld){const speed=rules.serve({wave:s.wave})[0];s.ball.attached=false;s.ball.vx=s.serveDirection*40;s.ball.vy=-Math.sqrt(speed*speed-1600);s.serveDirection*=-1;}
   }
   s.launchHeld=serve;
   if(!s.ball.attached)advanceBall(s,STEP);
 }
 // Every call returns a new snapshot, including terminal and invalid-dt calls.
 // No elapsed time is discarded: caller intervals split into fixed 240 Hz ticks.
-export function stepBreakout(state,dt,actions=[]){
+export function stepBreakout(state,dt,actions=[],gameRules=breakoutRules){
+  rules=gameRules;
+  try{return stepWith(state,dt,actions);}finally{rules=breakoutRules;}
+}
+function stepWith(state,dt,actions){
   const s=clone(state);
   if(s.over||!Number.isFinite(dt)||dt<=0)return s;
   const accepted=Array.isArray(actions)?actions:[];

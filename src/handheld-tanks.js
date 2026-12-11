@@ -17,12 +17,21 @@ function clear(s,x,y,r=6,ignore=null){
 }
 function move(s,t,dir,dt,speed){t.dir=dir;const [dx,dy]=DIR[dir];if(clear(s,t.x+dx*speed*dt,t.y+dy*speed*dt,6,t)){t.x+=dx*speed*dt;t.y+=dy*speed*dt;return true;}return false;}
 function fire(s,t,team){if(t.cooldown>0)return;const [dx,dy]=DIR[t.dir];s.bullets.push({x:t.x+dx*9,y:t.y+dy*9,dir:t.dir,team});t.cooldown=team==='player'?.32:1.4;}
+/** Game rules as integer functions; the workshop may supply Tolang versions. */
+export const tanksRules=Object.freeze({
+ kill:({wave})=>[100*wave],
+ wall:({tile})=>[tile===1?0:tile],
+ hurt:({health,shielded})=>shielded?[health,0]:[health-1,Number(health-1<=0)],
+ quota:({wave})=>[4+wave*2,Math.min(4,wave+1)]
+});
+let rules=tanksRules;
 function flash(s,x,y,color){s.effects.push({x,y,color,life:.22});}
 function tick(s,dt,actions){
  s.time+=dt;s.player.cooldown=Math.max(0,s.player.cooldown-dt);s.player.shield=Math.max(0,s.player.shield-dt);
  const direction=actions.findLast(a=>a>=1&&a<=4);if(direction)move(s,s.player,direction-1,dt,58);if(actions.includes(5))fire(s,s.player,'player');
  s.spawnTimer-=dt;
- if(s.spawned<4+s.wave*2&&s.enemies.length<Math.min(4,s.wave+1)&&s.spawnTimer<=0){
+ const [quota,onScreen]=rules.quota({wave:s.wave});
+ if(s.spawned<quota&&s.enemies.length<onScreen&&s.spawnTimer<=0){
   const x=[24,152,296][Math.floor(random(s)*3)];
   if(clear(s,x,8)){s.enemies.push({x,y:8,dir:2,health:s.wave===3?2:1,cooldown:1.5,think:.3});s.spawned++;s.spawnTimer=2.2;}else s.spawnTimer=.35;
  }
@@ -37,17 +46,22 @@ function tick(s,dt,actions){
   const [dx,dy]=DIR[bullet.dir];bullet.x+=dx*110*dt;bullet.y+=dy*110*dt;
   if(bullet.x<0||bullet.x>=320||bullet.y<0||bullet.y>=224)continue;
   const tx=Math.floor(bullet.x/16),ty=Math.floor(bullet.y/16),wall=s.map[ty][tx];
-  if(wall){if(wall===1)s.map[ty][tx]=0;flash(s,bullet.x,bullet.y,wall===1?'#e9a65c':'#c0d0d8');continue;}
+  if(wall){s.map[ty][tx]=rules.wall({tile:wall})[0];flash(s,bullet.x,bullet.y,wall===1?'#e9a65c':'#c0d0d8');continue;}
   if(Math.abs(bullet.x-s.base.x)<8&&Math.abs(bullet.y-s.base.y)<8){s.base.health--;flash(s,bullet.x,bullet.y,'#ffb852');if(s.base.health<=0)s.over=true;continue;}
   const target=bullet.team==='player'?s.enemies.find(e=>e.health>0&&Math.abs(bullet.x-e.x)<7&&Math.abs(bullet.y-e.y)<7):(s.player.health>0&&Math.abs(bullet.x-s.player.x)<7&&Math.abs(bullet.y-s.player.y)<7?s.player:null);
-  if(target){if(target!==s.player||target.shield<=0){target.health--;flash(s,target.x,target.y,'#ffd16a');if(target===s.player){target.shield=1.6;if(target.health<=0)s.over=true;}else if(target.health<=0){s.score+=100*s.wave;s.kills++;}}continue;}
+  if(target===s.player){const [health,over]=rules.hurt({health:target.health,shielded:Number(target.shield>0)});if(health!==target.health||over){target.health=health;flash(s,target.x,target.y,'#ffd16a');target.shield=1.6;if(over)s.over=true;}continue;}
+  if(target){target.health--;flash(s,target.x,target.y,'#ffd16a');if(target.health<=0){s.score+=rules.kill({wave:s.wave})[0];s.kills++;}continue;}
   remaining.push(bullet);
  }
  s.bullets=remaining;s.enemies=s.enemies.filter(e=>e.health>0);s.effects=s.effects.filter(e=>(e.life-=dt)>0);
- if(!s.over&&s.spawned>=4+s.wave*2&&s.enemies.length===0){if(s.wave===3){s.won=true;s.over=true;}else{s.wave++;s.spawned=0;s.spawnTimer=2.5;s.bullets=[];s.player.shield=2;flash(s,160,100,'#a1e4ba');}}
+ if(!s.over&&s.spawned>=rules.quota({wave:s.wave})[0]&&s.enemies.length===0){if(s.wave===3){s.won=true;s.over=true;}else{s.wave++;s.spawned=0;s.spawnTimer=2.5;s.bullets=[];s.player.shield=2;flash(s,160,100,'#a1e4ba');}}
 }
 // Actions apply for this interval only; callers must repeat held controls.
-export function stepTanks(state,dtSeconds,actions=[]){
+export function stepTanks(state,dtSeconds,actions=[],gameRules=tanksRules){
+ rules=gameRules;
+ try{return stepWith(state,dtSeconds,actions);}finally{rules=tanksRules;}
+}
+function stepWith(state,dtSeconds,actions){
  if(state.over||!Number.isFinite(dtSeconds)||dtSeconds<=0)return state;
  const accepted=Array.isArray(actions)?actions.filter(Number.isInteger):[];
  let remaining=Math.min(dtSeconds,2);while(remaining>1e-9&&!state.over){const dt=Math.min(remaining,1/120);tick(state,dt,accepted);remaining-=dt;}return state;
