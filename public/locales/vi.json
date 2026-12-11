@@ -2473,6 +2473,8 @@
       "fail": "Chưa đạt",
       "allPassed": "Cả {total} trường hợp kiểm thử đều đạt. Luật này đã được nạp vào máy cầm tay, từ giờ trò chơi sẽ dùng cách viết của bạn.",
       "somePassed": "{passed} / {total} trường hợp kiểm thử đạt. Xem lại những đầu vào chưa đạt rồi sửa thêm.",
+      "seedsPassed": "{passed} / {total} ván đạt mục tiêu. Xem ván nào chưa đạt rồi chỉnh lại chiến lược.",
+      "seedsAllPassed": "Cả {total} ván đều đạt mục tiêu. Vào đấu trường và thử sức với đối thủ nhé.",
       "stale": "Mã đã thay đổi. Hãy kiểm tra lại để xem kết quả.",
       "unchecked": "Viết xong thì bấm “Kiểm tra” để đối chiếu từng trường hợp với kết quả của luật máy thật.",
       "noOutput": "Không có kết quả",

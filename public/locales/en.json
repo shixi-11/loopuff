@@ -2473,6 +2473,8 @@
       "fail": "Failed",
       "allPassed": "All {total} test cases passed. This rule is now in the handheld, and the game will use your version from here on.",
       "somePassed": "{passed} / {total} test cases passed. Look at the inputs that failed and try again.",
+      "seedsPassed": "{passed} / {total} openings reached the goal. Check which one fell short and adjust your strategy.",
+      "seedsAllPassed": "All {total} openings reached the goal. Take it to the arena and face a rival.",
       "stale": "Your code has changed. Check it again to see new results.",
       "unchecked": "When you're ready, press “Check” to compare your output with the handheld's rule, one case at a time.",
       "noOutput": "No output",

@@ -2416,6 +2416,8 @@
       "fail": "Échoué",
       "allPassed": "Les {total} cas de test sont réussis. Cette règle est installée dans la console : les parties suivantes utilisent votre version.",
       "somePassed": "{passed} / {total} cas de test réussis. Regardez les entrées qui échouent, puis modifiez votre code.",
+      "seedsPassed": "{passed} / {total} départs atteignent l’objectif. Regarde lequel n’y arrive pas et ajuste ta stratégie.",
+      "seedsAllPassed": "Les {total} départs atteignent l’objectif. Passe à l’arène et affronte un adversaire.",
       "stale": "Le code a changé. Vérifiez-le à nouveau pour voir le résultat.",
       "unchecked": "Quand vous avez fini, cliquez sur « Vérifier » : chaque cas est comparé à la règle de la vraie console.",
       "noOutput": "Aucune sortie",

@@ -2473,6 +2473,8 @@
       "fail": "未通过",
       "allPassed": "{total} 个用例全部通过。这条规则已经装进掌机，接下来的游戏都用你的写法。",
       "somePassed": "{passed} / {total} 个用例通过。看看没通过的输入，再改一改。",
+      "seedsPassed": "{passed} / {total} 个开局达标。看看哪一局没达到，再改改策略。",
+      "seedsAllPassed": "{total} 个开局全部达标。去擂台和对手比一比吧。",
       "stale": "代码改过了。重新检查后再看结果。",
       "unchecked": "写好后点“检查”，用真机规则的结果逐个核对。",
       "noOutput": "没有输出",
