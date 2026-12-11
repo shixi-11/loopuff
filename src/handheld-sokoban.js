@@ -52,12 +52,22 @@ function snapshot(state) {
   };
 }
 
+/** Game rules as integer functions; neighbor codes match observeSokoban. */
+export const sokobanRules = Object.freeze({
+  reward: ({level}) => [level * 100],
+  step: ({direction}) => DIRECTIONS[direction],
+  solved: ({boxes, onGoals}) => [Number(onGoals === boxes)],
+  // 0 stays, 1 walks, 2 pushes the box ahead.
+  push: ({target, beyond}) => [target === 1 ? 0 : target === 3 || target === 4 ? (beyond === 1 || beyond === 3 || beyond === 4 ? 0 : 2) : 1]
+});
+let rules = sokobanRules;
+
 function move(state, action) {
-  const [dx, dy] = DIRECTIONS[action];
+  const [dx, dy] = rules.step({direction: action});
   const x = state.player.x + dx, y = state.player.y + dy;
-  if (wallAt(state, x, y)) return;
-  const index = boxAt(state, x, y);
-  if (index !== -1 && (wallAt(state, x + dx, y + dy) || boxAt(state, x + dx, y + dy) !== -1)) return;
+  const result = rules.push({target: neighbor(state, x, y), beyond: neighbor(state, x + dx, y + dy)})[0];
+  if (result === 0) return;
+  const index = result === 2 ? boxAt(state, x, y) : -1;
   state.history.push(snapshot(state));
   state.player = {x, y};
   state.facing = action;
@@ -66,11 +76,12 @@ function move(state, action) {
     state.boxes[index] = {x: x + dx, y: y + dy};
     state.pushes++;
   }
-  if (state.boxes.every(box => state.board[box.y][box.x] === '.')) {
+  const onGoals = state.boxes.filter(box => state.board[box.y]?.[box.x] === '.').length;
+  if (rules.solved({boxes: state.boxes.length, onGoals})[0]) {
     // Completion rewards live outside undo snapshots and never depend on moves.
     if (!state.completed.includes(state.level)) {
       state.completed.push(state.level);
-      state.score += state.level * 100;
+      state.score += rules.reward({level: state.level})[0];
     }
     if (state.level === LEVELS.length) {
       state.won = true;
@@ -90,7 +101,12 @@ function move(state, action) {
  * dt is validated but never moves the player. Deadlocks remain undoable;
  * only completing the last puzzle sets over/won. Level transitions clear undo.
  */
-export function stepSokoban(state, dt, actions = []) {
+export function stepSokoban(state, dt, actions = [], gameRules = sokobanRules) {
+  rules = gameRules;
+  try { return stepWith(state, dt, actions); } finally { rules = sokobanRules; }
+}
+
+function stepWith(state, dt, actions) {
   if (!Number.isFinite(dt) || dt < 0) throw new RangeError('dt must be finite and nonnegative');
   if (!Array.isArray(actions)) throw new TypeError('actions must be an array');
   const next = JSON.parse(JSON.stringify(state));

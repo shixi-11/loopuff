@@ -3,8 +3,18 @@ const COLUMNS = 20, ROWS = 14, HZ = 120;
 const VECTORS = [null, [-1, 0], [1, 0], [0, -1], [0, 1]];
 const OPPOSITE = [0, 2, 1, 4, 3];
 
+/** Game rules as integer functions; the workshop may supply Tolang versions. */
+export const snakeRules = Object.freeze({
+  grow: ({score, eaten}) => [score + 10, eaten + 1],
+  move: ({headX, headY, direction}) => [headX + VECTORS[direction][0], headY + VECTORS[direction][1]],
+  crash: ({x, y, columns, rows, body}) => [Number(x < 0 || x >= columns || y < 0 || y >= rows || body === 1)],
+  turn: ({direction, pending, pressed}) => [!pending && pressed !== direction && pressed !== OPPOSITE[direction] ? pressed : pending],
+  speed: ({eaten}) => [Math.max(10, 28 - eaten)]
+});
+let rules = snakeRules;
+
 function interval(state) {
-  return Math.max(10, 28 - state.eaten);
+  return rules.speed({eaten: state.eaten})[0];
 }
 
 function placeFood(state) {
@@ -54,16 +64,17 @@ function blocked(state, direction) {
 function advance(state) {
   state.direction = state.pendingDirection || state.direction;
   state.pendingDirection = 0;
-  if (blocked(state, state.direction)) {
+  const [x, y] = rules.move({headX: state.snake[0].x, headY: state.snake[0].y, direction: state.direction});
+  const head = {x, y}, grows = eating(state, head);
+  // A non-growing move may enter the tail cell because it vacates simultaneously.
+  const body = Number(state.snake.slice(0, state.snake.length - Number(!grows)).some(part => part.x === x && part.y === y));
+  if (rules.crash({x, y, columns: COLUMNS, rows: ROWS, body})[0]) {
     state.over = true;
     return;
   }
-  const head = destination(state, state.direction);
-  const grows = eating(state, head);
   state.snake.unshift(head);
   if (grows) {
-    state.eaten++;
-    state.score += 10;
+    [state.score, state.eaten] = rules.grow({score: state.score, eaten: state.eaten});
     placeFood(state);
   } else state.snake.pop();
 }
@@ -75,16 +86,20 @@ function advance(state) {
  * ignored. Holding a direction therefore works without key-repeat machinery.
  * Time uses retained 1/120-second ticks, including a 0.75-second initial pause.
  */
-export function stepSnake(state, dtSeconds, actions = []) {
+export function stepSnake(state, dtSeconds, actions = [], gameRules = snakeRules) {
+  rules = gameRules;
+  try { return stepWith(state, dtSeconds, actions); } finally { rules = snakeRules; }
+}
+
+function stepWith(state, dtSeconds, actions) {
   if (!Number.isFinite(dtSeconds) || dtSeconds < 0) throw new RangeError('dtSeconds must be finite and nonnegative');
   const elapsed = Math.round((state.remainder + dtSeconds * HZ) * 1e9) / 1e9;
   if (!Number.isSafeInteger(Math.floor(elapsed))) throw new RangeError('dtSeconds exceeds the simulation clock range');
   const next = {...state, snake: state.snake.map(cell => ({...cell})), food: state.food && {...state.food}};
   if (next.over) return next;
   for (const action of Array.isArray(actions) ? actions : []) {
-    if (Number.isInteger(action) && action >= 1 && action <= 4 &&
-        !next.pendingDirection && action !== next.direction && action !== OPPOSITE[next.direction]) {
-      next.pendingDirection = action;
+    if (Number.isInteger(action) && action >= 1 && action <= 4) {
+      next.pendingDirection = rules.turn({direction: next.direction, pending: next.pendingDirection, pressed: action})[0];
     }
   }
   const ticks = Math.floor(elapsed + 1e-9);

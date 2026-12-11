@@ -2349,5 +2349,499 @@
         "strategy": {"read": "x et targetX sont des entrées de l’état actuel du jeu. Le petit exemple utilise right lorsque x < targetX, mais fait tomber la pièce dans tous les autres cas ; il n’utilise donc pas left pour une cible à gauche. La console portable exécute votre stratégie à plusieurs reprises avec de nouvelles entrées ; une seule exécution choisit l’action suivante.", "predict": "Énumérez trois cas : cible à droite, cible à gauche et déjà alignée. Quelle action correspond à chacun : right, left ou drop ?", "reflect": "Examinez les différents cas de départ. La même stratégie doit utiliser right et left pour se déplacer dans les deux directions et n’exécuter drop que lorsqu’elle est alignée. Vous avez relié une entrée, une décision et une action dans un même programme."}
       }
     }
+  },
+  "academy": {
+    "eyebrow": "Apprendre en jouant",
+    "title": "Atelier de jeux",
+    "intro": "Les règles des six jeux de console portable du quartier peuvent toutes être réécrites en Tolang. À chaque étape, vous écrivez une seule règle. Si elle est juste, elle s’installe dans la console et vous jouez aussitôt au jeu que vous avez écrit.",
+    "navBuild": "Atelier de jeux",
+    "navArena": "Arène des stratégies",
+    "concepts": {
+      "calc": "Calcul",
+      "if": "Conditions",
+      "compare": "Comparaison",
+      "logic": "Et · Ou",
+      "function": "Fonctions",
+      "signal": "Numéros d’instruction",
+      "strategy": "Stratégie"
+    },
+    "tracks": {
+      "controller": {
+        "title": "Câbler la console",
+        "summary": "Qu’y a-t-il derrière les boutons ? Donnez d’abord des instructions à la console avec des nombres, puis câblez vous-même les touches."
+      },
+      "snake": {
+        "summary": "Avancer, tourner, heurter un mur, grandir, accélérer : cinq règles suffisent pour faire un serpent."
+      },
+      "sokoban": {
+        "summary": "Directions, poussée des caisses, niveaux réussis et bonus : écrivez la physique de l’entrepôt."
+      },
+      "breakout": {
+        "summary": "Vitesse de service, points des briques, vie perdue quand la balle tombe et bonus de fin de mur."
+      },
+      "blocks": {
+        "summary": "Bonus de chute, lignes complètes, points des lignes effacées et montée de niveau."
+      },
+      "tanks": {
+        "summary": "Points par char détruit, murs de briques et d’acier, dégâts et bouclier, ennemis de chaque vague."
+      },
+      "flight": {
+        "summary": "Points par appareil abattu, blindage ennemi, vitesse en diagonale, dégâts et bouclier."
+      }
+    },
+    "ui": {
+      "start": "Commencer",
+      "continue": "Continuer",
+      "review": "Revoir",
+      "progress": "{done} / {total} terminées",
+      "step": "Étape {n}",
+      "allGames": "Tous les jeux",
+      "prev": "Étape précédente",
+      "next": "Étape suivante",
+      "story": "Ce que fait cette règle dans le jeu",
+      "task": "À vous d’écrire",
+      "vars": "Noms que le programme peut lire",
+      "outputs": "Sorties, dans l’ordre",
+      "hint": "Indice",
+      "showReference": "Voir une solution",
+      "referenceNote": "Ce n’est qu’une solution parmi d’autres. Vous pouvez l’écrire autrement : si le résultat correspond à la règle de la vraie console, c’est réussi.",
+      "editor": "Votre programme Tolang",
+      "check": "Vérifier",
+      "reset": "Rétablir le code de départ",
+      "results": "Résultats",
+      "input": "Entrée",
+      "yours": "Votre sortie",
+      "machine": "Règle de la vraie console",
+      "pass": "Réussi",
+      "fail": "Échoué",
+      "allPassed": "Les {total} cas de test sont réussis. Cette règle est installée dans la console : les parties suivantes utilisent votre version.",
+      "somePassed": "{passed} / {total} cas de test réussis. Regardez les entrées qui échouent, puis modifiez votre code.",
+      "stale": "Le code a changé. Vérifiez-le à nouveau pour voir le résultat.",
+      "unchecked": "Quand vous avez fini, cliquez sur « Vérifier » : chaque cas est comparé à la règle de la vraie console.",
+      "noOutput": "Aucune sortie",
+      "live": "Règles utilisées par cette console",
+      "mine": "Écrite par vous",
+      "draft": "En cours",
+      "original": "Originale",
+      "liveNote": "La règle en cours d’écriture s’applique dès que vous modifiez le code. Même avec une erreur, vous pouvez jouer et voir les choses étranges qui se produisent.",
+      "ruleBroke": "La règle {rule} a posé problème avec l’entrée {values} :",
+      "resume": "Une fois corrigé, cliquez sur « Commencer » pour reprendre la partie.",
+      "trackDone": "Vous avez écrit toutes les règles de ce jeu. Passez à l’arène des stratégies pour voir si votre stratégie automatique bat d’autres programmes.",
+      "toArena": "Aller à l’arène des stratégies",
+      "commandTable": "Table des instructions",
+      "commandNote": "Chacune de ces fonctions de la console ne fait qu’une chose : afficher un nombre.",
+      "record": "Enregistrer les touches en code",
+      "recording": "Enregistrement : chaque touche pressée ajoute une instruction.",
+      "recorded": "Programme enregistré",
+      "replay": "Rejouer dans une nouvelle partie",
+      "clear": "Effacer",
+      "useRecording": "Mettre dans l’éditeur",
+      "goal": "Objectif",
+      "seed": "Départ {n}",
+      "reached": "Atteint",
+      "missed": "Non atteint",
+      "watch": "Le regarder jouer sur la console",
+      "observations": "Valeurs que la stratégie peut lire",
+      "metrics": {
+        "score": "Score",
+        "eaten": "Nourriture mangée",
+        "level": "Niveau atteint",
+        "kills": "Ennemis détruits",
+        "pieces": "Blocs"
+      },
+      "goalText": "{metric} : au moins {n} ({seconds} secondes par partie)"
+    },
+    "device": {
+      "device": "Console de l’atelier",
+      "screen": "Écran de jeu. Les flèches ou WASD déplacent ; Z ou Space correspond à A, X à B.",
+      "score": "Score",
+      "keys": [
+        "Gauche",
+        "Droite",
+        "Haut",
+        "Bas"
+      ],
+      "keysHelp": "Touchez l’écran une fois pour jouer avec les flèches ou WASD ; Z ou Space correspond à A, X à B.",
+      "start": "Commencer",
+      "pause": "Pause",
+      "restart": "Nouvelle partie",
+      "autopilot": "Stratégie automatique",
+      "states": {
+        "ready": "Appuyez sur Commencer pour essayer",
+        "running": "En cours",
+        "paused": "En pause",
+        "ended": "Partie terminée",
+        "over": "Partie terminée",
+        "won": "Gagné !"
+      }
+    },
+    "errors": {
+      "count": "{actual} nombres affichés, mais cette règle doit en afficher {expected}.",
+      "notNumber": "Une règle ne peut afficher que des entiers. Écrivez le résultat d’une comparaison sous la forme 1 ou 0.",
+      "command": "Ce jeu n’a pas d’instruction numéro {command}.",
+      "waiting": "Le programme attend un message et ne s’est pas terminé."
+    },
+    "steps": {
+      "controller.signal": {
+        "title": "Les instructions sont des nombres",
+        "story": "En réalité, la console ne comprend que des nombres. right() est une fonction fournie par la console qui ne fait qu’une chose : afficher le nombre 2. Quand la console lit 2, le bloc se décale d’une case vers la droite.",
+        "task": "À cette étape, les fonctions comme right() ou drop() ne sont pas disponibles. Utilisez seulement .log() pour afficher des nombres : décalez le bloc de deux cases vers la droite, puis faites-le tomber d’un coup.",
+        "hint": "Regardez la table des instructions : droite, c’est 2 ; faire tomber, c’est 7. Affichez chaque instruction une fois."
+      },
+      "controller.wire": {
+        "title": "Câbler les touches",
+        "story": "Quand vous appuyez sur une touche de la manette, la console la transforme d’abord en numéro de touche, puis un petit programme décide quelle instruction envoyer. C’est à vous d’écrire ce programme.",
+        "task": "Dans Blocs en chute, les flèches envoient l’instruction qui porte le même numéro que la touche, A fait tourner (instruction 6) et B fait tomber d’un coup (instruction 7). Affichez une instruction pour chaque touche.",
+        "hint": "Pour les flèches, le numéro de touche et le numéro d’instruction sont identiques : affichez simplement key. A et B doivent être testées à part.",
+        "after": "Une fois le câblage fait, les touches de la console à droite suivent votre programme. Essayez de modifier B pour tourner puis faire tomber : affichez 6, puis 7.",
+        "vars": {
+          "key": "Touche pressée : 1 gauche, 2 droite, 3 haut, 4 bas, 5 A, 6 B"
+        }
+      },
+      "snake.grow": {
+        "title": "Manger fait grandir",
+        "story": "Quand la tête du serpent touche la nourriture, le jeu doit faire deux choses : ajouter des points, puis noter qu’un morceau de plus a été mangé.",
+        "task": "Chaque morceau de nourriture rapporte 10 points. Affichez, dans l’ordre, le nouveau score et le nouveau nombre de morceaux mangés.",
+        "hint": "Les deux sorties partent de l’ancienne valeur : score plus 10, nourriture plus 1.",
+        "vars": {
+          "score": "Score avant de manger",
+          "eaten": "Nombre de morceaux déjà mangés"
+        }
+      },
+      "snake.move": {
+        "title": "Avancer la tête d’une case",
+        "story": "Le plateau fait 20 colonnes et 14 lignes ; le coin en haut à gauche est (0, 0). Vers la droite, le numéro de colonne augmente ; vers le bas, le numéro de ligne augmente. Le code de départ ne gère que la droite : dans les autres directions, le serpent tourne sur place.",
+        "task": "Selon la direction, affichez dans l’ordre la nouvelle colonne et la nouvelle ligne de la tête.",
+        "hint": "Vers la gauche, colonne moins 1 ; vers le haut, ligne moins 1 ; vers le bas, ligne plus 1. En Tolang, moins un s’écrit 0 - 1.",
+        "vars": {
+          "headX": "Colonne de la tête",
+          "headY": "Ligne de la tête",
+          "direction": "Direction : 1 gauche, 2 droite, 3 haut, 4 bas"
+        }
+      },
+      "snake.crash": {
+        "title": "Une collision met fin à la partie",
+        "story": "Si la case où va la tête est hors du plateau ou déjà occupée par le corps du serpent, la partie s’arrête. Le code de départ ne vérifie que le mur de gauche : en jouant, le serpent sort de l’écran par les trois autres côtés.",
+        "task": "Affichez 1 en cas de collision, 0 sinon.",
+        "hint": "La colonne doit être entre 0 et columns - 1, la ligne entre 0 et rows - 1. Reliez tous les cas de collision avec or.",
+        "vars": {
+          "x": "Colonne où va la tête",
+          "y": "Ligne où va la tête",
+          "columns": "Nombre de colonnes du plateau (20)",
+          "rows": "Nombre de lignes du plateau (14)",
+          "body": "1 si le corps du serpent occupe cette case, 0 sinon"
+        }
+      },
+      "snake.turn": {
+        "title": "Pas de demi-tour direct",
+        "story": "Quand vous appuyez sur une flèche, le serpent ne tourne pas tout de suite : il retient d’abord la direction du prochain pas. Le code de départ accepte toutes les directions : en appuyant sur la direction opposée, le serpent se mord lui-même.",
+        "task": "Affichez la direction retenue pour le prochain pas. Retenez pressed seulement si aucune direction n’est encore retenue et si la touche pressée n’est ni la direction actuelle ni son opposée exacte. Sinon, gardez pending tel quel.",
+        "hint": "Écrivez d’abord une fonction qui calcule la direction opposée : 1 et 2 sont opposées, 3 et 4 aussi. Dans la condition, reliez les trois exigences avec and.",
+        "vars": {
+          "direction": "Direction actuelle",
+          "pending": "Direction retenue pour le prochain pas, 0 s’il n’y en a pas",
+          "pressed": "Direction qui vient d’être pressée"
+        }
+      },
+      "snake.speed": {
+        "title": "Plus il mange, plus il va vite",
+        "story": "Le serpent avance d’une case à intervalles réguliers. Le temps se compte en ticks : 1 seconde fait 120 ticks. Au début, il avance d’une case tous les 28 ticks, et chaque morceau mangé retire 1 tick d’attente.",
+        "task": "Affichez combien de ticks il attend avant chaque case. Au minimum 10 ticks : plus vite, ce serait injouable. Le code de départ n’a pas de limite ; mangez un peu et voyez ce qui se passe.",
+        "hint": "Calculez d’abord 28 - eaten ; si le résultat est inférieur à 10, affichez 10.",
+        "vars": {
+          "eaten": "Nombre de morceaux déjà mangés"
+        }
+      },
+      "snake.auto": {
+        "title": "Le serpent cherche sa nourriture",
+        "story": "Cette fois, c’est un programme de stratégie qui joue : toutes les 0,25 seconde, la console transmet la situation à votre programme, qui appelle left(), right(), up() ou down() pour choisir la direction.",
+        "task": "Sur trois départs différents, mangez au moins {n} morceaux en {seconds} secondes à chaque partie.",
+        "hint": "Allez d’abord vers la nourriture. Si cette direction est dangereuse (dangerLeft, etc. vaut 1), prenez une direction sûre."
+      },
+      "sokoban.reward": {
+        "title": "Bonus de niveau",
+        "story": "Chaque niveau réussi rapporte un bonus selon son numéro : 100 points pour le niveau 1, 200 pour le niveau 2, et ainsi de suite. Le code de départ donne seulement 100 points à chaque niveau.",
+        "task": "Affichez le bonus de ce niveau.",
+        "hint": "Multipliez : numéro du niveau fois 100.",
+        "vars": {
+          "level": "Numéro du niveau qui vient d’être réussi"
+        }
+      },
+      "sokoban.step": {
+        "title": "Des directions aux déplacements",
+        "story": "À chaque pas, la colonne ou la ligne du personnage change de 1. Dans Pousse-caisses, les directions sont numérotées : 1 haut, 2 droite, 3 bas, 4 gauche. Le code de départ ne gère que la droite.",
+        "task": "Affichez dans l’ordre le changement de colonne dx et le changement de ligne dy.",
+        "hint": "Écrivez deux fonctions, une pour dx et une pour dy. Vers le haut, la ligne diminue de 1 ; vers la gauche, la colonne diminue de 1. Ce qui ne change pas vaut 0.",
+        "vars": {
+          "direction": "Direction : 1 haut, 2 droite, 3 bas, 4 gauche"
+        }
+      },
+      "sokoban.solved": {
+        "title": "Quand le niveau est-il réussi ?",
+        "story": "Le niveau n’est réussi que lorsque toutes les caisses sont sur des cibles. Le code de départ affiche toujours 0 : même après avoir tout poussé, impossible de passer au niveau suivant.",
+        "task": "Affichez 1 si toutes les caisses sont sur des cibles, 0 sinon.",
+        "hint": "Comparez onGoals et boxes pour voir s’ils sont égaux.",
+        "vars": {
+          "boxes": "Nombre total de caisses du niveau",
+          "onGoals": "Caisses déjà sur une cible"
+        }
+      },
+      "sokoban.push": {
+        "title": "Les règles pour pousser",
+        "story": "La case où le personnage veut aller s’appelle target, la suivante s’appelle beyond. Codes des cases : 0 sol, 1 mur, 2 cible, 3 caisse, 4 caisse sur une cible. Le code de départ ne bloque que les murs : en jouant, le personnage traverse les caisses.",
+        "task": "Affichez le résultat de ce pas : 0 bloqué, 1 avance, 2 avance en poussant la caisse. Une caisse ne peut être poussée que si la case suivante est libre (sol ou cible).",
+        "hint": "Écrivez d’abord une fonction qui dit si une case est pleine (mur ou caisse). Si target est une caisse, regardez beyond.",
+        "vars": {
+          "target": "Case où le personnage veut aller",
+          "beyond": "Case suivante"
+        }
+      },
+      "sokoban.auto": {
+        "title": "Réussir le niveau 1 automatiquement",
+        "story": "La stratégie de Pousse-caisses lit les codes des cases voisines : up, right, down, left. Attention : le nom right est déjà pris par une observation, donc la fonction right() n’est plus accessible. Affichez alors directement le numéro d’instruction : droite, c’est 2.",
+        "task": "Sur trois départs différents, réussissez le niveau 1 en {seconds} secondes à chaque partie.",
+        "hint": "Au niveau 1, la caisse est juste à droite du personnage et la cible juste à droite de la caisse. Si la case de droite est une caisse (code 3), affichez 2."
+      },
+      "breakout.serve": {
+        "title": "Vitesse de service",
+        "story": "Les murs sont de plus en plus durs, et la balle part de plus en plus vite : sa vitesse est de 132 à la vague 1, puis augmente de 14 à chaque vague.",
+        "task": "Affichez la vitesse de service de cette vague.",
+        "hint": "La vitesse vaut 132 + (wave - 1) * 14.",
+        "vars": {
+          "wave": "Vague actuelle (1 à 3)"
+        }
+      },
+      "breakout.brick": {
+        "title": "Points des briques",
+        "story": "Certaines briques doivent être touchées deux fois. Une brique touchée mais intacte rapporte 10 points ; une brique cassée rapporte 50 points multipliés par la vague.",
+        "task": "Affichez les points de ce coup.",
+        "hint": "Regardez si hp vaut 0 après le coup.",
+        "vars": {
+          "hp": "Résistance restante de la brique après le coup",
+          "wave": "Vague actuelle"
+        }
+      },
+      "breakout.miss": {
+        "title": "Balle perdue, vie perdue",
+        "story": "Si la balle sort par le bas, vous perdez une vie ; sans vies, la partie est finie. Le code de départ ne retire aucune vie : en jouant, vous pouvez rater la balle à l’infini.",
+        "task": "Affichez dans l’ordre les vies restantes, puis si la partie est finie (1 si oui, 0 sinon).",
+        "hint": "Les vies restantes valent lives - 1 ; quand elles tombent à 0, la partie est finie.",
+        "vars": {
+          "lives": "Vies avant de rater la balle"
+        }
+      },
+      "breakout.cleared": {
+        "title": "Vider un mur",
+        "story": "Quand toutes les briques d’une vague sont cassées, vous passez à la vague suivante avec 200 points de bonus. Après la vague 3, vous gagnez 500 points et la partie. Avec le code de départ, impossible de gagner : de nouveaux murs arrivent même après la vague 3.",
+        "task": "Affichez dans l’ordre le bonus, puis si la partie est gagnée (1 si oui, 0 sinon).",
+        "hint": "La partie n’est gagnée que si wave vaut 3.",
+        "vars": {
+          "wave": "Vague qui vient d’être vidée"
+        }
+      },
+      "breakout.auto": {
+        "title": "Rattraper la balle automatiquement",
+        "story": "La stratégie peut lire le centre de la raquette paddleX, la position horizontale de la balle ballX, et savoir si la balle est encore posée sur la raquette (attached).",
+        "task": "Sur trois départs différents, marquez au moins {n} points en {seconds} secondes à chaque partie.",
+        "hint": "Si la balle est sur la raquette, lancez-la d’abord. Ensuite, déplacez la raquette pour suivre la balle horizontalement ; quand elle en est très proche, attendez un peu pour éviter qu’elle tremble."
+      },
+      "blocks.drop": {
+        "title": "Bonus de chute directe",
+        "story": "Quand vous appuyez sur B, le bloc tombe d’un coup et chaque case parcourue rapporte 2 points, pour récompenser les décisions rapides.",
+        "task": "Affichez le bonus de cette chute.",
+        "hint": "Nombre de cases parcourues fois 2.",
+        "vars": {
+          "distance": "Nombre de cases parcourues"
+        }
+      },
+      "blocks.level": {
+        "title": "Un niveau toutes les 10 lignes",
+        "story": "Le niveau commence à 1 et augmente de 1 toutes les 10 lignes effacées au total. Plus le niveau est haut, plus les blocs tombent vite et plus ils rapportent de points.",
+        "task": "Affichez le niveau actuel.",
+        "hint": "En Tolang, la division entière laisse tomber le reste : 19 / 10 donne 1.",
+        "vars": {
+          "lines": "Total des lignes effacées"
+        }
+      },
+      "blocks.full": {
+        "title": "Cette ligne est-elle pleine ?",
+        "story": "Quand un bloc se pose, le jeu vérifie chaque ligne : si les 10 cases d’une ligne sont remplies, elle est effacée. Le code de départ affiche toujours 0 : en jouant, aucune ligne ne disparaît.",
+        "task": "Affichez 1 si la ligne est pleine, 0 sinon.",
+        "hint": "Comparez filled et width.",
+        "vars": {
+          "filled": "Cases déjà remplies sur cette ligne",
+          "width": "Nombre de cases par ligne (10)"
+        }
+      },
+      "blocks.points": {
+        "title": "Points des lignes effacées",
+        "story": "Plus vous effacez de lignes d’un coup, plus le score monte vite : 1 ligne 100, 2 lignes 300, 3 lignes 500, 4 lignes 800, multiplié par le niveau. Les effacements enchaînés donnent un bonus de combo : combo × 50 × niveau.",
+        "task": "Affichez le total des points de cet effacement.",
+        "hint": "Écrivez d’abord une fonction qui convertit le nombre de lignes en points de base, puis ajoutez le bonus de combo.",
+        "vars": {
+          "count": "Lignes effacées cette fois (1 à 4)",
+          "level": "Niveau actuel",
+          "combo": "Nombre de combos, 0 au premier effacement"
+        }
+      },
+      "blocks.auto": {
+        "title": "Placer les blocs automatiquement",
+        "story": "La stratégie peut lire la position du bloc x et la colonne targetX que la console propose pour le poser.",
+        "task": "Sur trois départs différents, marquez au moins {n} points en {seconds} secondes à chaque partie.",
+        "hint": "Si x est plus petit que targetX, allez à droite ; s’il est plus grand, allez à gauche ; s’ils sont égaux, faites tomber le bloc d’un coup."
+      },
+      "tanks.kill": {
+        "title": "Détruire les chars ennemis",
+        "story": "Les ennemis sont plus forts à chaque vague, et la récompense augmente aussi : elle est multipliée par le numéro de la vague.",
+        "task": "Affichez les points pour un char ennemi détruit.",
+        "hint": "100 fois la vague.",
+        "vars": {
+          "wave": "Vague actuelle (1 à 3)"
+        }
+      },
+      "tanks.wall": {
+        "title": "Murs de briques et d’acier",
+        "story": "La carte a deux sortes de murs : un mur de briques (1) se brise en un tir et devient du sol libre (0) ; un mur d’acier (2) est indestructible. Dans le code de départ, les murs de briques sont aussi indestructibles.",
+        "task": "Affichez ce que devient cette case après le tir.",
+        "hint": "Seul 1 devient 0 ; le reste ne change pas.",
+        "vars": {
+          "tile": "Case touchée : 1 mur de briques, 2 mur d’acier"
+        }
+      },
+      "tanks.hurt": {
+        "title": "Dégâts et bouclier",
+        "story": "Si vous êtes touché pendant que le bouclier est allumé, rien ne se passe. Sinon, vous perdez un point de vie ; sans vie, la partie est finie. Dans le code de départ, le char est invincible.",
+        "task": "Affichez dans l’ordre les points de vie après le tir, puis si la partie est finie (1 si oui, 0 sinon).",
+        "hint": "Regardez d’abord le bouclier. Sans bouclier, la vie baisse de 1 ; vérifiez ensuite si elle est inférieure ou égale à 0.",
+        "vars": {
+          "health": "Points de vie avant le tir",
+          "shielded": "1 si le bouclier est allumé, 0 sinon"
+        }
+      },
+      "tanks.quota": {
+        "title": "Combien d’ennemis par vague ?",
+        "story": "La vague 1 compte 6 chars ennemis, puis chaque vague en ajoute 2. À l’écran, il y a en même temps le numéro de la vague plus 1 ennemis, mais 4 au maximum.",
+        "task": "Affichez dans l’ordre le total d’ennemis de cette vague et le maximum à l’écran.",
+        "hint": "Le total vaut 4 + wave * 2 ; le maximum à l’écran est le plus petit de wave + 1 et 4.",
+        "vars": {
+          "wave": "Vague actuelle"
+        }
+      },
+      "tanks.auto": {
+        "title": "Affronter les ennemis automatiquement",
+        "story": "La stratégie peut lire votre case x, y et celle de l’ennemi le plus proche enemyX, enemyY ; s’il n’y a pas d’ennemi, enemyX vaut -1.",
+        "task": "Sur trois départs différents, détruisez au moins {n} chars ennemis en {seconds} secondes à chaque partie.",
+        "hint": "Déplacez-vous d’abord à gauche ou à droite jusqu’à la colonne de l’ennemi, puis tirez vers le haut."
+      },
+      "flight.kill": {
+        "title": "Points par appareil abattu",
+        "story": "Dans les dernières vagues, les ennemis ont deux couches de blindage. Chaque tir en retire une, et l’ennemi n’est abattu qu’une fois le blindage épuisé, ce qui rapporte 100 points. Le code de départ donne des points dès que le tir touche.",
+        "task": "Affichez les points de ce tir.",
+        "hint": "hp est le blindage restant après le tir ; il n’y a des points que s’il vaut 0.",
+        "vars": {
+          "hp": "Blindage restant après le tir"
+        }
+      },
+      "flight.armor": {
+        "title": "Blindage ennemi",
+        "story": "Pendant les 5 premières vagues, un tir suffit pour abattre un ennemi ; à partir de la vague 6, il en faut deux.",
+        "task": "Affichez le nombre de couches de blindage des ennemis de cette vague.",
+        "hint": "Si wave est supérieur à 5, affichez 2.",
+        "vars": {
+          "wave": "Vague actuelle"
+        }
+      },
+      "flight.speed": {
+        "title": "Ralentir en diagonale",
+        "story": "Quand vous appuyez sur deux directions à la fois, le vaisseau bouge à l’horizontale et à la verticale. À pleine vitesse sur les deux axes, il irait bien plus vite en diagonale qu’en ligne droite ; la vitesse en diagonale descend donc à 88.",
+        "task": "Affichez la vitesse du vaisseau à cet instant.",
+        "hint": "Le vaisseau vole en diagonale seulement si dx et dy sont tous deux différents de 0.",
+        "vars": {
+          "dx": "Horizontal : -1 gauche, 0 immobile, 1 droite",
+          "dy": "Vertical : -1 haut, 0 immobile, 1 bas"
+        }
+      },
+      "flight.hurt": {
+        "title": "Dégâts et bouclier",
+        "story": "Si vous êtes touché pendant que le bouclier est allumé, rien ne se passe ; sinon, vous perdez un point de vie. La vie ne descend pas sous 0, et à 0 la partie est finie. Dans le code de départ, le vaisseau est invincible.",
+        "task": "Affichez dans l’ordre les points de vie après le tir, puis si la partie est finie (1 si oui, 0 sinon).",
+        "hint": "Si la vie moins 1 est inférieure ou égale à 0, affichez 0 et 1.",
+        "vars": {
+          "health": "Points de vie avant le tir",
+          "shielded": "1 si le bouclier est allumé, 0 sinon"
+        }
+      },
+      "flight.auto": {
+        "title": "Patrouiller automatiquement",
+        "story": "La stratégie peut lire la position du vaisseau x, celle de l’ennemi le plus proche enemyX, et savoir s’il y a un danger à proximité (danger).",
+        "task": "Sur trois départs différents, marquez au moins {n} points en {seconds} secondes à chaque partie.",
+        "hint": "En cas de danger, esquivez d’abord vers le bas. Sinon, alignez-vous horizontalement sur l’ennemi et tirez sans arrêt."
+      }
+    },
+    "arena": {
+      "title": "Arène des stratégies",
+      "intro": "Votre stratégie automatique affronte un autre programme avec le même départ et le même temps. Le premier à gagner deux manches sur trois l’emporte.",
+      "game": "Choisir un jeu",
+      "rival": "Choisir un adversaire",
+      "rivals": {
+        "rookie": "Programme débutant",
+        "coach": "Programme entraîneur"
+      },
+      "rivalNotes": {
+        "rookie": "Ne connaît qu’une seule astuce toute simple.",
+        "coach": "La stratégie modèle de l’atelier pour ce jeu."
+      },
+      "strategy": "Votre stratégie",
+      "fromWorkshop": "La stratégie que vous avez réussie dans l’atelier est chargée.",
+      "fight": "Lancer le duel",
+      "skip": "Voir directement le résultat",
+      "rivalCode": "Voir le code de l’adversaire",
+      "round": "Manche {n}",
+      "you": "Vous",
+      "them": "Adversaire",
+      "results": {
+        "win": "Victoire",
+        "loss": "Défaite",
+        "draw": "Égalité",
+        "error": "Erreur"
+      },
+      "victory": "Vous avez gagné {wins} manches et remporté le duel.",
+      "defeat": "Cette fois, c’est {wins} : {losses}. Retouchez votre stratégie et réessayez.",
+      "even": "Égalité. Encore un petit réglage.",
+      "beaten": "Battu",
+      "seconds": "{seconds} secondes par manche",
+      "running": "Duel en cours…",
+      "error": "Votre stratégie a rencontré une erreur pendant l’exécution. Corrigez-la, puis relancez le duel."
+    },
+    "map": {
+      "title": "Parcours d’apprentissage",
+      "intro": "De la première ligne de code au câblage de la console, à l’écriture de vraies règles de jeu et de stratégies automatiques, jusqu’aux fonctions et aux messages. Chaque étape est accessible directement.",
+      "stage": "Étape {n}",
+      "stages": {
+        "start": {
+          "title": "La première ligne de code",
+          "summary": "Afficher des nombres, calculer, nommer, tester un score, puis choisir une cartouche, se déplacer et tirer avec du code."
+        },
+        "controller": {
+          "title": "Câbler la console",
+          "summary": "La console ne comprend que des nombres. Donnez des ordres avec les numéros d’instruction, puis câblez vous-même les touches."
+        },
+        "build": {
+          "title": "Atelier de jeux",
+          "summary": "Les vraies règles de six jeux, réécrites une à une en Tolang. Une fois écrites, elles sont jouables."
+        },
+        "arena": {
+          "title": "Arène des stratégies",
+          "summary": "Écrivez des stratégies automatiques, laissez le programme jouer seul, puis affrontez le programme débutant et le programme entraîneur."
+        },
+        "deep": {
+          "title": "Approfondir Tolang",
+          "summary": "Comparaisons, branches, boucles, fonctions, réponses, messages et réception conjointe."
+        }
+      },
+      "done": "Terminé",
+      "next": "Étape suggérée",
+      "enter": "Entrer"
+    }
   }
 }

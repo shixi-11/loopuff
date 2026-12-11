@@ -71,6 +71,15 @@ export function createBlocks(seed = 1) {
   return state;
 }
 
+/** Game rules as integer functions; the workshop may supply Tolang versions. */
+export const blocksRules = Object.freeze({
+  drop: ({distance}) => [2 * distance],
+  level: ({lines}) => [1 + Math.floor(lines / 10)],
+  full: ({filled, width}) => [Number(filled === width)],
+  points: ({count, level, combo}) => [[0, 100, 300, 500, 800][count] * level + combo * 50 * level]
+});
+let rules = blocksRules;
+
 function grounded(state) {
   return !fits(state, {...state.piece, y: state.piece.y + 1});
 }
@@ -109,14 +118,14 @@ function lock(state) {
     return;
   }
   for (const [x, y] of occupied) state.board[y][x] = state.piece.type;
-  const remaining = state.board.filter(row => row.some(value => value === 0));
+  const remaining = state.board.filter(row => !rules.full({filled: row.filter(value => value !== 0).length, width: WIDTH})[0]);
   const count = HEIGHT - remaining.length;
   state.lastClear = count;
   state.combo = count ? state.combo + 1 : -1;
   if (count) {
-    state.score += [0, 100, 300, 500, 800][count] * state.level + state.combo * 50 * state.level;
+    state.score += rules.points({count, level: state.level, combo: state.combo})[0];
     state.lines += count;
-    state.level = 1 + Math.floor(state.lines / 10);
+    state.level = rules.level({lines: state.lines})[0];
     state.board = [...Array.from({length: count}, () => Array(WIDTH).fill(0)), ...remaining];
   }
   state.pieces++;
@@ -145,7 +154,12 @@ function tick(state) {
  * A hard drop ends this action batch so remaining input cannot affect a new
  * piece. Time advances in 1/120-second ticks with unspent time retained.
  */
-export function stepBlocks(state, dtSeconds, actions = []) {
+export function stepBlocks(state, dtSeconds, actions = [], gameRules = blocksRules) {
+  rules = gameRules;
+  try { return stepWith(state, dtSeconds, actions); } finally { rules = blocksRules; }
+}
+
+function stepWith(state, dtSeconds, actions) {
   if (!Number.isFinite(dtSeconds) || dtSeconds < 0) throw new RangeError('dtSeconds must be finite and nonnegative');
   if (state.over) return state;
   for (const action of actions) {
@@ -157,7 +171,7 @@ export function stepBlocks(state, dtSeconds, actions = []) {
       state.gravityTicks = 0;
     } else if (action === 5) {
       const y = landing(state);
-      state.score += 2 * (y - state.piece.y);
+      state.score += rules.drop({distance: y - state.piece.y})[0];
       state.piece.y = y;
       lock(state);
       break;
