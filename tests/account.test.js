@@ -15,7 +15,7 @@ test('relay forwards only Loopuff cookies and strips provider tokens from result
   return Response.json({user:{id:'pilot',email:'pilot@example.com',secret:'private'},token:'never expose'}, {headers:{'Set-Cookie':'loopuff.session_token=new; Path=/; Secure; HttpOnly; SameSite=Lax'}});
  }});
  const res=response();await handler({method:'GET',headers:{cookie:'other_account=private; loopuff.session_token=abc'}},res);
- assert.deepEqual(res.body,{available:true,user:{id:'pilot',email:'pilot@example.com'}});
+ assert.deepEqual(res.body,{available:true,mail:false,user:{id:'pilot',email:'pilot@example.com',emailVerified:false}});
  assert.equal(res.headers['Set-Cookie'].length,1);assert.equal(res.headers['Cache-Control'],'private, no-store');
 });
 test('an unreachable Mac gives a retryable error, never a fake login',async()=>{
