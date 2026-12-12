@@ -2,8 +2,8 @@ import { gamePrefix, pathLocale } from './routing.js';
 
 export function createAccountClient({url,fetchImpl=fetch,onChange=()=>{}}){
   const endpoint=new URL(`${gamePrefix(new URL(url).pathname)}/api/account/`,url);
-  const locale=pathLocale(new URL(url).pathname)||'en';
-  const client={available:null,mail:false,user:null,form:{mode:'login',email:'',password:'',resetToken:''}};
+  // The page sets locale on every mount, so mail follows a language switch without reload.
+  const client={available:null,mail:false,user:null,locale:pathLocale(new URL(url).pathname)||'en',form:{mode:'login',email:'',password:'',resetToken:''}};
   async function request(action,body){
     let response;
     try{response=await fetchImpl(endpoint,{method:body?'POST':'GET',credentials:'same-origin',signal:AbortSignal.timeout(15000),headers:body?{'Content-Type':'application/json'}:{},...(body?{body:JSON.stringify({action,...body})}:{})});}
@@ -18,28 +18,29 @@ export function createAccountClient({url,fetchImpl=fetch,onChange=()=>{}}){
     onChange(client);return client;
   };
   client.signIn=async()=>{
-    const data=await request(client.form.mode==='register'?'sign-up':'sign-in',{email:client.form.email,password:client.form.password,...(client.form.mode==='register'?{locale}:{})});
+    const data=await request(client.form.mode==='register'?'sign-up':'sign-in',{email:client.form.email,password:client.form.password,...(client.form.mode==='register'?{locale:client.locale}:{})});
     if(!data.user?.id)throw Object.assign(Error('AUTH_FAILED'),{code:'AUTH_FAILED'});
     client.user=data.user;client.form.password='';onChange(client);
   };
   client.logout=async()=>{await request('logout',{});client.user=null;Object.assign(client.form,{mode:'login',email:'',password:'',resetToken:''});onChange(client);};
   // The reply is the same whether or not the address has an account.
-  client.requestReset=async()=>{await request('request-reset',{email:client.form.email,locale});};
+  client.requestReset=async()=>{await request('request-reset',{email:client.form.email,locale:client.locale});};
   client.resetPassword=async()=>{
     const token=client.form.resetToken;
     try{await request('reset-password',{token,password:client.form.password});}
     catch(error){if(error.code==='INVALID_TOKEN')client.form.resetToken='';throw error;}
-    Object.assign(client.form,{mode:'login',password:'',resetToken:''});onChange(client);
+    // The server ended every session of this account, including one in this browser.
+    Object.assign(client.form,{mode:'login',password:'',resetToken:''});client.user=null;await client.load();
   };
   client.verifyEmail=async token=>{await request('verify-email',{token});await client.load();};
-  client.sendVerification=async()=>{const data=await request('send-verification',{locale});if(data.user)client.user=data.user;return data.sent===true;};
+  client.sendVerification=async()=>{const data=await request('send-verification',{locale:client.locale});if(data.user)client.user=data.user;return data.sent===true;};
   return client;
 }
 
 const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mountAccount(root,{client,text:t,locale,saveNote,homeUrl,savesUrl,saveLabel,tokens={},clearTokens=()=>{}}){
   let disposed=false,busy=false,message='',isError=false;
-  const f=client.form;
+  const f=client.form;if(locale)client.locale=locale;
   // Tokens from a mail link live only in memory once read, so they do not stay in the address bar or history.
   if(tokens.reset){Object.assign(f,{mode:'reset',resetToken:tokens.reset,password:''});}
   const verifyToken=tokens.verify||'';

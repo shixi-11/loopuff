@@ -23,8 +23,8 @@ test('failed credentials do not become logged-in state',async()=>{
  await assert.rejects(client.signIn(),error=>error.code==='AUTH_FAILED');assert.equal(client.user,null);
 });
 test('reset and verification requests carry the page language and clear the one-time token',async()=>{
- const calls=[];const client=createAccountClient({url:'https://example.com/games/loopuff/ja/account/',fetchImpl:async(_url,options)=>{
-  if(!options.body)return Response.json({available:true,mail:true,user:{id:'p',email:'p@example.com',emailVerified:true}});
+ const calls=[];let sessionUser={id:'p',email:'p@example.com',emailVerified:false};const client=createAccountClient({url:'https://example.com/games/loopuff/ja/account/',fetchImpl:async(_url,options)=>{
+  if(!options.body)return Response.json({available:true,mail:true,user:sessionUser});
   const body=JSON.parse(options.body);calls.push(body);
   if(body.action==='reset-password'&&body.token==='used')return Response.json({error:{code:'INVALID_TOKEN'}},{status:400});
   return Response.json(body.action==='send-verification'?{sent:true,user:{id:'p',email:'p@example.com',emailVerified:false}}:{sent:true});}});
@@ -33,7 +33,9 @@ test('reset and verification requests carry the page language and clear the one-
  Object.assign(client.form,{mode:'reset',resetToken:'used',password:'test-only-password'});
  await assert.rejects(client.resetPassword(),error=>error.code==='INVALID_TOKEN');assert.equal(client.form.resetToken,'');
  Object.assign(client.form,{mode:'reset',resetToken:'fresh',password:'test-only-password'});
- await client.resetPassword();assert.equal(client.form.mode,'login');assert.equal(client.form.resetToken,'');assert.equal(client.form.password,'');
- assert.equal(await client.sendVerification(),true);assert.equal(calls.at(-1).locale,'ja');
+ client.user=sessionUser;sessionUser=null;
+ await client.resetPassword();assert.equal(client.user,null,'revoked session is not shown as signed in');assert.equal(client.form.mode,'login');assert.equal(client.form.resetToken,'');assert.equal(client.form.password,'');
+ sessionUser={id:'p',email:'p@example.com',emailVerified:true};
+ client.locale='ko';assert.equal(await client.sendVerification(),true);assert.equal(calls.at(-1).locale,'ko','follows a language switch');
  await client.verifyEmail('tok');assert.equal(client.mail,true);assert.equal(client.user.emailVerified,true);
 });
