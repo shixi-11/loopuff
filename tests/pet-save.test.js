@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
 import {emptySave, normalizeSave, saveKeys} from '../server/save-format.mjs';
 import {normalizePetDomain} from '../server/pet-format.mjs';
 import {createProgressStore} from '../server/progress-store.mjs';
@@ -72,4 +73,29 @@ test('an older client cannot erase the pet kept in the account', () => {
     assert.deepEqual(store.get('test').snapshot.data.pet, petSave());
     assert.equal(store.put('test', 1, withPet(null)).revision, 2);
   } finally { db.close(); }
+});
+
+test('programs past the save limit are never stored', () => {
+  const store = memory();
+  assert.equal(savePetSave(petSave({care: 'x'.repeat(4097)}), store), false);
+  assert.equal(store.getItem(petStorageKey), null);
+});
+
+test('a remounted pet page keeps a write still waiting for the lock', async () => {
+  const {mountPet} = await import('../src/pet-ui.js');
+  const {createSaveAccess} = await import('../src/save-data.js');
+  let release; const gate = new Promise(resolve => { release = resolve; });
+  let queue = Promise.resolve();
+  const locks = {request: (_name, _mode, operation) => { const run = queue.then(() => gate).then(operation); queue = run.catch(() => {}); return run; }};
+  const store = memory(), access = createSaveAccess(store, {locks});
+  const root = () => ({innerHTML: '', querySelector: () => ({innerHTML: '', hidden: false}), addEventListener() {}, removeEventListener() {}});
+  const messages = JSON.parse(readFileSync(new URL('../public/locales/zh.json', import.meta.url), 'utf8'));
+  const text = messages.pet;
+  const first = root(); let handler; first.addEventListener = (type, fn) => { if (type === 'input') handler = fn; };
+  const page = mountPet(first, {text, uiErrors: messages.ui, now: () => 5 * hour, storage: store, access});
+  handler({target: {id: 'pet-care', value: '2.log()'}});
+  page.dispose();
+  const again = mountPet(root(), {text, uiErrors: messages.ui, now: () => 5 * hour, storage: store, access});
+  release(); await again.ready;
+  assert.equal(JSON.parse(store.getItem(petStorageKey)).care, '2.log()');
 });

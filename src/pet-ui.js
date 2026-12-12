@@ -29,12 +29,23 @@ export function mountPet(root, {text: t, uiErrors, now = () => Date.now(), stora
   const awayHours = Math.round((save.pet.updatedAt - before.updatedAt) / 3600000);
   let rival = 'rookie', care = null, battle = null, saved = true, disposed = false;
   const errorText = error => errorMessage(error, t, uiErrors);
-  // The pet is part of backups, so it is written under the shared progress lock.
-  // A restore or another tab's newer write makes this page's writes refuse
-  // (shown as a note) instead of silently overwriting the newer pet.
-  const persist = () => access.write(() => { if (!savePetSave(save, storage)) throw new Error('SAVE_STORAGE'); }).then(() => true, () => false).then(ok => {
-    saved = ok; const note = !disposed && root.querySelector('[data-save-note]'); if (note) note.hidden = ok; return ok;
-  });
+  // The pet is part of backups, so every write takes the shared progress lock
+  // and applies its change to the copy stored at that moment. Writes queued by
+  // an earlier mount of this page therefore land first and are kept. A restore
+  // or another tab's newer write makes this page's writes refuse (shown as a
+  // note) instead of silently overwriting the newer pet.
+  let edits = 0;
+  const persist = change => {
+    let result;
+    return access.write(() => {
+      const stored = loadPetSave(now(), storage);
+      result = change(stored);
+      if (!savePetSave(stored, storage)) throw new Error('SAVE_STORAGE');
+      save = stored;
+    }).then(() => ({ok: true, result}), () => ({ok: false})).then(outcome => {
+      saved = outcome.ok; const note = !disposed && root.querySelector('[data-save-note]'); if (note) note.hidden = outcome.ok; return outcome;
+    });
+  };
 
   const bar = (key, value, max, label) => `<div class="pet-meter"><span>${esc(label)}</span><meter min="0" max="${max}" low="${Math.round(max * 0.3)}" high="${Math.round(max * 0.7)}" optimum="${max}" value="${value}" aria-label="${esc(label)}"></meter><b dir="ltr" data-${key}>${value}</b></div>`;
   const card = () => `<div class="pet-portrait">${petArt(save.pet)}</div><div class="pet-status"><h2>${esc(t.name)}</h2>
@@ -69,41 +80,63 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
 <div class="pet-card" data-pet-card>${card()}</div>
 <section class="pet-section"><h2>${esc(t.careTitle)}</h2><p>${esc(t.careIntro)}</p>
 <details class="pet-reference"><summary>${esc(t.reference)}</summary><p dir="ltr"><code>${[...needKeys, ...statKeys].join(', ')}</code></p><ul>${Object.entries(careActions).map(([code, id]) => `<li><code dir="ltr">${code}.log()</code> ${esc(t.actions[id])}: ${esc(t.actionHelp[id])}</li>`).join('')}</ul><p>${esc(t.dailyLimit)}</p></details>
-<label class="editor-label" for="pet-care">${esc(t.careProgram)}</label><textarea id="pet-care" class="academy-editor" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(save.care)}</textarea>
+<label class="editor-label" for="pet-care">${esc(t.careProgram)}</label><textarea id="pet-care" maxlength="4096" class="academy-editor" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(save.care)}</textarea>
 <div class="pet-actions"><button type="button" class="primary" data-run-care>${esc(t.runCare)}</button></div><div data-care-result aria-live="polite">${careResult()}</div></section>
 <section class="pet-section"><h2>${esc(t.battleTitle)}</h2><p>${esc(t.battleIntro)}</p>
 <details class="pet-reference"><summary>${esc(t.reference)}</summary><p dir="ltr"><code>luck, myHp, rivalHp, myCharge, rivalCharge, myLast, rivalLast, turn</code></p><ul>${Object.entries(battleMoves).map(([code, id]) => `<li><code dir="ltr">${code}.log()</code> ${esc(t.moves[id])}: ${esc(t.moveHelp[id])}</li>`).join('')}</ul><p>${esc(t.battleRules)}</p></details>
 <div class="arena-rivals pet-rivals" role="radiogroup" aria-label="${esc(t.rival)}">${Object.keys(rivals).map(id => `<button type="button" role="radio" aria-checked="${id === rival}" data-rival="${id}"><strong>${esc(t.rivals[id])}${save.beaten[id] ? ` <span class="pet-beaten">${esc(t.beaten)}</span>` : ''}</strong><small>${esc(statKeys.map(key => `${t.stats[key]} ${rivals[id].stats[key]}`).join(t.separator))} · HP <bdi dir="ltr">${maxHp(rivals[id].stats)}</bdi></small></button>`).join('')}</div>
 <p class="academy-muted" data-hp-note>${hpNote()}</p>
-<label class="editor-label" for="pet-battle">${esc(t.battleProgram)}</label><textarea id="pet-battle" class="academy-editor" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(save.battle)}</textarea>
+<label class="editor-label" for="pet-battle">${esc(t.battleProgram)}</label><textarea id="pet-battle" maxlength="4096" class="academy-editor" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(save.battle)}</textarea>
 <div class="pet-actions"><button type="button" class="primary" data-fight>${esc(t.fight)}</button></div><div data-battle-result aria-live="polite">${battleResult()}</div></section>
 <p class="academy-muted">${esc(t.saveNote)}</p><p class="academy-error" data-save-note${saved ? ' hidden' : ''}>${esc(t.saveFailed)}</p></section>`;
   }
 
   const input = event => {
-    if (event.target.id === 'pet-care') { save.care = event.target.value; care = null; root.querySelector('[data-care-result]').innerHTML = ''; persist(); }
-    if (event.target.id === 'pet-battle') { save.battle = event.target.value; battle = null; root.querySelector('[data-battle-result]').innerHTML = ''; persist(); }
+    for (const [id, field, clear] of [['pet-care', 'care', () => { care = null; }], ['pet-battle', 'battle', () => { battle = null; }]]) {
+      if (event.target.id !== id) continue;
+      const value = event.target.value.slice(0, 4096);
+      edits++; save[field] = value; clear();
+      root.querySelector(`[data-${field}-result]`).innerHTML = '';
+      persist(stored => { stored[field] = value; });
+    }
+  };
+  const showCare = () => {
+    if (disposed) return;
+    root.querySelector('[data-pet-card]').innerHTML = card();
+    root.querySelector('[data-care-result]').innerHTML = careResult();
+    root.querySelector('[data-hp-note]').innerHTML = hpNote();
   };
   const click = event => {
     const pick = event.target.closest('[data-rival]')?.dataset.rival;
     if (pick) { rival = pick; battle = null; render(); return; }
     if (event.target.closest('[data-run-care]')) {
-      save.pet = elapse(save.pet, now());
-      const result = runCare(save.pet, save.care, now());
-      care = {...result, source: save.care};
-      if (result.ok) { save.pet = result.pet; persist(); }
-      root.querySelector('[data-pet-card]').innerHTML = card();
-      root.querySelector('[data-care-result]').innerHTML = careResult();
-      root.querySelector('[data-hp-note]').innerHTML = hpNote();
+      edits++;
+      const editor = root.querySelector('#pet-care')?.value;
+      const source = typeof editor === 'string' ? editor.slice(0, 4096) : save.care;
+      // The care run uses the stored pet, so a pet changed by an earlier write is the one cared for.
+      persist(stored => {
+        stored.care = source;
+        stored.pet = elapse(stored.pet, now());
+        const result = runCare(stored.pet, source, now());
+        if (result.ok) stored.pet = result.pet;
+        return result;
+      }).then(({ok, result}) => { if (ok) { care = {...result, source}; showCare(); } });
       return;
     }
     if (event.target.closest('[data-fight]')) {
-      const result = petBattle(save.pet, save.battle, rival);
-      battle = {...result, rival};
-      if (result.outcome === 'win' && !save.beaten[rival]) { save.beaten[rival] = true; persist(); render(); return; }
+      const editor = root.querySelector('#pet-battle')?.value;
+      const result = petBattle(save.pet, typeof editor === 'string' ? editor.slice(0, 4096) : save.battle, rival), id = rival;
+      battle = {...result, rival: id};
+      if (result.outcome === 'win' && !save.beaten[id]) { edits++; persist(stored => { stored.beaten[id] = true; }).then(({ok}) => { if (ok && !disposed) render(); }); }
       root.querySelector('[data-battle-result]').innerHTML = battleResult();
     }
   };
-  root.addEventListener('input', input); root.addEventListener('click', click); render(); const ready = persist();
+  root.addEventListener('input', input); root.addEventListener('click', click); render();
+  const shown = JSON.stringify(save), startEdits = edits;
+  const ready = persist(stored => { stored.pet = elapse(stored.pet, now()); }).then(({ok}) => {
+    // Show what an earlier mount's queued write left, unless the learner has already started editing here.
+    if (ok && !disposed && edits === startEdits && JSON.stringify(save) !== shown) render();
+    return ok;
+  });
   return {refresh: render, ready, dispose() { disposed = true; root.removeEventListener('input', input); root.removeEventListener('click', click); }};
 }
