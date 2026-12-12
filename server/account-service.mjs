@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { DatabaseSync } from 'node:sqlite';
 import { createServer } from 'node:http';
 import { mkdir, chmod } from 'node:fs/promises';
@@ -10,6 +11,7 @@ import {createProgressStore} from './progress-store.mjs';
 import {saveLimit,SaveError} from './save-format.mjs';
 import {createArcadeStore} from './arcade-store.mjs';
 import {createArcadeService,arcadePaths,arcadeBodyBytes} from './arcade-service.mjs';
+import {accountMail,createResendMailer,mailLocale} from './mail.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const cookiePrefix = 'loopuff';
@@ -24,6 +26,15 @@ const loginWindowSeconds = 15 * 60;
 const loginEmailMax = 12;
 const signupWindowSeconds = 60 * 60;
 const signupEmailMax = 5;
+const resetEmailWindowSeconds = 60 * 60;
+const resetEmailMax = 3;
+const resetIpMax = 10;
+const tokenWindowSeconds = 15 * 60;
+const tokenIpMax = 20;
+const verifyUserMax = 3;
+const resetTokenSeconds = 60 * 60;
+const verifyTokenSeconds = 24 * 60 * 60;
+const defaultPublicURL = 'https://shixilin.com/games/loopuff';
 const allowedOrigins = [
   'https://shixilin.com',
   'https://www.shixilin.com',
@@ -61,7 +72,28 @@ function setCookiesFrom(headers) {
 
 function cleanUser(user) {
   if (!user || typeof user.id !== 'string' || typeof user.email !== 'string') return null;
-  return { id: user.id, email: user.email };
+  return { id: user.id, email: user.email, emailVerified: user.emailVerified === true };
+}
+
+function validatePublicURL(value) {
+  let url;
+  try { url = new URL(value); } catch { throw failure(500, 'AUTH_CONFIGURATION_INVALID'); }
+  if (!['https:', 'http:'].includes(url.protocol) || (url.protocol === 'http:' && !localBase(url)) || url.username || url.password || url.search || url.hash) {
+    throw failure(500, 'AUTH_CONFIGURATION_INVALID');
+  }
+  return url.href.replace(/\/+$/, '');
+}
+
+function readToken(input) {
+  const token = typeof input?.token === 'string' ? input.token.trim() : '';
+  if (!token || token.length > 2048 || !/^[A-Za-z0-9._~-]+$/.test(token)) throw failure(400, 'INVALID_TOKEN');
+  return token;
+}
+
+function readEmail(input) {
+  const email = typeof input?.email === 'string' ? input.email.trim().toLowerCase() : '';
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw failure(400, 'INVALID_EMAIL');
+  return email;
 }
 
 function authError(status, action) {
@@ -120,8 +152,7 @@ async function parseLimitedJSON(request,limit=maxBodyBytes) {
 
 function normalizeCredentials(input, action) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw failure(400, 'INVALID_REQUEST');
-  const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw failure(400, 'INVALID_EMAIL');
+  const email = readEmail(input);
   const password = typeof input.password === 'string' ? input.password : '';
   if (password.length < passwordMin || password.length > passwordMax) throw failure(400, 'INVALID_PASSWORD');
   if (action === 'sign-up') {
@@ -144,8 +175,22 @@ function buildResponseCookies(response) {
   return setCookiesFrom(response.headers);
 }
 
-export async function createAccountService({ databasePath, secret, baseURL, fetch: _fetch } = {}) {
+export async function createAccountService({ databasePath, secret, baseURL, publicURL = defaultPublicURL, sendMail = null, onMailError = () => {}, fetch: _fetch } = {}) {
   void _fetch;
+  const linkBase = validatePublicURL(publicURL);
+  const mailEnabled = typeof sendMail === 'function';
+  // Each mail-sending request carries its page language and whether the caller
+  // waits for delivery. Reset and sign-up never wait, so response time does
+  // not reveal whether an address has an account.
+  const mailContext = new AsyncLocalStorage();
+  const deliver = (kind, user, token) => {
+    const { locale = 'en', wait = false } = mailContext.getStore() || {};
+    const code = mailLocale(locale);
+    const link = `${linkBase}/${code}/account/?${kind === 'reset' ? 'reset' : 'verify'}=${encodeURIComponent(token)}`;
+    const sending = Promise.resolve().then(() => sendMail({ to: user.email, ...accountMail(kind, code, link) }));
+    if (wait) return sending;
+    sending.catch(error => onMailError(error?.code || 'MAIL_FAILED'));
+  };
   if (typeof secret !== 'string' || secret.length < 32) throw failure(500, 'AUTH_SECRET_REQUIRED');
   const resolvedBase = validateBaseURL(baseURL);
   const dbPath = databasePath || resolve(here, 'data', 'loopuff.sqlite');
@@ -173,6 +218,15 @@ export async function createAccountService({ databasePath, secret, baseURL, fetc
       maxPasswordLength: passwordMax,
       requireEmailVerification: false,
       autoSignIn: true,
+      resetPasswordTokenExpiresIn: resetTokenSeconds,
+      revokeSessionsOnPasswordReset: true,
+      ...(mailEnabled ? { sendResetPassword: async ({ user, token }) => deliver('reset', user, token) } : {}),
+    },
+    emailVerification: {
+      sendOnSignUp: mailEnabled,
+      autoSignInAfterVerification: false,
+      expiresIn: verifyTokenSeconds,
+      ...(mailEnabled ? { sendVerificationEmail: async ({ user, token }) => deliver('verify', user, token) } : {}),
     },
     session: {
       expiresIn: 60 * 60 * 24 * 30,
@@ -289,7 +343,7 @@ export async function createAccountService({ databasePath, secret, baseURL, fetc
         const result = await auth.api.getSession({ headers: request.headers, returnHeaders: true });
         const session = result && typeof result === 'object' && 'response' in result ? result.response : result;
         const responseHeaders = result && typeof result === 'object' && 'headers' in result ? result.headers : null;
-        return json(200, { available: true, user: cleanUser(session?.user) }, setCookiesFrom(responseHeaders));
+        return json(200, { available: true, mail: mailEnabled, user: cleanUser(session?.user) }, setCookiesFrom(responseHeaders));
       } catch {
         return json(503, { error: { code: 'AUTH_UNAVAILABLE' } });
       }
@@ -308,9 +362,57 @@ export async function createAccountService({ databasePath, secret, baseURL, fetc
         const isSignup = input.action === 'sign-up';
         limiter(isSignup ? 'signup-email' : 'login-email', credentials.email, isSignup ? signupWindowSeconds : loginWindowSeconds, isSignup ? signupEmailMax : loginEmailMax);
         const result = isSignup
-          ? await auth.api.signUpEmail({ body: credentials, headers: request.headers, asResponse: true })
+          ? await mailContext.run({ locale: input.locale, wait: false }, () => auth.api.signUpEmail({ body: credentials, headers: request.headers, asResponse: true }))
           : await auth.api.signInEmail({ body: credentials, headers: request.headers, asResponse: true });
         return await asResponse(result, input.action);
+      }
+      if (input?.action === 'request-reset') {
+        if (!mailEnabled) throw failure(503, 'MAIL_UNAVAILABLE');
+        const email = readEmail(input);
+        limiter('reset-ip', client, resetEmailWindowSeconds, resetIpMax);
+        limiter('reset-email', email, resetEmailWindowSeconds, resetEmailMax);
+        // The answer is the same whether or not the address has an account.
+        await mailContext.run({ locale: input.locale, wait: false }, () => auth.api.requestPasswordReset({ body: { email }, headers: request.headers }));
+        return json(200, { sent: true });
+      }
+      if (input?.action === 'reset-password') {
+        const token = readToken(input);
+        const password = typeof input.password === 'string' ? input.password : '';
+        if (password.length < passwordMin || password.length > passwordMax) throw failure(400, 'INVALID_PASSWORD');
+        limiter('token-ip', client, tokenWindowSeconds, tokenIpMax);
+        try {
+          await auth.api.resetPassword({ body: { token, newPassword: password }, headers: request.headers });
+        } catch (error) {
+          if (error?.status === 'BAD_REQUEST' || error?.statusCode === 400) throw failure(400, 'INVALID_TOKEN');
+          throw error;
+        }
+        return json(200, { reset: true });
+      }
+      if (input?.action === 'verify-email') {
+        const token = readToken(input);
+        limiter('token-ip', client, tokenWindowSeconds, tokenIpMax);
+        try {
+          await auth.api.verifyEmail({ query: { token }, headers: request.headers });
+        } catch (error) {
+          if (typeof error?.status === 'string' || [400, 401, 404].includes(error?.statusCode)) throw failure(400, 'INVALID_TOKEN');
+          throw error;
+        }
+        return json(200, { verified: true });
+      }
+      if (input?.action === 'send-verification') {
+        if (!mailEnabled) throw failure(503, 'MAIL_UNAVAILABLE');
+        const result = await auth.api.getSession({ headers: request.headers });
+        const user = cleanUser(result?.user);
+        if (!user) throw failure(401, 'AUTH_REQUIRED');
+        if (user.emailVerified) return json(200, { sent: false, user });
+        limiter('verify-user', user.id, resetEmailWindowSeconds, verifyUserMax);
+        try {
+          await mailContext.run({ locale: input.locale, wait: true }, () => auth.api.sendVerificationEmail({ body: { email: user.email }, headers: request.headers }));
+        } catch (error) {
+          onMailError(error?.code || 'MAIL_FAILED');
+          throw failure(503, 'MAIL_UNAVAILABLE');
+        }
+        return json(200, { sent: true, user });
       }
       if (input?.action === 'logout') {
         const result = await auth.api.signOut({ headers: request.headers, asResponse: true });
@@ -321,7 +423,7 @@ export async function createAccountService({ databasePath, secret, baseURL, fetc
       return json(400, { error: { code: 'INVALID_ACTION' } });
     } catch (err) {
       const status = [400, 401, 403, 413, 429, 503].includes(err?.status) ? err.status : 503;
-      const code = status === 429 ? 'RATE_LIMITED' : status === 413 ? 'BODY_TOO_LARGE' : status === 503 ? (err?.code === 'AUTH_RESPONSE_INVALID' ? 'AUTH_RESPONSE_INVALID' : 'AUTH_UNAVAILABLE') : status === 401 ? (err?.code === 'INVALID_CREDENTIALS' ? err.code : 'AUTH_FAILED') : status === 403 ? 'FORBIDDEN' : err?.code || 'INVALID_REQUEST';
+      const code = status === 429 ? 'RATE_LIMITED' : status === 413 ? 'BODY_TOO_LARGE' : status === 503 ? (['AUTH_RESPONSE_INVALID', 'MAIL_UNAVAILABLE'].includes(err?.code) ? err.code : 'AUTH_UNAVAILABLE') : status === 401 ? (['INVALID_CREDENTIALS', 'AUTH_REQUIRED'].includes(err?.code) ? err.code : 'AUTH_FAILED') : status === 403 ? 'FORBIDDEN' : err?.code || 'INVALID_REQUEST';
       return json(status, { error: { code } });
     }
   };
@@ -372,7 +474,13 @@ async function start() {
   const baseURL = process.env.LOOPUFF_AUTH_BASE_URL || 'https://shixilin.com';
   let handler;
   try {
-    handler = await createAccountService({ secret, baseURL });
+    const sendMail = createResendMailer({ apiKey: process.env.LOOPUFF_RESEND_API_KEY, from: process.env.LOOPUFF_MAIL_FROM });
+    handler = await createAccountService({
+      secret, baseURL, sendMail,
+      publicURL: process.env.LOOPUFF_PUBLIC_URL || defaultPublicURL,
+      onMailError: code => console.error(`[loopuff-account] mail failed: ${String(code).slice(0, 40)}`),
+    });
+    console.info(`[loopuff-account] account mail ${sendMail ? 'enabled' : 'disabled'}`);
   } catch (err) {
     console.error(`[loopuff-account] startup failed: ${err?.code || 'AUTH_STARTUP_FAILED'}`);
     process.exitCode = 1;
