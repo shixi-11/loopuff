@@ -196,5 +196,7 @@ export function loadPetSave(now = Date.now(), storage = globalThis.localStorage)
 }
 
 export function savePetSave(save, storage = globalThis.localStorage) {
+  // Programs past the shared save limit would make every backup invalid.
+  if ([save.care, save.battle].some(source => typeof source !== 'string' || source.length > 4096)) return false;
   try { storage?.setItem(petStorageKey, JSON.stringify(save)); return true; } catch { return false; }
 }
