@@ -182,7 +182,8 @@ test('secondary profile refresh is detached, identity-bound and never delays a s
 });
 
 test('strategy ladder reads with GET, submits and duels with POST, and rejects malformed boards', async () => {
-  const ladder = {game: 'flight', ladder: [{rank: 1, id: 'e1', nickname: 'Pilot', score: 800, wins: 0}], mine: null};
+  const week = {id: 2971, startsAt: 1765036800000, endsAt: 1765641600000, current: true};
+  const ladder = {game: 'flight', week, ladder: [{rank: 1, id: 'e1', nickname: 'Pilot', score: 800, wins: 0}], mine: null};
   const calls = [];
   const client = createArcadeClient({url: 'http://localhost:3000/zh/guide/arena/', fetchImpl: async (url, options) => {
     calls.push({url, options, body: options.body && JSON.parse(options.body)});
@@ -197,6 +198,8 @@ test('strategy ladder reads with GET, submits and duels with POST, and rejects m
   assert.equal((await client.duelStrategy('flight', 'e1')).outcome, 'draw');
   assert.deepEqual(calls[2].body, {action: 'strategy-duel', game: 'flight', opponent: 'e1'});
   await assert.rejects(client.submitStrategy('flight', '  '), {code: 'INVALID_STRATEGY'});
+  await assert.rejects(client.getStrategyBoard('flight', {previous: true}), {code: 'INVALID_RESPONSE'}, 'a current board cannot answer a request for last week');
+  assert.equal(calls.at(-1).url.searchParams.get('week'), 'previous');
   const bad = createArcadeClient({url: 'http://localhost:3000/zh/', fetchImpl: async () => Response.json({...ladder, ladder: [{...ladder.ladder[0], rank: 2}]})});
   await assert.rejects(bad.getStrategyBoard('flight'), {code: 'INVALID_RESPONSE'});
 });

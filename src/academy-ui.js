@@ -198,7 +198,7 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
   let work = loadAcademy(), disposed = false, raf = 0;
   const persist = change => updateAcademy(change).then(ok => { if (!disposed) saveNote(root, text, ok); });
   let game = arcadeGameIds.includes(new URL(location.href).searchParams.get('game')) ? new URL(location.href).searchParams.get('game') : 'snake';
-  let rival = 'rookie', battle = null, ladder = null, ladderBusy = false, ladderNote = null, duel = null, ladderSerial = 0;
+  let rival = 'rookie', battle = null, ladder = null, ladderBusy = false, ladderNote = null, duel = null, ladderSerial = 0, ladderView = 'current';
   const sourceFor = id => work.passed[`${id}.auto`] ?? work.drafts[`${id}.auto`] ?? academyStep(id, 'auto').starter;
   let source = sourceFor(game);
   function render() {
@@ -216,32 +216,36 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
   const ladderError = code => { const e = t.ladder.errors; return code === 'AUTH_REQUIRED' ? t.ladder.signIn : e[code] || (['REPLAY_BUSY', 'RATE_LIMITED', 'TOO_MANY_REQUESTS'].includes(code) ? e.REPLAY_BUSY : e.default); };
   function renderLadder() {
     const box = root.querySelector('[data-ladder]'); if (!box) return;
-    const l = t.ladder, signedIn = !!account?.user, mine = ladder?.game === game ? ladder.mine : null;
-    const rows = ladder?.game === game ? ladder.ladder : null;
-    const head = `<header><h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p></header>`;
-    const actions = signedIn
+    const l = t.ladder, current = ladderView === 'current', shown = ladder?.game === game && ladder.week.current === current ? ladder : null;
+    const signedIn = !!account?.user, mine = shown?.mine ?? null, rows = shown ? shown.ladder : null;
+    const tabs = `<div class="arena-ladder-weeks" role="group" aria-label="${esc(l.title)}">${['current', 'previous'].map(view => `<button type="button" data-ladder-week="${view}" aria-pressed="${view === ladderView}">${esc(view === 'current' ? l.thisWeek : l.lastWeek)}</button>`).join('')}</div>`;
+    const head = `<header><h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p></header>${tabs}`;
+    const left = shown && current ? shown.week.endsAt - Date.now() : 0;
+    const when = left > 0 ? new Intl.RelativeTimeFormat(document.documentElement.lang || 'en', {numeric: 'auto'}).format(left >= 86400000 ? Math.ceil(left / 86400000) : Math.max(1, Math.ceil(left / 3600000)), left >= 86400000 ? 'day' : 'hour') : '';
+    const status = !shown || (current && !when) ? '' : `<p class="academy-muted arena-ladder-week">${esc(current ? fill(l.resetIn, {when}) : l.lastWeekNote)}</p>`;
+    const actions = !current ? '' : signedIn
       ? `<div class="arena-ladder-actions"><button type="button" class="primary" data-ladder-submit ${ladderBusy ? 'disabled' : ''}>${esc(l.submit)}</button><span class="academy-muted">${esc(mine ? fill(l.mine, {rank: mine.rank, score: mine.score}) : l.none)}</span></div>`
       : `<div class="arena-ladder-actions"><a class="text-button" href="${esc(accountUrl)}">${esc(l.signIn)}</a></div>`;
     const note = ladderNote ? `<p class="arena-ladder-note" data-tone="${ladderNote.tone}" role="status">${esc(ladderNote.text)}</p>` : '';
     const duelBox = duel && duel.game === game ? `<div class="arena-ladder-duel"><p data-result="${duel.outcome}">${esc(fill(l[duel.outcome === 'win' ? 'duelWin' : duel.outcome === 'loss' ? 'duelLoss' : 'duelDraw'], {name: duel.opponent, wins: duel.rounds.filter(r => r.result === 'win').length, losses: duel.rounds.filter(r => r.result !== 'win' && r.result !== 'draw').length}))}</p><ol class="arena-rounds">${duel.rounds.map((r, i) => `<li data-result="${r.result}"><span>${esc(fill(t.round, {n: i + 1}))}</span><b dir="ltr">${r.mine} : ${r.rival} · ${esc(t.results[r.result])}</b></li>`).join('')}</ol></div>` : '';
-    const table = rows === null ? `<p class="academy-muted">${esc(l.loading)}</p>` : !rows.length ? `<p class="academy-muted">${esc(l.empty)}</p>`
+    const table = rows === null ? `<p class="academy-muted">${esc(l.loading)}</p>` : !rows.length ? `<p class="academy-muted">${esc(current ? l.empty : l.lastWeekEmpty)}</p>`
       : `<table class="arena-ladder-table"><thead><tr><th scope="col">${esc(l.rank)}</th><th scope="col">${esc(l.player)}</th><th scope="col">${esc(l.score)}</th><th scope="col">${esc(l.wins)}</th><th scope="col"><span class="sr-only">${esc(l.challenge)}</span></th></tr></thead><tbody>${rows.map(row => {
         const me = mine && row.id === mine.id;
-        return `<tr${me ? ' data-me' : ''}><td dir="ltr">${row.rank}</td><td><bdi>${esc(row.nickname)}</bdi>${me ? ` <em>${esc(l.you)}</em>` : ''}</td><td dir="ltr">${row.score}</td><td dir="ltr">${row.wins}</td><td>${signedIn && !me ? `<button type="button" class="text-button" data-ladder-duel="${esc(row.id)}" ${ladderBusy ? 'disabled' : ''}>${esc(l.challenge)}</button>` : ''}</td></tr>`;
+        return `<tr${me ? ' data-me' : ''}><td dir="ltr">${row.rank}</td><td><bdi>${esc(row.nickname)}</bdi>${me ? ` <em>${esc(l.you)}</em>` : ''}</td><td dir="ltr">${row.score}</td><td dir="ltr">${row.wins}</td><td>${current && signedIn && !me ? `<button type="button" class="text-button" data-ladder-duel="${esc(row.id)}" ${ladderBusy ? 'disabled' : ''}>${esc(l.challenge)}</button>` : ''}</td></tr>`;
       }).join('')}</tbody></table>`;
-    box.innerHTML = head + actions + note + duelBox + table;
+    box.innerHTML = head + status + actions + (current ? note + duelBox : '') + table;
   }
   function loadLadder() {
     if (!client) return;
-    const serial = ++ladderSerial, wanted = game;
-    renderLadder();
-    client.getStrategyBoard(wanted).then(board => { if (!disposed && serial === ladderSerial && wanted === game) { ladder = board; renderLadder(); } },
-      caught => { if (!disposed && serial === ladderSerial && wanted === game && caught.code !== 'ABORTED') { ladder = {game: wanted, ladder: [], mine: null}; ladderNote = {tone: 'warn', text: ladderError(caught.code)}; renderLadder(); } });
+    const serial = ++ladderSerial, wanted = game, previous = ladderView === 'previous';
+    ladder = null; renderLadder();
+    client.getStrategyBoard(wanted, {previous}).then(board => { if (!disposed && serial === ladderSerial && wanted === game) { ladder = board; renderLadder(); } },
+      caught => { if (!disposed && serial === ladderSerial && wanted === game && caught.code !== 'ABORTED') { ladder = {game: wanted, week: {current: !previous, endsAt: 0}, ladder: [], mine: null}; ladderNote = {tone: 'warn', text: ladderError(caught.code)}; renderLadder(); } });
   }
   function ladderAction(work) {
     if (ladderBusy) return;
     const wanted = game; ladderBusy = true; renderLadder();
-    work().then(result => { if (disposed || wanted !== game) return; ladderBusy = false; ladderNote = result.note; if (result.board) ladder = result.board; duel = result.duel ?? duel; renderLadder(); },
+    work().then(result => { if (disposed || wanted !== game) return; ladderView = 'current'; ladderBusy = false; ladderNote = result.note; if (result.board) ladder = result.board; duel = result.duel ?? duel; renderLadder(); },
       caught => { if (disposed || wanted !== game) return; ladderBusy = false; ladderNote = {tone: 'warn', text: ladderError(caught.code)}; renderLadder(); });
   }
   function submitLadder() {
@@ -298,7 +302,7 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
     };
     raf = requestAnimationFrame(loop);
   }
-  function select() { const url = new URL(location.href); url.searchParams.set('game', game); history.replaceState(null, '', url); ladderNote = null; duel = null; render(); loadLadder(); }
+  function select() { const url = new URL(location.href); url.searchParams.set('game', game); history.replaceState(null, '', url); ladderNote = null; duel = null; ladderView = 'current'; render(); loadLadder(); }
   root.addEventListener('click', event => {
     const link = event.target.closest('a[data-academy-link]');
     if (link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); cancelAnimationFrame(raf); onNavigate(link.href, new URL(link.href).pathname === new URL(urls.arena, location.href).pathname ? 'arena' : 'build'); return; }
@@ -307,6 +311,7 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
     const action = event.target.closest('[data-arena]')?.dataset.arena;
     if (action) { start(action === 'skip'); return; }
     if (event.target.closest('[data-ladder-submit]')) { submitLadder(); return; }
+    const tab = event.target.closest('[data-ladder-week]'); if (tab) { if (tab.dataset.ladderWeek !== ladderView && !ladderBusy) { ladderView = tab.dataset.ladderWeek; loadLadder(); } return; }
     const challenge = event.target.closest('[data-ladder-duel]'); if (challenge) duelLadder(challenge.dataset.ladderDuel);
   });
   render(); loadLadder();
