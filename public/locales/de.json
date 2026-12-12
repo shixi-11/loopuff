@@ -3060,7 +3060,7 @@
     "you": "Loopy",
     "yourHp": "Loopy LP",
     "rivalHp": "Gegner LP",
-    "saveNote": "Das Haustier wird nur in diesem Browser gespeichert. Es gehört nicht zu den Kontospeicherständen und zählt nicht für Sternmünzen oder die Bestenliste.",
-    "saveFailed": "Der Browser konnte nicht speichern. Diese Änderung geht nach dem Neuladen vielleicht verloren."
+    "saveNote": "Das Haustier wird in diesem Browser gespeichert und ist Teil der Sicherungen. Lade es auf der Fortschrittsseite hoch, um es im Konto zu behalten und auf einem anderen Gerät zurückzuholen. Es zählt nicht für Sternmünzen oder die Bestenliste.",
+    "saveFailed": "Diese Änderung wurde nicht gespeichert. Eine andere Seite oder eine Wiederherstellung hat deinen Fortschritt vielleicht geändert. Lade diese Seite neu oder öffne die Fortschrittsseite."
   }
 }

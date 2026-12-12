@@ -3117,7 +3117,7 @@
     "you": "Loopy",
     "yourHp": "Loopy HP",
     "rivalHp": "Rival HP",
-    "saveNote": "The pet is saved only in this browser. It is not part of account saves and does not count toward star coins or the leaderboard.",
-    "saveFailed": "The browser could not save. This change may be lost after a reload."
+    "saveNote": "The pet is saved in this browser and included in backups. Upload from the progress page to keep it in your account and get it back on another device. It does not count toward star coins or the leaderboard.",
+    "saveFailed": "This change was not saved. Another page or a restore may have changed your progress. Reload this page or open the progress page."
   }
 }

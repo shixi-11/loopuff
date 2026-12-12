@@ -12,18 +12,18 @@ const memory = () => { const map = new Map(); return {map, getItem: k => map.get
 const locks = {request: async (_name, _mode, operation) => operation()};
 const work = (drafts = {}, passed = {}, arena = {}) => ({drafts, passed, arena});
 const withAcademy = academy => { const save = emptySave(); save.data.academy = academy; return save; };
-const legacy = () => { const save = emptySave(); delete save.data.academy; save.version = 3; return save; };
+const legacy = () => { const save = emptySave(); delete save.data.academy; delete save.data.pet; save.version = 3; return save; };
 
-test('workshop progress is the seventh save domain under the shared storage key', () => {
+test('workshop progress is a save domain under the shared storage key', () => {
   assert.equal(saveKeys.academy, academyStorageKey);
-  assert.equal(emptySave().version, 4);
+  assert.equal(emptySave().version, 5);
   const migrated = normalizeSave(legacy());
-  assert.equal(migrated.version, 4);
+  assert.equal(migrated.version, 5);
   assert.equal(migrated.data.academy, null);
   assert.throws(() => normalizeSave({...legacy(), data: {...legacy().data, academy: null}}), e => e.code === 'SAVE_INVALID');
   const missing = emptySave(); delete missing.data.academy;
   assert.throws(() => normalizeSave(missing), e => e.code === 'SAVE_INVALID');
-  assert.throws(() => normalizeSave({...emptySave(), version: 5}), e => e.code === 'SAVE_VERSION');
+  assert.throws(() => normalizeSave({...emptySave(), version: 6}), e => e.code === 'SAVE_VERSION');
 });
 
 test('the shared format accepts only drafts, passing sources and true arena wins', () => {
