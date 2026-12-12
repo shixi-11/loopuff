@@ -4,10 +4,13 @@ Players submit an arena strategy for one of the six workshop games. The account 
 
 ## Rules
 
-- Ladder score: `ladderScore` in `src/arena.js`. The strategy plays every opening in `arenaSeeds` for the game's `strategyGoals[game].seconds`; the total of the three scores is the entry score. A run that errors or totals 0 is not ranked.
-- Each player keeps one entry per game: the best score and the source that earned it. A lower score is reported and not stored.
-- Challenge: `strategyDuel` plays the challenger's stored entry against the opponent's stored entry on the same openings. More round wins takes the match. A win or loss is recorded once per ordered pair; the ladder's "players beaten" column counts distinct opponents beaten.
-- The arena page and the server use the same two functions, so a match played locally against the same code gives the same rounds.
+- Weekly ladders. A week starts Monday 00:00 Beijing time (`ladderWeek`, `ladderWeekStart` in `src/arena.js`). Each game has its own ladder per week; last week's ladder stays readable and closed.
+- Hidden openings. `store.ladderSeeds(week, game)` derives three seeds with HMAC-SHA256 from a random key kept in `loopuff_ladder_meta` (created on first use, included in the nightly database backup). The seeds are never returned; players see only per-round scores. The arena page's local practice keeps the public `arenaSeeds`, so a strategy tuned to those openings gains nothing on the ladder.
+- Ladder score: `ladderScore(game, source, seeds)`. Each opening runs for `strategyGoals[game].seconds`; the total of the three scores is the entry score. A run that errors or totals 0 is not ranked.
+- Each player keeps one entry per game per week: the week's best score and the source that earned it. A lower score is reported and not stored.
+- Challenge: `strategyDuel(game, mine, rival, seeds)` plays this week's entries against each other on this week's openings. More round wins takes the match. A win or loss is recorded once per ordered pair of entries; "players beaten" counts distinct opponents beaten that week. Last week's entries cannot be challenged.
+- Each request resolves the week once, so a submission or match that crosses Monday 00:00 stays in one week.
+- Tables: `loopuff_ladder_entries`, `loopuff_ladder_wins`, `loopuff_ladder_meta`. The first release's `loopuff_strategy_*` tables were empty when the weekly ladder replaced them and are no longer used.
 
 ## Privacy and limits
 
@@ -16,6 +19,6 @@ Players submit an arena strategy for one of the six workshop games. The account 
 
 ## API
 
-- `GET /api/arcade?game=<id>&board=strategy` → `{game, ladder[≤20], mine}`.
+- `GET /api/arcade?game=<id>&board=strategy[&week=previous]` → `{game, week:{id, startsAt, endsAt, current}, ladder[≤20], mine}`.
 - `POST {action:'strategy-submit', game, source}` → `{game, score, best, improved, scores, board}`.
 - `POST {action:'strategy-duel', game, opponent}` → `{game, opponent, outcome, rounds, board}`. Errors: `STRATEGY_REQUIRED` (409), `SELF_DUEL`, `OPPONENT_NOT_FOUND` (404), `STRATEGY_NOT_RANKED`.

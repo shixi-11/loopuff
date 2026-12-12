@@ -96,11 +96,14 @@ export function arenaRound(game, mine, rival, seed, seconds = 45) {
   return {seed, mine: a, rival: b, result: a.error ? 'error' : a.score > b.score ? 'win' : a.score < b.score ? 'loss' : 'draw'};
 }
 
-/** Ladder score: the same openings and time as the arena, summed. Shared by the arena page and the server judge. */
-export function ladderScore(game, source) {
+const validSeeds = seeds => Array.isArray(seeds) && seeds.length === 3 && seeds.every(seed => Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff);
+
+/** Ladder score: the arena's time limit on each opening, summed. The server passes the week's hidden openings. */
+export function ladderScore(game, source, seeds = arenaSeeds) {
+  if (!validSeeds(seeds)) throw new RangeError('Invalid openings');
   if (typeof source !== 'string' || !source.trim() || source.length > 4096) return {ok: false, total: 0, scores: [], error: {code: 'limit', position: 0}};
   const scores = [];
-  for (const seed of arenaSeeds) {
+  for (const seed of seeds) {
     const result = simulateStrategy(game, source, seed, strategyGoals[game].seconds);
     if (result.error) return {ok: false, total: 0, scores, error: result.error};
     scores.push(result.score);
@@ -110,11 +113,17 @@ export function ladderScore(game, source) {
 }
 
 /** Two players' strategies, every opening played to the end: more round wins takes the match. */
-export function strategyDuel(game, mine, rival) {
-  const rounds = arenaSeeds.map(seed => {
+export function strategyDuel(game, mine, rival, seeds = arenaSeeds) {
+  if (!validSeeds(seeds)) throw new RangeError('Invalid openings');
+  const rounds = seeds.map(seed => {
     const round = arenaRound(game, mine, rival, seed, strategyGoals[game].seconds);
     return {mine: round.mine.score, rival: round.rival.score, result: round.rival.error && !round.mine.error ? 'win' : round.result};
   });
   const wins = rounds.filter(item => item.result === 'win').length, losses = rounds.filter(item => item.result !== 'win' && item.result !== 'draw').length;
   return {rounds, wins, losses, outcome: wins > losses ? 'win' : wins < losses ? 'loss' : 'draw'};
 }
+
+/** Ladder weeks start on Monday 00:00 Beijing time (UTC+8). Week 0 began 1969-12-29. */
+const dayMs = 86400000, beijingMs = 8 * 3600000;
+export const ladderWeek = now => Math.floor((Math.floor((now + beijingMs) / dayMs) + 3) / 7);
+export const ladderWeekStart = week => (week * 7 - 3) * dayMs - beijingMs;

@@ -26,19 +26,20 @@ test('leaderboard has normal locale routes and preserves game selection when swi
 });
 
 test('strategy ladder relay forwards the board query and strips anything but public ladder fields',async()=>{
- const row={rank:1,id:'e1',nickname:'Visitor',score:800,wins:2,userId:'hidden',source:'fire()'};
+ const row={rank:1,id:'e1',nickname:'Visitor',score:800,wins:2,userId:'hidden',source:'fire()'},week={id:2971,startsAt:1765036800000,endsAt:1765641600000,current:false,seeds:[1,2,3]};
  const relay=createArcadeRelay({fetchImpl:async url=>{
-  assert.equal(new URL(url).searchParams.get('board'),'strategy');assert.equal(new URL(url).searchParams.get('game'),'flight');
-  return Response.json({game:'flight',ladder:[row],mine:{...row}});
+  assert.equal(new URL(url).searchParams.get('board'),'strategy');assert.equal(new URL(url).searchParams.get('game'),'flight');assert.equal(new URL(url).searchParams.get('week'),'previous');
+  return Response.json({game:'flight',week,ladder:[row],mine:{...row}});
  }}),res=response();
- await relay({url:'/api/arcade?game=flight&board=strategy',method:'GET',headers:{}},res);
+ await relay({url:'/api/arcade?game=flight&board=strategy&week=previous',method:'GET',headers:{}},res);
  assert.equal(res.statusCode,200);assert.deepEqual(Object.keys(res.body.ladder[0]),['rank','id','nickname','score','wins']);
- assert.equal(JSON.stringify(res.body).includes('hidden')||JSON.stringify(res.body).includes('fire()'),false);
- const board={game:'flight',ladder:[row],mine:null};
+ assert.equal(JSON.stringify(res.body).includes('hidden')||JSON.stringify(res.body).includes('fire()')||'seeds' in res.body.week,false);
+ const board={game:'flight',week,ladder:[row],mine:null};
  const submitted=filterArcade({game:'flight',score:800,best:800,improved:true,scores:[400,200,200],board,source:'fire()'});
  assert.equal(JSON.stringify(submitted).includes('fire()'),false);assert.deepEqual(submitted.scores,[400,200,200]);
  const duel=filterArcade({game:'flight',opponent:'Visitor',outcome:'win',rounds:[{mine:400,rival:0,result:'win',source:'x'}],board});
  assert.deepEqual(duel.rounds,[{mine:400,rival:0,result:'win'}]);
- assert.throws(()=>filterArcade({game:'flight',ladder:[{...row,rank:2}],mine:null}));
+ assert.throws(()=>filterArcade({game:'flight',week,ladder:[{...row,rank:2}],mine:null}));
+ assert.throws(()=>filterArcade({game:'flight',ladder:[row],mine:null}),'a board without its week is rejected');
  assert.throws(()=>filterArcade({game:'flight',opponent:'V',outcome:'win',rounds:[{mine:-1,rival:0,result:'win'}],board}));
 });

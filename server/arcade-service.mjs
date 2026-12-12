@@ -14,7 +14,7 @@ import {createFlight,stepFlight} from '../src/handheld-flight.js';
 import {createSnake,stepSnake} from '../src/handheld-snake.js';
 import {createBreakout,stepBreakout} from '../src/handheld-breakout.js';
 import {createSokoban,stepSokoban} from '../src/handheld-sokoban.js';
-import {ladderScore,strategyDuel} from '../src/arena.js';
+import {ladderScore,strategyDuel,ladderWeek,ladderWeekStart} from '../src/arena.js';
 
 export const arcadeBodyBytes=2*1024*1024;
 export const arcadePaths=new Set(['/api/arcade','/loopuff/api/arcade']);
@@ -80,8 +80,8 @@ export function replayArcadeIsolated(game,seed,steps,{timeoutMs=8000}={}){
 // the same isolated worker, timeout and memory ceiling as a replay.
 export function judgeStrategy(job){
   if(!arcadeGameIds.includes(job?.game))throw new ArcadeError('INVALID_GAME');
-  if(job.kind==='ladder')return ladderScore(job.game,job.source);
-  if(job.kind==='duel')return strategyDuel(job.game,job.mine,job.rival);
+  if(job.kind==='ladder')return ladderScore(job.game,job.source,job.seeds);
+  if(job.kind==='duel')return strategyDuel(job.game,job.mine,job.rival,job.seeds);
   throw new ArcadeError('INVALID_ACTION');
 }
 export function judgeStrategyIsolated(job,{timeoutMs=8000}={}){
@@ -145,6 +145,10 @@ export function createArcadeService({store,session,origins,limiter,address,readJ
     activeReplays++;
     try{return await judge(job);}finally{activeReplays--;}
   }
+  // One week per request, so a match that straddles Monday 00:00 stays in one week.
+  function board(game,week,userId){
+    return {...store.strategyBoard(game,week,userId),week:{id:week,startsAt:ladderWeekStart(week),endsAt:ladderWeekStart(week+1),current:week===ladderWeek(store.now())}};
+  }
   return async request=>{
     if(!['GET','POST'].includes(request.method))return respond(405,{error:{code:'METHOD_NOT_ALLOWED'}});
     const origin=request.headers.get('origin');
@@ -154,7 +158,10 @@ export function createArcadeService({store,session,origins,limiter,address,readJ
       const account=await session(request),userId=account?.userId,cookies=account?.cookies||[];
       if(request.method==='GET'){
         const query=new URL(request.url).searchParams,game=query.get('game')||'blocks';
-        if(query.get('board')==='strategy')return respond(200,store.strategyBoard(game,userId),cookies);
+        if(query.get('board')==='strategy'){
+          const week=ladderWeek(store.now())-(query.get('week')==='previous'?1:0);
+          return respond(200,board(game,week,userId),cookies);
+        }
         return respond(200,{game,leaderboard:store.leaderboard(game),profile:userId?store.profile(userId):null},cookies);
       }
       if(!userId)throw new ArcadeError('AUTH_REQUIRED',401);
@@ -185,21 +192,24 @@ export function createArcadeService({store,session,origins,limiter,address,readJ
         fields(input,['action','game','source']);
         if(!arcadeGameIds.includes(input.game))throw new ArcadeError('INVALID_GAME');
         if(typeof input.source!=='string'||!input.source.trim()||input.source.length>4096)throw new ArcadeError('INVALID_STRATEGY');
-        const result=await judged(userId,{kind:'ladder',game:input.game,source:input.source});
+        const week=ladderWeek(store.now());
+        const result=await judged(userId,{kind:'ladder',game:input.game,source:input.source,seeds:store.ladderSeeds(week,input.game)});
         if(!result.ok)throw new ArcadeError('STRATEGY_NOT_RANKED',422);
-        const saved=store.submitStrategy(userId,input.game,input.source,result.total);
-        return respond(200,{...saved,scores:result.scores,board:store.strategyBoard(input.game,userId)},cookies);
+        const saved=store.submitStrategy(userId,input.game,week,input.source,result.total);
+        return respond(200,{...saved,scores:result.scores,board:board(input.game,week,userId)},cookies);
       }
       if(input?.action==='strategy-duel'){
         fields(input,['action','game','opponent']);
-        const mine=store.strategyEntry(userId,input.game);
+        if(!arcadeGameIds.includes(input.game))throw new ArcadeError('INVALID_GAME');
+        const week=ladderWeek(store.now());
+        const mine=store.strategyEntry(userId,input.game,week);
         if(!mine)throw new ArcadeError('STRATEGY_REQUIRED',409);
-        const rival=store.strategyOpponent(input.game,input.opponent);
+        const rival=store.strategyOpponent(input.game,week,input.opponent);
         if(rival.userId===userId)throw new ArcadeError('SELF_DUEL',422);
-        const duel=await judged(userId,{kind:'duel',game:input.game,mine:mine.source,rival:rival.source});
+        const duel=await judged(userId,{kind:'duel',game:input.game,mine:mine.source,rival:rival.source,seeds:store.ladderSeeds(week,input.game)});
         if(duel.outcome==='win')store.recordDuel(mine.id,rival.id);
         if(duel.outcome==='loss')store.recordDuel(rival.id,mine.id);
-        return respond(200,{game:input.game,opponent:rival.nickname,rounds:duel.rounds,outcome:duel.outcome,board:store.strategyBoard(input.game,userId)},cookies);
+        return respond(200,{game:input.game,opponent:rival.nickname,rounds:duel.rounds,outcome:duel.outcome,board:board(input.game,week,userId)},cookies);
       }
       throw new ArcadeError('INVALID_ACTION');
     }catch(error){

@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {createArcadeStore,arcadeGameIds,ArcadeError} from './arcade-store.mjs';
 import {arcadeTickUs,arcadeActionCooldown,isDiscreteGame} from '../src/arcade-protocol.js';
 import {createArcadeService,validateArcadeSteps,replayArcade,replayArcadeIsolated,inspectArcadeLesson,arcadeBodyBytes,judgeStrategy} from './arcade-service.mjs';
-import {arenaRivals,ladderScore} from '../src/arena.js';
+import {arenaRivals,ladderScore,ladderWeek,arenaSeeds} from '../src/arena.js';
 import {createAccountService} from './account-service.mjs';
 import {course} from '../src/course.js';
 import {arcadeLearningSteps} from '../src/arcade-learning.js';
@@ -182,16 +182,18 @@ test('strategy ladder judges on the server, keeps each personal best and never p
  assert.equal((await post(f.service,{action:'strategy-submit',game:'flight',source:coach},'')).status,401);
  assert.equal((await data(await post(f.service,{action:'strategy-submit',game:'flight',source:'fire('}))).body.error.code,'STRATEGY_NOT_RANKED');
  assert.equal((await post(f.service,{action:'strategy-submit',game:'flight',source:coach,score:999999})).status,400);
+ const seeds=f.store.ladderSeeds(ladderWeek(f.store.now()),'flight');
  const first=await data(await post(f.service,{action:'strategy-submit',game:'flight',source:coach}));
- assert.equal(first.status,200);assert.equal(first.body.score,ladderScore('flight',coach).total);assert.equal(first.body.improved,true);
+ assert.equal(first.status,200);assert.equal(first.body.score,ladderScore('flight',coach,seeds).total);assert.equal(first.body.improved,true);
  const worse=await data(await post(f.service,{action:'strategy-submit',game:'flight',source:'wait()'}));
  assert.equal(worse.status,422,'a strategy that scores nothing is not ranked');
  const weaker=await data(await post(f.service,{action:'strategy-submit',game:'flight',source:rookie}));
  if(weaker.status===200){assert.equal(weaker.body.improved,weaker.body.score>first.body.score);assert.equal(weaker.body.best,Math.max(weaker.body.score,first.body.score));}
  const board=await get('private-a');
  assert.equal(board.body.ladder.length,1);assert.equal(board.body.mine.rank,1);
- const text=JSON.stringify(board.body);assert.ok(!text.includes('private-a')&&!text.includes('fire()')&&!text.includes('enemyX'),text);
+ const text=JSON.stringify(board.body);assert.ok(!text.includes('private-a')&&!text.includes('fire()')&&!text.includes('enemyX')&&seeds.every(seed=>!text.includes(String(seed))),text);
  assert.deepEqual(Object.keys(board.body.ladder[0]).sort(),['id','nickname','rank','score','wins']);
+ assert.equal(board.body.week.current,true);assert.ok(board.body.week.startsAt<=f.store.now()&&f.store.now()<board.body.week.endsAt);
  assert.equal((await get('private-b')).body.mine,null);
 });
 
@@ -199,15 +201,35 @@ test('strategy duel needs your own entry, refuses yourself and counts each beate
  const f=fixture(t),{coach,rookie}=arenaRivals.flight;
  await post(f.service,{action:'strategy-submit',game:'flight',source:coach},'private-a');
  const board=(await data(await post(f.service,{action:'strategy-submit',game:'flight',source:rookie},'private-b'))).body.board;
- const a=board.ladder.find(row=>row.score===ladderScore('flight',coach).total),b=board.ladder.find(row=>row.id!==a.id);
+ const week=ladderWeek(f.store.now()),seeds=f.store.ladderSeeds(week,'flight');
+ const a=board.ladder.find(row=>row.score===ladderScore('flight',coach,seeds).total),b=board.ladder.find(row=>row.id!==a.id);
  assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:a.id},'private-a'))).body.error.code,'SELF_DUEL');
  assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'snake',opponent:a.id},'private-a'))).body.error.code,'STRATEGY_REQUIRED');
  assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:'missing'},'private-a'))).status,404);
  const duel=await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:b.id},'private-a'));
- assert.equal(duel.status,200);assert.deepEqual(duel.body.rounds,judgeStrategy({kind:'duel',game:'flight',mine:coach,rival:rookie}).rounds);
+ assert.equal(duel.status,200);assert.deepEqual(duel.body.rounds,judgeStrategy({kind:'duel',game:'flight',mine:coach,rival:rookie,seeds}).rounds);
  assert.equal(duel.body.outcome,'win');assert.ok(!JSON.stringify(duel.body).includes('fire()'));
  await post(f.service,{action:'strategy-duel',game:'flight',opponent:b.id},'private-a');
  const after=(await data(await f.service(new Request(base+'/api/arcade?game=flight&board=strategy')))).body;
  assert.equal(after.ladder.find(row=>row.id===a.id).wins,1,'repeat wins over the same opponent count once');
  assert.equal(after.mine,null);
+});
+
+test('ladder openings are hidden, stable within a week and new each week; last week stays readable but closed',async t=>{
+ const f=fixture(t),g=fixture(t),{coach,rookie}=arenaRivals.flight,week=ladderWeek(f.store.now());
+ const seeds=f.store.ladderSeeds(week,'flight');
+ assert.deepEqual(f.store.ladderSeeds(week,'flight'),seeds,'stable within a week');
+ assert.notDeepEqual(f.store.ladderSeeds(week+1,'flight'),seeds,'new each week');
+ assert.notDeepEqual(f.store.ladderSeeds(week,'snake'),seeds,'per game');
+ assert.notDeepEqual(g.store.ladderSeeds(week,'flight'),seeds,'per server key');
+ assert.notDeepEqual(seeds,[...arenaSeeds],'not the public practice openings');
+ const read=async(previous=false,user='private-a')=>(await data(await f.service(new Request(base+`/api/arcade?game=flight&board=strategy${previous?'&week=previous':''}`,{headers:{'x-test-user':user}})))).body;
+ await post(f.service,{action:'strategy-submit',game:'flight',source:coach},'private-a');
+ const old=(await read()).ladder[0];
+ f.advance(7*86400000);
+ const now=await read();assert.deepEqual(now.ladder,[]);assert.equal(now.mine,null);assert.equal(now.week.id,week+1);
+ const last=await read(true);assert.equal(last.week.current,false);assert.equal(last.week.id,week);assert.deepEqual(last.ladder[0],old);assert.equal(last.mine.rank,1);
+ await post(f.service,{action:'strategy-submit',game:'flight',source:rookie},'private-b');
+ assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:old.id},'private-b'))).status,404,'last week entries cannot be challenged');
+ assert.equal((await data(await post(f.service,{action:'strategy-duel',game:'flight',opponent:now.ladder[0]?.id??'x'},'private-a'))).body.error.code,'STRATEGY_REQUIRED');
 });
