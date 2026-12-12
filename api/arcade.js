@@ -14,7 +14,9 @@ function ladderRow(row,rank){
 }
 function strategyBoard(value){
  if(!arcadeGameIds.includes(value?.game)||!Array.isArray(value.ladder)||value.ladder.length>20)throw Error('Invalid strategy board');
- return {game:value.game,ladder:value.ladder.map((row,i)=>ladderRow(row,i+1)),mine:value.mine===null?null:ladderRow(value.mine)};
+ const week=value.week;
+ if(!integer(week?.id)||!integer(week.startsAt)||!integer(week.endsAt)||week.endsAt<=week.startsAt||typeof week.current!=='boolean')throw Error('Invalid ladder week');
+ return {game:value.game,week:{id:week.id,startsAt:week.startsAt,endsAt:week.endsAt,current:week.current},ladder:value.ladder.map((row,i)=>ladderRow(row,i+1)),mine:value.mine===null?null:ladderRow(value.mine)};
 }
 const outcomes=['win','loss','draw','error'];
 export function filterArcade(data){
@@ -49,6 +51,7 @@ export function createArcadeRelay({fetchImpl=fetch,target=upstream}={}){
   const query=new URL(req.url||'/', 'http://localhost').searchParams,game=query.get('game');
   const url=new URL(target);if(game!==null)url.searchParams.set('game',game);
   if(query.get('board')==='strategy')url.searchParams.set('board','strategy');
+  if(query.get('week')==='previous')url.searchParams.set('week','previous');
   return createLoopuffRelay({target:url.href,fetchImpl,checkGetOrigin:true,bodyLimit:2*1024*1024,unavailable:{error:{code:'ARCADE_UNAVAILABLE'}},filter:filterArcade})(req,res);
  };
 }

@@ -20,7 +20,9 @@ function boardValid(data, game) {
 const ladderRowValid = (row, rank) => object(row) && integer(row.rank) && row.rank > 0 && (rank === undefined || row.rank === rank) &&
   text(row.id, 80) && text(row.nickname, 96) && integer(row.score) && row.score > 0 && integer(row.wins);
 function strategyBoardValid(data, game) {
-  return object(data) && data.game === game && Array.isArray(data.ladder) && data.ladder.length <= 20 &&
+  const week = data?.week;
+  return object(data) && data.game === game && object(week) && integer(week.id) && integer(week.startsAt) && integer(week.endsAt) &&
+    week.endsAt > week.startsAt && typeof week.current === 'boolean' && Array.isArray(data.ladder) && data.ladder.length <= 20 &&
     data.ladder.every((row, i) => ladderRowValid(row, i + 1)) && (data.mine === null || ladderRowValid(data.mine));
 }
 function replayValid(steps) {
@@ -48,7 +50,7 @@ export function createArcadeClient({url, fetchImpl = globalThis.fetch, onChange 
       const target = new URL(endpoint);
       const read = action === 'leaderboard' || action === 'strategy-board';
       if (read) target.searchParams.set('game', body.game);
-      if (action === 'strategy-board') target.searchParams.set('board', 'strategy');
+      if (action === 'strategy-board') { target.searchParams.set('board', 'strategy'); if (body.previous) target.searchParams.set('week', 'previous'); }
       let response;
       try {
         response = await fetchImpl(target, {
@@ -135,10 +137,11 @@ export function createArcadeClient({url, fetchImpl = globalThis.fetch, onChange 
     requireValid(object(data) && data.passed === true && integer(data.awarded) && profileValid(data.profile));
     acceptMutation(data, order, scope); return data;
   };
-  client.getStrategyBoard = async (game, options) => {
+  client.getStrategyBoard = async (game, options = {}) => {
     if (!gameValid(game)) throw error('INVALID_GAME');
-    const {data} = await request('strategy-board', {game}, options);
-    requireValid(strategyBoardValid(data, game)); return data;
+    const previous = options.previous === true;
+    const {data} = await request('strategy-board', {game, previous}, options);
+    requireValid(strategyBoardValid(data, game) && data.week.current === !previous); return data;
   };
   client.submitStrategy = async (game, source, options) => {
     if (!gameValid(game) || typeof source !== 'string' || !source.trim() || source.length > 4096) throw error('INVALID_STRATEGY');
