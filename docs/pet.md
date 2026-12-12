@@ -20,4 +20,4 @@ Page: `guide/pet/` in every locale. Code: `src/pet.js` (rules, pure), `src/pet-u
 
 ## Save
 
-`localStorage` key `loopuff-pet-v1`: pet, care and battle drafts, rivals beaten. Not part of save files, the account, star coins or the leaderboard. Moving it server-side would need the same server validation as the arcade.
+`localStorage` key `loopuff-pet-v1`: pet, care and battle drafts, rivals beaten. Since save format v5 it is the `pet` domain of backups and account saves (`server/pet-format.mjs`, see [progress saves](progress-saves.md)); writes take the shared progress lock. Two differing pets are chosen whole on restore; rivals beaten on either side stay beaten. The stored pet is still editable client data, so it does not count toward star coins or the leaderboard; that would need the same server-side validation as the arcade.

@@ -3060,7 +3060,7 @@
     "you": "Loopy",
     "yourHp": "Vida de Loopy",
     "rivalHp": "Vida del rival",
-    "saveNote": "La mascota solo se guarda en este navegador. No forma parte del guardado de la cuenta ni cuenta para monedas estelares o la clasificación.",
-    "saveFailed": "El navegador no pudo guardar. Este cambio puede perderse al recargar."
+    "saveNote": "La mascota se guarda en este navegador y se incluye en las copias de seguridad. Súbela desde la página de progreso para conservarla en tu cuenta y recuperarla en otro dispositivo. No cuenta para monedas estelares ni para la clasificación.",
+    "saveFailed": "Este cambio no se guardó. Puede que otra página o una restauración haya cambiado tu progreso. Recarga esta página o abre la página de progreso."
   }
 }

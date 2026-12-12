@@ -12,8 +12,8 @@ const memory=()=>{const map=new Map();return {getItem:k=>map.get(k)??null,setIte
 const locks={request:async(_name,_mode,operation)=>operation()};
 const legacy=version=>({format:'loopuff-save',version,data:{course:{lang:'zh',state:{completed:['signal'],draft:'',assessedSource:null}},vault:null,chase:null,dispatch:null,...version===2?{pursuit:null}:{}}});
 test('v1 and v2 normalize to the current domains, preserve originals and reject unknown fields',()=>{
- for(const version of [1,2]){const old=legacy(version),next=normalizeSave(old);assert.equal(next.version,4);assert.equal(next.data.heist,null);for(const k of Object.keys(old.data))assert.deepEqual(next.data[k],old.data[k]);assert.throws(()=>normalizeSave({...old,data:{...old.data,heist:null}}));}
- const missing=emptySave();delete missing.data.heist;assert.throws(()=>normalizeSave(missing));assert.throws(()=>normalizeSave({...emptySave(),version:5}));
+ for(const version of [1,2]){const old=legacy(version),next=normalizeSave(old);assert.equal(next.version,5);assert.equal(next.data.heist,null);for(const k of Object.keys(old.data))assert.deepEqual(next.data[k],old.data[k]);assert.throws(()=>normalizeSave({...old,data:{...old.data,heist:null}}));}
+ const missing=emptySave();delete missing.data.heist;assert.throws(()=>normalizeSave(missing));assert.throws(()=>normalizeSave({...emptySave(),version:6}));
 });
 test('merges preserve heist when importing old backups and choose complete conflicting runs',()=>{
  const a=emptySave(),b=emptySave();a.data.heist=saveHeist(newHeist(1));b.data.heist=saveHeist(newHeist(2));
@@ -31,7 +31,7 @@ test('full-key restoration recovers heist and owner, while old journals leave he
 test('a session saves the latest shared run, holds failures and gives repeated seeds separate IDs',async()=>{
  const store=memory(),jobs=[],access={write:op=>new Promise(resolve=>jobs.push(()=>{op();resolve();}))},session=createHeistSession({storage:store,access,createWorld:(seed=1,mode='practice')=>newHeist(seed,mode)});
  startHeist(session.world,heistExample);advanceHeist(session.world,200);const pending=session.persist();session.world.draft='changed';session.persist();jobs.shift()();await new Promise(resolve=>setImmediate(resolve));jobs.shift()();await pending;
- assert.equal(restoreHeist(JSON.parse(store.getItem(heistKey))).current.draft,'changed');assert.equal(captureSave(store).snapshot.version,4);
+ assert.equal(restoreHeist(JSON.parse(store.getItem(heistKey))).current.draft,'changed');assert.equal(captureSave(store).snapshot.version,5);
  const id=session.world.id;session.replace(1,'practice','');assert.notEqual(session.world.id,id);
  const failed=createHeistSession({storage:memory(),access:{write:async()=>{throw Error('quota');}},createWorld:()=>newHeist(1)});startHeist(failed.world,heistExample);await failed.persist();assert.equal(failed.world.status,'paused');assert.equal(failed.saveFailed,true);
  const bad=memory();bad.setItem(heistKey,'{bad');const damaged=createHeistSession({storage:bad,access:{write:async op=>op()}});assert.equal(damaged.badSave,true);await damaged.persist();assert.equal(bad.getItem(heistKey),'{bad');
