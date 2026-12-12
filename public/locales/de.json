@@ -2973,5 +2973,94 @@
       "next": "Empfohlene nächste Station",
       "enter": "Betreten"
     }
+  },
+  "pet": {
+    "title": "Haustier",
+    "eyebrow": "Grundlagen · Haustier",
+    "intro": "Dein Haustier hört nur auf Programme: Schreib Tolang, um es zu versorgen, und dann eine Kampfstrategie für Wettkämpfe. Jede Änderung zeigt, welche Codezeile sie ausgelöst hat.",
+    "name": "Loopy",
+    "needs": {
+      "hunger": "Sättigung",
+      "mood": "Laune",
+      "energy": "Energie"
+    },
+    "stats": {
+      "power": "Kraft",
+      "agility": "Geschick",
+      "stamina": "Ausdauer"
+    },
+    "cares": "Pflegeprogramm {count}-mal ausgeführt",
+    "away": "Du warst etwa {hours} Stunden weg. Loopy ist etwas hungrig und weniger gut gelaunt.",
+    "separator": ", ",
+    "careTitle": "Pflegeprogramm",
+    "careIntro": "Am Anfang des Programms stehen schon die sechs aktuellen Werte des Haustiers. Jede ausgegebene Zahl führt eine Aktion aus, höchstens 4 pro Lauf. Ein Lauf ist eine Pflegerunde.",
+    "reference": "Verfügbare Namen und Zahlen",
+    "careProgram": "Pflegeprogramm",
+    "runCare": "Pflegeprogramm ausführen",
+    "noOutput": "Das Programm hat keine Zahl ausgegeben, in dieser Runde ist nichts passiert.",
+    "unknownAction": "{value} ausgegeben, das ist keine Aktionsnummer",
+    "actions": {
+      "feed": "Füttern",
+      "play": "Spielen",
+      "rest": "Ausruhen",
+      "power": "Kraft trainieren",
+      "agility": "Geschick trainieren",
+      "stamina": "Ausdauer trainieren"
+    },
+    "actionHelp": {
+      "feed": "Sättigung +30",
+      "play": "Laune +25, Energie −10, Sättigung −5",
+      "rest": "Energie +35, Sättigung −5",
+      "power": "Kraft +2, Energie −20, Sättigung −10, Laune −5",
+      "agility": "Geschick +2, Energie −20, Sättigung −10, Laune −5",
+      "stamina": "Ausdauer +2, Energie −20, Sättigung −10, Laune −5"
+    },
+    "refused": {
+      "full": "Schon satt, nicht gefüttert.",
+      "tired": "Zu wenig Energie, hat nicht geklappt.",
+      "hungry": "Zu hungrig zum Trainieren.",
+      "sad": "Zu schlecht gelaunt zum Trainieren.",
+      "max": "Schon bei 99: Energie verbraucht, aber der Wert stieg nicht.",
+      "unknown": "Keine Aktion hat diese Nummer, übersprungen.",
+      "enough": "Heute genug trainiert, morgen geht es weiter.",
+      "limit": "Höchstens 4 Aktionen pro Runde, der Rest lief nicht."
+    },
+    "dailyLimit": "Jeder Wert steigt durch Training höchstens um 6 pro Tag (Neustart um Mitternacht Pekinger Zeit).",
+    "battleTitle": "Kampf",
+    "battleIntro": "In jeder Runde liest deine Strategie beide Seiten und gibt einen Zug aus. Zwei Gewinnsätze aus drei, höchstens 30 Runden pro Satz; gleiches Programm und gleiche Werte ergeben immer dasselbe Ergebnis.",
+    "battleRules": "Nach dem Aufladen macht der nächste Angriff ×3 Schaden. Verteidigen blockt die Hälfte eines normalen und drei Viertel eines aufgeladenen Angriffs, zwei Runden hintereinander blockt es aber nichts. Mehr Geschick zieht zuerst und weicht öfter aus. luck ist jede Runde eine Zufallszahl 0–9, für beide Seiten gleich.",
+    "moves": {
+      "attack": "Angriff",
+      "defend": "Verteidigen",
+      "charge": "Aufladen"
+    },
+    "moveHelp": {
+      "attack": "macht 4 + Kraft÷3 Schaden",
+      "defend": "verringert den Schaden in dieser Runde",
+      "charge": "nächster Angriff macht ×3 Schaden"
+    },
+    "rival": "Gegner",
+    "rivals": {
+      "rookie": "Anfänger-Tier",
+      "coach": "Trainer-Tier"
+    },
+    "beaten": "Besiegt",
+    "yourHpNote": "Loopys Lebenspunkte jetzt: {hp} (hängen von Ausdauer ab)",
+    "battleProgram": "Kampfstrategie",
+    "fight": "Zwei aus drei starten",
+    "matchResult": "{result}: {wins} gewonnen, {losses} verloren",
+    "round": "Satz {n}: {result}, {turns} Runden",
+    "outcome": {
+      "win": "Sieg",
+      "loss": "Niederlage",
+      "draw": "Unentschieden",
+      "error": "Programmfehler"
+    },
+    "turn": "Runde",
+    "you": "Loopy",
+    "yourHp": "Loopy LP",
+    "rivalHp": "Gegner LP",
+    "saveNote": "Das Haustier wird nur in diesem Browser gespeichert. Es gehört nicht zu den Kontospeicherständen und zählt nicht für Sternmünzen oder die Bestenliste.",
+    "saveFailed": "Der Browser konnte nicht speichern. Diese Änderung geht nach dem Neuladen vielleicht verloren."
   }
 }
