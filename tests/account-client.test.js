@@ -22,3 +22,18 @@ test('failed credentials do not become logged-in state',async()=>{
  const client=createAccountClient({url:'https://example.com/en/',fetchImpl:async()=>Response.json({error:{code:'AUTH_FAILED'}},{status:401})});
  await assert.rejects(client.signIn(),error=>error.code==='AUTH_FAILED');assert.equal(client.user,null);
 });
+test('reset and verification requests carry the page language and clear the one-time token',async()=>{
+ const calls=[];const client=createAccountClient({url:'https://example.com/games/loopuff/ja/account/',fetchImpl:async(_url,options)=>{
+  if(!options.body)return Response.json({available:true,mail:true,user:{id:'p',email:'p@example.com',emailVerified:true}});
+  const body=JSON.parse(options.body);calls.push(body);
+  if(body.action==='reset-password'&&body.token==='used')return Response.json({error:{code:'INVALID_TOKEN'}},{status:400});
+  return Response.json(body.action==='send-verification'?{sent:true,user:{id:'p',email:'p@example.com',emailVerified:false}}:{sent:true});}});
+ client.form.email='p@example.com';await client.requestReset();
+ assert.deepEqual(calls[0],{action:'request-reset',email:'p@example.com',locale:'ja'});
+ Object.assign(client.form,{mode:'reset',resetToken:'used',password:'test-only-password'});
+ await assert.rejects(client.resetPassword(),error=>error.code==='INVALID_TOKEN');assert.equal(client.form.resetToken,'');
+ Object.assign(client.form,{mode:'reset',resetToken:'fresh',password:'test-only-password'});
+ await client.resetPassword();assert.equal(client.form.mode,'login');assert.equal(client.form.resetToken,'');assert.equal(client.form.password,'');
+ assert.equal(await client.sendVerification(),true);assert.equal(calls.at(-1).locale,'ja');
+ await client.verifyEmail('tok');assert.equal(client.mail,true);assert.equal(client.user.emailVerified,true);
+});
