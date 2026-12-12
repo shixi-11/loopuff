@@ -3117,7 +3117,7 @@
     "you": "Loopy",
     "yourHp": "Máu Loopy",
     "rivalHp": "Máu đối thủ",
-    "saveNote": "Thú cưng chỉ được lưu trong trình duyệt này. Nó không thuộc bản lưu tài khoản và không tính vào xu sao hay bảng xếp hạng.",
-    "saveFailed": "Trình duyệt không lưu được. Thay đổi này có thể mất sau khi tải lại."
+    "saveNote": "Thú cưng được lưu trong trình duyệt này và có trong bản sao lưu. Tải lên từ trang tiến độ để giữ trong tài khoản và lấy lại trên thiết bị khác. Thú cưng không tính vào xu sao hay bảng xếp hạng.",
+    "saveFailed": "Thay đổi này chưa được lưu. Có thể một trang khác hoặc một lần khôi phục đã thay đổi tiến độ của bạn. Hãy tải lại trang này hoặc mở trang tiến độ."
   }
 }
