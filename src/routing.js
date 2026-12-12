@@ -25,7 +25,7 @@ export function parseRoute(pathname){
   if(suffix.length===3&&suffix[1]==='guide'&&suffix[2]==='compare')return {locale,view:'compare'};
   if(suffix.length===3&&suffix[1]==='guide'&&suffix[2]==='check')return {locale,view:'check'};
   if(suffix.length===3&&suffix[1]==='guide'&&suffix[2]==='map')return {locale,view:'map'};
-  if(suffix.length===3&&suffix[1]==='guide'&&['build','arena'].includes(suffix[2]))return {locale,view:suffix[2]};
+  if(suffix.length===3&&suffix[1]==='guide'&&['build','arena','pet'].includes(suffix[2]))return {locale,view:suffix[2]};
   if(suffix.length===2&&suffix[1]==='play')return {locale,view:'play'};
   if(suffix.length===3&&suffix[1]==='play'&&suffix[2]==='vault')return {locale,view:'vault'};
   if(suffix.length===3&&suffix[1]==='play'&&suffix[2]==='chase')return {locale,view:'chase'};
@@ -53,9 +53,9 @@ export function learningRouteUrl(input,locale,view='lesson',lessonId){
 }
 export function routeUrl(input,locale,view='home',lessonId){
   const id=localeId(locale);if(!id)throw Error('Unsupported language');
-  if(!['home','levels','guide','start','advance','compare','map','build','arena','check','lesson','result','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(view))throw Error('Unsupported page');
+  if(!['home','levels','guide','start','advance','compare','map','build','arena','pet','check','lesson','result','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(view))throw Error('Unsupported page');
   if(['lesson','result'].includes(view)&&!course.some(lesson=>lesson.id===lessonId))throw Error('Unknown lesson');
-  const url=new URL(input),suffix=view==='leaderboard'?'leaderboard/':view==='heist'?'play/heist/':view==='check'?'guide/check/':view==='map'?'guide/map/':view==='build'?'guide/build/':view==='arena'?'guide/arena/':view==='compare'?'guide/compare/':view==='saves'?'saves/':view==='dispatch'?'play/dispatch/':view==='chase'?'play/chase/':view==='account'?'account/':view==='levels'?'levels/':view==='guide'?'guide/':view==='play'?'play/':view==='vault'?'play/vault/':['lesson','result'].includes(view)?`learn/${lessonId}/${view==='result'?'result/':''}`:'';
+  const url=new URL(input),suffix=view==='leaderboard'?'leaderboard/':view==='heist'?'play/heist/':view==='check'?'guide/check/':view==='map'?'guide/map/':view==='build'?'guide/build/':view==='arena'?'guide/arena/':view==='pet'?'guide/pet/':view==='compare'?'guide/compare/':view==='saves'?'saves/':view==='dispatch'?'play/dispatch/':view==='chase'?'play/chase/':view==='account'?'account/':view==='levels'?'levels/':view==='guide'?'guide/':view==='play'?'play/':view==='vault'?'play/vault/':['lesson','result'].includes(view)?`learn/${lessonId}/${view==='result'?'result/':''}`:'';
   url.pathname=`${gamePrefix(url.pathname)}/${id}/${['start','advance'].includes(view)?`guide/${view}/`:suffix}`;
   url.searchParams.delete('lang');return url;
 }

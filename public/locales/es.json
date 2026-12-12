@@ -2973,5 +2973,94 @@
       "next": "Siguiente parada recomendada",
       "enter": "Entrar"
     }
+  },
+  "pet": {
+    "title": "Mascota",
+    "eyebrow": "Fundamentos · Mascota",
+    "intro": "Tu mascota solo obedece a programas: escribe Tolang para cuidarla y luego una estrategia de combate para llevarla a competir. Cada cambio muestra qué línea de código lo causó.",
+    "name": "Loopy",
+    "needs": {
+      "hunger": "Saciedad",
+      "mood": "Ánimo",
+      "energy": "Energía"
+    },
+    "stats": {
+      "power": "Fuerza",
+      "agility": "Agilidad",
+      "stamina": "Aguante"
+    },
+    "cares": "Programa de cuidado ejecutado {count} veces",
+    "away": "Estuviste fuera unas {hours} horas. Loopy tiene algo de hambre y menos ánimo.",
+    "separator": ", ",
+    "careTitle": "Programa de cuidado",
+    "careIntro": "El programa empieza con los seis valores actuales de la mascota ya definidos. Cada número que imprime realiza una acción, hasta 4 por vez. Cada ejecución es un turno de cuidado.",
+    "reference": "Nombres y números disponibles",
+    "careProgram": "Programa de cuidado",
+    "runCare": "Ejecutar programa de cuidado",
+    "noOutput": "El programa no imprimió números, así que este turno no pasó nada.",
+    "unknownAction": "Imprimió {value}, que no es un número de acción",
+    "actions": {
+      "feed": "Alimentar",
+      "play": "Jugar",
+      "rest": "Descansar",
+      "power": "Entrenar fuerza",
+      "agility": "Entrenar agilidad",
+      "stamina": "Entrenar aguante"
+    },
+    "actionHelp": {
+      "feed": "saciedad +30",
+      "play": "ánimo +25, energía −10, saciedad −5",
+      "rest": "energía +35, saciedad −5",
+      "power": "fuerza +2, energía −20, saciedad −10, ánimo −5",
+      "agility": "agilidad +2, energía −20, saciedad −10, ánimo −5",
+      "stamina": "aguante +2, energía −20, saciedad −10, ánimo −5"
+    },
+    "refused": {
+      "full": "Ya está llena, no comió.",
+      "tired": "No tiene energía suficiente, no se hizo.",
+      "hungry": "Tiene demasiada hambre para entrenar.",
+      "sad": "Está demasiado desanimada para entrenar.",
+      "max": "Ya está en 99: gastó energía pero el valor no subió.",
+      "unknown": "Ninguna acción tiene este número; se omitió.",
+      "enough": "Ya entrenó bastante esto hoy; vuelve mañana.",
+      "limit": "Máximo 4 acciones por turno; el resto no se ejecutó."
+    },
+    "dailyLimit": "Cada atributo puede subir como máximo 6 al día entrenando (se reinicia a medianoche, hora de Pekín).",
+    "battleTitle": "Combate",
+    "battleIntro": "En cada turno tu estrategia lee a ambos lados e imprime un movimiento. Al mejor de tres, hasta 30 turnos por ronda; el mismo programa y los mismos valores dan siempre el mismo resultado.",
+    "battleRules": "Tras cargar, el siguiente ataque hace ×3 de daño. Defender bloquea la mitad de un ataque normal y tres cuartos de uno cargado, pero defender dos turnos seguidos no bloquea nada. Más agilidad actúa primero y esquiva más. luck es un número aleatorio 0–9 cada turno, igual para ambos.",
+    "moves": {
+      "attack": "Atacar",
+      "defend": "Defender",
+      "charge": "Cargar"
+    },
+    "moveHelp": {
+      "attack": "hace 4 + fuerza÷3 de daño",
+      "defend": "reduce el daño recibido este turno",
+      "charge": "el siguiente ataque hace ×3 de daño"
+    },
+    "rival": "Rival",
+    "rivals": {
+      "rookie": "Mascota novata",
+      "coach": "Mascota entrenadora"
+    },
+    "beaten": "Vencida",
+    "yourHpNote": "Vida actual de Loopy: {hp} (depende del aguante)",
+    "battleProgram": "Estrategia de combate",
+    "fight": "Empezar al mejor de tres",
+    "matchResult": "{result}: {wins} ganadas, {losses} perdidas",
+    "round": "Ronda {n}: {result}, {turns} turnos",
+    "outcome": {
+      "win": "Victoria",
+      "loss": "Derrota",
+      "draw": "Empate",
+      "error": "Error del programa"
+    },
+    "turn": "Turno",
+    "you": "Loopy",
+    "yourHp": "Vida de Loopy",
+    "rivalHp": "Vida del rival",
+    "saveNote": "La mascota solo se guarda en este navegador. No forma parte del guardado de la cuenta ni cuenta para monedas estelares o la clasificación.",
+    "saveFailed": "El navegador no pudo guardar. Este cambio puede perderse al recargar."
   }
 }
