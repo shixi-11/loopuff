@@ -3030,5 +3030,94 @@
       "next": "Gợi ý trạm tiếp theo",
       "enter": "Vào"
     }
+  },
+  "pet": {
+    "title": "Nuôi thú",
+    "eyebrow": "Cơ bản · Thú cưng",
+    "intro": "Thú cưng của bạn chỉ nghe theo chương trình: viết Tolang để chăm sóc nó, rồi viết chiến lược đấu để đưa nó đi thi đấu. Mỗi thay đổi đều cho thấy dòng mã nào đã gây ra.",
+    "name": "Loopy",
+    "needs": {
+      "hunger": "No bụng",
+      "mood": "Tâm trạng",
+      "energy": "Thể lực"
+    },
+    "stats": {
+      "power": "Sức mạnh",
+      "agility": "Nhanh nhẹn",
+      "stamina": "Bền bỉ"
+    },
+    "cares": "Đã chạy chương trình chăm sóc {count} lần",
+    "away": "Bạn đã vắng khoảng {hours} giờ. Loopy hơi đói và tâm trạng kém đi một chút.",
+    "separator": ", ",
+    "careTitle": "Chương trình chăm sóc",
+    "careIntro": "Đầu chương trình đã có sẵn sáu giá trị hiện tại của thú cưng. Mỗi số chương trình in ra thực hiện một hành động, tối đa 4 lần mỗi lượt. Mỗi lần chạy là một lượt chăm sóc.",
+    "reference": "Tên và số có thể dùng",
+    "careProgram": "Chương trình chăm sóc",
+    "runCare": "Chạy chương trình chăm sóc",
+    "noOutput": "Chương trình không in số nào, nên lượt này không có gì xảy ra.",
+    "unknownAction": "Đã in {value}, không phải số hành động",
+    "actions": {
+      "feed": "Cho ăn",
+      "play": "Chơi",
+      "rest": "Nghỉ",
+      "power": "Luyện sức mạnh",
+      "agility": "Luyện nhanh nhẹn",
+      "stamina": "Luyện bền bỉ"
+    },
+    "actionHelp": {
+      "feed": "no bụng +30",
+      "play": "tâm trạng +25, thể lực −10, no bụng −5",
+      "rest": "thể lực +35, no bụng −5",
+      "power": "sức mạnh +2, thể lực −20, no bụng −10, tâm trạng −5",
+      "agility": "nhanh nhẹn +2, thể lực −20, no bụng −10, tâm trạng −5",
+      "stamina": "bền bỉ +2, thể lực −20, no bụng −10, tâm trạng −5"
+    },
+    "refused": {
+      "full": "Đã no rồi, không cho ăn.",
+      "tired": "Không đủ thể lực, không làm được.",
+      "hungry": "Quá đói, không chịu luyện.",
+      "sad": "Tâm trạng quá kém, không chịu luyện.",
+      "max": "Đã đạt 99: tốn thể lực nhưng không tăng thêm.",
+      "unknown": "Không có hành động mang số này; bỏ qua.",
+      "enough": "Hôm nay đã luyện đủ mục này, mai quay lại nhé.",
+      "limit": "Mỗi lượt tối đa 4 hành động; phần còn lại không chạy."
+    },
+    "dailyLimit": "Mỗi chỉ số tăng tối đa 6 điểm mỗi ngày qua luyện tập (đặt lại lúc nửa đêm giờ Bắc Kinh).",
+    "battleTitle": "Đối đấu",
+    "battleIntro": "Mỗi hiệp, chiến lược của bạn đọc trạng thái hai bên và in ra một chiêu. Thắng hai trong ba ván, mỗi ván tối đa 30 hiệp; cùng chương trình và cùng chỉ số thì kết quả luôn giống nhau.",
+    "battleRules": "Sau khi tích lực, đòn đánh tiếp theo gây ×3 sát thương. Phòng thủ chặn một nửa đòn thường và ba phần tư đòn tích lực, nhưng phòng thủ hai hiệp liên tiếp thì không chặn được gì. Bên nhanh nhẹn hơn ra đòn trước và né nhiều hơn. luck là số ngẫu nhiên 0–9 mỗi hiệp, hai bên thấy như nhau.",
+    "moves": {
+      "attack": "Tấn công",
+      "defend": "Phòng thủ",
+      "charge": "Tích lực"
+    },
+    "moveHelp": {
+      "attack": "gây 4 + sức mạnh÷3 sát thương",
+      "defend": "giảm sát thương nhận trong hiệp này",
+      "charge": "đòn tiếp theo gây ×3 sát thương"
+    },
+    "rival": "Đối thủ",
+    "rivals": {
+      "rookie": "Thú tập sự",
+      "coach": "Thú huấn luyện viên"
+    },
+    "beaten": "Đã thắng",
+    "yourHpNote": "Máu hiện tại của Loopy: {hp} (do bền bỉ quyết định)",
+    "battleProgram": "Chiến lược đối đấu",
+    "fight": "Bắt đầu thắng hai trong ba",
+    "matchResult": "{result}: thắng {wins}, thua {losses}",
+    "round": "Ván {n}: {result}, {turns} hiệp",
+    "outcome": {
+      "win": "Thắng",
+      "loss": "Thua",
+      "draw": "Hòa",
+      "error": "Lỗi chương trình"
+    },
+    "turn": "Hiệp",
+    "you": "Loopy",
+    "yourHp": "Máu Loopy",
+    "rivalHp": "Máu đối thủ",
+    "saveNote": "Thú cưng chỉ được lưu trong trình duyệt này. Nó không thuộc bản lưu tài khoản và không tính vào xu sao hay bảng xếp hạng.",
+    "saveFailed": "Trình duyệt không lưu được. Thay đổi này có thể mất sau khi tải lại."
   }
 }

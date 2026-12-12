@@ -2973,5 +2973,94 @@
       "next": "Étape suggérée",
       "enter": "Entrer"
     }
+  },
+  "pet": {
+    "title": "Compagnon",
+    "eyebrow": "Bases · Compagnon",
+    "intro": "Ton compagnon n’obéit qu’aux programmes : écris du Tolang pour t’en occuper, puis une stratégie de combat pour l’emmener en match. Chaque changement montre quelle ligne de code l’a provoqué.",
+    "name": "Loopy",
+    "needs": {
+      "hunger": "Satiété",
+      "mood": "Humeur",
+      "energy": "Énergie"
+    },
+    "stats": {
+      "power": "Force",
+      "agility": "Agilité",
+      "stamina": "Endurance"
+    },
+    "cares": "Programme de soin lancé {count} fois",
+    "away": "Tu es parti environ {hours} heures. Loopy a un peu faim et le moral un peu plus bas.",
+    "separator": ", ",
+    "careTitle": "Programme de soin",
+    "careIntro": "Le programme commence avec les six valeurs actuelles du compagnon déjà définies. Chaque nombre affiché déclenche une action, 4 au maximum par lancement. Un lancement correspond à un tour de soin.",
+    "reference": "Noms et nombres utilisables",
+    "careProgram": "Programme de soin",
+    "runCare": "Lancer le programme de soin",
+    "noOutput": "Le programme n’a affiché aucun nombre : rien ne s’est passé ce tour-ci.",
+    "unknownAction": "A affiché {value}, qui n’est pas un numéro d’action",
+    "actions": {
+      "feed": "Nourrir",
+      "play": "Jouer",
+      "rest": "Se reposer",
+      "power": "Entraîner la force",
+      "agility": "Entraîner l’agilité",
+      "stamina": "Entraîner l’endurance"
+    },
+    "actionHelp": {
+      "feed": "satiété +30",
+      "play": "humeur +25, énergie −10, satiété −5",
+      "rest": "énergie +35, satiété −5",
+      "power": "force +2, énergie −20, satiété −10, humeur −5",
+      "agility": "agilité +2, énergie −20, satiété −10, humeur −5",
+      "stamina": "endurance +2, énergie −20, satiété −10, humeur −5"
+    },
+    "refused": {
+      "full": "Déjà rassasié, il n’a pas mangé.",
+      "tired": "Pas assez d’énergie, rien ne s’est fait.",
+      "hungry": "Trop faim pour s’entraîner.",
+      "sad": "Trop mauvaise humeur pour s’entraîner.",
+      "max": "Déjà à 99 : l’énergie a été dépensée mais la valeur n’a pas monté.",
+      "unknown": "Aucune action n’a ce numéro ; ignoré.",
+      "enough": "Assez d’entraînement pour aujourd’hui ; reviens demain.",
+      "limit": "4 actions au maximum par tour ; la suite n’a pas été exécutée."
+    },
+    "dailyLimit": "Chaque caractéristique peut gagner au plus 6 par jour à l’entraînement (remise à zéro à minuit, heure de Pékin).",
+    "battleTitle": "Combat",
+    "battleIntro": "À chaque tour, ta stratégie lit les deux camps et affiche un coup. En deux manches gagnantes, 30 tours au maximum par manche ; le même programme avec les mêmes valeurs donne toujours le même résultat.",
+    "battleRules": "Après une charge, l’attaque suivante inflige ×3 dégâts. Se défendre bloque la moitié d’une attaque normale et les trois quarts d’une attaque chargée, mais se défendre deux tours de suite ne bloque rien. Le plus agile agit en premier et esquive plus souvent. luck est un nombre aléatoire de 0 à 9 à chaque tour, le même pour les deux camps.",
+    "moves": {
+      "attack": "Attaquer",
+      "defend": "Se défendre",
+      "charge": "Charger"
+    },
+    "moveHelp": {
+      "attack": "inflige 4 + force÷3 dégâts",
+      "defend": "réduit les dégâts reçus ce tour-ci",
+      "charge": "l’attaque suivante inflige ×3 dégâts"
+    },
+    "rival": "Adversaire",
+    "rivals": {
+      "rookie": "Compagnon débutant",
+      "coach": "Compagnon entraîneur"
+    },
+    "beaten": "Battu",
+    "yourHpNote": "Points de vie actuels de Loopy : {hp} (selon l’endurance)",
+    "battleProgram": "Stratégie de combat",
+    "fight": "Lancer le match en deux manches",
+    "matchResult": "{result} : {wins} gagnées, {losses} perdues",
+    "round": "Manche {n} : {result}, {turns} tours",
+    "outcome": {
+      "win": "Victoire",
+      "loss": "Défaite",
+      "draw": "Égalité",
+      "error": "Erreur du programme"
+    },
+    "turn": "Tour",
+    "you": "Loopy",
+    "yourHp": "PV de Loopy",
+    "rivalHp": "PV adverses",
+    "saveNote": "Le compagnon est enregistré uniquement dans ce navigateur. Il ne fait pas partie des sauvegardes du compte et ne compte ni pour les pièces étoiles ni pour le classement.",
+    "saveFailed": "Le navigateur n’a pas pu enregistrer. Ce changement risque d’être perdu après un rechargement."
   }
 }

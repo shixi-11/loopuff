@@ -3030,5 +3030,94 @@
       "next": "Suggested next stop",
       "enter": "Enter"
     }
+  },
+  "pet": {
+    "title": "Pet care",
+    "eyebrow": "Basics · Pet",
+    "intro": "Your pet only listens to programs: write Tolang to look after it, then a battle strategy to take it into matches. Every change shows which line of code caused it.",
+    "name": "Loopy",
+    "needs": {
+      "hunger": "Fullness",
+      "mood": "Mood",
+      "energy": "Energy"
+    },
+    "stats": {
+      "power": "Power",
+      "agility": "Agility",
+      "stamina": "Stamina"
+    },
+    "cares": "Care program run {count} times",
+    "away": "You were away for about {hours} hours. Loopy is a little hungry and less cheerful.",
+    "separator": ", ",
+    "careTitle": "Care program",
+    "careIntro": "The program starts with the pet's six current values already set. Each number it prints performs one action, up to 4 at a time. One run is one care turn.",
+    "reference": "Names and numbers you can use",
+    "careProgram": "Care program",
+    "runCare": "Run care program",
+    "noOutput": "The program printed no numbers, so nothing happened this turn.",
+    "unknownAction": "Printed {value}, which is not an action number",
+    "actions": {
+      "feed": "Feed",
+      "play": "Play",
+      "rest": "Rest",
+      "power": "Train power",
+      "agility": "Train agility",
+      "stamina": "Train stamina"
+    },
+    "actionHelp": {
+      "feed": "fullness +30",
+      "play": "mood +25, energy −10, fullness −5",
+      "rest": "energy +35, fullness −5",
+      "power": "power +2, energy −20, fullness −10, mood −5",
+      "agility": "agility +2, energy −20, fullness −10, mood −5",
+      "stamina": "stamina +2, energy −20, fullness −10, mood −5"
+    },
+    "refused": {
+      "full": "Already full, so it did not eat.",
+      "tired": "Not enough energy, so it did not happen.",
+      "hungry": "Too hungry to train.",
+      "sad": "In too low a mood to train.",
+      "max": "Already at 99: energy was spent but the value did not rise.",
+      "unknown": "No action has this number; skipped.",
+      "enough": "Trained enough in this today; come back tomorrow.",
+      "limit": "At most 4 actions per turn; the rest did not run."
+    },
+    "dailyLimit": "Each stat can rise by at most 6 a day through training (resets at midnight Beijing time).",
+    "battleTitle": "Battle",
+    "battleIntro": "Each turn your strategy reads both sides and prints one move. Best of three, up to 30 turns a round; the same program and values always give the same result.",
+    "battleRules": "After a charge, the next attack deals ×3 damage. Defending blocks half of a plain attack and three quarters of a charged one, but defending two turns in a row blocks nothing. Higher agility moves first and dodges more often. luck is a random number 0–9 each turn, the same for both sides.",
+    "moves": {
+      "attack": "Attack",
+      "defend": "Defend",
+      "charge": "Charge"
+    },
+    "moveHelp": {
+      "attack": "deals 4 + power÷3 damage",
+      "defend": "reduces the damage taken this turn",
+      "charge": "next attack deals ×3 damage"
+    },
+    "rival": "Rival",
+    "rivals": {
+      "rookie": "Rookie pet",
+      "coach": "Coach pet"
+    },
+    "beaten": "Beaten",
+    "yourHpNote": "Loopy's health now: {hp} (set by stamina)",
+    "battleProgram": "Battle strategy",
+    "fight": "Start best of three",
+    "matchResult": "{result}: won {wins}, lost {losses}",
+    "round": "Round {n}: {result}, {turns} turns",
+    "outcome": {
+      "win": "Win",
+      "loss": "Loss",
+      "draw": "Draw",
+      "error": "Program error"
+    },
+    "turn": "Turn",
+    "you": "Loopy",
+    "yourHp": "Loopy HP",
+    "rivalHp": "Rival HP",
+    "saveNote": "The pet is saved only in this browser. It is not part of account saves and does not count toward star coins or the leaderboard.",
+    "saveFailed": "The browser could not save. This change may be lost after a reload."
   }
 }
