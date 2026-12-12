@@ -1,0 +1,11 @@
+Sound effects in this folder are from Kenney (www.kenney.nl) packs
+Interface Sounds, Digital Audio, Impact Sounds and Sci-Fi Sounds,
+released under Creative Commons Zero (CC0 1.0):
+http://creativecommons.org/publicdomain/zero/1.0/
+Obtained via HKUDS/Game-Anything (harness/skills/ga-audio/packs), converted to mono MP3.
+
+click.mp3  interface-sounds/click_001     ok.mp3    interface-sounds/confirmation_002
+error.mp3  interface-sounds/error_003     place.mp3 interface-sounds/drop_002
+score.mp3  digital-audio/highUp           hurt.mp3  digital-audio/lowDown
+move.mp3   digital-audio/phaseJump2       win.mp3   digital-audio/twoTone1
+fire.mp3   sci-fi-sounds/laserRetro_002   hit.mp3   impact-sounds/impactMetal_light_001
