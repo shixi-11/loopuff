@@ -1,6 +1,7 @@
 // /guide/pet/: one pet, cared for and battled with the learner's own programs.
 import {careActions, battleMoves, rivals, needKeys, statKeys, maxHp, petStats, elapse, runCare, petBattle, loadPetSave, savePetSave} from './pet.js';
 import {errorMessage} from './academy-ui.js';
+import {progressStorage, createSaveAccess} from './save-data.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fill = (template, values) => String(template ?? '').replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
@@ -21,14 +22,19 @@ export function petArt(pet) {
   return `<svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">${cells.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('')}</svg>`;
 }
 
-export function mountPet(root, {text: t, uiErrors, now = () => Date.now(), storage = globalThis.localStorage}) {
+export function mountPet(root, {text: t, uiErrors, now = () => Date.now(), storage = globalThis.localStorage, access = storage === globalThis.localStorage ? progressStorage() : createSaveAccess(storage)}) {
   let save = loadPetSave(now(), storage);
   const before = save.pet;
   save.pet = elapse(save.pet, now());
   const awayHours = Math.round((save.pet.updatedAt - before.updatedAt) / 3600000);
-  let rival = 'rookie', care = null, battle = null, saved = savePetSave(save, storage);
+  let rival = 'rookie', care = null, battle = null, saved = true, disposed = false;
   const errorText = error => errorMessage(error, t, uiErrors);
-  const persist = () => { saved = savePetSave(save, storage); const note = root.querySelector('[data-save-note]'); if (note) note.hidden = saved; };
+  // The pet is part of backups, so it is written under the shared progress lock.
+  // A restore or another tab's newer write makes this page's writes refuse
+  // (shown as a note) instead of silently overwriting the newer pet.
+  const persist = () => access.write(() => { if (!savePetSave(save, storage)) throw new Error('SAVE_STORAGE'); }).then(() => true, () => false).then(ok => {
+    saved = ok; const note = !disposed && root.querySelector('[data-save-note]'); if (note) note.hidden = ok; return ok;
+  });
 
   const bar = (key, value, max, label) => `<div class="pet-meter"><span>${esc(label)}</span><meter min="0" max="${max}" low="${Math.round(max * 0.3)}" high="${Math.round(max * 0.7)}" optimum="${max}" value="${value}" aria-label="${esc(label)}"></meter><b dir="ltr" data-${key}>${value}</b></div>`;
   const card = () => `<div class="pet-portrait">${petArt(save.pet)}</div><div class="pet-status"><h2>${esc(t.name)}</h2>
@@ -98,6 +104,6 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
       root.querySelector('[data-battle-result]').innerHTML = battleResult();
     }
   };
-  root.addEventListener('input', input); root.addEventListener('click', click); render();
-  return {refresh: render, dispose() { root.removeEventListener('input', input); root.removeEventListener('click', click); }};
+  root.addEventListener('input', input); root.addEventListener('click', click); render(); const ready = persist();
+  return {refresh: render, ready, dispose() { disposed = true; root.removeEventListener('input', input); root.removeEventListener('click', click); }};
 }

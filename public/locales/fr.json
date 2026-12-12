@@ -3060,7 +3060,7 @@
     "you": "Loopy",
     "yourHp": "PV de Loopy",
     "rivalHp": "PV adverses",
-    "saveNote": "Le compagnon est enregistré uniquement dans ce navigateur. Il ne fait pas partie des sauvegardes du compte et ne compte ni pour les pièces étoiles ni pour le classement.",
-    "saveFailed": "Le navigateur n’a pas pu enregistrer. Ce changement risque d’être perdu après un rechargement."
+    "saveNote": "L’animal est enregistré dans ce navigateur et inclus dans les sauvegardes. Envoie-le depuis la page de progression pour le garder dans ton compte et le retrouver sur un autre appareil. Il ne compte ni pour les pièces étoiles ni pour le classement.",
+    "saveFailed": "Cette modification n’a pas été enregistrée. Une autre page ou une restauration a peut-être modifié ta progression. Recharge cette page ou ouvre la page de progression."
   }
 }

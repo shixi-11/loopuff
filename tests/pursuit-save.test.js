@@ -12,10 +12,10 @@ const simulate=(s,ms,frame=100)=>{for(let n=0;n<ms&&s.status==='running';n+=fram
 const policy='if obstacle < 4 then { 3.log() } else { if energy > 35 then { 2.log() } else { 1.log() } }';
 test('fixed legacy v1 files migrate to the current version without changing four old domains',()=>{
  const raw='{"format":"loopuff-save","version":1,"data":{"course":{"lang":"zh","state":{"lesson":0,"phase":"independent","draft":"","assessedSource":null,"completed":["signal"]}},"vault":null,"chase":null,"dispatch":null}}';
- const legacy=JSON.parse(raw),parsed=parseSave(raw);assert.equal(parsed.version,4);assert.equal(parsed.data.pursuit,null);
+ const legacy=JSON.parse(raw),parsed=parseSave(raw);assert.equal(parsed.version,5);assert.equal(parsed.data.pursuit,null);
  for(const key of Object.keys(legacy.data))assert.deepEqual(parsed.data[key],legacy.data[key]);
  assert.throws(()=>normalizeSave({...legacy,data:{...legacy.data,pursuit:null}}));
- const missing=emptySave();delete missing.data.pursuit;assert.throws(()=>normalizeSave(missing));assert.throws(()=>normalizeSave({...emptySave(),version:5}));
+ const missing=emptySave();delete missing.data.pursuit;assert.throws(()=>normalizeSave(missing));assert.throws(()=>normalizeSave({...emptySave(),version:6}));
 });
 test('a running pursuit restores paused, retains its fractional time and queue, and resumes identically',()=>{
  const s=newPursuit(8);deployPursuit(s,policy);startPursuit(s);simulate(s,60123,1000/60);
