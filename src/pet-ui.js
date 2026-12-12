@@ -56,6 +56,7 @@ ${needKeys.map(key => bar(key, save.pet[key], 100, t.needs[key])).join('')}
     return `<p class="academy-verdict" data-ok="${battle.outcome === 'win'}">${esc(fill(t.matchResult, {result: t.outcome[battle.outcome], wins: battle.wins, losses: battle.losses}))}</p>${rounds}`;
   }
 
+  const hpNote = () => esc(fill(t.yourHpNote, {hp: maxHp(petStats(save.pet))}));
   function render() {
     root.innerHTML = `<section class="academy pet-page"><header class="academy-hero"><span class="eyebrow">${esc(t.eyebrow)}</span><h1 id="learning-title">${esc(t.title)}</h1><p>${esc(t.intro)}</p></header>
 ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: Math.min(24, awayHours)}))}</p>` : ''}
@@ -67,7 +68,7 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
 <section class="pet-section"><h2>${esc(t.battleTitle)}</h2><p>${esc(t.battleIntro)}</p>
 <details class="pet-reference"><summary>${esc(t.reference)}</summary><p dir="ltr"><code>luck, myHp, rivalHp, myCharge, rivalCharge, myLast, rivalLast, turn</code></p><ul>${Object.entries(battleMoves).map(([code, id]) => `<li><code dir="ltr">${code}.log()</code> ${esc(t.moves[id])}: ${esc(t.moveHelp[id])}</li>`).join('')}</ul><p>${esc(t.battleRules)}</p></details>
 <div class="arena-rivals pet-rivals" role="radiogroup" aria-label="${esc(t.rival)}">${Object.keys(rivals).map(id => `<button type="button" role="radio" aria-checked="${id === rival}" data-rival="${id}"><strong>${esc(t.rivals[id])}${save.beaten[id] ? ` <span class="pet-beaten">${esc(t.beaten)}</span>` : ''}</strong><small>${esc(statKeys.map(key => `${t.stats[key]} ${rivals[id].stats[key]}`).join(t.separator))} · HP <bdi dir="ltr">${maxHp(rivals[id].stats)}</bdi></small></button>`).join('')}</div>
-<p class="academy-muted">${esc(fill(t.yourHpNote, {hp: maxHp(petStats(save.pet))}))}</p>
+<p class="academy-muted" data-hp-note>${hpNote()}</p>
 <label class="editor-label" for="pet-battle">${esc(t.battleProgram)}</label><textarea id="pet-battle" class="academy-editor" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(save.battle)}</textarea>
 <div class="pet-actions"><button type="button" class="primary" data-fight>${esc(t.fight)}</button></div><div data-battle-result aria-live="polite">${battleResult()}</div></section>
 <p class="academy-muted">${esc(t.saveNote)}</p><p class="academy-error" data-save-note${saved ? ' hidden' : ''}>${esc(t.saveFailed)}</p></section>`;
@@ -87,6 +88,7 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
       if (result.ok) { save.pet = result.pet; persist(); }
       root.querySelector('[data-pet-card]').innerHTML = card();
       root.querySelector('[data-care-result]').innerHTML = careResult();
+      root.querySelector('[data-hp-note]').innerHTML = hpNote();
       return;
     }
     if (event.target.closest('[data-fight]')) {

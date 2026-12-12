@@ -38,9 +38,12 @@ export function normalizePet(input, now = 0) {
  * and needs never fall below 10, so a beginner who is away is not punished.
  */
 export function elapse(pet, now) {
-  const hours = Math.min(24, Math.floor(Math.max(0, now - pet.updatedAt) / hourMs));
-  if (!hours) return {...pet, updatedAt: Math.max(pet.updatedAt, Math.min(now, pet.updatedAt + hours * hourMs))};
-  return {...pet, hunger: Math.max(Math.min(pet.hunger, 10), pet.hunger - 2 * hours), mood: Math.max(Math.min(pet.mood, 10), pet.mood - hours), updatedAt: pet.updatedAt + hours * hourMs};
+  const gap = Math.max(0, now - pet.updatedAt);
+  const whole = Math.floor(gap / hourMs);
+  const hours = Math.min(24, whole);
+  if (!hours) return pet;
+  // The whole absence is used up, even the part beyond the 24-hour cap, so it never counts twice.
+  return {...pet, hunger: Math.max(Math.min(pet.hunger, 10), pet.hunger - 2 * hours), mood: Math.max(Math.min(pet.mood, 10), pet.mood - hours), updatedAt: pet.updatedAt + whole * hourMs};
 }
 
 /** One action applied to the pet. A refused action changes nothing and says why. */

@@ -45,6 +45,8 @@ test('time away is gentle and bounded', () => {
   const day = elapse(pet, 100 * hour);
   assert.equal(day.hunger, 70 - 48 < 10 ? 10 : 70 - 48);
   assert.equal(day.mood, 70 - 24);
+  assert.deepEqual(elapse(day, 100 * hour), day, 'a long absence is used up only once');
+  assert.deepEqual(elapse(day, 100 * hour + hour / 2), day);
   assert.equal(elapse({...pet, hunger: 5}, 30 * hour).hunger, 5);
 });
 
