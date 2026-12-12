@@ -99,3 +99,39 @@ test('a remounted pet page keeps a write still waiting for the lock', async () =
   release(); await again.ready;
   assert.equal(JSON.parse(store.getItem(petStorageKey)).care, '2.log()');
 });
+
+const steppedPage = async () => {
+  const {mountPet} = await import('../src/pet-ui.js');
+  const {createSaveAccess} = await import('../src/save-data.js');
+  const waiting = [];
+  const locks = {request: (_name, _mode, operation) => new Promise(resolve => waiting.push(() => resolve(operation())))};
+  const step = async () => { while (!waiting.length) await new Promise(r => setTimeout(r)); waiting.shift()(); await new Promise(r => setTimeout(r)); };
+  const store = memory(), access = createSaveAccess(store, {locks});
+  const parts = new Map(), handlers = {};
+  const root = {innerHTML: '', querySelector: selector => { if (!parts.has(selector)) parts.set(selector, {innerHTML: '', hidden: false}); return parts.get(selector); }, addEventListener: (type, fn) => { handlers[type] = fn; }, removeEventListener() {}};
+  const messages = JSON.parse(readFileSync(new URL('../public/locales/zh.json', import.meta.url), 'utf8'));
+  const page = mountPet(root, {text: messages.pet, uiErrors: messages.ui, now: () => 5 * hour, storage: store, access});
+  await step(); await page.ready;
+  const target = (attribute, extra = {}) => ({closest: selector => selector === `[${attribute}]` ? {dataset: {}} : null, ...extra});
+  return {root, parts, handlers, step, store, target, waiting};
+};
+
+test('a finished earlier write does not bring back an older draft', async () => {
+  const {root, handlers, step, store, target} = await steppedPage();
+  handlers.input({target: {id: 'pet-care', value: '1.log()'}});
+  handlers.input({target: {id: 'pet-care', value: '2.log()'}});
+  await step();
+  handlers.click({target: {closest: selector => selector === '[data-rival]' ? {dataset: {rival: 'coach'}} : null}});
+  assert.equal(root.innerHTML.match(/<textarea id="pet-care"[^>]*>([^<]*)<\/textarea>/)[1], '2.log()');
+  await step();
+  assert.equal(JSON.parse(store.getItem(petStorageKey)).care, '2.log()');
+});
+
+test('editing the care program while a run waits hides that run\'s result', async () => {
+  const {parts, handlers, step, target} = await steppedPage();
+  handlers.input({target: {id: 'pet-care', value: '1.log()'}}); await step();
+  handlers.click({target: target('data-run-care')});
+  handlers.input({target: {id: 'pet-care', value: '3.log()'}});
+  await step(); await step();
+  assert.equal(parts.get('[data-care-result]').innerHTML, '');
+});

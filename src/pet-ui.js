@@ -34,14 +34,16 @@ export function mountPet(root, {text: t, uiErrors, now = () => Date.now(), stora
   // an earlier mount of this page therefore land first and are kept. A restore
   // or another tab's newer write makes this page's writes refuse (shown as a
   // note) instead of silently overwriting the newer pet.
-  let edits = 0;
+  // The editors are page-owned: a completed earlier write must not bring back an older draft.
+  let edits = 0, careRevision = 0;
+  const drafts = {care: save.care, battle: save.battle};
   const persist = change => {
     let result;
     return access.write(() => {
       const stored = loadPetSave(now(), storage);
       result = change(stored);
       if (!savePetSave(stored, storage)) throw new Error('SAVE_STORAGE');
-      save = stored;
+      save = {...stored, care: drafts.care, battle: drafts.battle};
     }).then(() => ({ok: true, result}), () => ({ok: false})).then(outcome => {
       saved = outcome.ok; const note = !disposed && root.querySelector('[data-save-note]'); if (note) note.hidden = outcome.ok; return outcome;
     });
@@ -95,7 +97,8 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
     for (const [id, field, clear] of [['pet-care', 'care', () => { care = null; }], ['pet-battle', 'battle', () => { battle = null; }]]) {
       if (event.target.id !== id) continue;
       const value = event.target.value.slice(0, 4096);
-      edits++; save[field] = value; clear();
+      edits++; drafts[field] = value; save[field] = value; clear();
+      if (field === 'care') careRevision++;
       root.querySelector(`[data-${field}-result]`).innerHTML = '';
       persist(stored => { stored[field] = value; });
     }
@@ -111,6 +114,7 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
     if (pick) { rival = pick; battle = null; render(); return; }
     if (event.target.closest('[data-run-care]')) {
       edits++;
+      const revision = careRevision;
       const editor = root.querySelector('#pet-care')?.value;
       const source = typeof editor === 'string' ? editor.slice(0, 4096) : save.care;
       // The care run uses the stored pet, so a pet changed by an earlier write is the one cared for.
@@ -120,7 +124,12 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
         const result = runCare(stored.pet, source, now());
         if (result.ok) stored.pet = result.pet;
         return result;
-      }).then(({ok, result}) => { if (ok) { care = {...result, source}; showCare(); } });
+      }).then(({ok, result}) => {
+        if (!ok) return;
+        // An edit made while this run waited for the lock invalidates its result.
+        if (revision === careRevision) care = {...result, source};
+        showCare();
+      });
       return;
     }
     if (event.target.closest('[data-fight]')) {
@@ -135,6 +144,7 @@ ${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: 
   const shown = JSON.stringify(save), startEdits = edits;
   const ready = persist(stored => { stored.pet = elapse(stored.pet, now()); }).then(({ok}) => {
     // Show what an earlier mount's queued write left, unless the learner has already started editing here.
+    if (ok && edits === startEdits) { const stored = loadPetSave(now(), storage); drafts.care = stored.care; drafts.battle = stored.battle; save = {...save, care: stored.care, battle: stored.battle}; }
     if (ok && !disposed && edits === startEdits && JSON.stringify(save) !== shown) render();
     return ok;
   });
