@@ -35,3 +35,20 @@ test('every cartridge world can be summarized for cues', () => {
     assert.equal(gameCue(summary, summarizeWorld(world)), null, cart.id);
   }
 });
+
+test('blocked storage never throws and keeps the switch for this visit', () => {
+  const blocked = {getItem() { throw new Error('SecurityError'); }, setItem() { throw new Error('SecurityError'); }, removeItem() { throw new Error('SecurityError'); }};
+  assert.equal(soundEnabled(blocked), true);
+  setSoundEnabled(false, blocked); assert.equal(soundEnabled(blocked), false);
+  setSoundEnabled(true, blocked); assert.equal(soundEnabled(blocked), true);
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {configurable: true, get() { throw new Error('SecurityError'); }});
+  try {
+    assert.equal(soundEnabled(), true);
+    assert.doesNotThrow(() => setSoundEnabled(false));
+    assert.equal(soundEnabled(), false);
+    setSoundEnabled(true); assert.equal(soundEnabled(), true);
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor); else delete globalThis.localStorage;
+  }
+});
