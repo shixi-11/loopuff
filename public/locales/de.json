@@ -3064,5 +3064,27 @@
     "rivalHp": "Gegner LP",
     "saveNote": "Das Haustier wird in diesem Browser gespeichert und ist Teil der Sicherungen. Lade es auf der Fortschrittsseite hoch, um es im Konto zu behalten und auf einem anderen Gerät zurückzuholen. Es zählt nicht für Sternmünzen oder die Bestenliste.",
     "saveFailed": "Diese Änderung wurde nicht gespeichert. Eine andere Seite oder eine Wiederherstellung hat deinen Fortschritt vielleicht geändert. Lade diese Seite neu oder öffne die Fortschrittsseite."
+  },
+  "learningHub": {
+    "title": "Schreib ein paar Zeilen. Sieh zu, wie der Computer sie befolgt.",
+    "route": "Eine Route, fünf Stationen",
+    "can": "Danach kannst du",
+    "beginnerPoints": [
+      "Verstehen, was ein Programm getan hat, und eigene Fehler finden",
+      "Regeln mit Namen, Rechnungen und Entscheidungen beschreiben",
+      "Eine Strategie schreiben, die ein Spiel selbst spielt"
+    ],
+    "advancedPoints": [
+      "Dein Verständnis mit wechselnden Eingaben prüfen",
+      "Nur die Lücken schließen, die noch da sind",
+      "Funktionen und Nachrichten zu einer vollständigen Aufgabe verbinden"
+    ],
+    "outcomes": {
+      "start": "Ein if / else schreiben, das je nach Punktzahl eine andere Aktion wählt.",
+      "controller": "Erklären, warum die Ausgabe einer Zahl das Handheld eine passende Aktion ausführen lässt.",
+      "build": "Die Regeln eines Spiels verstehen und sie Regel für Regel im Code nachbauen.",
+      "arena": "Eine automatische Strategie an die Lage anpassen und zwei Varianten am Punktestand vergleichen.",
+      "deep": "Ein Programm schreiben, in dem Funktionen und Nachrichten zusammenarbeiten."
+    }
   }
 }
