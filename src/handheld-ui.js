@@ -1,3 +1,4 @@
+import {playSound,gameCue,summarizeWorld} from './sfx.js';
 import {arcadeTickUs,arcadeActionCooldown} from './arcade-protocol.js';
 import {cartridges,gameCommands,newHandheld,handheldInput,compileHandheld,applyHandheld} from './handheld.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,7 +58,7 @@ export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onSte
   if(session.status!=='running')return;
   if(cart().discrete){discreteQueue.push(...actions);if(discreteQueue.length>64){error({code:'limit'});discreteQueue=[];return;}if(discreteCooldown>0)discreteCooldown--;actions=discreteCooldown===0&&discreteQueue.length?[discreteQueue.shift()]:[];if(actions.some(a=>a!==0))discreteCooldown=arcadeActionCooldown;}
   else actions=[...new Set(actions)].filter(action=>action!==0).slice(0,4);
-  session.world=cart().step(session.world,dt,actions)??session.world;session.activeMs+=arcadeTickUs/1000;onStep(arcadeTickUs,actions);
+  const before=summarizeWorld(session.world);session.world=cart().step(session.world,dt,actions)??session.world;const cue=gameCue(before,summarizeWorld(session.world));if(cue)playSound(cue);session.activeMs+=arcadeTickUs/1000;onStep(arcadeTickUs,actions);
   if(session.world.over){session.status='ended';session.automatic=false;stream=[];onEnd();}dirty=true;
  }
  function tick(now){
