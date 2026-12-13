@@ -37,4 +37,4 @@ export function mountTeaching(root,t){
 
 export function teachingReading(t,id){return `<section class="teaching-reading"><h2>${esc(t.syntaxTitle)}</h2><p>${esc(t.lessons[id])}</p></section>`;}
 
-export function teachingSymbols(t){return `<div class="teaching-symbols">${parts.map((id,index)=>`<details><summary><code dir="ltr">${['7','.','log','()'][index]}</code><span>${esc(t[id+'Label'])}</span></summary><p>${esc(t[id+'Text'])}</p></details>`).join('')}</div>`;}
+export function teachingSymbols(t){return `<div class="teaching-symbols">${parts.map((id,index)=>`<details open><summary><code dir="ltr">${['7','.','log','()'][index]}</code><span>${esc(t[id+'Label'])}</span></summary><p>${esc(t[id+'Text'])}</p></details>`).join('')}</div>`;}
