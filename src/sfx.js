@@ -6,11 +6,27 @@ export const sfxNames = Object.freeze(['click', 'ok', 'error', 'place', 'score',
 const volume = {click: .18, move: .22, place: .3, fire: .25, hit: .3, score: .35, hurt: .4, ok: .4, error: .35, win: .45};
 const gap = 70;
 
-export function soundEnabled(storage = globalThis.localStorage) {
-  try { return storage?.getItem(sfxKey) !== 'off'; } catch { return true; }
+// Some browsers throw as soon as a page touches localStorage (blocked site
+// data, some private modes). The preference then lives in memory for this
+// visit, so sound defaults to on and the toggle still works.
+let memoryOn = true;
+function preferenceStore(storage) {
+  if (storage !== undefined) return storage;
+  try { return globalThis.localStorage; } catch { return null; }
 }
-export function setSoundEnabled(on, storage = globalThis.localStorage) {
-  try { if (on) storage?.removeItem(sfxKey); else storage?.setItem(sfxKey, 'off'); } catch {}
+export function soundEnabled(storage) {
+  try {
+    const store = preferenceStore(storage);
+    return store ? store.getItem(sfxKey) !== 'off' : memoryOn;
+  } catch { return memoryOn; }
+}
+export function setSoundEnabled(on, storage) {
+  memoryOn = Boolean(on);
+  try {
+    const store = preferenceStore(storage);
+    if (!store) return;
+    if (on) store.removeItem(sfxKey); else store.setItem(sfxKey, 'off');
+  } catch {}
 }
 
 let context = null;
