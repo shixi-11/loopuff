@@ -115,5 +115,10 @@ export function createSaveAccess(storage,{locks=globalThis.navigator?.locks}={})
   });}
  };
 }
+// Some browsers throw as soon as a page reads window.localStorage (site data
+// blocked, some private modes). Pages then run with nothing saved: reads find
+// no progress and writes fail, so the usual "cannot save" notes appear.
+export const unavailableStorage=Object.freeze({length:0,key(){return null;},getItem(){return null;},setItem(){throw new Error('Local storage is unavailable');},removeItem(){},clear(){}});
+export function browserStorage(){try{return globalThis.localStorage??unavailableStorage;}catch{return unavailableStorage;}}
 let browserAccess;
-export function progressStorage(){return browserAccess??=createSaveAccess(localStorage);}
+export function progressStorage(){return browserAccess??=createSaveAccess(browserStorage());}

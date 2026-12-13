@@ -1,12 +1,12 @@
 import {craneBatchArt} from './crane-art.js';
-import {progressStorage} from './save-data.js';
+import {progressStorage,browserStorage} from './save-data.js';
 import {dispatchFeedback} from './dispatch-feedback.js';
 import {mountDispatchLayout,keepDispatchEditorVisible} from './dispatch-layout.js';
 import {dispatchIds,dispatchSourceLimit,dispatchPuzzle,inspectDispatch,restoreDispatch,editDispatch,submitDispatch,nextDispatchRound} from './dispatch.js';
 const key='loopuff-dispatch-v1';
 const html=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 function freshSeed(){try{return crypto.getRandomValues(new Uint32Array(1))[0];}catch{return Date.now()>>>0;}}
-export function loadDispatch(){let value;try{value=JSON.parse(localStorage.getItem(key));}catch{}return restoreDispatch(value,freshSeed());}
+export function loadDispatch(){let value;try{value=JSON.parse(browserStorage().getItem(key));}catch{}return restoreDispatch(value,freshSeed());}
 const printed=(logs,empty)=>{if(!logs.length)return empty;const text=logs.join(' → ');return text.slice(0,200)+(text.length>200?' …':'');};
 const inputCode=sample=>sample.inputCode||sample.prefix.trim();
 
@@ -16,7 +16,7 @@ export function mountDispatch(root,{text:t,errors,concepts,reduced,urls,format=h
  if(dispatchIds.includes(initialMission))state.selected=initialMission;onSelect(state.selected);
  const puzzle=()=>dispatchPuzzle(state.seed,state.selected),mission=()=>t.missions[dispatchIds.indexOf(state.selected)];
  const code=source=>`<pre class="exercise-code" dir="ltr">${html(source)}</pre>`;
- async function persist(){try{const raw=JSON.stringify(state);await progressStorage().write(()=>localStorage.setItem(key,raw));saveFailed=false;}catch{saveFailed=true;}const note=root.querySelector('[data-dispatch-save]');if(note)note.textContent=saveFailed?t.noSave:t.local;}
+ async function persist(){try{const raw=JSON.stringify(state);await progressStorage().write(()=>browserStorage().setItem(key,raw));saveFailed=false;}catch{saveFailed=true;}const note=root.querySelector('[data-dispatch-save]');if(note)note.textContent=saveFailed?t.noSave:t.local;}
  function restoreReport(){const source=state.submitted[state.selected];report=source!==null&&source===state.drafts[state.selected]?inspectDispatch(state.seed,state.selected,source):null;}
  function repair(current,p){
   const feedback=dispatchFeedback(p,current);if(!feedback||feedback.kind==='passed')return '';
