@@ -43,6 +43,7 @@ import {newDiagnostic,normalizeDiagnostic} from './diagnostic.js';
 import { mountDiagnostic } from './diagnostic-ui.js';
 import {mountWorkshop,mountArena,mountRoadmap} from './academy-ui.js';
 import { readGuideWork } from './guide.js';
+import { playSound, soundEnabled, setSoundEnabled } from './sfx.js';
 import { selectedLocale, languageUrl, parseRoute, routeUrl, learningRouteUrl } from './routing.js';
 
 const $ = id => document.getElementById(id);
@@ -154,6 +155,7 @@ function applyStatic(){
   $('brand-name').textContent=ui('name');document.querySelector('.brand').setAttribute('aria-label',`${ui('name')} · ${ui('home')}`);
   document.querySelector('.brand').href=routeUrl(location.href,lang,'home').pathname;
   document.querySelector('.edition').textContent=ui('tagline');
+  $('sound-toggle').setAttribute('aria-label',ui('sound'));$('sound-toggle').title=ui('sound');$('sound-toggle').setAttribute('aria-pressed',String(soundEnabled()));
   $('language-label').textContent=ui('language');$('language-select').setAttribute('aria-label',ui('language'));
   $('language-select').innerHTML=locales.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');$('language-select').value=lang;
   $('home-plane').setAttribute('aria-label',ui('movePlane'));$('home-plane').title=ui('movePlane');
@@ -512,6 +514,12 @@ document.addEventListener('input',event=>{if(event.target.id==='program-editor')
   if(state.phase==='independent'&&state.assessedSource!==null){state.assessedSource=null;$('assessment-status').textContent=messages.assessment.changed;document.querySelector('[data-action="view-result"]')?.remove();}
   save();
 }});
+// Sound cues: a soft click for buttons, and a result cue when a check the player
+// just started shows its verdict. Nothing plays before the player interacts.
+let lastPress=-Infinity;
+document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;lastPress=performance.now();if(button.id!=='sound-toggle')playSound('click');},true);
+new MutationObserver(records=>{if(performance.now()-lastPress>1500)return;for(const record of records)for(const node of record.addedNodes){if(node.nodeType!==1)continue;const verdict=node.matches('[data-ok]')?node:node.querySelector('[data-ok]');if(verdict&&['true','false'].includes(verdict.dataset.ok)){playSound(verdict.dataset.ok==='true'?'ok':'error');lastPress=-Infinity;return;}}}).observe(document.body,{childList:true,subtree:true});
+$('sound-toggle').onclick=()=>{const on=!soundEnabled();setSoundEnabled(on);$('sound-toggle').setAttribute('aria-pressed',String(on));if(on)playSound('click');};
 document.addEventListener('submit',event=>{if(event.target.id==='program-form'){event.preventDefault();submitProgram();}});
 document.addEventListener('click',event=>{
   const target=event.target.closest('button,a[data-action],a[data-lesson]');if(!target)return;
