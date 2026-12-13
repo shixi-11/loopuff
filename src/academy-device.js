@@ -1,5 +1,6 @@
 // A workshop copy of the handheld: same cartridges, same shell and timing, but
 // the rules, the key wiring and the autopilot are supplied by the lesson page.
+import {playSound, gameCue, summarizeWorld} from './sfx.js';
 import {cartridges, gameCommands} from './handheld.js';
 import {arcadeTickUs, arcadeActionCooldown} from './arcade-protocol.js';
 import {createStrategyRun} from './arena.js';
@@ -66,7 +67,7 @@ export function mountAcademyDevice(root, {game, text, gameName, getRules = () =>
       for (const key of held) actions.push(...heldActions.get(key) || []);
       actions = [...new Set(actions)].filter(action => action !== 0).slice(0, 4);
     }
-    try { world = cart.step(world, tick, actions, getRules()) ?? world; }
+    try { const before = summarizeWorld(world); world = cart.step(world, tick, actions, getRules()) ?? world; const cue = gameCue(before, summarizeWorld(world)); if (cue) playSound(cue); }
     catch (error) { fail(error); return; }
     if (world.over) { status = 'ended'; onEnd(world); }
     dirty = true;
