@@ -190,8 +190,8 @@ function syncRoute(){
   if(view==='chase'&&chaseLab)url.searchParams.set('mode','lab');else url.searchParams.delete('mode');
   if(view==='lesson'&&['rewrite','independent'].includes(state.phase))url.searchParams.set('practice',state.phase);else url.searchParams.delete('practice');
   url.searchParams.delete('area');
-  if(view!=='start')url.searchParams.delete('step');
-  if(!['play','leaderboard'].includes(view))url.searchParams.delete('game');
+  if(!['start','build','arena'].includes(view))url.searchParams.delete('step');
+  if(!['play','leaderboard','build','arena'].includes(view))url.searchParams.delete('game');
   if(!['lesson','result','check','compare','dispatch'].includes(view))url.searchParams.delete('path');
   if(view==='dispatch'&&dispatchMission)url.searchParams.set('mission',dispatchMission);else url.searchParams.delete('mission');
   if(diagnosticReturn&&['lesson','result'].includes(view))url.searchParams.set('return','diagnostic');else url.searchParams.delete('return');
