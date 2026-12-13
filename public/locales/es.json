@@ -17,6 +17,7 @@
     "learningLoop": "Leer y escribir → Predecir y explicar → Crear",
     "save": "Progreso guardado en este navegador",
     "nosave": "Este navegador no pudo guardar el progreso",
+    "storageBlocked": "Este navegador bloquea los datos del sitio, así que el progreso no se guarda. Permite los datos de este sitio en la configuración del navegador y vuelve a cargar la página.",
     "routeTitle": "¿Qué aprenderás ahora?",
     "routeIntro": "Explora valores, cálculos y nombres. Al final de cada misión resolverás un problema nuevo por tu cuenta.",
     "done": "Completada · repetir",

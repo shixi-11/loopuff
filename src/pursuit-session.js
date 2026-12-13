@@ -1,12 +1,12 @@
 import {newPursuit,pausePursuit,savePursuit,restorePursuit} from './pursuit.js';
-import {progressStorage} from './save-data.js';
+import {progressStorage,browserStorage} from './save-data.js';
 import {createSessionSaveQueue} from './session-save-queue.js';
 export const pursuitKey='loopuff-pursuit-v1';
 const fresh=(role='police',difficulty='standard',draft='1.log()')=>{const s=newPursuit(crypto.getRandomValues(new Uint32Array(1))[0],role,difficulty,crypto.randomUUID());s.draft=draft;return s;};
-export function loadPursuit(storage=localStorage){const raw=storage.getItem(pursuitKey);return raw===null?null:restorePursuit(JSON.parse(raw));}
+export function loadPursuit(storage=browserStorage()){const raw=storage.getItem(pursuitKey);return raw===null?null:restorePursuit(JSON.parse(raw));}
 // One tab owns one live session, across language changes and SPA remounts.
 // Pending writes always flush the newest shared world, never a disposed view.
-export function createPursuitSession({storage=localStorage,access,createWorld=fresh}={}){
+export function createPursuitSession({storage=browserStorage(),access,createWorld=fresh}={}){
  let loaded=null,badSave=false;try{loaded=loadPursuit(storage);}catch{badSave=true;}
  const listeners=new Set(),session={world:loaded?.current||createWorld(),history:loaded?.history||[],badSave,saveFailed:false,restored:!!loaded};
  const notify=()=>{for(const listener of listeners)listener(session);};

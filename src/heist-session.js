@@ -1,10 +1,10 @@
 import {newHeist,pauseHeist,saveHeist,restoreHeist} from './heist.js';
 import {heistStarter} from './heist-strategies.js';
-import {progressStorage} from './save-data.js';
+import {progressStorage,browserStorage} from './save-data.js';
 import {createSessionSaveQueue} from './session-save-queue.js';
 export const heistKey='loopuff-heist-v1';
 const fresh=(seed=crypto.getRandomValues(new Uint32Array(1))[0],mode='practice',draft=heistStarter)=>{const s=newHeist(seed,mode);s.draft=draft;return s;};
-export function createHeistSession({storage=localStorage,access,createWorld=fresh}={}){
+export function createHeistSession({storage=browserStorage(),access,createWorld=fresh}={}){
  let saved=null,badSave=false;try{const raw=storage.getItem(heistKey);if(raw!==null)saved=restoreHeist(JSON.parse(raw));}catch{badSave=true;}
  const listeners=new Set(),session={world:saved?.current||createWorld(),history:saved?.history||[],badSave,saveFailed:false,restored:!!saved};
  const notify=()=>{for(const listener of listeners)listener(session);};
