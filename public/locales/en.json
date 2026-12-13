@@ -3121,5 +3121,27 @@
     "rivalHp": "Rival HP",
     "saveNote": "The pet is saved in this browser and included in backups. Upload from the progress page to keep it in your account and get it back on another device. It does not count toward star coins or the leaderboard.",
     "saveFailed": "This change was not saved. Another page or a restore may have changed your progress. Reload this page or open the progress page."
+  },
+  "learningHub": {
+    "title": "Write a few lines. Watch the computer follow them.",
+    "route": "One route, five stops",
+    "can": "When you finish",
+    "beginnerPoints": [
+      "Read what a program did and find your own mistakes",
+      "Describe rules with names, arithmetic and decisions",
+      "Write a strategy that plays a game on its own"
+    ],
+    "advancedPoints": [
+      "Test your understanding with changing inputs",
+      "Fill only the gaps you still have",
+      "Combine functions and messages into a complete task"
+    ],
+    "outcomes": {
+      "start": "Write an if / else that picks a different action from a score.",
+      "controller": "Explain why printing a number makes the handheld do a matching action.",
+      "build": "Read a game's rules and rebuild them in code, one rule at a time.",
+      "arena": "Tune an automatic strategy to the situation and compare two versions by score.",
+      "deep": "Write a program whose functions and messages work together."
+    }
   }
 }

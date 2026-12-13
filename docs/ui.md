@@ -26,3 +26,10 @@ The language picker remains a native select with a consistent chevron, text padd
 The home and typing-game aircraft now render the user's approved transparent PNG, `public/assets/aircraft-2d.png`, rather than the simplified canvas paths. The source is copied byte for byte (SHA-256 `4387e91ea4a75568716daaedf05dcf891435e4c95913551c4ad27b4e7e9901e4`), preserving its eyes, colors and alpha. Hovering and dragging do not draw an enclosing circle. Keyboard focus uses a small underline; pointer capture, movement and reset behavior are retained.
 
 Validation: 28 automated checks, real desktop mouse drag/drop over controls, keyboard movement/reset, all eleven locales at 320 CSS pixels, and a narrow typing-page header check. Browser emulation does not substitute for a physical touch-device test.
+
+## 编程入门首页(2026-12)
+
+- 导航「编程入门」下拉只放三项:学习路线、造游戏工坊、宠物养成。起点、进阶、诊断、对照和擂台从首页、路线页或工坊进入,下拉高亮跟随所属分组。
+- 首页顺序:标题与一段真实程序(条件示例,输出由入门解释器当场运行得出)→ 两种起点并排(竖线分隔,各写三条学完能做到)→ 五站路线(每站写「学完能做到」,完整节点在路线页)→ 按概念查阅和实验。
+- 能展开的内容默认展开:概念库是常开的小节,不再折叠;示例解读、预测、输出来源和背景知识默认打开。
+- 像素字只用于大标题;正文用无衬线字。文案在 `learningHub`,12 种语言结构一致。

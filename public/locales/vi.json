@@ -3121,5 +3121,27 @@
     "rivalHp": "Máu đối thủ",
     "saveNote": "Thú cưng được lưu trong trình duyệt này và có trong bản sao lưu. Tải lên từ trang tiến độ để giữ trong tài khoản và lấy lại trên thiết bị khác. Thú cưng không tính vào xu sao hay bảng xếp hạng.",
     "saveFailed": "Thay đổi này chưa được lưu. Có thể một trang khác hoặc một lần khôi phục đã thay đổi tiến độ của bạn. Hãy tải lại trang này hoặc mở trang tiến độ."
+  },
+  "learningHub": {
+    "title": "Viết vài dòng mã, xem máy tính làm theo.",
+    "route": "Một lộ trình, năm chặng",
+    "can": "Học xong bạn có thể",
+    "beginnerPoints": [
+      "Hiểu chương trình đã làm gì và tự tìm ra lỗi",
+      "Mô tả quy tắc bằng tên, phép tính và lựa chọn",
+      "Viết chiến lược để chương trình tự chơi trò chơi"
+    ],
+    "advancedPoints": [
+      "Kiểm tra mức hiểu bằng các đầu vào thay đổi",
+      "Chỉ học bù phần còn thiếu",
+      "Kết hợp hàm và thông điệp thành một nhiệm vụ hoàn chỉnh"
+    ],
+    "outcomes": {
+      "start": "Viết một if / else chọn hành động khác nhau theo điểm số.",
+      "controller": "Giải thích vì sao xuất một con số lại khiến máy chơi game cầm tay thực hiện hành động tương ứng.",
+      "build": "Hiểu luật của một trò chơi và dựng lại bằng mã, từng luật một.",
+      "arena": "Điều chỉnh chiến lược tự động theo tình huống và so sánh hai cách viết bằng điểm số.",
+      "deep": "Viết chương trình mà các hàm và thông điệp phối hợp với nhau."
+    }
   }
 }
