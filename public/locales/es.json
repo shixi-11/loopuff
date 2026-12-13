@@ -3064,5 +3064,27 @@
     "rivalHp": "Vida del rival",
     "saveNote": "La mascota se guarda en este navegador y se incluye en las copias de seguridad. Súbela desde la página de progreso para conservarla en tu cuenta y recuperarla en otro dispositivo. No cuenta para monedas estelares ni para la clasificación.",
     "saveFailed": "Este cambio no se guardó. Puede que otra página o una restauración haya cambiado tu progreso. Recarga esta página o abre la página de progreso."
+  },
+  "learningHub": {
+    "title": "Escribe unas líneas. Mira cómo el ordenador las sigue.",
+    "route": "Una ruta, cinco paradas",
+    "can": "Al terminar podrás",
+    "beginnerPoints": [
+      "Entender lo que hizo un programa y encontrar tus propios errores",
+      "Describir reglas con nombres, cálculos y decisiones",
+      "Escribir una estrategia que juegue sola"
+    ],
+    "advancedPoints": [
+      "Comprobar tu comprensión con entradas que cambian",
+      "Completar solo lo que aún te falta",
+      "Combinar funciones y mensajes en una tarea completa"
+    ],
+    "outcomes": {
+      "start": "Escribir un if / else que elija una acción distinta según la puntuación.",
+      "controller": "Explicar por qué mostrar un número hace que la consola portátil ejecute la acción correspondiente.",
+      "build": "Entender las reglas de un juego y reconstruirlas en código, regla a regla.",
+      "arena": "Ajustar una estrategia automática a la situación y comparar dos versiones por la puntuación.",
+      "deep": "Escribir un programa en el que funciones y mensajes trabajan juntos."
+    }
   }
 }
