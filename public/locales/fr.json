@@ -3064,5 +3064,27 @@
     "rivalHp": "PV adverses",
     "saveNote": "L’animal est enregistré dans ce navigateur et inclus dans les sauvegardes. Envoie-le depuis la page de progression pour le garder dans ton compte et le retrouver sur un autre appareil. Il ne compte ni pour les pièces étoiles ni pour le classement.",
     "saveFailed": "Cette modification n’a pas été enregistrée. Une autre page ou une restauration a peut-être modifié ta progression. Recharge cette page ou ouvre la page de progression."
+  },
+  "learningHub": {
+    "title": "Écrivez quelques lignes. Regardez l'ordinateur les suivre.",
+    "route": "Un parcours, cinq étapes",
+    "can": "À la fin, vous saurez",
+    "beginnerPoints": [
+      "Comprendre ce qu'a fait un programme et trouver vos propres erreurs",
+      "Décrire des règles avec des noms, des calculs et des choix",
+      "Écrire une stratégie qui joue toute seule"
+    ],
+    "advancedPoints": [
+      "Vérifier votre compréhension avec des entrées qui changent",
+      "Combler uniquement ce qui vous manque encore",
+      "Combiner fonctions et messages dans une tâche complète"
+    ],
+    "outcomes": {
+      "start": "Écrire un if / else qui choisit une action différente selon le score.",
+      "controller": "Expliquer pourquoi afficher un nombre fait exécuter l'action correspondante à la console portable.",
+      "build": "Comprendre les règles d'un jeu et les reconstruire en code, une règle après l'autre.",
+      "arena": "Adapter une stratégie automatique à la situation et comparer deux versions au score.",
+      "deep": "Écrire un programme où fonctions et messages travaillent ensemble."
+    }
   }
 }
