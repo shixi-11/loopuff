@@ -74,7 +74,9 @@ test('a first-time reader gets an action, literal result and optional next idea,
   assert.equal(m.root.querySelector('[data-guide-first-step]').textContent,catalog.beginner.first);
   const untouched=JSON.stringify(model);m.click({guide:'begin'});assert.equal(m.root.querySelector('#guide-editor').focused,true);assert.equal(m.root.querySelector('#guide-editor').scrolled,true);assert.equal(JSON.stringify(model),untouched);
   assert.equal(m.root.querySelector('[data-guide-forward]').hidden,true);
-  assert.ok(m.root.innerHTML.includes('guide-catalog"><summary>'));
+  assert.ok(m.root.innerHTML.includes('<div class="guide-catalog"><nav class="guide-concepts"'),'the concept library is open, not folded');
+  assert.ok(m.root.innerHTML.includes(`id="guide-library-title" class="hub-section-title">${catalog.beginner.more}</h2>`));
+  assert.ok(!/<details(?![^>]*\bopen\b)/.test(m.root.innerHTML),'every expandable part starts open');
   assert.ok(m.root.innerHTML.indexOf('class="guide-run-row"')<m.root.innerHTML.indexOf('class="guide-prediction"'));
   m.edit('guide-editor','7.log()');m.submit();assert.equal(m.root.querySelector('[data-guide-first-step]').textContent,catalog.beginner.change);
   assert.equal(m.root.querySelector('[data-guide-forward]').hidden,false);assert.equal(m.root.querySelector('[data-guide-forward]').dataset.concept,'addition');
