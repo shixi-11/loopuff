@@ -28,7 +28,7 @@ import { rememberLesson, lessonWork, readSession } from './progress.js';
 import { arcadeArt } from './arcade-art.js';
 import { createAccountClient, mountAccount } from './account.js';
 import { mountPet } from './pet-ui.js';
-import { progressStorage } from './save-data.js';
+import { progressStorage, browserStorage, unavailableStorage } from './save-data.js';
 import { mountSaves } from './saves-ui.js';
 import { mountGuide } from './guide-ui.js';
 import {teachingReading} from './teaching-ui.js';
@@ -55,7 +55,7 @@ function prose(text){
 const storageKey='loopuff-v1', reduced=matchMedia('(prefers-reduced-motion: reduce)');
 // Finish any interrupted restore before legacy loaders read their separate keys.
 try{if((await progressStorage().recover()).status==='recovered')location.reload();}catch{}
-let saved={};try{saved=readSession(localStorage.getItem(storageKey));}catch{}
+let saved={};try{saved=readSession(browserStorage().getItem(storageKey));}catch{}
 const validLocale=id=>locales.some(([key])=>key===id);
 let lang=selectedLocale(location.href,saved.lang,navigator.languages||[navigator.language]);
 if(!validLocale(lang))lang='en';
@@ -113,7 +113,7 @@ function readRoute(){
 readRoute();
 const ui=key=>messages.ui[key], lesson=()=>course[state.lesson], copy=()=>messages.lessons[state.lesson];
 const fragments=()=>lesson().fragments;
-async function save(){rememberLesson(state,lesson().id);try{const raw=JSON.stringify({lang,state});await progressStorage().write(()=>localStorage.setItem(storageKey,raw));$('save-status').textContent=ui('save');await savesPage?.localSaved();return true;}catch{$('save-status').textContent=ui('nosave');return false;}}
+async function save(){rememberLesson(state,lesson().id);try{const raw=JSON.stringify({lang,state});await progressStorage().write(()=>browserStorage().setItem(storageKey,raw));$('save-status').textContent=ui('save');await savesPage?.localSaved();return true;}catch{$('save-status').textContent=ui(browserStorage()===unavailableStorage?'storageBlocked':'nosave');return false;}}
 async function changeLanguage(next){
   if(!validLocale(next))return;
   const request=++languageRequest;

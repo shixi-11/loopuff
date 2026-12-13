@@ -1,5 +1,5 @@
 import {saveLimit,saveKeys,parseSave,emptySave,SaveError} from '../server/save-format.mjs';
-import {progressStorage,readBaseline,baselineMatches,readOwner,journalKey,ownerKey} from './save-data.js';
+import {progressStorage,browserStorage,readBaseline,baselineMatches,readOwner,journalKey,ownerKey} from './save-data.js';
 import {createMergePlan,resolveMerge} from './save-merge.js';
 import {createCloudProgress} from './cloud-progress.js';
 import {course} from './course.js';
@@ -110,7 +110,7 @@ export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,local
  }
  async function refreshLocal(){
   try{local=await access.capture();localError=null;}catch(error){local=null;localError=error.code||'SAVE_STORAGE';}
-  const raw=localStorage.getItem(journalKey),baseline=readBaseline(localStorage);
+  const raw=browserStorage().getItem(journalKey),baseline=readBaseline(browserStorage());
   if(raw!==recovery?.raw||JSON.stringify(baseline)!==JSON.stringify(recovery?.baseline))model.recoveryConfirmed=false;
   recovery=raw===null?null:{raw,baseline};
  }
@@ -126,12 +126,12 @@ export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,local
  }
  async function begin(mode,snapshot,base){
   const captured=await access.capture();if(disposed)return;
-  model.preview={mode,plan:createMergePlan(captured.snapshot,snapshot),baseline:captured.baseline,base,owner:mode==='upload'?readOwner(localStorage):null};model.choices={};model.allowCopy=false;
+  model.preview={mode,plan:createMergePlan(captured.snapshot,snapshot),baseline:captured.baseline,base,owner:mode==='upload'?readOwner(browserStorage()):null};model.choices={};model.allowCopy=false;
   focusComparison=true;
  }
  async function confirm(){
   const p=model.preview;if(!ready())fail('SAVE_CHOICES_REQUIRED');
-  if(!baselineMatches(localStorage,p.baseline))fail('SAVE_LOCAL_CHANGED');
+  if(!baselineMatches(browserStorage(),p.baseline))fail('SAVE_LOCAL_CHANGED');
   const snapshot=resolveMerge(p.plan,model.choices);
   if(p.mode==='upload'){
    if(account.user?.id!==p.base.account.id)fail('ACCOUNT_CHANGED');
@@ -163,7 +163,7 @@ export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,local
    if(action==='preview-upload')await begin('upload',model.cloud.snapshot||emptySave(),model.cloud);
    if(action==='preview-cloud')await begin('cloud',model.cloud.snapshot,model.cloud);
    if(action==='confirm')await confirm();
-   if(action==='recovery-download')download({format:'loopuff-recovery',version:1,journal:localStorage.getItem(journalKey),current:readBaseline(localStorage)},filename('recovery'));
+   if(action==='recovery-download')download({format:'loopuff-recovery',version:1,journal:browserStorage().getItem(journalKey),current:readBaseline(browserStorage())},filename('recovery'));
    if(action==='keep-current'){if(!model.recoveryConfirmed)fail('SAVE_CHOICES_REQUIRED');await access.keep(recovery.baseline,recovery.raw,{isCurrent:()=>!disposed});if(!disposed)location.reload();}
   });
  };
@@ -176,7 +176,7 @@ export function mountSaves(root,{text:t,topics,lessons,phases,account,urls,local
   if(event.target.matches('[data-save-copy]')){model.allowCopy=event.target.checked;render();root.querySelector('[data-save-copy]')?.focus({preventScroll:true});}
   if(event.target.matches('[data-save-recovery-confirm]')){model.recoveryConfirmed=event.target.checked;render();root.querySelector('[data-save-recovery-confirm]')?.focus({preventScroll:true});}
  };
- const storageChanged=event=>{if(event.storageArea!==localStorage||event.key!==null&&![...Object.values(saveKeys),ownerKey,journalKey].includes(event.key))return;model.preview=null;model.recoveryConfirmed=false;perform(async()=>{await refreshLocal();model.message='changed';});};
+ const storageChanged=event=>{if(event.storageArea!==browserStorage()||event.key!==null&&![...Object.values(saveKeys),ownerKey,journalKey].includes(event.key))return;model.preview=null;model.recoveryConfirmed=false;perform(async()=>{await refreshLocal();model.message='changed';});};
  root.addEventListener('click',click);root.addEventListener('change',change);window.addEventListener('storage',storageChanged);
  perform(refreshLocal);
  return {refresh(){if(setSaveAccount(model,account.user?.id??null))cloud.reset();render();},async localSaved(){if(busy)return;await refreshLocal();render();},dispose(){disposed=true;cloud.reset();root.removeEventListener('click',click);root.removeEventListener('change',change);window.removeEventListener('storage',storageChanged);}};
