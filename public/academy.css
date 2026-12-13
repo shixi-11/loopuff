@@ -208,7 +208,7 @@ html[dir=rtl] :is(.academy,.roadmap) :is(.eyebrow,h2,h3,.academy-switch a){lette
  .academy-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"brief" "work" "machine"}
  .academy-machine{position:static}
  .academy-lesson-head{grid-template-columns:1fr}.academy-stepper{justify-content:flex-start}
- .arena-setup{grid-template-columns:1fr;grid-template-areas:"games" "rivals" "editor"}
+ .arena-setup{grid-template-columns:minmax(0,1fr);grid-template-areas:"games" "rivals" "editor"}
  .roadmap-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){

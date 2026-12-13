@@ -190,8 +190,8 @@ function syncRoute(){
   if(view==='chase'&&chaseLab)url.searchParams.set('mode','lab');else url.searchParams.delete('mode');
   if(view==='lesson'&&['rewrite','independent'].includes(state.phase))url.searchParams.set('practice',state.phase);else url.searchParams.delete('practice');
   url.searchParams.delete('area');
-  if(view!=='start')url.searchParams.delete('step');
-  if(!['play','leaderboard'].includes(view))url.searchParams.delete('game');
+  if(!['start','build','arena'].includes(view))url.searchParams.delete('step');
+  if(!['play','leaderboard','build','arena'].includes(view))url.searchParams.delete('game');
   if(!['lesson','result','check','compare','dispatch'].includes(view))url.searchParams.delete('path');
   if(view==='dispatch'&&dispatchMission)url.searchParams.set('mission',dispatchMission);else url.searchParams.delete('mission');
   if(diagnosticReturn&&['lesson','result'].includes(view))url.searchParams.set('return','diagnostic');else url.searchParams.delete('return');
@@ -305,7 +305,7 @@ function journeyPanel(){
   const destination=routeUrl(location.href,lang,next?'start':'advance');
   if(next)destination.searchParams.set('step',next);
   const target=next?messages.arcadeLearning.steps[next].title:messages.learningPaths.advancedTitle;
-  return `<section class="journey-panel journey-compact" aria-label="${escape(t.title)}"><div class="journey-next"><a href="${destination.pathname+destination.search}"><span>${escape(t.next)}</span><strong>${escape(target)} <span aria-hidden="true">↗</span></strong></a></div><details class="journey-records"><summary>${escape(messages.learningPaths.beginnerTitle)} <bdi dir="ltr">${passed.size} / ${arcadeLearningIds.length}</bdi></summary><small>${escape(t.local)}</small></details></section>`;
+  return `<section class="journey-panel journey-compact" aria-label="${escape(t.title)}"><div class="journey-next"><a href="${destination.pathname+destination.search}"><span>${escape(t.next)}</span><strong>${escape(target)} <span aria-hidden="true">↗</span></strong></a></div><details class="journey-records" open><summary>${escape(messages.learningPaths.beginnerTitle)} <bdi dir="ltr">${passed.size} / ${arcadeLearningIds.length}</bdi></summary><small>${escape(t.local)}</small></details></section>`;
 }
 function renderDialog(){
   if(state.phase==='guide'){
@@ -381,7 +381,7 @@ function renderDialog(){
   function workshopLink(index){const link=$('handheld-workshop'),id=arcadeGameIds[index];if(!link||!id)return;const url=routeUrl(location.href,lang,'build');url.searchParams.set('game',id);link.href=url.pathname+url.search;link.querySelector('span').textContent=messages.academy.tracks[id].summary;link.querySelector('b').textContent=messages.academy.navBuild+(document.documentElement.dir==='rtl'?' ←':' →');}
   if(phase==='play'){
    $('learning-page').dataset.stage=phase;
-   $('learning-content').innerHTML=`<nav class="page-trail"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><span>${escape(messages.vault.arcade)}</span></nav><section class="arcade-page"><span class="eyebrow">${escape(ui('name'))}</span><h1 id="learning-title">${escape(messages.district.title)}</h1><p class="levels-intro">${escape(messages.district.intro)}</p><div id="game-district"></div><section id="handheld-area" hidden><div id="ranked-game"></div><div id="handheld-machine"></div><a class="handheld-workshop" id="handheld-workshop" dir="auto"><span></span><b></b></a></section>${journeyPanel()}<details class="district-curriculum"><summary>${escape(messages.learningPaths.courseRoad)}</summary>${arcadeMissions()}</details></section>`;
+   $('learning-content').innerHTML=`<nav class="page-trail"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><span>${escape(messages.vault.arcade)}</span></nav><section class="arcade-page"><span class="eyebrow">${escape(ui('name'))}</span><h1 id="learning-title">${escape(messages.district.title)}</h1><p class="levels-intro">${escape(messages.district.intro)}</p><div id="game-district"></div><section id="handheld-area" hidden><div id="ranked-game"></div><div id="handheld-machine"></div><a class="handheld-workshop" id="handheld-workshop" dir="auto"><span></span><b></b></a></section>${journeyPanel()}<details class="district-curriculum" open><summary>${escape(messages.learningPaths.courseRoad)}</summary>${arcadeMissions()}</details></section>`;
    handheldGame=mountHandheld($('handheld-machine'),{text:messages.handheld,errors:messages.ui,model:handheldModel,onStep:(dt,actions)=>rankedGame?.step(dt,actions),onEnd:()=>rankedGame?.end(),onReset:()=>rankedGame?.reset(),onSelect:index=>{const url=new URL(location.href);url.searchParams.set('game',arcadeGameIds[index]);history.replaceState(null,'',url);workshopLink(index);}});
    workshopLink(handheldModel.session.selected);
    rankedGame=mountRankedGame($('ranked-game'),{client:arcade,account,text:messages.leaderboard,model:arcadeModel,getGame:()=>arcadeGameIds[handheldModel.session.selected],getView:()=>handheldGame,onLogin:()=>move('account')});
