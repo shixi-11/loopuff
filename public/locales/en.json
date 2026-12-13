@@ -17,6 +17,7 @@
     "learningLoop": "Read & write → Predict & explain → Create",
     "save": "Progress saved in this browser",
     "nosave": "This browser could not save progress",
+    "storageBlocked": "This browser blocks site data, so progress isn't saved. Allow site data for this site in your browser settings, then reload.",
     "routeTitle": "What will you learn next?",
     "routeIntro": "Explore values, calculations and names. Solve a new problem at the end of each mission.",
     "done": "Completed · replay",

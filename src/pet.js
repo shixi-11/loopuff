@@ -2,6 +2,7 @@
 // output (or the same action chosen by hand, shown as its code), so each stat
 // change can be traced to the line that caused it. Pure and deterministic.
 import {run} from './runner.js';
+import {browserStorage} from './save-data.js';
 
 export const petVersion = 1;
 export const needKeys = Object.freeze(['hunger', 'mood', 'energy']);
@@ -191,11 +192,11 @@ export function normalizePetSave(value, now = 0) {
   };
 }
 
-export function loadPetSave(now = Date.now(), storage = globalThis.localStorage) {
+export function loadPetSave(now = Date.now(), storage = browserStorage()) {
   try { return normalizePetSave(JSON.parse(storage?.getItem(petStorageKey) || 'null'), now); } catch { return normalizePetSave(null, now); }
 }
 
-export function savePetSave(save, storage = globalThis.localStorage) {
+export function savePetSave(save, storage = browserStorage()) {
   // Programs past the shared save limit would make every backup invalid.
   if ([save.care, save.battle].some(source => typeof source !== 'string' || source.length > 4096)) return false;
   try { storage?.setItem(petStorageKey, JSON.stringify(save)); return true; } catch { return false; }

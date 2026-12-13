@@ -17,6 +17,7 @@
     "learningLoop": "Lire et écrire → Prévoir et expliquer → Créer",
     "save": "Progression enregistrée dans ce navigateur",
     "nosave": "Ce navigateur n’a pas pu enregistrer votre progression",
+    "storageBlocked": "Ce navigateur bloque les données du site : la progression n'est pas enregistrée. Autorisez les données de ce site dans les réglages du navigateur, puis rechargez la page.",
     "routeTitle": "Qu’allez-vous découvrir ensuite ?",
     "routeIntro": "Explorez les valeurs, les calculs et les noms. Résolvez un nouveau problème à la fin de chaque mission.",
     "done": "Terminée · rejouer",
