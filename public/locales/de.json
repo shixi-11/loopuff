@@ -17,6 +17,7 @@
     "learningLoop": "Lesen und schreiben → Vorhersagen und erklären → Selbst gestalten",
     "save": "Fortschritt in diesem Browser gespeichert",
     "nosave": "Dieser Browser konnte den Fortschritt nicht speichern",
+    "storageBlocked": "Dieser Browser blockiert Website-Daten, daher wird kein Fortschritt gespeichert. Erlaube Website-Daten für diese Seite in den Browsereinstellungen und lade die Seite neu.",
     "routeTitle": "Was lernst du als Nächstes?",
     "routeIntro": "Erkunde Werte, Rechnungen und Namen. Am Ende jeder Mission löst du selbst eine neue Aufgabe.",
     "done": "Geschafft · wiederholen",

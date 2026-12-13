@@ -17,6 +17,7 @@
     "learningLoop": "Đọc và viết → Dự đoán và giải thích → Tự tạo",
     "save": "Đã lưu tiến độ trong trình duyệt này",
     "nosave": "Trình duyệt này không lưu được tiến độ",
+    "storageBlocked": "Trình duyệt này chặn dữ liệu trang web nên tiến độ không được lưu. Hãy cho phép dữ liệu của trang này trong cài đặt trình duyệt rồi tải lại trang.",
     "routeTitle": "Tiếp theo, bạn sẽ học gì?",
     "routeIntro": "Khám phá giá trị, phép tính và tên. Cuối mỗi nhiệm vụ, tự giải một bài toán mới.",
     "done": "Đã hoàn thành · chơi lại",
