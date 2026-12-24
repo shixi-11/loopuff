@@ -45,4 +45,4 @@
 .learning-page .vault-help pre{margin:8px 0 12px;padding:12px 16px;background:#071722;color:var(--ui-ink);font:15px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .vault-mission [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.vault-mission *{animation:none!important;transition:none!important}}
-@media(max-width:560px){.learning-page .vault-mission h1{font-size:30px}.step-path{gap:4px;margin:24px 0 28px}.step-path li{flex-direction:column;justify-content:flex-start;gap:4px;padding:8px 6px 12px;text-align:center;font-size:14px}.vault-dial{font-size:20px}}
+@media(max-width:560px){.learning-page .vault-mission h1{font-size:30px}.step-path{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 28px}.step-path li{flex:1 1 auto}.vault-dial{font-size:20px}}

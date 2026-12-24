@@ -53,7 +53,7 @@ export function mountChase(root,{text:t,errors,reduced}){
     el('[data-chase-detail]').textContent=practiceMode?t.practiceReview:current.ok?t.learned[work().stage]:current.code?(current.code==='signals'?t.signalRule:errors[error]||errors.limit):t.retry;
     el('.chase-feedback').dataset.ok=String(current.ok&&!practiceMode);
     el(`[data-chase-role="${state.role}"] small bdi`).textContent=`${work().cleared.length} / 3`;
-    for(const [index,item] of [...root.querySelectorAll('.vault-path li')].entries()){
+    for(const [index,item] of [...root.querySelectorAll('.step-path li')].entries()){
       const cleared=work().cleared.includes(index);item.dataset.cleared=String(cleared);
       item.querySelector('bdi').innerHTML=cleared?pixelIcon('done'):index+1;
     }

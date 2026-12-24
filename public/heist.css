@@ -3,7 +3,10 @@
 .heist-page [hidden]{display:none!important}
 .heist-heading{display:flex;align-items:start;justify-content:space-between;gap:24px;margin-bottom:32px}
 .learning-page .heist-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
-.heist-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.heist-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"scene code" "more code";grid-template-rows:auto 1fr;gap:28px 48px;align-items:start}
+.heist-theatre{grid-area:scene}
+.heist-code{grid-area:code}
+.heist-more{grid-area:more}
 .heist-workspace>*{min-width:0}
 .heist-hud{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;margin-bottom:16px}
 .heist-hud>div>span{display:block;margin-bottom:2px;color:var(--ui-muted);font-size:14px}
@@ -39,7 +42,6 @@
 .heist-inputs dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 24px;margin:0 0 12px}
 .heist-inputs dl>div{display:flex;justify-content:space-between;gap:12px;font:15px/1.7 var(--mono);color:var(--ui-muted)}
 .heist-inputs dd{margin:0;color:var(--ui-ink)}
-.heist-help{margin-top:28px}
 .heist-history{margin-top:12px}
 .heist-help p{max-width:80ch}
 .heist-history ol{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none;font-size:15px}
@@ -60,5 +62,5 @@
 :is(.heist-settings,.pursuit-settings) a{display:inline-flex;align-items:center;min-height:44px;color:var(--ui-ink);font-size:15px;text-underline-offset:6px}
 .heist-theatre.is-expanded{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;padding:16px;background:var(--ui-deep)}
 .heist-theatre.is-expanded .heist-scene{flex:1;min-height:240px;overflow:hidden}
-@media(max-width:1000px){.heist-workspace{display:flex;flex-direction:column;align-items:stretch;gap:28px}.heist-workspace>div:first-child{display:contents}.heist-help{order:1;margin:0}.heist-history{order:2;margin:0}}
+@media(max-width:1000px){.heist-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "code" "more";grid-template-rows:none}}
 @media(max-width:560px){.learning-page .heist-page h1{font-size:30px}.heist-heading,.pursuit-heading{display:block!important}:is(.heist-settings,.pursuit-settings){display:inline-block;margin-top:16px}:is(.heist-settings,.pursuit-settings)>div{inset-inline:0 auto}.heist-action-key{grid-template-columns:minmax(0,1fr)}.heist-resources>span{margin:0}}

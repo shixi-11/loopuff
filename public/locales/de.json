@@ -446,7 +446,7 @@
     "output": "Deine Ausgabe",
     "next": "Nächster Mechanismus",
     "replay": "Neue Hinweise, neuer Versuch",
-    "allDone": "Alle drei Mechanismen sind offen. Probiere mit neuen Hinweisen einen anderen Lösungsweg. Deine Stempel bleiben erhalten.",
+    "allDone": "Alle drei Mechanismen sind offen. Probiere mit neuen Hinweisen einen anderen Lösungsweg.",
     "help": "Brauchst du einen Hinweis?",
     "meaning": "let gibt einem Wert einen Namen, + addiert Zahlen und .log() gibt das Ergebnis aus.",
     "running": "Signale werden gesendet…",
@@ -1531,7 +1531,7 @@
         "read": "Finde zuerst heraus, woher die Daten kommen, dann, wie sie berechnet werden, und schließlich, wie eine Bedingung über die Ausgabe entscheidet. Folge diesem Weg Schritt für Schritt."
       }
     },
-    "vaultCompare": "Vergleiche sie mit dem Ziel, ändere den Code und führe ihn erneut aus. Stimmen die Zahlen und ihre Reihenfolge, öffnet sich das Schloss."
+    "vaultCompare": "Führe den Code aus und vergleiche die empfangenen Zahlen mit dem Ziel. Stimmen Zahlen und Reihenfolge, öffnet sich das Schloss."
   },
   "causalExperiments": {
     "functionTitle": "Ausprobieren: Zwei Zahlen an dieselbe Anleitung übergeben",

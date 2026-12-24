@@ -62,7 +62,7 @@ export function mountJumpLab(root,{target,text,reduced}){
     else if(outcome)status.textContent=fill(outcome.direction,outcome.distance);
   }
   function resize(){
-    width=root.clientWidth;height=width<500?264:300;scale=Math.max(1,Math.round(devicePixelRatio||1));
+    width=Math.max(1,root.clientWidth);height=width<500?264:300;scale=Math.max(1,Math.round(devicePixelRatio||1));
     small.width=Math.ceil(width/dot);small.height=Math.ceil(height/dot);
     canvas.width=width*scale;canvas.height=height*scale;canvas.style.height=height+'px';draw(lastProgress);
   }

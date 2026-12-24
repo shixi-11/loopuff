@@ -38,8 +38,6 @@
 @media(hover:hover){.pick:hover{background:#17323b}}
 .pick:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.btn[aria-busy=true]::after{animation:none}}
-@media(forced-colors:active){.btn:not(.btn-text),.pick{border:1px solid ButtonText}.btn::before{display:none}}
-
 /* The header controls take the same quiet stone face. */
 .masthead :is(.sound-toggle,.account-entry,.language-control select){background:#132b34;border:0;border-radius:0;color:#dce5df;box-shadow:inset 0 2px #284b53,inset 0 -4px #0a1a22}
 .masthead :is(.sound-toggle,.account-entry){padding-bottom:4px}
