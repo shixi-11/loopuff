@@ -2875,7 +2875,7 @@
       "missing": "Dòng {line} dùng `{name}`, nhưng ở đó không có tên này nên chương trình chưa chạy."
     },
     "scene": {
-      "idle": "Loopy ngồi ở xa, đèn trên đuôi ghi số 7. Hộp thư tối.",
+      "idle": "Loopy ngồi ở xa, trên đuôi có một vòng sáng. Hộp thư tối.",
       "received": "Loopy ngồi cạnh hộp thư, đèn trên đuôi ghi {value}. Hộp thư trống.",
       "waiting": "Hộp thư tối, Loopy ngồi chờ bên cạnh.",
       "elsewhere": "Hộp thư sáng, bên trong là {value}. Loopy ngồi bên cạnh.",

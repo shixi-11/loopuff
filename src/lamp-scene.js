@@ -23,7 +23,7 @@ export function sceneShots(run){
   if(beat.kind==='log')add(held!==''?'taken':inside.length?'waiting':near?'nothing':'home',1100,beat,{value:held!==''?held:inside[0]??''});
  }
  if(run.outcome!=='error'&&!near)add('come',walkTime(HOME_X),null,{from:HOME_X});
- const last=run.outcome==='error'&&!near?{state:'home'}:run.outcome==='wrong'&&held!==''?{state:'wrong',value:held,hold:lasts.wrong}:held!==''?{state:'taken',value:held}:inside.length?{state:'waiting',value:inside[0]}:{state:'nothing'};
+ const last=run.outcome==='error'&&!near?{state:'home',value:run.first??''}:run.outcome==='wrong'&&held!==''?{state:'wrong',value:held,hold:lasts.wrong}:held!==''?{state:'taken',value:held}:inside.length?{state:'waiting',value:inside[0]}:{state:'nothing'};
  return {shots,last,length:shots.reduce((sum,shot)=>sum+shot.length,0)};
 }
 

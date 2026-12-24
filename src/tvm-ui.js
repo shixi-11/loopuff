@@ -1,5 +1,5 @@
 // /guide/tvm/: what the TVM does with a program, one small run at a time.
-import {tvmPrograms, tvmProgramIds, runForTvm} from './tvm.js';
+import {tvmPrograms, tvmProgramIds, firstNumber, runForTvm} from './tvm.js';
 import {sceneSize, loadScene, playScene} from './lamp-scene.js';
 import {pixelIcon} from './pixel-icons.js';
 
@@ -33,7 +33,7 @@ export function mountTvm(root, {text: t, common: c, errors, lesson, links = [], 
   function frame(now) {
     if (disposed || !loaded) return;
     const at = began === null ? null : reduced.matches ? Infinity : now - began;
-    const moment = playScene(el('canvas').getContext('2d'), images, told, at, now, ['7'], reduced.matches);
+    const moment = playScene(el('canvas').getContext('2d'), images, told, at, now, [firstNumber(drafts[id])], reduced.matches);
     const output = el('[data-tvm-output]'); output.hidden = !moment.shown.length; output.lastElementChild.textContent = moment.shown.slice(-3).join('  ');
     if (!told || settled) return;
     if (moment.done) { finish(); return; }
@@ -48,7 +48,7 @@ export function mountTvm(root, {text: t, common: c, errors, lesson, links = [], 
     say(prose(drafts[id] === tvmPrograms[id] ? copy().predict : t.ready));
     el('[data-tvm-try]').hidden = true; el('[data-tvm=replay]').hidden = true;
     el('[data-tvm=reset]').hidden = drafts[id] === tvmPrograms[id];
-    el('canvas').setAttribute('aria-label', t.scene.idle); frame(performance.now());
+    el('canvas').setAttribute('aria-label', fill(t.scene.idle, {value: firstNumber(drafts[id])})); frame(performance.now());
   }
   const rows = () => Math.max(5, Math.min(12, drafts[id].split('\n').length + 1));
   function show() {

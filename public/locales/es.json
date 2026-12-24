@@ -2875,7 +2875,7 @@
       "missing": "La línea {line} usa `{name}`, pero ahí ese nombre no existe. Por eso el programa no ha empezado."
     },
     "scene": {
-      "idle": "Loopy está sentado lejos, con un 7 en la lámpara de la cola. El buzón está apagado.",
+      "idle": "Loopy está sentado lejos, con un aro de luz en la cola. El buzón está apagado.",
       "received": "Loopy está junto al buzón y su lámpara dice {value}. El buzón está vacío.",
       "waiting": "El buzón está apagado y Loopy espera al lado.",
       "elsewhere": "El buzón brilla con {value} dentro. Loopy está al lado.",
