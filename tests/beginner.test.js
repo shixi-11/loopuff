@@ -37,7 +37,7 @@ test('vault guidance uses actual per-run clues and the existing answer order, pr
   const p=vaultPuzzle(world.seed,stage),note=vaultFirstStep(text,p);
   assert.ok(!/\{\w+\}/.test(note));if(stage<2)assert.ok(note.includes(String(p.b)));
   if(stage===2)for(const value of p.goal.logs)assert.ok(note.includes(value));
-  if(stage<2)assert.equal(vaultFirstStep(text,p,'9.log()'),text.vaultSteps[2]);
+  if(stage<2)assert.equal(vaultFirstStep(text,p,'9.log()'),text.vaultCompare);
  }
  assert.deepEqual(world,before);
  const p=vaultPuzzle(world.seed,0);assert.equal(submitVault(world,p.starter).ok,false);assert.equal(submitVault(world,p.example).ok,true);

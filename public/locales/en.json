@@ -437,27 +437,22 @@
     "arcadeTitle": "A little code. A new way through.",
     "arcadeIntro": "Read the scene, try an idea, and watch your program change the world.",
     "browse": "Enter the game district",
-    "eyebrow": "STAR BANK / VAULT RUN",
     "title": "The Vault Run",
     "intro": "Three locks. One star core. Write the signals that open a path through the star bank.",
-    "collection": "Mechanism stamps",
     "scene": "Vault and signal receivers",
     "bank": "STAR BANK · ORBIT 07",
     "receivers": "Received signals, in execution order",
     "editor": "Your control program",
     "signalRule": "Each .log() outputs one number. In this game, the vault reads those numbers in order.",
-    "keyboard": "Use English punctuation. New lines separate your instructions.",
     "run": "Run signals",
     "reset": "Reset code",
     "ready": "The vault is waiting",
-    "consequence": "Change a value, run again, and watch what reaches the receiver.",
     "output": "Your output",
     "next": "Next mechanism",
     "replay": "New clues, another run",
     "allDone": "All three mechanisms are open. Fresh clues let you try another solution; your stamps stay with you.",
     "help": "Need a starting point?",
     "meaning": "let gives a value a name. + adds numbers. .log() sends the result to the output.",
-    "practiceNote": "Take your time: there is no countdown. Stamps record these game challenges, not programming mastery.",
     "running": "Sending signals…",
     "complete": "Star core recovered",
     "opened": "Lock released",
@@ -552,7 +547,6 @@
     "clue": "Look at the numbered positions. Plan the landing spots, not just the total distance.",
     "signalRule": "Each output must be an integer from 1 to 3: the number of spaces you move. Print 1–8 signals in order. A chase ends as soon as someone is caught or escapes; later signals are not used.",
     "editor": "Your movement plan",
-    "keyboard": "Write the code here, then run it. Typing speed does not change the chase.",
     "run": "Run the plan",
     "reset": "Reset this draft",
     "ready": "The street is waiting for your plan.",
@@ -625,7 +619,6 @@
   },
   "dispatch": {
     "title": "Cargo Dispatch",
-    "tag": "One program · Changing cargo",
     "intro": "Write a program that handles every delivery batch. Watch the crane move crates according to your signals, compare delivery results and adjust your plan.",
     "entry": "Route cargo with conditions, loops, functions and cooperating messages. New rounds bring new dispatch data.",
     "editor": "Your dispatch program",
@@ -634,7 +627,6 @@
     "run": "Run all batches",
     "batch": "Delivery batch",
     "preview": "Delivery preview",
-    "previewNote": "Choose a batch to inspect its inputs, outputs and delivery. The same program must work for all batches.",
     "expected": "Required signals",
     "actual": "Your signals",
     "pending": "Waiting for your program",
@@ -654,7 +646,6 @@
     "reset": "Restore this mission’s starting code",
     "newRound": "New dispatch round",
     "newRoundNote": "Refresh the dispatch data and clear this round’s deliveries. Your code and collected badges stay.",
-    "rounds": "Completed rounds",
     "badges": "Dispatch badges",
     "local": "Code and dispatch records stay in this browser. Signing in does not sync them. There is no timer.",
     "noSave": "This browser could not save your code. Keep the page open and copy it before leaving.",
@@ -1474,13 +1465,6 @@
     "mapIntro": "Explore values, conditions, functions and message coordination. Select a concept to see what it means, how it is written and how it connects to others.",
     "mapGo": "Start the beginner exercises",
     "mapMeaning": "What does this mean?",
-    "vaultGoal": "Your goal: send these numbers to the lock in this order.",
-    "vaultSteps": [
-      "Look at the target numbers, then the code area. The code gives this lock its instructions.",
-      "Run the existing code first. The receivers below the lock show the numbers it actually receives.",
-      "Compare them with the target, edit the code, and run again. Match the numbers and their order to open the lock."
-    ],
-    "vaultStart": "Try the code area",
     "vaultFirst": "For this lock, change just one thing: replace 0 in the code with {b}. ({a} + {b}) adds the two numbers; .log() sends the result to the lock.",
     "vaultNames": "energy is a name you give a number, not the answer to enter. let energy = {a} means later uses of energy refer to {a}. Replace 0 in energy + 0 with {b} and run again.",
     "vaultOrder": "Each .log() sends one number. Use three to display {a}, {sum}, then {total}. You can calculate them with addition or try another correct solution.",
@@ -1550,7 +1534,8 @@
         "meaning": "Wait for reports, total them with a function, then choose an action using that total. Combine small steps into a program.",
         "read": "First find where the data comes from, then how it is calculated, and finally how a condition decides the output. Follow that path one step at a time."
       }
-    }
+    },
+    "vaultCompare": "Compare them with the target, edit the code, and run again. Match the numbers and their order to open the lock."
   },
   "causalExperiments": {
     "functionTitle": "Try it: give two numbers to the same set of instructions",
@@ -1728,19 +1713,8 @@
     }
   },
   "homeExperience": {
-    "demoTitle": "Make the computer show a number",
-    "demoIntro": "Change 7 to a number you like, then run it.",
-    "number": "Choose a number (0–99)",
-    "run": "Run this instruction",
-    "result": "The computer shows",
-    "ready": "Run the instruction to see what it displays.",
-    "meaning": "The number is the value to display. .log() tells the computer to show it.",
-    "invalid": "Enter a whole number from 0 to 99.",
-    "changed": "You changed the number. Run it again.",
-    "routeTitle": "From your first run to solving a problem yourself.",
-    "routeIntro": "New to programming? Start with small hands-on steps. Already code? Check your understanding, then combine your skills in a task.",
     "practiceTitle": "See your code in action",
-    "practiceIntro": "Learn the controls with the buttons, then use Tolang to move, turn and fire. Watch the same game respond to your program.",
+    "practiceIntro": "Write a short strategy and run it: the game plays by your rules. You can also play by hand.",
     "gameNotes": [
       "Calculate and send signals in order to open three mechanisms.",
       "Run through streets, choose routes and jump barriers. Use a strategy to change the chase.",
@@ -2153,20 +2127,10 @@
     ]
   },
   "academy": {
-    "eyebrow": "Learn by playing",
     "title": "Game Workshop",
     "intro": "There are six handheld games here. In each step you write one of their rules in Tolang. When it is right, it goes into the handheld and you can play with it. The handheld takes care of the graphics and the other rules.",
     "navBuild": "Game Workshop",
     "navArena": "Strategy Arena",
-    "concepts": {
-      "calc": "Calculation",
-      "if": "Conditions",
-      "compare": "Comparison",
-      "logic": "and · or",
-      "function": "Functions",
-      "signal": "Command numbers",
-      "strategy": "Strategy"
-    },
     "tracks": {
       "controller": {
         "title": "Wire the handheld",
@@ -2192,15 +2156,11 @@
       }
     },
     "ui": {
-      "start": "Start",
-      "continue": "Continue",
-      "review": "Review",
       "progress": "{done} / {total} done",
       "step": "Step {n}",
       "allGames": "All games",
       "prev": "Previous",
       "next": "Next",
-      "story": "What this rule does in the game",
       "task": "Your task",
       "vars": "Names your program can read",
       "outputs": "Output in this order",
@@ -2597,7 +2557,6 @@
         "coach": "The workshop's sample strategy for this game."
       },
       "strategy": "Your strategy",
-      "fromWorkshop": "Loaded the strategy you passed in the workshop.",
       "fight": "Start match",
       "skip": "Skip to results",
       "rivalCode": "View rival's code",

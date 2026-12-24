@@ -437,27 +437,22 @@
     "arcadeTitle": "Mit Code neue Wege öffnen.",
     "arcadeIntro": "Beobachte die Mechanik, probiere eine Idee aus und sieh, wie dein Programm die Spielwelt verändert.",
     "browse": "Zum Spieleviertel",
-    "eyebrow": "STERNENBANK / TRESORMISSION",
     "title": "Die Tresormission",
     "intro": "Drei Mechanismen. Ein Sternenkern. Schreibe die Signale, die den Weg durch die Sternenbank öffnen.",
-    "collection": "Mechanik-Stempel",
     "scene": "Tresor und Signalempfänger",
     "bank": "STERNENBANK · UMLAUFBAHN 07",
     "receivers": "Empfangene Signale in Ausführungsreihenfolge",
     "editor": "Dein Steuerprogramm",
     "signalRule": "Jedes .log() gibt eine Zahl aus. In diesem Spiel liest der Tresor diese Zahlen der Reihe nach.",
-    "keyboard": "Verwende englische Satzzeichen. Neue Anweisungen können in einer neuen Zeile stehen.",
     "run": "Signale ausführen",
     "reset": "Code zurücksetzen",
     "ready": "Der Tresor wartet auf ein Signal",
-    "consequence": "Ändere einen Wert, starte erneut und beobachte, was am Empfänger ankommt.",
     "output": "Deine Ausgabe",
     "next": "Nächster Mechanismus",
     "replay": "Neue Hinweise, neuer Versuch",
     "allDone": "Alle drei Mechanismen sind offen. Probiere mit neuen Hinweisen einen anderen Lösungsweg. Deine Stempel bleiben erhalten.",
     "help": "Brauchst du einen Hinweis?",
     "meaning": "let gibt einem Wert einen Namen, + addiert Zahlen und .log() gibt das Ergebnis aus.",
-    "practiceNote": "Ohne Zeitdruck ausprobieren. Stempel dokumentieren Spielaufgaben, keine Programmierkenntnisse.",
     "running": "Signale werden gesendet…",
     "complete": "Sternenkern geborgen",
     "opened": "Schloss geöffnet",
@@ -513,7 +508,6 @@
     "clue": "Achte auf die nummerierten Positionen. Plane die Landepunkte, nicht nur die Gesamtstrecke.",
     "signalRule": "Jede Ausgabe muss eine ganze Zahl von 1 bis 3 sein: die Anzahl der Felder, um die du dich bewegst. Gib 1–8 Signale der Reihe nach aus. Die Jagd endet sofort, sobald jemand gefasst wird oder entkommt; spätere Signale werden nicht verwendet.",
     "editor": "Dein Bewegungsplan",
-    "keyboard": "Schreibe hier den Code und führe ihn aus. Deine Tippgeschwindigkeit verändert die Jagd nicht.",
     "run": "Plan ausführen",
     "reset": "Entwurf zurücksetzen",
     "ready": "Die Straße wartet auf deinen Plan.",
@@ -625,7 +619,6 @@
   },
   "dispatch": {
     "title": "Frachthof",
-    "tag": "Ein Programm · Wechselnde Fracht",
     "intro": "Schreibe ein Programm, das jede Lieferung bearbeitet. Beobachte, wie der Kran deinen Signalen folgt und Kisten versetzt, vergleiche die Lieferergebnisse und passe deinen Plan an.",
     "entry": "Leite Fracht mit Bedingungen, Schleifen, Funktionen und zusammenarbeitenden Nachrichten. Neue Runden bringen neue Dispositionsdaten.",
     "editor": "Dein Dispositionsprogramm",
@@ -634,7 +627,6 @@
     "run": "Alle Lieferungen ausführen",
     "batch": "Lieferung",
     "preview": "Lieferungsvorschau",
-    "previewNote": "Wähle eine Lieferung, um ihre Eingaben, Ausgaben und Zustellung zu prüfen. Dasselbe Programm muss für alle Lieferungen funktionieren.",
     "expected": "Benötigte Signale",
     "actual": "Deine Signale",
     "pending": "Wartet auf dein Programm",
@@ -654,7 +646,6 @@
     "reset": "Startcode dieser Mission wiederherstellen",
     "newRound": "Neue Dispositionsrunde",
     "newRoundNote": "Lädt neue Dispositionsdaten und löscht die Zustellungen dieser Runde. Dein Code und gesammelte Abzeichen bleiben erhalten.",
-    "rounds": "Abgeschlossene Runden",
     "badges": "Dispositionsabzeichen",
     "local": "Code und Dispositionsdaten bleiben in diesem Browser. Beim Anmelden werden sie nicht synchronisiert. Es gibt kein Zeitlimit.",
     "noSave": "Dieser Browser konnte deinen Code nicht speichern. Lass die Seite geöffnet und kopiere den Code, bevor du sie verlässt.",
@@ -1474,13 +1465,6 @@
     "mapIntro": "Geh zuerst zur Einführung und lass den Computer eine Zahl anzeigen. Erkunde danach diese Ideen. Die Linien schlagen eine Lernreihenfolge vor; du kannst frei wählen.",
     "mapGo": "Beginne damit, eine Zahl anzuzeigen",
     "mapMeaning": "Was bedeutet das?",
-    "vaultGoal": "Dein Ziel: Schicke diese Zahlen in dieser Reihenfolge an das Schloss.",
-    "vaultSteps": [
-      "Sieh dir die Zielzahlen an, dann den Codebereich. Der Code gibt diesem Schloss seine Anweisungen.",
-      "Führe zuerst den vorhandenen Code aus. Die Empfänger unter dem Schloss zeigen die Zahlen, die es tatsächlich erhält.",
-      "Vergleiche sie mit dem Ziel, ändere den Code und führe ihn erneut aus. Stimmen die Zahlen und ihre Reihenfolge, öffnet sich das Schloss."
-    ],
-    "vaultStart": "Probier es im Codebereich",
     "vaultFirst": "Ändere bei diesem Schloss nur eine Stelle: Ersetze die 0 im Code durch {b}. ({a} + {b}) addiert die beiden Zahlen; .log() schickt das Ergebnis an das Schloss.",
     "vaultNames": "energy ist ein Name, den du einer Zahl gibst, nicht die Antwort, die du eingeben sollst. let energy = {a} bedeutet: Wo später energy steht, ist {a} gemeint. Ersetze die 0 in energy + 0 durch {b} und führe den Code erneut aus.",
     "vaultOrder": "Jedes .log() schickt eine Zahl. Verwende drei davon, um nacheinander {a}, {sum} und {total} anzuzeigen. Du kannst sie mit Addition berechnen oder eine andere richtige Lösung ausprobieren.",
@@ -1550,7 +1534,8 @@
         "meaning": "Warte auf die Berichte, rechne sie mit einer Funktion zusammen und wähle anhand der Summe eine Aktion. So werden kleine Schritte zu einem Programm verbunden.",
         "read": "Finde zuerst heraus, woher die Daten kommen, dann, wie sie berechnet werden, und schließlich, wie eine Bedingung über die Ausgabe entscheidet. Folge diesem Weg Schritt für Schritt."
       }
-    }
+    },
+    "vaultCompare": "Vergleiche sie mit dem Ziel, ändere den Code und führe ihn erneut aus. Stimmen die Zahlen und ihre Reihenfolge, öffnet sich das Schloss."
   },
   "causalExperiments": {
     "functionTitle": "Ausprobieren: Zwei Zahlen an dieselbe Anleitung übergeben",
@@ -1728,19 +1713,8 @@
     }
   },
   "homeExperience": {
-    "demoTitle": "Bring den Computer dazu, eine Zahl anzuzeigen",
-    "demoIntro": "Ändere die 7 in eine Zahl deiner Wahl und führe die Anweisung aus.",
-    "number": "Wähle eine Zahl (0–99)",
-    "run": "Diese Anweisung ausführen",
-    "result": "Der Computer zeigt",
-    "ready": "Führe die Anweisung aus und sieh dir das Ergebnis an.",
-    "meaning": "Die Zahl ist der Wert, der angezeigt werden soll. .log() weist den Computer an, ihn anzuzeigen.",
-    "invalid": "Gib eine ganze Zahl von 0 bis 99 ein.",
-    "changed": "Du hast die Zahl geändert. Führe die Anweisung noch einmal aus.",
-    "routeTitle": "Vom ersten Ausführen bis zur eigenen Lösung.",
-    "routeIntro": "Du lernst gerade programmieren? Beginne mit kleinen praktischen Übungen. Du kannst schon programmieren? Prüfe dein Verständnis und verbinde dann mehrere Fähigkeiten in einer Aufgabe.",
     "practiceTitle": "Was kann Code bewirken? Probiere es im Spiel aus.",
-    "practiceIntro": "Beobachte die Situation, schreibe eine Lösung und mache ihr Ergebnis zur nächsten Aktion. Du kannst zu jedem Spiel zurückkehren und weitermachen.",
+    "practiceIntro": "Schreibe eine kurze Strategie und starte sie: Das Spiel folgt deinen Regeln. Du kannst auch selbst steuern.",
     "gameNotes": [
       "Berechne Werte und sende Signale in der richtigen Reihenfolge, um drei Mechanismen zu öffnen.",
       "Laufe durch Straßen, wähle Wege und springe über Hindernisse. Beeinflusse die Verfolgung mit einer Strategie.",
@@ -2153,20 +2127,10 @@
     ]
   },
   "academy": {
-    "eyebrow": "Spielend lernen",
     "title": "Spielewerkstatt",
     "intro": "Hier gibt es sechs Handheld-Spiele. In jedem Schritt schreibst du eine ihrer Regeln in Tolang. Stimmt sie, kommt sie in den Handheld und du kannst damit spielen. Um die Grafik und die übrigen Regeln kümmert sich der Handheld.",
     "navBuild": "Spielewerkstatt",
     "navArena": "Strategie-Arena",
-    "concepts": {
-      "calc": "Rechnen",
-      "if": "Bedingungen",
-      "compare": "Vergleichen",
-      "logic": "Und · Oder",
-      "function": "Funktionen",
-      "signal": "Anweisungsnummern",
-      "strategy": "Strategie"
-    },
     "tracks": {
       "controller": {
         "title": "Den Handheld verkabeln",
@@ -2192,15 +2156,11 @@
       }
     },
     "ui": {
-      "start": "Starten",
-      "continue": "Fortsetzen",
-      "review": "Ansehen",
       "progress": "{done} / {total} geschafft",
       "step": "Schritt {n}",
       "allGames": "Alle Spiele",
       "prev": "Zurück",
       "next": "Weiter",
-      "story": "Was diese Regel im Spiel macht",
       "task": "Das schreibst du",
       "vars": "Namen, die dein Programm lesen kann",
       "outputs": "Ausgaben der Reihe nach",
@@ -2597,7 +2557,6 @@
         "coach": "Die Beispielstrategie aus der Werkstatt für dieses Spiel."
       },
       "strategy": "Deine Strategie",
-      "fromWorkshop": "Deine in der Werkstatt bestandene Strategie ist geladen.",
       "fight": "Los geht’s",
       "skip": "Direkt zum Ergebnis",
       "rivalCode": "Code des Gegners ansehen",

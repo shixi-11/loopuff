@@ -3,7 +3,7 @@ import {mountPursuitScene} from './pursuit-scene.js';
 export function mountPursuitPracticeReplay(root,{world,item,text,sceneText,roles}){
  const replay=replayPursuitPractice(world,item);if(!replay)return;
  let index=0,disposed=false;
- root.innerHTML='<p data-replay-note></p><div class="pursuit-scene pursuit-practice-scene"><canvas aria-hidden="true"></canvas><p data-replay-loading></p></div><div class="pursuit-code-actions"><button type="button" data-replay="previous"></button><button type="button" data-replay="next"></button></div><p data-replay-status role="status" aria-live="polite"></p>';
+ root.innerHTML='<p data-replay-note></p><div class="pursuit-scene pursuit-practice-scene"><canvas aria-hidden="true"></canvas><p data-replay-loading></p></div><div class="pursuit-code-actions"><button type="button" class="btn btn-side" data-replay="previous"></button><button type="button" class="btn btn-side" data-replay="next"></button></div><p data-replay-status role="status" aria-live="polite"></p>';
  const el=selector=>root.querySelector(selector);
  el('[data-replay-note]').textContent=text.previewNote;el('[data-replay-loading]').textContent=sceneText.loading;
  el('[data-replay="previous"]').textContent=text.previousFrame;el('[data-replay="next"]').textContent=text.nextFrame;

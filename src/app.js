@@ -346,7 +346,7 @@ function renderDialog(){
   if(phase==='chase'){
     $('learning-page').dataset.stage=phase;
     $('learning-content').innerHTML=`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}">${escape(messages.vault.arcade)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.chase.title)}</span></nav><div id="chase-game"></div>`;
-    $('chase-game').insertAdjacentHTML('beforebegin',`<div class="chase-modes" role="group" aria-label="${escape(messages.chase.title)}"><button type="button" data-action="chase-continuous" aria-pressed="${!chaseLab}">${escape(messages.pursuit.continuous)}</button><button type="button" data-action="chase-lab" aria-pressed="${chaseLab}">${escape(messages.pursuit.lab)}</button></div>`);
+    $('chase-game').insertAdjacentHTML('beforebegin',`<div class="chase-modes" role="group" aria-label="${escape(messages.chase.title)}"><button type="button" class="tab" data-action="chase-continuous" aria-pressed="${!chaseLab}">${escape(messages.pursuit.continuous)}</button><button type="button" class="tab" data-action="chase-lab" aria-pressed="${chaseLab}">${escape(messages.pursuit.lab)}</button></div>`);
     if(chaseLab)chaseGame=mountChase($('chase-game'),{text:messages.chase,errors:messages.ui,reduced});
     else pursuitGame=mountPursuit($('chase-game'),{text:messages.pursuit,practiceText:messages.pursuitPractice,roles:messages.chase,errors:messages.ui,reduced,saveUrl:routeUrl(location.href,lang,'saves').pathname,saveLabel:messages.saves.title,model:pursuitModel});return;
   }
