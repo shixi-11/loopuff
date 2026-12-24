@@ -5,7 +5,7 @@ import {cartridges,gameCommands,newHandheld,handheldInput,compileHandheld,applyH
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clock=ms=>`${Math.floor(ms/60000).toString().padStart(2,'0')}:${Math.floor(ms/1000)%60<10?'0':''}${Math.floor(ms/1000)%60}`;
 /** Arrow keys named in the help text are drawn, like every other icon. */
-const arrowIcons={'←':'left','→':'right','↑':'up','↓':'descend'};
+const arrowIcons={'←':'left','→':'right','↑':'up','↓':'down'};
 export function handheldTeaser(t,url){return `<a class="home-handheld-link" data-action="open-play" href="${esc(url)}"><div class="mini-handheld" aria-hidden="true"><div class="mini-screen"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span></span><b></b></div><div><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p><strong>${esc(t.open)} ${pixelIcon('next')}</strong></div></a>`;}
 export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onStep=()=>{},onEnd=()=>{},onReset=()=>{}}){
  model.session??=newHandheld(2741);model.consoleSource??='choose(1);\nstart();';model.strategies??={};

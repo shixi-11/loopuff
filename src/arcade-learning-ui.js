@@ -60,7 +60,7 @@ const stageName=stage=>`${pixelIcon(stageIcons[stage])}${esc(t.stages[stage])}`;
  }
  /** One program, five scores: all results stay visible together. */
  function scoreTable(cases,graded){
-  return `<table class="start-cases"><thead><tr><th scope="col"><code dir="ltr">score</code></th><th scope="col">${esc(t.actual)}</th>${graded?`<th scope="col">${esc(t.expected)}</th>`:''}</tr></thead><tbody>${cases.map(entry=>`<tr${graded?` data-passed="${entry.ok}"`:''}><td><span dir="ltr">${esc(entry.actualInput.score)}</span></td><td><output dir="ltr">${esc(entry.result?.logs?.join(' ')||errors.noOutput)}</output></td>${graded?`<td><span dir="ltr">${esc(entry.expected.join(' '))}</span>${pixelIcon(entry.ok?'done':'retry')}</td>`:''}</tr>`).join('')}</tbody></table>`;
+  return `<table class="start-cases"><thead><tr><th scope="col"><code dir="ltr">score</code></th><th scope="col">${esc(t.actual)}</th>${graded?`<th scope="col">${esc(t.expected)}</th>`:''}</tr></thead><tbody>${cases.map(entry=>`<tr${graded?` data-passed="${entry.ok}"`:''}><td><span dir="ltr">${esc(entry.actualInput.score)}</span></td><td><output dir="ltr">${esc(entry.result?.logs?.join(' ')||errors.noOutput)}</output></td>${graded?`<td><span dir="ltr">${esc(entry.expected.join(' '))}</span>${pixelIcon(entry.ok?'done':'wrong')}</td>`:''}</tr>`).join('')}</tbody></table>`;
  }
  const fact=(label,...values)=>`<div><dt>${esc(label)}</dt><dd dir="ltr">${values.map(esc).join(` ${pixelIcon('next')} `)}</dd></div>`;
  function facts(item){
@@ -79,7 +79,7 @@ const stageName=stage=>`${pixelIcon(stageIcons[stage])}${esc(t.stages[stage])}`;
    else target.innerHTML=`<output class="start-screen" dir="ltr">${esc(item.result.logs.join('\n')||errors.noOutput)}</output>${report.ok?'':`<p class="start-expected">${esc(t.expected)} <b dir="ltr">${esc(item.expected?.join('\n')??'')}</b></p>`}`;
   }else{
    const session=item?.session||createArcadeLearningPreview(id);
-   const cases=report?.cases.length>1?`<div class="start-choices" role="group" aria-label="${esc(t.case)}">${report.cases.map((entry,i)=>`<button type="button" data-arcade-lesson="case" data-case="${i}" aria-pressed="${i===caseIndex}"><span dir="ltr">x = ${esc(entry.actualInput.x)}, targetX = ${esc(entry.actualInput.targetX)}</span>${pixelIcon(entry.ok?'done':'retry')}</button>`).join('')}</div>`:'';
+   const cases=report?.cases.length>1?`<div class="start-choices" role="group" aria-label="${esc(t.case)}">${report.cases.map((entry,i)=>`<button type="button" data-arcade-lesson="case" data-case="${i}" aria-pressed="${i===caseIndex}"><span dir="ltr">x = ${esc(entry.actualInput.x)}, targetX = ${esc(entry.actualInput.targetX)}</span>${pixelIcon(entry.ok?'done':'wrong')}</button>`).join('')}</div>`:'';
    target.innerHTML=`${cases}${canvas('data-arcade-lesson-canvas')}<p class="start-caption"><span>${gameState(session)}</span>${item?.frames?.length>1?`<button type="button" class="start-quiet" data-arcade-lesson="replay">${pixelIcon('run')}${esc(t.replay)}</button>`:''}</p>${report&&item.frames.length>1?`<dl class="start-facts">${facts(item)}</dl>`:''}${report?'':predict}`;
    draw(session);if(item?.frames?.length>1)replay();
   }
@@ -96,7 +96,7 @@ const stageName=stage=>`${pixelIcon(stageIcons[stage])}${esc(t.stages[stage])}`;
  const position=()=>{const at=report?.code==='syntax'?report.cases[caseIndex]?.position:null;return Number.isInteger(at)?Math.min(source().length,Math.max(0,at)):null;};
  function paintStatus(){
   if(disposed)return;
-  const status=el('[data-arcade-lesson-status]');status.innerHTML=report?`${pixelIcon(report.ok?'done':'retry')}<span>${esc(verdict())}</span>`:'';status.hidden=!report;status.dataset.passed=String(!!report?.ok);
+  const status=el('[data-arcade-lesson-status]');status.innerHTML=report?`${pixelIcon(report.ok?'done':'wrong')}<span>${esc(verdict())}</span>`:'';status.hidden=!report;status.dataset.passed=String(!!report?.ok);
   const at=position(),excerpt=el('[data-arcade-lesson-error]');excerpt.hidden=at===null;
   if(at!==null){const text=source();excerpt.innerHTML=esc(text.slice(Math.max(0,at-28),at))+`<mark>${esc(text[at]?.trim()?text[at]:' ')}</mark>`+esc(text.slice(at+1,at+29));}
   el('[data-arcade-lesson-save]').textContent=model.arcadeSaveFailed?t.saveError:'';

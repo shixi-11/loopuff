@@ -24,7 +24,7 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
  function paint(){
   if(disposed)return;
   const frame=programFrame(report,cursor),event=frame.event,ended=frame.finished;
-  const field=root.querySelector('.program-world');field.dataset.event=event?.type||'idle';field.dataset.playing=String(playing);
+  const field=root.querySelector('.program-world');field.dataset.event=event?.type||'idle';field.dataset.playing=String(playing);root.querySelector('.program-scene').dataset.ran=String(!!report);
   root.querySelector('[data-scene-input-title]').textContent=frame.channels.length?t.messages:t.inputs;
   root.querySelector('[data-scene-input]').innerHTML=frame.channels.length?frame.channels.map(port=>`<article class="program-port" data-waiting="${frame.waiting.some(wait=>wait.channels.includes(port.id))}"><header>${code(port.label.join(' / ')||'?')}${port.reply?`<small>${esc(t.reply)}</small>`:''}</header><div>${port.messages.length?port.messages.map(message=>`<span class="program-packet" data-message="${message.id}">${code(message.value)}</span>`).join(''):`<small>${esc(t.empty)}</small>`}</div></article>`).join(''):Object.keys(frame.names).length?Object.entries(frame.names).map(([name,value])=>`<div class="program-name">${code(name)}<span>=</span>${code(value)}</div>`).join(''):`<p class="program-empty">${esc(t.emptyInputs)}</p>`;
   root.querySelector('[data-scene-operation-title]').textContent=title(event);root.querySelector('[data-scene-operation]').textContent=detail(event,frame);

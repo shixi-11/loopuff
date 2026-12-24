@@ -26,7 +26,9 @@ export function drawPixelIcon(context, name, x, y, dot = 1) {
   iconBitmaps[name].forEach((row, line) => { for (let column = 0; column < row.length; column++) if (row[column] !== '.') context.fillRect(x + column * dot, y + line * dot, dot, dot); });
 }
 
-/** Style sheets reach the icons through custom properties used as masks. */
-export function iconStyles(names) {
-  return `:root{${names.map(name => { const {size, ink} = find(name); return `--icon-${name}:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size * 2}" height="${size * 2}" shape-rendering="crispEdges"><path d="${ink}"/></svg>`)}")`; }).join(';')}}`;
+const dataImage = (name, color) => { const {size, ink} = find(name); return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size * 2}" height="${size * 2}" shape-rendering="crispEdges"><path fill="${color}" d="${ink}"/></svg>`)}")`; };
+
+/** Style sheets reach the icons through custom properties: masks, or images in one colour. */
+export function iconStyles(masks, colored = {}) {
+  return `:root{${[...masks.map(name => `--icon-${name}:${dataImage(name, '#000')}`), ...Object.entries(colored).map(([key, [name, color]]) => `--icon-${key}:${dataImage(name, color)}`)].join(';')}}`;
 }

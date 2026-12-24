@@ -1,0 +1,181 @@
+/* Pieces shared by the learning pages: a lead line, sections, an editor beside its result, tabs. */
+*,*::before,*::after{border-radius:0!important}
+.learning-page .hub>h1,.learning-page .hub>header h1,.learning-page .check-head h1{margin:0 0 12px;font-size:36px;line-height:1.4;color:var(--ui-ink);text-wrap:balance}
+.learning-page .page-lead{max-width:62ch;margin:0;font-size:17px;line-height:1.75;color:var(--ui-muted);text-wrap:pretty}
+.page-section{margin-top:72px}
+.learning-page .page-section>.hub-section-title{margin-bottom:8px}
+.bench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.bench>*{min-width:0}
+.learning-page .field-label{display:block;margin:0 0 10px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
+.learning-page .editor{display:block;box-sizing:border-box;width:100%;min-height:0;margin:0 0 16px;padding:16px 18px;border:0;background:#071722;box-shadow:inset 0 2px #050f15;color:var(--ui-ink);font:17px/1.85 var(--mono);tab-size:2;resize:vertical}
+.learning-page .editor:focus{outline:0;box-shadow:0 0 0 2px #fff0be}
+.learning-page .scope-note{max-width:62ch;margin:16px 0 0;font-size:14px;line-height:1.75;color:#7f9a99}
+.learning-page .lesson-hint,.learning-page .diagnostic-hint{margin:20px 0 0;padding:0;border:0;background:none;font-size:16px;line-height:1.8;color:var(--ui-ink)}
+
+/* Small choices that switch what is shown below them. */
+.tab{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:4px 12px 8px;border:0;background:#10242d;color:var(--ui-muted);font:15px/1 var(--mono);cursor:pointer}
+.tab[data-state=pass]{color:var(--ui-positive)}
+.tab[data-state=fail]{color:var(--ui-warning)}
+.tab[aria-pressed=true]{background:#1b3a44;color:#fff0be;box-shadow:inset 0 -4px #ffcc68}
+.tab:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
+@media(hover:hover){.tab:hover{background:#17323b}}
+
+/* Boxes to tick and folded parts use the pixel icons too. */
+input:is([type=checkbox],[type=radio]){appearance:none;flex:none;width:24px;height:24px;margin:0;border:0;cursor:pointer}
+input[type=checkbox]{background:var(--icon-box-off)}
+input[type=checkbox]:checked{background:var(--icon-box-on)}
+input[type=radio]{background:var(--icon-dot-off)}
+input[type=radio]:checked{background:var(--icon-dot-on)}
+input:is([type=checkbox],[type=radio]):focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+input:is([type=checkbox],[type=radio]):disabled{opacity:.5;cursor:default}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;flex:none;width:16px;height:16px;margin-inline-end:10px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--icon-plus) center/16px no-repeat;mask:var(--icon-plus) center/16px no-repeat}
+details[open]>summary::before{-webkit-mask-image:var(--icon-minus);mask-image:var(--icon-minus)}
+summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+.learning-page select{appearance:none;min-height:44px;padding:6px 44px 10px 16px;border:0;background:var(--icon-down-light) right 14px center/16px no-repeat #1b3a44;box-shadow:inset 0 2px #41686c,inset 0 -4px #10262f;color:#dce5df;font:15px/1.4 var(--sans);cursor:pointer}
+[dir=rtl] .learning-page select{padding:6px 16px 10px 44px;background-position:left 14px center}
+.learning-page select:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+
+/* Rows that lead somewhere. */
+.hub-station-go{color:#688c89}
+.hub-station-copy code{font:15px/1.7 var(--mono);color:#a9bfba;unicode-bidi:isolate}
+.hub-station:hover .hub-station-go{color:#fff0be}
+.page-section>.page-lead+.hub-stations{margin-top:20px}
+@media(min-width:1000px){.hub-stations-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
+.hub-sample figcaption bdi{padding-inline:8px;box-sizing:border-box}
+.advance-warning{margin:28px 0 0;font-size:16px;color:var(--ui-warning)}
+
+/* The whole route: each station with what is inside it. */
+.route-stages{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:56px}
+.route-stage>header{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:20px;align-items:center}
+.learning-page .route-stage h2{margin:0;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+.route-stage>header p{margin:2px 0 0;max-width:62ch;font-size:15px;line-height:1.7;color:var(--ui-muted);text-wrap:pretty}
+.hub-station-art{display:flex;justify-content:center}
+.pixel-picture{flex:none;display:block;width:32px;height:32px}
+.pixel-icon[data-large]{width:24px;height:24px;vertical-align:-6px}
+.hub-station-count{display:inline-flex;align-items:center;gap:10px}
+.hub-station-count .pixel-icon{color:var(--ui-positive)}
+.route-nodes{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0 0 0 60px}
+[dir=rtl] .route-nodes{padding:0 60px 0 0}
+.route-nodes a{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:44px;padding:8px 14px;background:#10242d;color:var(--ui-muted);font-size:15px;line-height:1.5;text-decoration:none}
+.route-nodes a:hover{background:#1b3a44;color:var(--ui-ink)}
+.route-nodes a:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
+.route-nodes a[data-done=true]{color:var(--ui-positive)}
+.route-nodes code{font:14px/1 var(--mono);color:#688c89;unicode-bidi:isolate}
+.route-lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px;padding-inline-start:60px}
+.learning-page .route-lanes h3{margin:0 0 10px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
+.route-lanes .route-nodes,[dir=rtl] .route-lanes .route-nodes{display:grid;gap:4px;margin:0;padding:0}
+.route-lanes a{justify-content:space-between}
+
+/* Checking what is still unclear. */
+.check-head{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:28px}
+.check-count{flex:none;font-size:15px;color:var(--ui-muted);font-variant-numeric:tabular-nums}
+.check-areas{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-bottom:40px}
+.check-areas .pick,[dir=rtl] .check-areas .pick{align-items:center;padding:8px 8px 14px;text-align:center}
+.check-areas .pick strong{font:500 15px/1.5 var(--sans);color:inherit;text-wrap:balance}
+.check-areas .pick::after{inset-inline-end:auto;inset-inline-start:0;top:auto;bottom:0;width:100%;height:4px;margin:0;background:transparent;box-shadow:none!important}
+.check-areas .pick[data-state=pass]{color:var(--ui-positive)}
+.check-areas .pick[data-state=pass]::after{background:var(--ui-positive)}
+.check-areas .pick[data-state=fail]::after{background:var(--ui-warning)}
+.check-areas .pick[aria-pressed=true]{color:#fff0be}
+.check-areas .pick[aria-pressed=true]::after{background:#ffcc68}
+.learning-page .check-editor h2,.learning-page .check-guidance h2{margin:0 0 8px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+.check-editor>p{margin:0 0 8px;font-size:16px;line-height:1.8;color:var(--ui-ink)}
+.check-editor>.check-context{margin-bottom:24px;font-size:15px;color:var(--ui-muted)}
+.check-editor [data-diagnostic-hints]{margin-top:16px}
+.check-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.check-observation :is(h3,dt),.result-report dt{margin:0 0 8px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
+.learning-page :is(.check-observation,.check-outputs,.diagnostic-hint) pre{max-width:100%;margin:0;padding:12px 16px;box-sizing:border-box;border:0;background:#071722;color:var(--ui-ink);font:16px/1.8 var(--mono);white-space:pre;overflow:auto;max-height:260px}
+.check-outputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0 0}
+.check-outputs dd{margin:0}
+.learning-page .check-outputs>[data-state=pass] pre{color:var(--ui-positive)}
+.learning-page .check-outputs>[data-state=fail] pre{color:var(--ui-warning)}
+.check-error{margin:16px 0 0;font-size:15px;line-height:1.75;color:var(--ui-warning)}
+.check-methods,.check-source{margin-top:28px}
+.check-methods ul,.result-checks ul{list-style:none;margin:0;padding:0}
+.check-methods li{display:flex;align-items:center;gap:10px;min-height:32px;font-size:15px;color:var(--ui-muted)}
+.check-methods li[data-passed=true]{color:var(--ui-positive)}
+.check-source .check-tabs{margin-bottom:8px}
+.learning-page .check-source mark{padding:3px 0;background:#4a3516;color:#ffdf9a}
+.check-verdict,.result-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;font-size:16px;line-height:1.7;color:var(--ui-ink)}
+.check-verdict:not(:has(.pixel-icon)):has(span:empty){display:none}
+.check-verdict strong{font-weight:500;color:var(--ui-muted)}
+:is(.check-verdict,.result-verdict)[data-ok=true]{color:var(--ui-positive)}
+:is(.check-verdict,.result-verdict)[data-ok=false]{color:var(--ui-warning)}
+.check-guidance{margin-top:56px;max-width:900px}
+.check-guidance p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--ui-muted)}
+.check-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:56px}
+.check-foot p{margin:0;font-size:14px;line-height:1.7;color:#7f9a99}
+.check-foot [data-diagnostic-save]{color:var(--ui-warning)}
+.diagnostic-return{margin:0 0 18px;font-size:15px}
+
+/* Lesson work: the editor, what it did, and the score. */
+.fill-code{line-height:2.4!important}
+.fill-blank{width:4.2em;height:40px;padding:0 8px;border:0;background:#1b3a44;box-shadow:inset 0 -4px #ffcc68;color:#fff0be;font:inherit;line-height:36px;text-align:center}
+.fill-blank:focus{outline:2px solid #fff0be;outline-offset:2px}
+.lesson-columns form>.btn-row{margin-top:20px}
+.lesson-columns form>.editor+.btn-row{margin-top:0}
+.lesson-columns .program-scene{margin:0}
+.program-scene[data-ran=false] .program-stage{min-height:0}
+.lesson-columns .program-scene[data-ran=false] :is(.program-stage,.program-records,.program-scope,.program-position,.btn-icon){display:none}
+.lesson-columns .program-scene[data-ran=false] .program-controls{margin-top:0}
+.lesson-verdict>p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--ui-ink)}
+.learning-page .rewrite-outcome{margin:0 0 20px;padding:0;border:0}
+.result-score{margin:0 0 20px;font-size:16px;color:var(--ui-muted)}
+.result-score b{font:600 36px/1 var(--mono);color:var(--ui-ink)}
+.result-checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.result-checks>li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:14px;align-items:start;font-size:16px;line-height:1.6;color:var(--ui-ink)}
+.result-checks>li>.pixel-icon{margin-top:5px}
+.result-checks>li[data-status=pass]>.pixel-icon{color:var(--ui-positive)}
+.result-checks>li:not([data-status=pass])>.pixel-icon{color:var(--ui-warning)}
+.result-checks>li>bdi{font:15px/1.7 var(--mono);color:var(--ui-muted)}
+.result-checks strong{font-weight:500}
+.result-checks ul li{font-size:15px;color:var(--ui-muted)}
+.result-checks ul li[data-passed=false]{color:var(--ui-warning)}
+.result-report>.lesson-observation{margin-top:56px}
+.complete-stars{display:flex;gap:12px;margin:0 0 16px;color:#ffcc68}
+.complete-stars .pixel-icon{width:32px;height:32px}
+.complete-facts{display:flex;gap:40px;margin:0}
+.complete-facts dt{font-size:15px;color:var(--ui-muted)}
+.complete-facts dd{margin:4px 0 0;font:600 28px/1.2 var(--mono);color:var(--ui-ink)}
+.jump-section>.field-label{margin-bottom:10px}
+.lesson-observation>.btn{margin-top:16px}
+.learning-page .learning-application{margin:0;padding:0;border:0}
+.learning-page .learning-application :is(h2,h3){margin:0 0 8px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+
+/* Tolang beside other languages, and one feature built both ways. */
+.compare-page .page-lead{margin-bottom:28px}
+.learning-page .compare-page .library-bench h3{margin:36px 0 8px}
+.compare-languages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.compare-languages header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.learning-page .compare-languages h3,.learning-page .stack-compare h3{margin:0;font:500 17px/1.6 var(--sans);color:var(--ui-ink)}
+.learning-page :is(.compare-languages,.stack-compare) pre{max-width:100%;margin:0;padding:16px 18px;box-sizing:border-box;border:0;background:#071722;color:var(--ui-ink);font:15px/1.8 var(--mono);white-space:pre;overflow:auto}
+.compare-note{margin-top:36px!important}
+.stack-compare .bench{margin-top:36px}
+.learning-page .stack-compare h3{margin-bottom:14px}
+.stack-compare figure{margin:0 0 16px}
+.stack-compare figcaption{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px;color:var(--ui-muted)}
+.stack-compare figcaption code{font:14px/1.6 var(--mono);color:#7f9a99}
+.stack-tolang>p{margin:16px 0 0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.stack-compare output{font:16px/1.6 var(--mono);color:#ffcc68}
+.stack-layers,.stack-steps{list-style:none;margin:0;padding:0}
+.stack-layers li{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:12px;padding:8px 0;font-size:15px;line-height:1.7}
+.stack-layers b{font-weight:500;color:var(--ui-ink)}
+.stack-layers span{color:var(--ui-muted)}
+.stack-layers[data-tone=tolang] b{color:#ffcc68}
+.stack-steps{counter-reset:step}
+.stack-steps li{display:flex;gap:14px;padding:6px 0;font-size:15px;line-height:1.7;color:var(--ui-muted);counter-increment:step}
+.stack-steps li::before{content:counter(step);flex:none;font-family:var(--mono);color:#688c89}
+
+@media(max-width:1100px){.check-areas{grid-template-columns:repeat(5,minmax(0,1fr))}.route-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr);gap:32px}.compare-languages{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.page-section{margin-top:56px}.learning-page .hub>h1,.learning-page .hub>header h1,.learning-page .check-head h1{font-size:30px}.learning-page .page-lead{font-size:16px}.learning-page .editor{font-size:16px}
+ .check-head{display:block}.check-count{margin-top:12px}.check-areas{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:32px}
+ .route-stages{margin-top:36px;gap:44px}.route-stage>header{grid-template-columns:40px minmax(0,1fr) auto;gap:12px 14px}.route-stage>header .btn{grid-column:1/-1}.route-nodes,[dir=rtl] .route-nodes,.route-lanes{padding:0}.route-lanes{grid-template-columns:minmax(0,1fr)}
+ .check-areas .pick strong{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.btn,.tab,.pick{transition:none}}
+/* Header: one icon beside each destination. */
+.page-navigation a:not(.learning-navigation-item){display:inline-flex;align-items:center;gap:10px}
+.account-entry{display:inline-flex;align-items:center;gap:8px}
+.sound-toggle[aria-pressed=true] .pixel-icon:last-child,.sound-toggle[aria-pressed=false] .pixel-icon:first-child{display:none}

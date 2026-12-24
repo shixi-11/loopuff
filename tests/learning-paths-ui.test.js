@@ -78,6 +78,6 @@ test('both entrances and advanced links describe real existing checks and projec
 test('after real diagnostics pass, the recommendation points to the first project still to do',()=>{
  const diagnostic=newDiagnostic(4),dispatch=newDispatch(4);for(const id of diagnosticIds)submitDiagnostic(diagnostic,id,diagnosticPuzzle(4,id).example);submitDispatch(dispatch,'branch',dispatchPuzzle(4,'branch').example);
  const root=node();mountAdvancePath(root,{text:copy.learningPaths,diagnosticText:copy.diagnostic,dispatchText:copy.dispatch,diagnostic,dispatch,urls});
- assert.ok(root.innerHTML.includes(`<h2>${copy.dispatch.missions[1].title}</h2>`));
+ assert.ok(root.innerHTML.includes(copy.learningPaths.recommend.replace("{topic}",copy.dispatch.missions[1].title)));
  assert.ok(root.innerHTML.includes('href="/zh/play/dispatch/?mission=manifest"'));
 });
