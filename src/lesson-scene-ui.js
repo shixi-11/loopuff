@@ -1,3 +1,4 @@
+import {pixelIcon} from './pixel-icons.js';
 import {observeProgram,programFrame} from './program-scene.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const code=value=>`<code dir="ltr">${esc(value)}</code>`;
@@ -35,17 +36,15 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
   root.querySelector('[data-scene-status]').textContent=status;
   root.querySelector('[data-scene-status]').dataset.error=String(ended&&report?.ok===false);
   root.querySelector('[data-scene-context]').textContent=frame.context?t.inCall.replace('{name}',frame.context.name+'('+frame.context.args.join(', ')+')'):t.main;
-  const names=root.querySelector('[data-scene-names]');names.innerHTML=Object.entries(frame.names).map(([name,value])=>code(name+' = '+value)).join('');names.closest('.program-values').hidden=!Object.keys(frame.names).length;
+  const names=root.querySelector('[data-scene-names]');names.innerHTML=Object.entries(frame.names).map(([name,value])=>code(name+' = '+value)).join('');names.closest('.program-values').hidden=!frame.channels.length||!Object.keys(frame.names).length;
   const source=report?.source??getSource();let from=event?.start,to=event?.end;
-  root.querySelector('[data-scene-current-source]').textContent=event?source.slice(event.start,event.end):'';
-  root.querySelector('[data-scene-current-code]').hidden=!event;
   if(ended&&report&&!report.ok&&!report.truncated){from=report.position;to=Math.min(source.length,from+1);}
   root.querySelector('[data-scene-source]').innerHTML=from!==undefined?esc(source.slice(0,from))+`<mark>${esc(source.slice(from,to))}</mark>`+esc(source.slice(to)):esc(source);
   root.querySelector('[data-scene-step]').textContent=t.step.replace('{number}',cursor).replace('{total}',frame.total);
   const range=root.querySelector('[data-scene-position]');range.max=String(frame.total);range.value=String(cursor);range.disabled=!report||frame.total===0;
   for(const action of ['previous','start'])root.querySelector(`[data-scene-action="${action}"]`).disabled=cursor===0;
   for(const action of ['next','end'])root.querySelector(`[data-scene-action="${action}"]`).disabled=!report||cursor===frame.total;
-  const play=root.querySelector('[data-scene-action="play"]');play.disabled=!report||frame.total===0;play.textContent=playing?t.pause:t.play;play.setAttribute('aria-pressed',String(playing));
+  const play=root.querySelector('[data-scene-action="play"]');play.disabled=!report||frame.total===0;play.innerHTML=pixelIcon(playing?'pause':'run')+esc(playing?t.pause:t.play);play.setAttribute('aria-pressed',String(playing));
   root.querySelector('[data-scene-full]').hidden=!report?.truncated;root.querySelector('[data-scene-full-output]').textContent=report?.result.logs.join('\n')||t.noOutput;
   root.querySelector('[data-scene-final-status]').textContent=report?.truncated?report.ok?report.result.waiting?t.waiting.replace('{number}',report.result.waiting):t.finished:error:'';
   const finalSource=root.querySelector('[data-scene-final-source]');finalSource.hidden=!report?.truncated||report.ok;
@@ -58,10 +57,12 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
   timer=setTimeout(()=>{timer=null;if(disposed||!playing)return;if(cursor<report.events.length)cursor++;if(cursor>=report.events.length)stop();paint();if(playing)schedule();},650);
  }
  function render(){
-   root.innerHTML=`<section class="program-scene" data-locked="${locked}"><header class="program-scene-heading"><h2>${esc(t.title)}</h2>${locked?'':`<p>${esc(t.expected)} ${code(expected.join(' → ')||t.noOutput)}</p>`}<button type="button" class="primary" data-scene-action="run"${locked?' disabled':''}>${esc(t.run)} ▶</button></header><div class="program-world" dir="ltr"><section class="program-input-zone"><h3 data-scene-input-title dir="auto"></h3><div data-scene-input></div></section><section class="program-process"><span class="program-operation-label" data-scene-operation-title dir="auto"></span><div class="program-current-code" data-scene-current-code hidden><span>${esc(t.source)}</span><pre data-scene-current-source dir="ltr"></pre></div><pre data-scene-operation dir="ltr"></pre><span class="program-context" data-scene-context dir="auto"></span></section><section class="program-launch"><h3 dir="auto">${esc(t.output)}</h3><div class="program-signals" data-scene-output></div></section></div>
-   <div class="program-controls"><div class="program-step-controls"><button type="button" data-scene-action="start" aria-label="${esc(t.start)}">|←</button><button type="button" data-scene-action="previous" aria-label="${esc(t.previous)}">←</button><button type="button" data-scene-action="play" aria-pressed="false">${esc(t.play)}</button><button type="button" data-scene-action="next" aria-label="${esc(t.next)}">→</button><button type="button" data-scene-action="end" aria-label="${esc(t.end)}">→|</button></div></div>
-   <label class="program-position"><span data-scene-step></span><input data-scene-position type="range" min="0" max="0" value="0" aria-label="${esc(t.scrub)}"></label><p class="program-status" data-scene-status role="status" aria-live="polite"></p><p class="program-match" data-scene-match></p>
-   <section class="program-values" hidden><h3>${esc(t.names)}</h3><div data-scene-names dir="ltr"></div></section><details class="program-source" open><summary>${esc(t.source)}</summary><pre data-scene-source dir="ltr"></pre></details><details class="program-records" open><summary>${esc(t.trace)}</summary><ol data-scene-events></ol></details><details class="program-full" data-scene-full hidden open><summary>${esc(t.fullOutput)} <small data-scene-final-status></small></summary><pre data-scene-full-output dir="ltr"></pre><pre data-scene-final-source dir="ltr" hidden></pre></details><p class="program-scope">${esc(t.scope)}</p></section>`;
+   const control=(action,icon,label)=>`<button type="button" class="btn btn-icon" data-scene-action="${action}" aria-label="${esc(label)}">${pixelIcon(icon)}</button>`;
+  root.innerHTML=`<section class="program-scene" data-locked="${locked}"><header class="program-scene-heading"><h2>${esc(t.title)}</h2><button type="button" class="btn btn-side" data-scene-action="run"${locked?' disabled':''}>${pixelIcon('run')}${esc(t.run)}</button></header>
+   <div class="program-stage"><pre class="program-code" data-scene-source dir="ltr"></pre><div class="program-world"><section class="program-input-zone"><h3 data-scene-input-title></h3><div data-scene-input dir="ltr"></div></section><section class="program-values" hidden><h3>${esc(t.names)}</h3><div data-scene-names dir="ltr"></div></section><section class="program-process"><h3><span data-scene-operation-title></span> <span class="program-context" data-scene-context></span></h3><pre data-scene-operation dir="ltr"></pre></section><section class="program-launch"><h3>${esc(t.output)}</h3><div class="program-signals" data-scene-output dir="ltr"></div>${locked?'':`<p class="program-expected">${esc(t.expected)} ${code(expected.join(' ')||t.noOutput)}</p>`}</section></div></div>
+   <div class="program-controls">${control('start','first',t.start)}${control('previous','previous',t.previous)}<button type="button" class="btn btn-side program-play" data-scene-action="play" aria-pressed="false"></button>${control('next','next',t.next)}${control('end','last',t.end)}<label class="program-position"><span data-scene-step></span><input data-scene-position type="range" min="0" max="0" value="0" aria-label="${esc(t.scrub)}"></label></div>
+   <p class="program-status"><span data-scene-status role="status" aria-live="polite"></span> <span class="program-match" data-scene-match></span></p>
+   <details class="program-records"><summary>${esc(t.trace)}</summary><ol data-scene-events></ol></details><details class="program-full" data-scene-full hidden open><summary>${esc(t.fullOutput)} <small data-scene-final-status></small></summary><pre data-scene-full-output dir="ltr"></pre><pre data-scene-final-source dir="ltr" hidden></pre></details><p class="program-scope">${esc(t.scope)}</p></section>`;
   paint();
  }
  function runProgram({end=false,autoplay=true}={}){

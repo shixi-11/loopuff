@@ -1,6 +1,7 @@
 // /guide/pet/: one pet, cared for and battled with the learner's own programs.
 import {careActions, battleMoves, rivals, needKeys, statKeys, maxHp, petStats, elapse, runCare, petBattle, loadPetSave, savePetSave} from './pet.js';
 import {errorMessage} from './academy-ui.js';
+import {pixelIcon} from './pixel-icons.js';
 import {progressStorage, createSaveAccess, browserStorage} from './save-data.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -37,11 +38,16 @@ export function mountPet(root, {text: t, uiErrors, now = () => Date.now(), stora
     });
   };
 
-  const bar = (key, value, max, label) => `<div class="pet-meter"><span>${esc(label)}</span><meter min="0" max="${max}" low="${Math.round(max * 0.3)}" high="${Math.round(max * 0.7)}" optimum="${max}" value="${value}" aria-label="${esc(label)}"></meter><b dir="ltr" data-${key}>${value}</b></div>`;
-  const card = () => `<div class="pet-portrait">${petArt(save.pet)}</div><div class="pet-status"><h2>${esc(t.name)}</h2>
-${needKeys.map(key => bar(key, save.pet[key], 100, t.needs[key])).join('')}
-<dl class="pet-stats">${statKeys.map(key => `<div><dt>${esc(t.stats[key])}</dt><dd dir="ltr">${save.pet[key]}</dd></div>`).join('')}</dl>
-<p class="academy-muted">${esc(fill(t.cares, {count: save.pet.cares}))}</p></div>`;
+  // Each row carries the name the learner's program reads, so the card doubles as the list of names.
+  const row = (key, label, max) => {
+    const value = save.pet[key], part = Math.round(value / max * 100);
+    return `<div class="pet-row"${max === 100 && value < 30 ? ' data-low' : ''}><span class="pet-row-name">${esc(label)} <code dir="ltr">${key}</code></span><span class="pet-bar" role="meter" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}"><i style="inline-size:${part}%"></i></span><b dir="ltr" data-${key}>${value}</b></div>`;
+  };
+  const card = () => `<div class="pet-portrait">${petArt(save.pet)}</div><h2>${esc(t.name)}</h2>
+<div class="pet-rows">${needKeys.map(key => row(key, t.needs[key], 100)).join('')}</div><div class="pet-rows">${statKeys.map(key => row(key, t.stats[key], 99)).join('')}</div>`;
+  const moveTable = (entries, names, help) => `<table class="pet-codes"><tbody>${Object.entries(entries).map(([code, id]) => `<tr><td><code dir="ltr">${code}.log()</code></td><th scope="row">${esc(names[id])}</th><td>${esc(help[id])}</td></tr>`).join('')}</tbody></table>`;
+  const editor = (id, label, source) => `<h2><label for="${id}">${esc(label)}</label></h2><textarea id="${id}" maxlength="4096" class="academy-editor" rows="${Math.min(14, Math.max(6, source.split('\n').length + 1))}" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(source)}</textarea>`;
+  const stats = values => statKeys.map(key => `<span>${esc(t.stats[key])} <bdi dir="ltr">${values[key]}</bdi></span>`).join(' ');
 
   const snippet = (source, span) => source.slice(span.start, span.end).trim();
   function careResult() {
@@ -49,9 +55,9 @@ ${needKeys.map(key => bar(key, save.pet[key], 100, t.needs[key])).join('')}
     if (care.error) return `<p class="academy-error">${esc(errorText(care.error))}</p>`;
     if (!care.steps.length) return `<p class="academy-muted">${esc(t.noOutput)}</p>`;
     return `<ol class="pet-steps">${care.steps.map(step => {
-      const changes = [...needKeys, ...statKeys].filter(key => step.after[key] !== step.before[key]).map(key => `${(t.needs[key] || t.stats[key])} ${step.before[key]}→${step.after[key]}`).join(t.separator);
+      const changes = [...needKeys, ...statKeys].filter(key => step.after[key] !== step.before[key]).map(key => `<span>${esc(t.needs[key] || t.stats[key])} <bdi>${step.before[key]}</bdi> ${pixelIcon('next')} <bdi>${step.after[key]}</bdi></span>`).join(' ');
       const what = step.action ? t.actions[step.action] : fill(t.unknownAction, {value: step.code});
-      return `<li data-refused="${!!step.refused}"><code dir="ltr">${esc(snippet(care.source, step.span))}</code><span>${esc(what)}</span><small>${esc(step.refused ? t.refused[step.refused] : changes)}</small></li>`;
+      return `<li data-refused="${!!step.refused}"><code dir="ltr">${esc(snippet(care.source, step.span))}</code><span>${esc(what)}</span><small>${step.refused ? esc(t.refused[step.refused]) : changes}</small></li>`;
     }).join('')}</ol>`;
   }
 
@@ -65,20 +71,21 @@ ${needKeys.map(key => bar(key, save.pet[key], 100, t.needs[key])).join('')}
 
   const hpNote = () => esc(fill(t.yourHpNote, {hp: maxHp(petStats(save.pet))}));
   function render() {
-    root.innerHTML = `<section class="academy pet-page"><header class="academy-hero"><span class="eyebrow">${esc(t.eyebrow)}</span><h1 id="learning-title">${esc(t.title)}</h1><p>${esc(t.intro)}</p></header>
-${awayHours > 0 ? `<p class="academy-muted pet-away">${esc(fill(t.away, {hours: Math.min(24, awayHours)}))}</p>` : ''}
-<div class="pet-card" data-pet-card>${card()}</div>
-<section class="pet-section"><h2>${esc(t.careTitle)}</h2><p>${esc(t.careIntro)}</p>
-<details class="pet-reference" open><summary>${esc(t.reference)}</summary><p dir="ltr"><code>${[...needKeys, ...statKeys].join(', ')}</code></p><ul>${Object.entries(careActions).map(([code, id]) => `<li><code dir="ltr">${code}.log()</code> ${esc(t.actions[id])}: ${esc(t.actionHelp[id])}</li>`).join('')}</ul><p>${esc(t.dailyLimit)}</p></details>
-<label class="editor-label" for="pet-care">${esc(t.careProgram)}</label><textarea id="pet-care" maxlength="4096" class="academy-editor" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(save.care)}</textarea>
-<div class="pet-actions"><button type="button" class="primary" data-run-care>${esc(t.runCare)}</button></div><div data-care-result aria-live="polite">${careResult()}</div></section>
-<section class="pet-section"><h2>${esc(t.battleTitle)}</h2><p>${esc(t.battleIntro)}</p>
-<details class="pet-reference" open><summary>${esc(t.reference)}</summary><p dir="ltr"><code>luck, myHp, rivalHp, myCharge, rivalCharge, myLast, rivalLast, turn</code></p><ul>${Object.entries(battleMoves).map(([code, id]) => `<li><code dir="ltr">${code}.log()</code> ${esc(t.moves[id])}: ${esc(t.moveHelp[id])}</li>`).join('')}</ul><p>${esc(t.battleRules)}</p></details>
-<div class="arena-rivals pet-rivals" role="radiogroup" aria-label="${esc(t.rival)}">${Object.keys(rivals).map(id => `<button type="button" role="radio" aria-checked="${id === rival}" data-rival="${id}"><strong>${esc(t.rivals[id])}${save.beaten[id] ? ` <span class="pet-beaten">${esc(t.beaten)}</span>` : ''}</strong><small>${esc(statKeys.map(key => `${t.stats[key]} ${rivals[id].stats[key]}`).join(t.separator))} · HP <bdi dir="ltr">${maxHp(rivals[id].stats)}</bdi></small></button>`).join('')}</div>
-<p class="academy-muted" data-hp-note>${hpNote()}</p>
-<label class="editor-label" for="pet-battle">${esc(t.battleProgram)}</label><textarea id="pet-battle" maxlength="4096" class="academy-editor" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(save.battle)}</textarea>
-<div class="pet-actions"><button type="button" class="primary" data-fight>${esc(t.fight)}</button></div><div data-battle-result aria-live="polite">${battleResult()}</div></section>
-<p class="academy-muted">${esc(t.saveNote)}</p><p class="academy-error" data-save-note${saved ? ' hidden' : ''}>${esc(t.saveFailed)}</p></section>`;
+    root.innerHTML = `<section class="academy pet-page"><header class="pet-head"><h1 id="learning-title">${esc(t.title)}</h1><p>${esc(t.intro)}</p></header>
+<div class="pet-columns"><aside><div class="pet-card" data-pet-card>${card()}</div>${awayHours > 0 ? `<p class="pet-note">${esc(fill(t.away, {hours: Math.min(24, awayHours)}))}</p>` : ''}</aside>
+<section>${editor('pet-care', t.careProgram, save.care)}
+<p class="pet-note">${esc(t.careIntro)}</p>
+<div class="btn-row"><button type="button" class="btn btn-main" data-run-care>${pixelIcon('run')}${esc(t.runCare)}</button></div><div data-care-result aria-live="polite">${careResult()}</div>
+${moveTable(careActions, t.actions, t.actionHelp)}<p class="pet-note">${esc(t.dailyLimit)}</p></section></div>
+<section class="pet-battle" aria-labelledby="pet-battle-title"><h2 id="pet-battle-title">${esc(t.battleTitle)}</h2>
+<div class="pet-columns"><aside><div class="pet-rivals" role="radiogroup" aria-label="${esc(t.rival)}">${Object.keys(rivals).map(id => `<button type="button" class="pick" role="radio" aria-checked="${id === rival}" data-rival="${id}"><strong>${esc(t.rivals[id])}${save.beaten[id] ? ` <span class="pet-beaten">${pixelIcon('done')}${esc(t.beaten)}</span>` : ''}</strong><span class="pet-stats">${stats(rivals[id].stats)} <span>HP <bdi dir="ltr">${maxHp(rivals[id].stats)}</bdi></span></span></button>`).join('')}</div>
+<p class="pet-note" data-hp-note>${hpNote()}</p>
+<h3>${esc(t.reference)}</h3><p class="pet-names" dir="ltr">${['myHp', 'rivalHp', 'myCharge', 'rivalCharge', 'myLast', 'rivalLast', 'turn', 'luck'].map(name => `<code>${name}</code>`).join(' ')}</p></aside>
+<section>${editor('pet-battle', t.battleProgram, save.battle)}
+<p class="pet-note">${esc(t.battleIntro)}</p>
+<div class="btn-row"><button type="button" class="btn btn-side" data-fight>${pixelIcon('run')}${esc(t.fight)}</button></div><div data-battle-result aria-live="polite">${battleResult()}</div>
+${moveTable(battleMoves, t.moves, t.moveHelp)}<p class="pet-note">${esc(t.battleRules)}</p></section></div></section>
+<p class="pet-note pet-save">${esc(t.saveNote)}</p><p class="academy-error" data-save-note${saved ? ' hidden' : ''}>${esc(t.saveFailed)}</p></section>`;
   }
 
   const input = event => {
