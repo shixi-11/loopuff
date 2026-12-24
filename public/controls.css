@@ -1,0 +1,48 @@
+/*
+ * The one set of controls: .btn with .btn-main, .btn-side, .btn-text or .btn-icon,
+ * and .pick for choosing one of a few. One .btn-main in a view.
+ * The face is drawn on ::before with its corners cut on a 2px grid, lit from above
+ * and dark along the foot, so the focus outline stays outside and whole.
+ */
+.btn{--face:transparent;--lit:transparent;--foot:transparent;--ink:var(--ui-ink);--drop:4px;position:relative;isolation:isolate;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0;padding:0 18px 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink);font:600 15px/1.35 var(--sans);letter-spacing:0;text-align:center;text-decoration:none;white-space:normal;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--lit) 0 2px,var(--face) 2px calc(100% - var(--drop)),var(--foot) calc(100% - var(--drop)));clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
+.btn .pixel-icon{width:16px;height:16px;vertical-align:0}
+.btn.btn-main{--face:#e8b85c;--lit:#ffdf9a;--foot:#9a6227;--ink:#1f1708;background:none;border:0;box-shadow:none;color:var(--ink)}
+.btn.btn-side{--face:#1b3a44;--lit:#41686c;--foot:#10262f;--ink:#dce5df;background:none;border:0;box-shadow:none;color:var(--ink)}
+.btn.btn-icon{--face:#1b3a44;--lit:#41686c;--foot:#10262f;--ink:#dce5df;background:none;border:0;box-shadow:none;width:44px;padding:0 0 4px;color:var(--ink)}
+.btn.btn-text{--ink:var(--ui-ink);background:none;border:0;padding:0;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:#688c89;text-decoration-thickness:2px;text-underline-offset:6px}
+@media(hover:hover){
+ .btn.btn-main:hover{--face:#f4c970;--lit:#fff0be;--ink:#1f1708;background:none;color:var(--ink);box-shadow:none;transform:none}
+ .btn:is(.btn-side,.btn-icon):hover{--face:#25505b;--lit:#688c89;--foot:#17343e;--ink:#fff;background:none;color:var(--ink)}
+ .btn.btn-text:hover{--ink:#ffdf9a;color:var(--ink);text-decoration-color:currentColor}
+}
+.btn:is(.btn-main,.btn-side,.btn-icon):active{--drop:2px;padding-bottom:0;box-shadow:none;transform:none}
+.btn:is(.btn-main,.btn-side,.btn-icon):active::before{inset-block-start:2px}
+.btn:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+.btn:is(:disabled,[aria-disabled=true]),.btn:is(:disabled,[aria-disabled=true]):hover{--face:#10242b;--lit:#1b343c;--foot:#081319;--ink:#7f9a99;color:var(--ink);opacity:1;cursor:default}
+.btn.btn-text:is(:disabled,[aria-disabled=true]){text-decoration-color:transparent}
+/* Busy: three squares step in place of the icon; the words stay. */
+.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true] .pixel-icon{display:none}
+.btn[aria-busy=true]::after{content:"";order:-1;flex:none;width:16px;height:4px;background:linear-gradient(90deg,currentColor 0 4px,transparent 4px 6px,currentColor 6px 10px,transparent 10px 12px,currentColor 12px 16px);animation:btn-busy .9s steps(1) infinite}
+@keyframes btn-busy{0%{clip-path:inset(0 12px 0 0)}33%{clip-path:inset(0 6px 0 0)}66%{clip-path:inset(0)}}
+.btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+
+/* Choosing one of a few: the chosen one is lit, with a small lamp in the corner. */
+.pick{position:relative;isolation:isolate;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-height:44px;padding:10px 40px 12px 16px;border:0;border-radius:0;background:#10242d;color:var(--ui-muted);font:14px/1.6 var(--sans);text-align:start;text-decoration:none;cursor:pointer}
+[dir=rtl] .pick{padding-inline:16px 40px}
+.pick::after{content:"";position:absolute;inset-inline-end:16px;top:50%;width:8px;height:8px;margin-top:-4px;background:#284b53}
+.pick strong{color:var(--ui-ink);font:600 15px/1.5 var(--sans)}
+.pick:is([aria-checked=true],[aria-pressed=true],[aria-current]:not([aria-current=false])){background:#1b3a44;color:#c5d3ce}
+.pick:is([aria-checked=true],[aria-pressed=true],[aria-current]:not([aria-current=false]))::after{background:#ffcc68;box-shadow:0 0 0 4px #ffcc6830}
+@media(hover:hover){.pick:hover{background:#17323b}}
+.pick:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.btn[aria-busy=true]::after{animation:none}}
+@media(forced-colors:active){.btn:not(.btn-text),.pick{border:1px solid ButtonText}.btn::before{display:none}}
+
+/* The header controls take the same quiet stone face. */
+.masthead :is(.sound-toggle,.account-entry,.language-control select){background:#132b34;border:0;border-radius:0;color:#dce5df;box-shadow:inset 0 2px #284b53,inset 0 -4px #0a1a22}
+.masthead :is(.sound-toggle,.account-entry){padding-bottom:4px}
+.masthead .language-control .pixel-icon{color:#dce5df;transform:translateY(-1px)}
+@media(hover:hover){.masthead :is(.sound-toggle,.account-entry,.language-control select):hover{background:#1f434e;color:#fff}}
+.masthead :is(.sound-toggle,.account-entry,.language-control select):focus-visible{outline:2px solid #fff0be;outline-offset:3px}
