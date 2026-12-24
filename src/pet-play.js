@@ -1,5 +1,6 @@
 // Shows a recorded care run: the learner's line, the pet's lines, the movement
 // and the numbers change together, one letter after another.
+import {pixelIcon} from './pixel-icons.js';
 import {careStarter} from './pet.js';
 import {moveOf, moveLasts} from './pet-scene.js';
 
@@ -21,7 +22,7 @@ const words = line => {
   return html + esc(line.slice(from));
 };
 /** Source as rows that can be lit. `marks` puts a short answer after a line. */
-export const codeRows = (source, marks = []) => source.split('\n').map((line, index) => `<span class="pet-line" data-line="${index}">${words(line) || ' '}${marks.filter(mark => mark.line === index).map(mark => `<em>${esc(mark.text)}</em>`).join('')}</span>`).join('');
+export const codeRows = (source, marks = []) => source.split('\n').map((line, index) => `<span class="pet-line" data-line="${index}">${words(line) || ' '}${marks.filter(mark => mark.line === index).map(mark => `<em>${mark.icon ? pixelIcon(mark.icon) : esc(mark.text)}</em>`).join('')}</span>`).join('');
 
 export const lineAt = (source, position) => source.slice(0, position).split('\n').length - 1;
 const linesOf = (source, span) => span && [lineAt(source, span.start), lineAt(source, Math.max(span.start, span.end - 1))];

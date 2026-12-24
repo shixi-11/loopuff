@@ -42,7 +42,9 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .hub-station-copy code{font:15px/1.7 var(--mono);color:#a9bfba;unicode-bidi:isolate}
 .hub-station:hover .hub-station-go{color:#fff0be}
 .page-section>.page-lead+.hub-stations{margin-top:20px}
-@media(min-width:1000px){.hub-stations-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
+@media(min-width:1000px){.hub-stations-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.hub-stations-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}}
+.hub-stations-three .hub-station-copy{grid-template-columns:minmax(0,1fr)}
+.hub-stations-three code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hub-sample figcaption bdi{padding-inline:8px;box-sizing:border-box}
 .advance-warning{margin:28px 0 0;font-size:16px;color:var(--ui-warning)}
 
@@ -56,21 +58,24 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .pixel-icon[data-large]{width:24px;height:24px;vertical-align:-6px}
 .hub-station-count{display:inline-flex;align-items:center;gap:10px}
 .hub-station-count .pixel-icon{color:var(--ui-positive)}
-.route-nodes{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0 0 0 60px}
+.route-nodes{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:0 0 0 60px}
 [dir=rtl] .route-nodes{padding:0 60px 0 0}
 .route-nodes a{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:44px;padding:8px 14px;background:#10242d;color:var(--ui-muted);font-size:15px;line-height:1.5;text-decoration:none}
 .route-nodes a:hover{background:#1b3a44;color:var(--ui-ink)}
 .route-nodes a:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
 .route-nodes a[data-done=true]{color:var(--ui-positive)}
-.route-nodes code{font:14px/1 var(--mono);color:#688c89;unicode-bidi:isolate}
+.route-nodes code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:14px/1 var(--mono);color:#688c89;unicode-bidi:isolate}
 .route-lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px;padding-inline-start:60px}
 .learning-page .route-lanes h3{margin:0 0 10px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
-.route-lanes .route-nodes,[dir=rtl] .route-lanes .route-nodes{display:grid;gap:4px;margin:0;padding:0}
+.route-lanes .route-nodes,[dir=rtl] .route-lanes .route-nodes{grid-template-columns:minmax(0,1fr);gap:4px;margin:0;padding:0}
 .route-lanes a{justify-content:space-between}
 
 /* Checking what is still unclear. */
 .check-head{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:28px}
 .check-count{flex:none;font-size:15px;color:var(--ui-muted);font-variant-numeric:tabular-nums}
+.check-actions>[data-diagnostic-hints]{display:contents}
+.check-actions .diagnostic-hint{order:1;flex:1 0 100%;margin:8px 0 0}
+.learning-page .compare-page.guide-library{margin-top:0}
 .check-areas{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-bottom:40px}
 .check-areas .pick,[dir=rtl] .check-areas .pick{align-items:center;padding:8px 8px 14px;text-align:center}
 .check-areas .pick strong{font:500 15px/1.5 var(--sans);color:inherit;text-wrap:balance}
@@ -172,7 +177,7 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 @media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr);gap:32px}.compare-languages{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.page-section{margin-top:56px}.learning-page .hub>h1,.learning-page .hub>header h1,.learning-page .check-head h1{font-size:30px}.learning-page .page-lead{font-size:16px}.learning-page .editor{font-size:16px}
  .check-head{display:block}.check-count{margin-top:12px}.check-areas{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:32px}
- .route-stages{margin-top:36px;gap:44px}.route-stage>header{grid-template-columns:40px minmax(0,1fr) auto;gap:12px 14px}.route-stage>header .btn{grid-column:1/-1}.route-nodes,[dir=rtl] .route-nodes,.route-lanes{padding:0}.route-lanes{grid-template-columns:minmax(0,1fr)}
+ .route-stages{margin-top:36px;gap:44px}.route-stage>header{grid-template-columns:40px minmax(0,1fr) auto;gap:12px 14px}.route-stage>header .btn{grid-column:1/-1}.route-nodes,[dir=rtl] .route-nodes,.route-lanes{padding:0}.route-nodes{grid-template-columns:minmax(0,1fr)}.route-lanes{grid-template-columns:minmax(0,1fr)}
  .check-areas .pick strong{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.btn,.tab,.pick{transition:none}}
 /* Header: one icon beside each destination. */

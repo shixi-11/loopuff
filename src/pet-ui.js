@@ -171,7 +171,7 @@ ${moveTable(battleMoves, t.moves, t.moveHelp)}<p class="pet-note">${esc(t.battle
   }
   function showCare() {
     if (disposed) return;
-    if (care?.error) marks = [{line: lineAt(care.source, care.error.position || 0), text: '✕'}];
+    if (care?.error) marks = [{line: lineAt(care.source, care.error.position || 0), icon: 'wrong'}];
     else if (care) marks = care.letters.filter(letter => letter.asked && letter.answer !== null && letter.words[0] !== 'look').map(letter => ({line: lineAt(care.source, Math.max(0, letter.asked.end - 1)), text: `"${letter.answer}"`}));
     if (care && !care.error) { printed = care.beats.filter(beat => beat.type === 'log').map(beat => beat.value); part('care-printed').textContent = printed.join('\n'); }
     showPet(); drawPaper(); drawRun();
