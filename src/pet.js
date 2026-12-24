@@ -58,7 +58,8 @@ function visit(pet, now, program, inputs = '') {
     throw Object.assign(new Error(caught.code || 'syntax'), {code: caught.code || caught.message || 'syntax', position: Math.max(0, position)});
   }
 }
-const letterFor = {feed: 'tell("feed")', play: 'tell("play")', rest: 'tell("rest")', power: 'train("power")', agility: 'train("agility")', stamina: 'train("stamina")'};
+/** The line that asks the pet for each action. */
+export const careLetters = Object.freeze({feed: 'tell("feed")', play: 'tell("play")', rest: 'tell("rest")', power: 'train("power")', agility: 'train("agility")', stamina: 'train("stamina")'});
 
 /**
  * Real time passing between visits. Gentle and bounded: at most a day counts,
@@ -78,7 +79,7 @@ export function elapse(pet, now) {
 export function applyCare(pet, code, now = 0) {
   const action = careActions[code];
   if (!action) return {pet, action: null, refused: 'unknown'};
-  const result = visit(pet, now, `let answer = ${letterFor[action]}`), {answer} = result.letters[0];
+  const result = visit(pet, now, `let answer = ${careLetters[action]}`), {answer} = result.letters[0];
   return {pet: answer === 'ok' || answer === 'max' ? result.pet : pet, action, refused: answer === 'ok' ? null : answer};
 }
 
@@ -102,7 +103,7 @@ export function runCare(pet, source, now = 0) {
       const steps = result.letters.filter(letter => !['look', 'away'].includes(letter.words[0])).map(letter => {
         const action = letter.words[0] === 'train' ? letter.words[1] : letter.words[0], known = Object.values(careActions).includes(action);
         const before = {...pet, ...letter.before}, after = {...pet, ...(letter.after || letter.before)};
-        return {code: letter.words.join(' '), action: known && letter.answer !== null ? action : null, refused: letter.missing === 'nobody' ? 'unknown' : letter.missing || (letter.answer === 'ok' ? null : letter.answer), span: letter.asked || {start: 0, end: 0}, before, after};
+        return {code: letter.words.join(' '), letter: true, action: known && letter.answer !== null ? action : null, refused: letter.missing || (letter.answer === 'ok' ? null : letter.answer), span: letter.asked || {start: 0, end: 0}, before, after};
       });
       return {ok: true, pet: {...result.pet, cares: pet.cares + 1}, steps, letters: result.letters, beats: result.beats, error: null};
     }
@@ -119,7 +120,7 @@ export function runCare(pet, source, now = 0) {
     if (!Number.isInteger(value)) { steps.push({code: value, action: null, refused: 'unknown', span, before: current, after: current}); continue; }
     const action = careActions[value];
     if (!action) { steps.push({code: value, action: null, refused: 'unknown', span, before: current, after: current}); continue; }
-    const result = visit(current, now, `let answer = ${letterFor[action]}`), letter = result.letters[0];
+    const result = visit(current, now, `let answer = ${careLetters[action]}`), letter = result.letters[0];
     letter.asked = span; letters.push(letter);
     beats.push(...result.beats.map(beat => beat.type === 'send' ? {...beat, mine: span} : beat));
     steps.push({code: value, action, refused: letter.answer === 'ok' ? null : letter.answer, span, before: current, after: result.pet});
@@ -211,14 +212,17 @@ export function petBattle(pet, source, rivalId) {
 // ---------------------------------------------------------------- browser save
 
 export const petStorageKey = 'loopuff-pet-v1';
-export const careStarter = 'if hunger < 50 then 1.log()\nelse 3.log()';
+/** One letter written out in full: a mailbox for the answer, the letter, the wait. */
+export const careStarter = 'let r\npet ! ("feed", r)\n?(answer <- r) answer.log()';
+// What the page offered before the pet had a mailbox. Left untouched, it is nobody's own work.
+const formerStarter = 'if hunger < 50 then 1.log()\nelse 3.log()';
 
 export function normalizePetSave(value, now = 0) {
   const ok = v => typeof v === 'string' && v.length <= 4096;
   const input = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   return {
     pet: normalizePet(input.pet, now),
-    care: ok(input.care) ? input.care : careStarter,
+    care: ok(input.care) && input.care !== formerStarter ? input.care : careStarter,
     battle: ok(input.battle) ? input.battle : battleStarter,
     beaten: Object.fromEntries(Object.keys(rivals).filter(id => input.beaten?.[id] === true).map(id => [id, true])),
   };

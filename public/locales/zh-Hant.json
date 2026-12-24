@@ -3021,11 +3021,24 @@
     "away": "你離開了大約 {hours} 小時，小環有點餓，心情也低了一些。",
     "separator": "，",
     "careTitle": "照顧程式",
-    "careIntro": "程式開頭已經放好寵物目前的六個數值。程式每輸出一個數字，就執行一個動作，一次最多 4 個。執行一次算一個照顧回合。",
+    "careIntro": "寄信給 pet，小環收到就行動，再回信。一次最多回 4 封。",
     "reference": "可用的名字和數字",
     "careProgram": "照顧程式",
     "runCare": "執行照顧程式",
-    "noOutput": "程式沒有輸出數字，這一回合什麼也沒做。",
+    "stop": "停",
+    "examples": {
+      "own": "我的程式",
+      "send": "寄一封信",
+      "wait": "等回信再寄",
+      "decide": "看回信辦事",
+      "lost": "寄錯了"
+    },
+    "sent": "寄出 {letter}",
+    "mailbox": "信箱",
+    "turns": "還能回信",
+    "empty": "空",
+    "sceneLabel": "左邊是信箱，右邊是小環",
+    "noOutput": "沒有寄信，也沒有輸出數字，什麼也沒做。",
     "unknownAction": "輸出了 {value}，不是動作編號",
     "actions": {
       "feed": "餵食",
@@ -3052,6 +3065,29 @@
       "unknown": "沒有這個動作編號，略過。",
       "enough": "今天這項已經練夠了，明天再來。",
       "limit": "一回合最多 4 個動作，後面的沒有執行。"
+    },
+    "lost": {
+      "nobody": "沒有誰收這封信，它留在信箱裡。",
+      "limit": "一次只回 4 封，這封沒有回。",
+      "unknown": "小環不會練這個。"
+    },
+    "petCode": "小環自己的程式",
+    "petCodeNote": "在官方 TVM 上核對過 200 組，結果一致。",
+    "notes": {
+      "box": "信箱",
+      "hidden": "這三樣只有小環自己拿得到",
+      "turn": "一次回四封信",
+      "feed": "餵食",
+      "play": "玩耍",
+      "rest": "休息",
+      "train": "訓練",
+      "look": "看看牠",
+      "away": "過了幾個小時"
+    },
+    "problems": {
+      "callName": "回信要有名字接住，例如 let a = tell(\"feed\")。",
+      "callLoop": "迴圈裡不能等回信，請一封一封寄。",
+      "callBranch": "先寄信，再用 if 看回信。"
     },
     "dailyLimit": "每項能力每天最多透過訓練提高 6 點（北京時間零點重置）。",
     "battleTitle": "對戰",

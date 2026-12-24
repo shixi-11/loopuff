@@ -3021,11 +3021,24 @@
     "away": "Estuviste fuera unas {hours} horas. Loopy tiene algo de hambre y menos ánimo.",
     "separator": ", ",
     "careTitle": "Programa de cuidado",
-    "careIntro": "El programa empieza con los seis valores actuales de la mascota ya definidos. Cada número que imprime realiza una acción, hasta 4 por vez. Cada ejecución es un turno de cuidado.",
+    "careIntro": "Envía una carta a pet. Loopy actúa y responde, hasta 4 veces por ejecución.",
     "reference": "Nombres y números disponibles",
     "careProgram": "Programa de cuidado",
     "runCare": "Ejecutar programa de cuidado",
-    "noOutput": "El programa no imprimió números, así que este turno no pasó nada.",
+    "stop": "Parar",
+    "examples": {
+      "own": "Mi programa",
+      "send": "Enviar una carta",
+      "wait": "Esperar y enviar",
+      "decide": "Usar la respuesta",
+      "lost": "Carta equivocada"
+    },
+    "sent": "Enviada: {letter}",
+    "mailbox": "Buzón",
+    "turns": "Respuestas que quedan",
+    "empty": "vacío",
+    "sceneLabel": "Un buzón a la izquierda y Loopy a la derecha",
+    "noOutput": "No se envió ninguna carta ni se imprimió ningún número, así que no pasó nada.",
     "unknownAction": "Imprimió {value}, que no es un número de acción",
     "actions": {
       "feed": "Alimentar",
@@ -3052,6 +3065,29 @@
       "unknown": "Ninguna acción tiene este número; se omitió.",
       "enough": "Ya entrenó bastante esto hoy; vuelve mañana.",
       "limit": "Máximo 4 acciones por turno; el resto no se ejecutó."
+    },
+    "lost": {
+      "nobody": "Nadie recoge esta carta. Se queda en el buzón.",
+      "limit": "Solo hay 4 respuestas por ejecución; esta carta no tuvo.",
+      "unknown": "Loopy no puede entrenar eso."
+    },
+    "petCode": "El código de Loopy",
+    "petCodeNote": "Comparado con la TVM oficial en 200 casos, siempre con el mismo resultado.",
+    "notes": {
+      "box": "el buzón",
+      "hidden": "solo la mascota llega a estos tres",
+      "turn": "cuatro respuestas por ejecución",
+      "feed": "alimentar",
+      "play": "jugar",
+      "rest": "descansar",
+      "train": "entrenar",
+      "look": "mirar",
+      "away": "han pasado horas"
+    },
+    "problems": {
+      "callName": "Ponle nombre a la respuesta, por ejemplo let a = tell(\"feed\").",
+      "callLoop": "Un bucle no puede esperar respuestas. Envía las cartas una a una.",
+      "callBranch": "Envía primero la carta y luego lee la respuesta con if."
     },
     "dailyLimit": "Cada atributo puede subir como máximo 6 al día entrenando (se reinicia a medianoche, hora de Pekín).",
     "battleTitle": "Combate",

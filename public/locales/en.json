@@ -3021,11 +3021,24 @@
     "away": "You were away for about {hours} hours. Loopy is a little hungry and less cheerful.",
     "separator": ", ",
     "careTitle": "Care program",
-    "careIntro": "The program starts with the pet's six current values already set. Each number it prints performs one action, up to 4 at a time. One run is one care turn.",
+    "careIntro": "Send a letter to pet. Loopy acts on it, then answers. It answers up to 4 letters a run.",
     "reference": "Names and numbers you can use",
     "careProgram": "Care program",
     "runCare": "Run care program",
-    "noOutput": "The program printed no numbers, so nothing happened this turn.",
+    "stop": "Stop",
+    "examples": {
+      "own": "My program",
+      "send": "Send a letter",
+      "wait": "Wait, then send",
+      "decide": "Act on the answer",
+      "lost": "Wrong letter"
+    },
+    "sent": "Sent {letter}",
+    "mailbox": "Mailbox",
+    "turns": "Answers left",
+    "empty": "empty",
+    "sceneLabel": "A mailbox on the left, Loopy on the right",
+    "noOutput": "No letter was sent and no number printed, so nothing happened.",
     "unknownAction": "Printed {value}, which is not an action number",
     "actions": {
       "feed": "Feed",
@@ -3052,6 +3065,29 @@
       "unknown": "No action has this number; skipped.",
       "enough": "Trained enough in this today; come back tomorrow.",
       "limit": "At most 4 actions per turn; the rest did not run."
+    },
+    "lost": {
+      "nobody": "Nobody takes this letter. It stays in the mailbox.",
+      "limit": "Only 4 answers a run, so this one got none.",
+      "unknown": "Loopy cannot train that."
+    },
+    "petCode": "Loopy’s own code",
+    "petCodeNote": "Checked against the official TVM in 200 cases, all with the same result.",
+    "notes": {
+      "box": "the mailbox",
+      "hidden": "only the pet can reach these three",
+      "turn": "four answers a run",
+      "feed": "feed",
+      "play": "play",
+      "rest": "rest",
+      "train": "train",
+      "look": "look",
+      "away": "hours have passed"
+    },
+    "problems": {
+      "callName": "Give the answer a name, for example let a = tell(\"feed\").",
+      "callLoop": "A loop cannot wait for an answer. Send the letters one by one.",
+      "callBranch": "Send the letter first, then read the answer with if."
     },
     "dailyLimit": "Each stat can rise by at most 6 a day through training (resets at midnight Beijing time).",
     "battleTitle": "Battle",
