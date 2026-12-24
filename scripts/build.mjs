@@ -4,6 +4,7 @@ import { build, transform } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { course, locales } from '../src/course.js';
 import {startRouteSteps} from '../src/guide-work.js';
+import {pixelIcon} from '../src/pixel-icons.js';
 import {renderLearningNavigation} from '../src/learning-navigation.js';
 import {verifyPursuitExercise} from './verify-pursuit-exercise.mjs';
 import {chaseAssets,chaseAtlas} from '../src/chase-assets.js';
@@ -48,7 +49,8 @@ for(const [locale] of locales){
     .replace('</head>',`<script id="initial-catalog" type="application/json" data-locale="${locale}">${JSON.stringify(messages).replace(/</g,'\\u003c')}</script></head>`)
     .replace('<span id="brand-name">Loopuff</span>',`<span id="brand-name">${escape(messages.ui.name)}</span>`)
     .replace('<a id="account-entry" class="account-entry" data-action="open-account" href="./zh/account/">登录 / 注册</a>',`<a id="account-entry" class="account-entry" data-action="open-account" href="./${locale}/account/">${escape(messages.account.entry)}</a>`)
-    .replace('<select id="language-select" aria-label="Language"></select>',`<select id="language-select" aria-label="${escape(messages.ui.language)}">${locales.map(([id,label])=>`<option value="${id}"${id===locale?' selected':''}>${escape(label)}</option>`).join('')}</select>`)
+    .replace('<select id="language-select" aria-label="Language"></select>',`${pixelIcon('globe')}<select id="language-select" aria-label="${escape(messages.ui.language)}">${locales.map(([id,label])=>`<option value="${id}"${id===locale?' selected':''}>${escape(label)}</option>`).join('')}</select>${pixelIcon('down')}`)
+    .replace('<label class="language-control">',`<label class="language-control" data-name="${escape(locales.find(([id])=>id===locale)[1])}">`)
     .replace('<nav id="page-navigation" class="page-navigation" aria-label="主导航" hidden></nav>',`<nav id="page-navigation" class="page-navigation" aria-label="${escape(messages.ui.navigation)}">${[['',messages.ui.navHome],['play/',messages.vault.arcade],['guide/',messages.ui.navGuide],['leaderboard/',messages.leaderboard.title]].map(([path,label])=>path==='guide/'?renderLearningNavigation({label,shortLabel:messages.ui.navGuideShort,href:`./${locale}/guide/`,active:entry.startsWith('guide/'),items:[['map',messages.academy.map.title,['map','start','advance','check','compare']],['build',messages.academy.title,['build','arena']],['pet',messages.pet.title,['pet']]].map(([view,label,views])=>({label,href:`./${locale}/guide/${view}/`,action:'open-'+view,active:views.some(item=>entry.startsWith(`guide/${item}/`))}))}):`<a href="./${locale}/${path}"${entry===path||path==='guide/'&&entry.startsWith('guide/')||path==='play/'&&(entry==='levels/'||entry.startsWith('learn/')||entry.startsWith('play/'))?' aria-current="page"':''}>${path==='guide/'?`<span class="nav-label-full">${escape(label)}</span><span class="nav-label-short">${escape(messages.ui.navGuideShort)}</span>`:escape(label)}</a>`).join('')}</nav>`)
     .replace(/<h1>[\s\S]*?<\/h1>/,`<h1>${messages.ui.hero.split(/\\n|\n/).map(line=>escape(line).replace(escape(messages.ui.heroAccent),`<span class="hero-accent">${escape(messages.ui.heroAccent)}</span>`)).join('<br>')}</h1>`)
     .replace(/<p class="welcome-copy">[\s\S]*?<\/p>/,`<p class="welcome-copy">${escape(messages.ui.lead).replace(/(用 Tolang (?:写出|寫出))/,'<br>$1').replace(/自己的(?:程序|程式)/g,'<span class="text-phrase">$&</span>')}</p>`)

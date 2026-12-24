@@ -161,7 +161,7 @@ function applyStatic(){
   document.querySelector('.edition').textContent=ui('tagline');
   $('sound-toggle').setAttribute('aria-label',ui('sound'));$('sound-toggle').title=ui('sound');$('sound-toggle').setAttribute('aria-pressed',String(soundEnabled()));
   $('language-label').textContent=ui('language');$('language-select').setAttribute('aria-label',ui('language'));
-  $('language-select').innerHTML=locales.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');$('language-select').value=lang;
+  $('language-select').innerHTML=locales.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');$('language-select').value=lang;$('language-select').parentElement.dataset.name=locales.find(([id])=>id===lang)[1];
   $('home-plane').setAttribute('aria-label',ui('movePlane'));$('home-plane').title=ui('movePlane');
   $('pause-button').innerHTML=`<span aria-hidden="true">Ⅱ</span> <span class="pause-word">${escape(ui('pause'))}</span>`;$('pause-button').setAttribute('aria-label',ui('pause'));document.querySelector('.header-controls').setAttribute('aria-label',ui('navigation'));
   const navigation=$('page-navigation');
