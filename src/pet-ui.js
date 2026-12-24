@@ -6,21 +6,9 @@ import {progressStorage, createSaveAccess, browserStorage} from './save-data.js'
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fill = (template, values) => String(template ?? '').replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
 
-/** A small pixel creature; its face follows mood and energy. */
-export function petArt(pet) {
-  const body = '#8dbda9', dark = '#14262c', shade = '#5f9483', warm = '#d6b874';
-  const cells = [
-    [5, 2, 6, 1, body], [4, 3, 8, 1, body], [3, 4, 10, 6, body], [4, 10, 8, 1, body], [5, 11, 6, 1, body],
-    [3, 9, 10, 1, shade], [4, 10, 8, 1, shade], [2, 6, 1, 3, body], [13, 6, 1, 3, body],
-    [4, 12, 2, 2, shade], [10, 12, 2, 2, shade], [7, 0, 2, 2, warm], [7, 1, 2, 1, body],
-  ];
-  if (pet.energy < 20) cells.push([5, 6, 2, 1, dark], [9, 6, 2, 1, dark]);
-  else cells.push([5, 5, 2, 2, dark], [9, 5, 2, 2, dark], [5, 5, 1, 1, '#e8e1cf'], [9, 5, 1, 1, '#e8e1cf']);
-  if (pet.mood < 30) cells.push([6, 9, 4, 1, dark], [5, 8, 1, 1, dark], [10, 8, 1, 1, dark]);
-  else cells.push([6, 8, 4, 1, dark], [5, 7, 1, 1, dark], [10, 7, 1, 1, dark]);
-  if (pet.mood >= 70) cells.push([3, 7, 1, 1, '#d99a8a'], [12, 7, 1, 1, '#d99a8a']);
-  return `<svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">${cells.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('')}</svg>`;
-}
+/** Which row of the sheet the pet shows: asleep when worn out, otherwise by mood. */
+export const petState = pet => pet.energy < 20 ? 'sleep' : pet.mood < 30 ? 'low' : pet.mood < 70 ? 'calm' : 'happy';
+export const petArt = pet => `<span class="pet-lamp" data-state="${petState(pet)}" aria-hidden="true"></span>`;
 
 export function mountPet(root, {text: t, uiErrors, now = () => Date.now(), storage = browserStorage(), access = storage === browserStorage() ? progressStorage() : createSaveAccess(storage)}) {
   let save = loadPetSave(now(), storage);
