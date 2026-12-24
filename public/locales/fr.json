@@ -437,27 +437,22 @@
     "arcadeTitle": "Un peu de code. Un nouveau passage.",
     "arcadeIntro": "Observez la scène, essayez une idée et regardez votre programme transformer le monde.",
     "browse": "Entrer dans le quartier",
-    "eyebrow": "BANQUE STELLAIRE / OPÉRATION COFFRE",
     "title": "Opération coffre",
     "intro": "Trois verrous. Un cœur stellaire. Écrivez les signaux qui ouvriront un passage dans la banque stellaire.",
-    "collection": "Tampons des mécanismes",
     "scene": "Coffre et récepteurs de signaux",
     "bank": "BANQUE STELLAIRE · ORBITE 07",
     "receivers": "Signaux reçus, dans l’ordre d’exécution",
     "editor": "Votre programme de commande",
     "signalRule": "Chaque .log() produit un nombre. Dans ce jeu, le coffre lit ces nombres dans l’ordre.",
-    "keyboard": "Utilisez les signes de ponctuation du code, sans les adapter au français. Les sauts de ligne séparent vos instructions.",
     "run": "Envoyer les signaux",
     "reset": "Réinitialiser le code",
     "ready": "Le coffre attend",
-    "consequence": "Modifiez une valeur, exécutez à nouveau et observez ce qui arrive au récepteur.",
     "output": "Votre sortie",
     "next": "Mécanisme suivant",
     "replay": "De nouveaux indices, un nouvel essai",
     "allDone": "Les trois mécanismes sont ouverts. De nouveaux indices vous permettent d’essayer une autre solution ; vous conservez vos tampons.",
     "help": "Besoin d’un point de départ ?",
     "meaning": "let donne un nom à une valeur. + additionne des nombres. .log() envoie le résultat vers la sortie.",
-    "practiceNote": "Prenez votre temps : il n’y a pas de compte à rebours. Les tampons enregistrent ces défis de jeu, pas la maîtrise de la programmation.",
     "running": "Envoi des signaux…",
     "complete": "Cœur stellaire récupéré",
     "opened": "Verrou ouvert",
@@ -552,7 +547,6 @@
     "clue": "Observez les cases numérotées. Prévoyez où vous atterrissez, pas seulement la distance totale.",
     "signalRule": "Chaque sortie doit être un entier de 1 à 3 : c'est le nombre de cases à parcourir. Affichez de 1 à 8 signaux dans l'ordre. La poursuite s'arrête dès qu'un personnage est attrapé ou s'échappe ; les signaux suivants ne sont pas utilisés.",
     "editor": "Votre plan de déplacement",
-    "keyboard": "Écrivez le code ici, puis exécutez-le. La vitesse de frappe ne change pas la poursuite.",
     "run": "Exécuter le plan",
     "reset": "Réinitialiser ce brouillon",
     "ready": "La rue attend votre plan.",
@@ -625,7 +619,6 @@
   },
   "dispatch": {
     "title": "Gare de fret",
-    "tag": "Un programme · Des cargaisons différentes",
     "intro": "Écrivez un programme capable de traiter chaque lot de livraisons. Regardez la grue déplacer les caisses selon vos signaux, comparez les résultats des livraisons et ajustez votre plan.",
     "entry": "Acheminez les cargaisons avec des conditions, des boucles, des fonctions et des messages qui coopèrent. Chaque nouvelle manche apporte de nouvelles données de livraison.",
     "editor": "Votre programme de livraison",
@@ -634,7 +627,6 @@
     "run": "Exécuter tous les lots",
     "batch": "Lot de livraisons",
     "preview": "Aperçu de la livraison",
-    "previewNote": "Choisissez un lot pour examiner ses entrées, ses sorties et sa livraison. Le même programme doit fonctionner pour tous les lots.",
     "expected": "Signaux attendus",
     "actual": "Vos signaux",
     "pending": "En attente de votre programme",
@@ -654,7 +646,6 @@
     "reset": "Rétablir le code de départ de cette mission",
     "newRound": "Nouvelle manche de livraisons",
     "newRoundNote": "Renouvelez les données et effacez les livraisons de cette manche. Votre code et les badges obtenus sont conservés.",
-    "rounds": "Manches terminées",
     "badges": "Badges de livraison",
     "local": "Le code et l'historique des livraisons restent dans ce navigateur. La connexion ne les synchronise pas. Il n'y a pas de chronomètre.",
     "noSave": "Ce navigateur n'a pas pu enregistrer votre code. Gardez la page ouverte et copiez-le avant de partir.",
@@ -1474,13 +1465,6 @@
     "mapIntro": "Passez d’abord par l’introduction et faites afficher un nombre à l’ordinateur. Explorez ensuite ces notions. Les lignes proposent un ordre d’apprentissage, mais vous restez libre de choisir.",
     "mapGo": "Commencer par afficher un nombre",
     "mapMeaning": "Qu’est-ce que cela veut dire ?",
-    "vaultGoal": "Votre objectif : envoyer ces nombres à la serrure dans cet ordre.",
-    "vaultSteps": [
-      "Regardez les nombres à obtenir, puis la zone de code. Le code donne ses instructions à cette serrure.",
-      "Exécutez d’abord le code existant. Les récepteurs sous la serrure montrent les nombres qu’elle reçoit réellement.",
-      "Comparez-les à l’objectif, modifiez le code et exécutez-le de nouveau. Pour ouvrir la serrure, il faut les bons nombres dans le bon ordre."
-    ],
-    "vaultStart": "Essayer la zone de code",
     "vaultFirst": "Pour cette serrure, ne changez qu’une chose : remplacez 0 dans le code par {b}. ({a} + {b}) additionne les deux nombres ; .log() transmet le résultat à la serrure.",
     "vaultNames": "energy est le nom que vous donnez à un nombre, pas la réponse à saisir. let energy = {a} signifie que les utilisations suivantes de energy désignent {a}. Remplacez 0 dans energy + 0 par {b} et exécutez de nouveau.",
     "vaultOrder": "Chaque .log() envoie un nombre. Utilisez-en trois pour afficher {a}, {sum}, puis {total}. Vous pouvez les calculer avec des additions ou trouver une autre solution correcte.",
@@ -1550,7 +1534,8 @@
         "meaning": "Attendez les rapports, calculez leur total avec une fonction, puis utilisez ce total pour choisir une action. Assemblez de petites étapes pour former un programme.",
         "read": "Repérez d’abord d’où viennent les données, puis comment elles sont utilisées dans le calcul et enfin comment une condition choisit le résultat à afficher. Suivez ce chemin étape par étape."
       }
-    }
+    },
+    "vaultCompare": "Comparez-les à l’objectif, modifiez le code et exécutez-le de nouveau. Pour ouvrir la serrure, il faut les bons nombres dans le bon ordre."
   },
   "causalExperiments": {
     "functionTitle": "À vous d’essayer : donner deux nombres aux mêmes instructions",
@@ -1728,19 +1713,8 @@
     }
   },
   "homeExperience": {
-    "demoTitle": "Faites afficher un nombre à l’ordinateur",
-    "demoIntro": "Remplacez 7 par un nombre de votre choix, puis exécutez.",
-    "number": "Choisissez un nombre (0–99)",
-    "run": "Exécuter cette instruction",
-    "result": "L’ordinateur affiche",
-    "ready": "Exécutez l’instruction pour voir ce qu’elle affiche.",
-    "meaning": "Le nombre est la valeur à afficher. .log() demande à l’ordinateur de l’afficher.",
-    "invalid": "Saisissez un nombre entier de 0 à 99.",
-    "changed": "Vous avez changé le nombre. Exécutez de nouveau.",
-    "routeTitle": "De votre première exécution à un problème résolu en autonomie.",
-    "routeIntro": "Vous découvrez la programmation ? Commencez par de petites étapes concrètes. Vous savez déjà coder ? Vérifiez votre compréhension, puis combinez vos compétences dans une tâche.",
     "practiceTitle": "Que peut faire le code ? Essayez dans un jeu.",
-    "practiceIntro": "Observez la scène, écrivez une solution et faites de son résultat la prochaine action. Vous pouvez revenir dans chaque jeu pour continuer.",
+    "practiceIntro": "Écrivez une courte stratégie et exécutez-la : le jeu suit vos règles. Vous pouvez aussi jouer à la main.",
     "gameNotes": [
       "Calculez et envoyez les signaux dans l’ordre pour ouvrir trois mécanismes.",
       "Courez dans les rues, choisissez votre itinéraire et sautez les obstacles. Utilisez une stratégie pour modifier la poursuite.",
@@ -2153,20 +2127,10 @@
     ]
   },
   "academy": {
-    "eyebrow": "Apprendre en jouant",
     "title": "Atelier de jeux",
     "intro": "Il y a ici six jeux de console portable. À chaque étape, vous écrivez une de leurs règles en Tolang. Si elle est juste, elle s’installe dans la console et vous pouvez jouer avec. La console s’occupe des images et des autres règles.",
     "navBuild": "Atelier de jeux",
     "navArena": "Arène des stratégies",
-    "concepts": {
-      "calc": "Calcul",
-      "if": "Conditions",
-      "compare": "Comparaison",
-      "logic": "Et · Ou",
-      "function": "Fonctions",
-      "signal": "Numéros d’instruction",
-      "strategy": "Stratégie"
-    },
     "tracks": {
       "controller": {
         "title": "Câbler la console",
@@ -2192,15 +2156,11 @@
       }
     },
     "ui": {
-      "start": "Commencer",
-      "continue": "Continuer",
-      "review": "Revoir",
       "progress": "{done} / {total} terminées",
       "step": "Étape {n}",
       "allGames": "Tous les jeux",
       "prev": "Étape précédente",
       "next": "Étape suivante",
-      "story": "Ce que fait cette règle dans le jeu",
       "task": "À vous d’écrire",
       "vars": "Noms que le programme peut lire",
       "outputs": "Sorties, dans l’ordre",
@@ -2597,7 +2557,6 @@
         "coach": "La stratégie modèle de l’atelier pour ce jeu."
       },
       "strategy": "Votre stratégie",
-      "fromWorkshop": "La stratégie que vous avez validée dans l’atelier a été chargée.",
       "fight": "Lancer le duel",
       "skip": "Voir directement le résultat",
       "rivalCode": "Voir le code de l’adversaire",

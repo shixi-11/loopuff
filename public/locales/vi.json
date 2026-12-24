@@ -437,27 +437,22 @@
     "arcadeTitle": "Dùng mã lệnh, mở lối mới.",
     "arcadeIntro": "Quan sát cơ chế, thử ý tưởng và xem chương trình thay đổi thế giới trước mắt.",
     "browse": "Vào phố trò chơi",
-    "eyebrow": "NGÂN HÀNG VŨ TRỤ / PHI VỤ KHO BÁU",
     "title": "Phi vụ kho báu",
     "intro": "Ba cơ chế, một lõi sao. Viết tín hiệu để mở đường vào kho của ngân hàng vũ trụ.",
-    "collection": "Dấu ấn cơ chế",
     "scene": "Kho báu và bộ nhận tín hiệu",
     "bank": "NGÂN HÀNG VŨ TRỤ · QUỸ ĐẠO 07",
     "receivers": "Tín hiệu nhận theo thứ tự thực thi",
     "editor": "Chương trình điều khiển",
     "signalRule": "Mỗi .log() xuất một số. Trong trò chơi này, kho đọc các số đó lần lượt.",
-    "keyboard": "Dùng dấu câu tiếng Anh. Có thể xuống dòng để viết lệnh tiếp theo.",
     "run": "Chạy tín hiệu",
     "reset": "Đặt lại mã",
     "ready": "Kho đang chờ tín hiệu",
-    "consequence": "Đổi giá trị, chạy lại và xem bộ nhận thực sự nhận được gì.",
     "output": "Kết quả của bạn",
     "next": "Cơ chế tiếp theo",
     "replay": "Đổi manh mối, chơi lại",
     "allDone": "Cả ba cơ chế đã mở. Thử cách viết khác với manh mối mới; dấu ấn đã nhận vẫn được giữ lại.",
     "help": "Cần gợi ý?",
     "meaning": "let đặt tên cho giá trị, + cộng các số, .log() xuất kết quả.",
-    "practiceNote": "Cứ thử thoải mái, không có đếm ngược. Dấu ấn ghi nhận thử thách trò chơi, không chứng nhận trình độ lập trình.",
     "running": "Đang gửi tín hiệu…",
     "complete": "Đã lấy được lõi sao",
     "opened": "Đã mở khóa",
@@ -552,7 +547,6 @@
     "clue": "Hãy nhìn các vị trí được đánh số. Đừng chỉ tính tổng khoảng cách, hãy lên kế hoạch cho từng điểm đáp.",
     "signalRule": "Mỗi đầu ra phải là một số nguyên từ 1 đến 3, tức số ô bạn di chuyển. In 1–8 tín hiệu theo thứ tự. Cuộc truy đuổi kết thúc ngay khi có người bị bắt hoặc trốn thoát; các tín hiệu sau đó không được dùng.",
     "editor": "Kế hoạch di chuyển",
-    "keyboard": "Viết mã ở đây rồi chạy. Tốc độ gõ không làm thay đổi cuộc truy đuổi.",
     "run": "Chạy kế hoạch",
     "reset": "Đặt lại bản nháp",
     "ready": "Con phố đang chờ kế hoạch của bạn.",
@@ -625,7 +619,6 @@
   },
   "dispatch": {
     "title": "Điều phối hàng hóa",
-    "tag": "Một chương trình · Hàng hóa luôn thay đổi",
     "intro": "Viết một chương trình xử lý mọi lô giao hàng. Xem cần cẩu di chuyển các thùng hàng theo tín hiệu của bạn, so sánh kết quả giao hàng và điều chỉnh kế hoạch.",
     "entry": "Định tuyến hàng hóa bằng điều kiện, vòng lặp, hàm và các tin nhắn phối hợp với nhau. Mỗi vòng mới mang đến dữ liệu điều phối mới.",
     "editor": "Chương trình điều phối của bạn",
@@ -634,7 +627,6 @@
     "run": "Chạy tất cả các lô",
     "batch": "Lô giao hàng",
     "preview": "Xem trước giao hàng",
-    "previewNote": "Chọn một lô để xem dữ liệu vào, dữ liệu ra và quá trình giao hàng. Cùng một chương trình phải chạy đúng với mọi lô.",
     "expected": "Tín hiệu cần có",
     "actual": "Tín hiệu của bạn",
     "pending": "Đang chờ chương trình của bạn",
@@ -654,7 +646,6 @@
     "reset": "Khôi phục mã ban đầu của nhiệm vụ này",
     "newRound": "Vòng điều phối mới",
     "newRoundNote": "Làm mới dữ liệu điều phối và xóa các lượt giao hàng của vòng này. Mã và huy hiệu bạn đã thu thập vẫn được giữ lại.",
-    "rounds": "Số vòng đã hoàn thành",
     "badges": "Huy hiệu điều phối",
     "local": "Mã và hồ sơ điều phối chỉ được lưu trong trình duyệt này. Đăng nhập không đồng bộ chúng. Không có giới hạn thời gian.",
     "noSave": "Trình duyệt này không lưu được mã của bạn. Hãy giữ trang mở và sao chép mã trước khi rời đi.",
@@ -1474,13 +1465,6 @@
     "mapIntro": "Trước tiên, hãy vào trang nhập môn và cho máy tính hiển thị một con số. Sau đó tìm hiểu các ý này. Các đường nối gợi ý thứ tự học; bạn có thể tự do chọn.",
     "mapGo": "Bắt đầu bằng việc hiển thị một con số",
     "mapMeaning": "Điều này nghĩa là gì?",
-    "vaultGoal": "Mục tiêu của bạn: gửi các con số này đến ổ khóa theo đúng thứ tự này.",
-    "vaultSteps": [
-      "Xem các con số mục tiêu, rồi xem vùng mã. Mã là những chỉ dẫn dành cho ổ khóa này.",
-      "Chạy mã hiện có trước. Các bộ nhận bên dưới ổ khóa sẽ hiển thị những con số nó thực sự nhận được.",
-      "So sánh với mục tiêu, sửa mã rồi chạy lại. Khi các con số và thứ tự khớp nhau, ổ khóa sẽ mở."
-    ],
-    "vaultStart": "Thử ở vùng mã",
     "vaultFirst": "Với ổ khóa này, chỉ cần đổi một chỗ: thay 0 trong mã bằng {b}. ({a} + {b}) cộng hai số lại; .log() gửi kết quả đến ổ khóa.",
     "vaultNames": "energy là tên bạn đặt cho một con số, không phải đáp án cần nhập. let energy = {a} nghĩa là về sau, mỗi chỗ dùng energy đều chỉ {a}. Hãy thay 0 trong energy + 0 bằng {b} rồi chạy lại.",
     "vaultOrder": "Mỗi .log() gửi một con số. Hãy dùng ba lệnh để lần lượt hiển thị {a}, {sum}, rồi {total}. Bạn có thể tính chúng bằng phép cộng hoặc thử một cách viết đúng khác.",
@@ -1550,7 +1534,8 @@
         "meaning": "Chờ đủ báo cáo, dùng hàm để cộng tổng, rồi chọn hành động dựa trên tổng đó. Đó là ghép các bước nhỏ thành một chương trình.",
         "read": "Trước tiên xem dữ liệu đến từ đâu, tiếp theo xem nó được tính thế nào, cuối cùng xem điều kiện quyết định đầu ra ra sao. Hãy đi theo con đường đó từng bước một."
       }
-    }
+    },
+    "vaultCompare": "So sánh với mục tiêu, sửa mã rồi chạy lại. Khi các con số và thứ tự khớp nhau, ổ khóa sẽ mở."
   },
   "causalExperiments": {
     "functionTitle": "Thử nhé: đưa hai số cho cùng một cách làm",
@@ -1728,19 +1713,8 @@
     }
   },
   "homeExperience": {
-    "demoTitle": "Trước tiên, hãy để máy tính hiển thị một số",
-    "demoIntro": "Đổi 7 thành số bạn thích, rồi chạy thử.",
-    "number": "Chọn một số (0–99)",
-    "run": "Chạy lệnh này",
-    "result": "Máy tính hiển thị",
-    "ready": "Chạy lệnh để xem máy tính hiển thị gì.",
-    "meaning": "Con số là giá trị bạn muốn hiển thị. .log() yêu cầu máy tính hiển thị giá trị đó.",
-    "invalid": "Hãy nhập số nguyên từ 0 đến 99.",
-    "changed": "Bạn đã đổi số. Hãy chạy lại.",
-    "routeTitle": "Từ lần chạy đầu tiên đến tự giải quyết vấn đề.",
-    "routeIntro": "Mới học lập trình? Hãy bắt đầu bằng những bài thực hành nhỏ. Đã biết viết mã? Kiểm tra điều mình hiểu, rồi kết hợp các cách đã học để làm nhiệm vụ.",
     "practiceTitle": "Mã có thể làm gì? Vào trò chơi để thử.",
-    "practiceIntro": "Quan sát tình huống, viết cách giải và dùng kết quả của chương trình để quyết định hành động tiếp theo. Bạn có thể quay lại chơi tiếp từng trò.",
+    "practiceIntro": "Viết một chiến lược ngắn rồi chạy: trò chơi làm đúng theo đó. Bạn cũng có thể tự tay chơi.",
     "gameNotes": [
       "Tính toán và gửi tín hiệu đúng thứ tự để mở ba cơ cấu khóa.",
       "Băng qua các con phố, chọn đường và nhảy qua chướng ngại vật. Dùng chiến thuật để thay đổi cục diện cuộc rượt đuổi.",
@@ -2153,20 +2127,10 @@
     ]
   },
   "academy": {
-    "eyebrow": "Vừa chơi vừa học",
     "title": "Xưởng làm game",
     "intro": "Ở đây có sáu trò chơi trên máy cầm tay. Mỗi bước bạn viết một luật của trò chơi bằng Tolang. Viết đúng thì luật được nạp vào máy và bạn chơi được ngay. Hình ảnh và các luật còn lại do máy lo.",
     "navBuild": "Xưởng làm game",
     "navArena": "Đấu trường chiến thuật",
-    "concepts": {
-      "calc": "Tính toán",
-      "if": "Điều kiện",
-      "compare": "So sánh",
-      "logic": "và · hoặc",
-      "function": "Hàm",
-      "signal": "Mã số lệnh",
-      "strategy": "Chiến thuật"
-    },
     "tracks": {
       "controller": {
         "title": "Nối dây máy cầm tay",
@@ -2192,15 +2156,11 @@
       }
     },
     "ui": {
-      "start": "Bắt đầu",
-      "continue": "Tiếp tục",
-      "review": "Xem lại",
       "progress": "Đã xong {done} / {total}",
       "step": "Bước {n}",
       "allGames": "Tất cả trò chơi",
       "prev": "Bước trước",
       "next": "Bước tiếp",
-      "story": "Luật này làm gì trong trò chơi",
       "task": "Bạn cần viết",
       "vars": "Các tên mà chương trình đọc được",
       "outputs": "Xuất theo thứ tự",
@@ -2597,7 +2557,6 @@
         "coach": "Chiến thuật mẫu của xưởng cho bài này."
       },
       "strategy": "Chiến thuật của bạn",
-      "fromWorkshop": "Chiến thuật của bạn đã vượt qua kiểm tra trong xưởng và được nạp vào đây.",
       "fight": "Vào trận",
       "skip": "Xem kết quả luôn",
       "rivalCode": "Xem mã của đối thủ",

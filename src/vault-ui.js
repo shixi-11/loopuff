@@ -5,6 +5,14 @@ import {progressStorage,browserStorage} from './save-data.js';
 
 const key='loopuff-vault-v1';
 const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=(x,y,w,h,fill)=>`<path fill="${fill}" d="M${x} ${y}h${w}v${h}h-${w}z"/>`;
+// The strongroom on a 96 by 64 grid: a brick wall, three lamps, and a door that slides into the wall.
+export function vaultScene(){
+  const bricks=Array.from({length:8},(_,row)=>Array.from({length:7},(_,i)=>box(i*16-(row%2?8:0)+1,row*7,14,6,(row*3+i)%4?'#0d222b':'#102a34')).join('')).join('');
+  const coins=[[38,43],[45,43],[52,43],[41,38],[48,38],[45,33]].map(([x,y])=>box(x,y,6,4,'#e8b85c')+box(x,y,6,1,'#ffdf9a')+box(x,y+3,6,1,'#9a6227')).join('');
+  const door=box(30,12,36,36,'#0a1a22')+box(31,13,34,34,'#41686c')+box(33,15,30,30,'#25505b')+box(33,15,30,2,'#688c89')+box(33,43,30,2,'#17343e')+[[35,18],[59,18],[35,40],[59,40]].map(([x,y])=>box(x,y,2,2,'#9fb5b1')).join('')+box(38,22,20,16,'#0a1a22')+box(39,23,18,14,'#071722');
+  return `<svg viewBox="0 0 96 64" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">${box(0,0,96,64,'#0a1a22')}${bricks}${box(0,56,96,8,'#132b34')}${box(0,56,96,1,'#284b53')}${box(26,8,44,48,'#0a1a22')}${box(27,9,42,46,'#1b3a44')}${box(27,9,42,1,'#41686c')}${box(30,12,36,36,'#050f15')}<g class="vault-coins">${coins}${box(34,47,28,1,'#9a6227')}</g><g class="vault-door">${door}</g><g class="vault-lamps">${[40,46,52].map(x=>`<path d="M${x} 4h4v2h-4z"/>`).join('')}</g></svg>`;
+}
 const freshSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 export function loadVault(){try{return restoreVault(JSON.parse(browserStorage().getItem(key)),freshSeed());}catch{return newVault(freshSeed());}}
 export function mountVault(root,{text:t,errors,reduced,beginner}){
@@ -19,17 +27,19 @@ export function mountVault(root,{text:t,errors,reduced,beginner}){
     const draft=state.edited?.includes(state.stage)?state.drafts[state.stage]:source;
     const report=state.submitted===draft&&draft?inspectVault(state,draft):null;
     root.innerHTML=`<section class="vault-mission">
-      <header class="vault-heading"><div><span class="eyebrow">${html(t.eyebrow)} · <bdi dir="ltr">0${state.stage+1} / 03</bdi></span><h1 id="learning-title">${html(t.title)}</h1><p>${html(t.intro)}</p></div><div class="vault-stamps"><span>${html(t.collection)}</span><strong><bdi dir="ltr">${state.stamps.length} / 3</bdi></strong></div></header>
-      <ol class="vault-path">${t.stages.map((item,i)=>`<li ${i===state.stage?'aria-current="step"':''} data-cleared="${state.cleared.includes(i)}"><bdi dir="ltr">${state.cleared.includes(i)?pixelIcon('done'):String(i+1).padStart(2,'0')}</bdi><span>${html(item.title)}</span></li>`).join('')}</ol>
-      <section class="vault-instructions"><div><h2>${html(beginner.vaultGoal)}</h2><p class="vault-target" dir="ltr">${p.goal.logs.map(value=>`<bdi>${html(value)}</bdi>`).join(' ')}</p></div><ol>${beginner.vaultSteps.map((step,index)=>`<li>${html(state.stage===2&&index===1?vaultFirstStep(beginner,p,draft):step)}</li>`).join('')}</ol><button class="btn btn-text" type="button" data-vault-action="begin">${html(beginner.vaultStart)}</button></section><div class="vault-workspace"><section class="vault-observation" aria-label="${html(t.scene)}">
-        <div class="vault-theatre" data-vault-scene data-state="idle" aria-hidden="true"><div class="vault-stars"></div><div class="vault-rim"><div class="vault-core"><span>${pixelIcon('coin')}</span></div><div class="vault-door"><div class="vault-ring"><i></i><i></i><i></i><div class="vault-dial"><span data-vault-dial>—</span></div></div><div class="vault-bolts"><i></i><i></i><i></i></div></div></div><div class="vault-scan"></div><div class="vault-scene-label">${html(t.bank)}</div></div>
-        <div class="vault-receivers" aria-label="${html(t.receivers)}" dir="ltr">${p.goal.logs.map((_,i)=>`<span data-receiver="${i}"><small>${String(i+1).padStart(2,'0')}</small><b>—</b></span>`).join('')}</div>
-        <div class="vault-brief"><h2>${html(s.title)}</h2><p>${html(s.task.replaceAll('{a}',p.a).replaceAll('{b}',p.b).replaceAll('{c}',p.c))}</p><div class="vault-clues" dir="ltr"><span><small>A</small>${p.a}</span><span><small>B</small>+ ${p.b}</span>${state.stage===2?`<span><small>C</small>+ ${p.c}</span>`:''}</div></div>
-      </section><section class="vault-console"><form data-vault-form><label for="vault-editor">${html(t.editor)}</label><p class="vault-editor-note">${html(t.signalRule)}</p><p class="vault-first-step">${html(vaultFirstStep(beginner,p,draft))}</p><textarea id="vault-editor" class="practice-editor" rows="7" maxlength="4096" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="vault-keyboard">${html(draft)}</textarea><small id="vault-keyboard">${html(t.keyboard)}</small><div class="dialog-actions"><button class="btn btn-main" data-vault-run type="submit">${html(t.run)} ${pixelIcon('next')}</button><button class="btn btn-text" type="button" data-vault-action="reset">${html(t.reset)}</button></div></form>
-        <div class="vault-feedback" data-vault-feedback data-kind="idle" role="status" aria-live="polite"><strong data-vault-status>${html(t.ready)}</strong><p data-vault-detail>${html(t.consequence)}</p><div data-vault-output hidden><span>${html(t.output)}</span><code dir="ltr"></code></div></div>
-        <div class="vault-next" data-vault-next hidden><button class="btn btn-main" type="button" data-vault-action="next">${html(state.stage===2?t.replay:t.next)} ${pixelIcon('next')}</button><p>${html(state.stage===2?t.allDone:s.learned)}</p></div>
+      <header class="vault-heading"><h1 id="learning-title">${html(t.title)}</h1><p class="page-lead">${html(t.intro)}</p></header>
+      <ol class="step-path">${t.stages.map((item,i)=>`<li ${i===state.stage?'aria-current="step"':''} data-cleared="${state.cleared.includes(i)}">${state.cleared.includes(i)?pixelIcon('done'):`<bdi dir="ltr">${i+1}</bdi>`}<span>${html(item.title)}</span></li>`).join('')}</ol>
+      <div class="bench"><section class="vault-console">
+        <h2>${html(s.title)}</h2><p>${html(s.task.replaceAll('{a}',p.a).replaceAll('{b}',p.b).replaceAll('{c}',p.c))}</p>
+        <div class="vault-clues" dir="ltr"><span><small>A</small>${p.a}</span><span><small>B</small>${p.b}</span>${state.stage===2?`<span><small>C</small>${p.c}</span>`:''}</div>
+        <form data-vault-form><label class="field-label" for="vault-editor">${html(t.editor)}</label><textarea id="vault-editor" class="practice-editor editor" rows="6" maxlength="4096" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="vault-first-step">${html(draft)}</textarea><p id="vault-first-step" class="vault-first-step">${html(vaultFirstStep(beginner,p,draft))}</p><div class="btn-row"><button class="btn btn-main" data-vault-run type="submit">${pixelIcon('run')}${html(t.run)}</button><button class="btn btn-text" type="button" data-vault-action="reset">${html(t.reset)}</button></div></form>
         <details class="vault-help" open><summary>${html(t.help)}</summary><p>${html(s.hint)}</p><pre dir="ltr">${html(p.example)}</pre><p>${html(t.meaning)}</p></details>
-      </section></div><p class="vault-footnote">${html(t.practiceNote)}</p></section>`;
+      </section><section class="vault-observation" aria-label="${html(t.scene)}">
+        <div class="vault-theatre" data-vault-scene data-state="idle" aria-hidden="true">${vaultScene()}<span class="vault-dial" data-vault-dial>—</span></div>
+        <div class="vault-receivers" aria-label="${html(t.receivers)}" dir="ltr">${p.goal.logs.map((value,i)=>`<span data-receiver="${i}"><small>${html(value)}</small><b>—</b></span>`).join('')}</div>
+        <div class="vault-feedback" data-vault-feedback data-kind="idle" role="status" aria-live="polite"><strong data-vault-status>${html(t.ready)}</strong><p data-vault-detail>${html(t.signalRule)}</p><div data-vault-output hidden><span>${html(t.output)}</span><code dir="ltr"></code></div></div>
+        <div class="vault-next" data-vault-next hidden><button class="btn btn-main" type="button" data-vault-action="next">${pixelIcon('next')}${html(state.stage===2?t.replay:t.next)}</button><p>${html(state.stage===2?t.allDone:s.learned)}</p></div>
+      </section></div></section>`;
     if(report)present(report,false);
   }
   function present(report,animate){
@@ -51,7 +61,7 @@ export function mountVault(root,{text:t,errors,reduced,beginner}){
     }
     if(animate&&!reduced.matches&&frames.length){
       root.querySelector('[data-vault-next]').hidden=true;
-      scene.dataset.state='running';status.textContent=t.running;detail.textContent=t.consequence;root.querySelector('[data-vault-run]').disabled=true;
+      scene.dataset.state='running';status.textContent=t.running;detail.textContent=t.signalRule;root.querySelector('[data-vault-run]').disabled=true;
       frames.forEach((value,i)=>timers.push(setTimeout(()=>frame(value,i),250+i*550)));
       timers.push(setTimeout(finish,350+frames.length*550));
     }else{frames.forEach(frame);finish();}
@@ -64,13 +74,12 @@ export function mountVault(root,{text:t,errors,reduced,beginner}){
     root.querySelector('[data-vault-run]').disabled=false;
     root.querySelector('[data-vault-scene]').dataset.state='idle';root.querySelector('[data-vault-dial]').textContent='—';
     for(const el of root.querySelectorAll('[data-receiver]')){el.querySelector('b').textContent='—';delete el.dataset.match;}
-    root.querySelector('[data-vault-feedback]').dataset.kind='idle';root.querySelector('[data-vault-status]').textContent=t.changed;root.querySelector('[data-vault-detail]').textContent=t.consequence;
+    root.querySelector('[data-vault-feedback]').dataset.kind='idle';root.querySelector('[data-vault-status]').textContent=t.changed;root.querySelector('[data-vault-detail]').textContent=t.signalRule;
     root.querySelector('[data-vault-output]').hidden=true;root.querySelector('[data-vault-next]').hidden=true;persist();
   }
   function onSubmit(event){if(!event.target.matches('[data-vault-form]'))return;event.preventDefault();const source=root.querySelector('#vault-editor').value;const report=submitVault(state,source);persist();render();present(report,true);}
   function onClick(event){
     const action=event.target.closest('[data-vault-action]')?.dataset.vaultAction;if(!action)return;
-    if(action==='begin'){const editor=root.querySelector('#vault-editor');editor.focus({preventScroll:true});editor.scrollIntoView({block:'center',behavior:'instant'});return;}
     if(action==='reset'){state.drafts[state.stage]=vaultPuzzle(state.seed,state.stage).starter;state.edited=(state.edited||[]).filter(i=>i!==state.stage);state.submitted=null;}
     if(action==='next'){
       if(state.stage===2){if(!state.submitted||!inspectVault(state,state.submitted).ok)return;const next=replayVault(state,freshSeed());Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,next);}

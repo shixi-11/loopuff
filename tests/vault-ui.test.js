@@ -13,7 +13,7 @@ test('an edit immediately retracts a starter-only instruction without rebuilding
  try{
   assert.ok(root.querySelector('.vault-first-step').textContent.includes('0'));
   const editor=root.querySelector('#vault-editor');editor.value='9.log()';handlers.input({target:{id:'vault-editor',value:editor.value}});
-  assert.equal(root.querySelector('.vault-first-step').textContent,t.beginner.vaultSteps[2]);assert.equal(renders,1);assert.equal(editor.value,'9.log()');
+  assert.equal(root.querySelector('.vault-first-step').textContent,t.beginner.vaultCompare);assert.equal(renders,1);assert.equal(editor.value,'9.log()');
   editor.value=vaultPuzzle(initial.seed,0).starter;handlers.input({target:{id:'vault-editor',value:editor.value}});
   assert.ok(root.querySelector('.vault-first-step').textContent.includes('0'));assert.equal(renders,1);
   await new Promise(resolve=>setImmediate(resolve));

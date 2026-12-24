@@ -1,3 +1,60 @@
-.saves-page{max-width:1120px;margin-inline:auto}.saves-heading{max-width:760px;margin-block-end:36px}.saves-heading>p{color:var(--ui-muted);line-height:1.8}.save-options,.save-comparison-overview,.save-versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.save-card,.save-recovery,.save-comparison{border:1px solid var(--ui-panel-raised);border-radius:2px;padding:28px;background:var(--ui-panel)}.save-card h2,.save-comparison h2,.save-recovery h2{margin-block-start:0}.save-card p,.save-comparison p,.save-recovery p{line-height:1.75;color:var(--ui-muted)}.save-account-email{overflow-wrap:anywhere}.save-totals{margin-block:24px;display:grid;gap:12px}.save-totals>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.save-totals dt{color:var(--ui-muted)}.save-totals dd{margin:0;text-align:end}.save-import{border-block-start:1px solid var(--ui-panel-raised);margin-block-start:28px;padding-block-start:24px}.save-import label{display:block;margin-block-end:12px;font-weight:600}.save-import input{display:block;max-width:100%;width:100%;font:inherit;color:var(--ui-ink)}.save-import input::file-selector-button{font:inherit;border:1px solid var(--ui-line-active);border-radius:8px;background:var(--ui-panel-raised);color:var(--ui-ink);padding:9px 12px;margin-inline-end:10px;cursor:pointer}.save-import p{font-size:.88rem}.save-status{min-height:1.7em;color:var(--ui-muted);line-height:1.8;margin-block:20px;overflow-wrap:anywhere}.save-status[data-error=true]{color:#edc88f}.save-comparison{margin-block:28px}.save-comparison-overview{margin-block:24px}.save-comparison-overview>section{border-block-start:1px solid var(--ui-panel-raised)}.save-conflict{min-inline-size:0;border:0;padding:24px 0;margin:0;border-block-start:1px solid var(--ui-panel-raised)}.save-conflict legend{font-size:1.08rem;font-weight:650;padding-inline-end:16px;max-width:100%;overflow-wrap:anywhere}.save-version{display:flex;flex-direction:column;min-width:0;border:1px solid var(--ui-panel-raised);border-radius:2px;overflow:hidden;cursor:pointer}.save-version[data-selected=true]{border-color:var(--ui-muted);background:var(--ui-panel-raised)}.save-choice{display:flex;align-items:center;gap:10px;padding:16px;background:var(--ui-panel)}.save-choice input,.save-adopt input{accent-color:var(--ui-muted);flex-shrink:0;width:18px;height:18px}.save-version-body{padding:0 16px 16px;min-width:0}.save-version-body pre{max-height:260px;overflow:auto;white-space:pre;font-size:.88rem;margin-block:16px}.save-version-body h4{margin-block:20px 0;color:var(--ui-muted)}.save-adopt{display:flex;align-items:flex-start;gap:10px;margin-block:24px;line-height:1.75;color:var(--ui-ink)}.save-adopt input{margin-block-start:5px}.save-recovery{margin-block-end:28px;border-color:#a78d66}.save-card .dialog-actions{align-items:flex-start}.saves-page button:disabled{opacity:.45;cursor:default}.save-options a{color:var(--ui-muted)}.save-comparison-overview h3{font-size:1rem}
-.account-story>a+a{margin-block-start:12px}
-@media(max-width:700px){.save-options,.save-comparison-overview,.save-versions{grid-template-columns:1fr;gap:16px}.save-card,.save-comparison,.save-recovery{padding:20px;border-radius:2px}.save-totals>div{gap:12px}.save-card .dialog-actions{flex-direction:column;align-items:stretch}.save-comparison-overview{gap:8px}.save-comparison{margin-inline:0}.save-version-body pre{max-height:220px}.save-conflict legend{font-size:1rem}}
+/* Progress kept here, in a file, or with the account; then the account page itself. */
+.saves-heading{margin-bottom:40px}
+.learning-page .saves-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
+.save-options,.save-comparison-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.learning-page .saves-page h2{margin:0 0 8px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+.learning-page .saves-page h3{font:600 16px/1.6 var(--sans);color:var(--ui-ink)}
+.saves-page p{font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.saves-page .page-lead{font-size:17px}
+.save-card>p{margin:0 0 16px}
+.save-account-email{overflow-wrap:anywhere}
+.save-totals{display:grid;gap:8px;margin:0 0 20px}
+.save-totals>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:16px}
+.save-totals dt{color:var(--ui-muted)}
+.save-totals dd{margin:0;text-align:end}
+.save-import{margin-top:36px}
+.save-import label{display:block;margin-bottom:10px;font-size:16px;font-weight:600}
+.learning-page .save-import input{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:0;border:0;background:none;color:var(--ui-muted);font:15px/1.6 var(--sans)}
+.save-import input::file-selector-button{min-height:44px;margin-inline-end:14px;padding:0 18px 4px;border:0;background:#1b3a44;box-shadow:inset 0 2px #41686c,inset 0 -4px #10262f;color:#dce5df;font:600 15px/1.35 var(--sans);cursor:pointer}
+.save-import p{margin:10px 0 0;font-size:14px}
+.save-status{min-height:1.8em;margin:24px 0;overflow-wrap:anywhere}
+.save-status[data-error=true]{color:var(--ui-warning)}
+.save-recovery{margin-bottom:40px}
+.learning-page .save-recovery h2{color:var(--ui-warning)}
+.save-comparison{margin-top:48px}
+.save-comparison-overview{margin:20px 0 32px}
+.save-versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.save-conflict{min-width:0;margin:0 0 28px;padding:0;border:0}
+.save-conflict legend{max-width:100%;padding:0 0 10px;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.save-version{display:flex;flex-direction:column;min-width:0;background:#10242d;cursor:pointer}
+.save-version[data-selected=true]{background:#1b3a44;box-shadow:inset 0 -4px #ffcc68}
+.save-choice{display:flex;align-items:center;gap:12px;padding:16px;font-size:15px}
+.save-version-body{min-width:0;padding:0 16px 20px;font-size:15px}
+.save-version-body pre{max-height:260px;margin:12px 0;padding:12px 14px;overflow:auto;background:#071722;font:14px/1.75 var(--mono);white-space:pre}
+.save-version-body h4{margin:16px 0 0;color:var(--ui-muted)}
+.save-adopt{display:flex;align-items:flex-start;gap:12px;margin:20px 0;font-size:15px;line-height:1.7;cursor:pointer}
+.saves-page .dialog-actions{gap:12px 20px}
+@media(max-width:700px){.learning-page .saves-page h1{font-size:30px}.save-options,.save-comparison-overview,.save-versions{grid-template-columns:minmax(0,1fr)}.save-options{gap:56px}.save-comparison-overview{gap:24px}}
+
+/* The account */
+.account-page>header{margin-bottom:40px}
+.learning-page .account-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
+.account-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.account-form-area{order:-1;min-width:0;max-width:460px}
+.account-story{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.account-story img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
+.account-story p{margin:0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.account-tabs{display:flex;gap:8px;margin-bottom:28px}
+.account-tabs .tab{flex:1;font-family:var(--sans)}
+.account-form-area form{display:grid}
+.learning-page .field{box-sizing:border-box;width:100%;min-height:48px;margin:0 0 20px;padding:10px 16px;border:0;background:#071722;box-shadow:inset 0 2px #050f15;color:var(--ui-ink);font:17px/1.6 var(--sans)}
+.learning-page .field:focus{outline:0;box-shadow:0 0 0 2px #fff0be}
+.account-form-area small{margin:-10px 0 20px;font-size:14px;color:var(--ui-muted)}
+.account-form-area small:empty{display:none}
+.account-status{min-height:1.8em;margin:16px 0 0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.account-status[data-error=true]{color:var(--ui-warning)}
+.account-email{margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}
+.account-verify{margin:0 0 12px;font-size:15px;color:var(--ui-muted)}
+.account-verify[data-verified=true]{color:var(--ui-positive)}
+.account-note{margin:0 0 20px;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+@media(max-width:700px){.learning-page .account-page h1{font-size:30px}.account-workspace{grid-template-columns:minmax(0,1fr);gap:40px}}

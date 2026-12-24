@@ -1,22 +1,74 @@
-.chase-modes{display:flex;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--ui-panel-raised);padding-bottom:9px}.chase-modes button{min-height:44px;background:transparent;color:var(--ui-muted);border:0;border-radius:5px;padding:10px 18px;font-size:15px}.chase-modes button[aria-pressed=true]{background:var(--ui-panel-raised);color:var(--ui-ink)}
-.pursuit-page{--pursuit-ink:var(--ui-ink);--pursuit-muted:var(--ui-muted);--pursuit-line:var(--ui-line);color:var(--pursuit-ink)}
-.pursuit-heading{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:25px}.pursuit-heading h1{font-size:clamp(32px,4vw,46px);margin:9px 0 12px}.pursuit-heading p{max-width:760px;font-size:16px;color:var(--pursuit-muted);margin:0}
-.pursuit-settings{position:relative;flex:none;max-width:280px;z-index:5}.pursuit-settings>summary{min-height:44px;cursor:pointer;display:flex;align-items:center;padding:9px 15px;border:1px solid var(--pursuit-line);border-radius:6px;font-size:14px;color:var(--ui-ink)}.pursuit-settings>div{position:absolute;inset-inline-end:0;min-width:270px;background:var(--ui-panel);border:1px solid var(--pursuit-line);padding:20px;border-radius:8px;box-shadow:0 15px 40px color-mix(in srgb,var(--ui-space) 53%,transparent);display:grid;gap:14px}.pursuit-settings label{display:grid;gap:8px;font-size:14px;color:var(--pursuit-muted)}.pursuit-settings select{width:100%;padding:10px;background:var(--ui-deep);border:1px solid var(--ui-line);border-radius:5px;color:var(--ui-ink);font-size:16px;min-height:44px}.pursuit-settings p{font-size:12px}.pursuit-settings button{min-height:44px;color:var(--ui-panel);background:var(--ui-muted);border:0;border-radius:5px;padding:10px;font-size:14px}.pursuit-settings a{font-size:13px;color:var(--ui-ink)}
-.pursuit-theatre{background:var(--ui-panel);border:1px solid var(--pursuit-line);border-radius:10px;overflow:hidden;scroll-margin-top:100px}.pursuit-hud{display:flex;gap:24px;align-items:center;padding:16px 22px;min-height:78px;background:var(--ui-deep)}.pursuit-hud>div>span{display:block;font-size:11px;color:var(--ui-muted);margin-bottom:5px}.pursuit-hud>div>bdi{font:23px var(--mono);color:var(--ui-ink);line-height:1.25}.pursuit-hud>div:first-child>bdi{font-size:28px;letter-spacing:1px}
-.pursuit-energy{display:flex;gap:22px;margin-inline-start:auto}.pursuit-energy label{display:grid;grid-template-columns:minmax(50px,120px) 25px;gap:3px 9px;align-items:center}.pursuit-energy label>span{grid-column:1/-1;font-size:11px;color:var(--ui-muted)}.pursuit-energy meter{width:100%;height:12px;accent-color:var(--ui-muted)}.pursuit-energy bdi{font:12px var(--mono);color:var(--ui-ink);text-align:end}.pursuit-hud>button{padding:8px 11px;font-size:11px;min-height:40px;color:var(--ui-muted);background:transparent;border:1px solid var(--ui-line);border-radius:5px}
-.pursuit-scene{position:relative;min-width:0;outline:none;line-height:0;background:var(--ui-deep)}.pursuit-scene:focus-visible{outline:2px solid var(--ui-muted);outline-offset:-3px}.pursuit-scene canvas{display:block;width:100%}.pursuit-scene>p{position:absolute;inset:0;display:grid;place-items:center;line-height:1.8;background:var(--ui-deep);color:var(--ui-muted);text-align:center;padding:25px}.pursuit-scene>p[hidden]{display:none}
-.pursuit-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 22px 10px}.pursuit-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pursuit-controls button{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid var(--ui-line);background:var(--ui-panel);border-radius:5px;color:var(--ui-ink);min-height:46px;padding:10px 16px;font-size:14px;line-height:1.3;touch-action:manipulation}.pursuit-controls button:disabled{opacity:.4;cursor:default}.pursuit-controls kbd{font:10px var(--mono);color:var(--ui-muted);border:1px solid var(--ui-line);border-radius:3px;padding:2px 4px}.pursuit-route{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.pursuit-route>small{font-size:11px;color:var(--ui-muted);margin-inline-end:6px}.pursuit-route button{min-height:42px;padding:9px 13px;font-size:13px}.pursuit-route button[aria-pressed=true]{color:var(--ui-panel);border-color:var(--ui-ink);background:var(--ui-muted)}
-.pursuit-status{font-size:13px;color:var(--ui-ink);line-height:1.7!important;margin:0;padding:5px 22px 7px;min-height:34px}.pursuit-keyboard{color:var(--ui-muted);font-size:11px;margin:0;padding:0 22px 14px;line-height:1.7!important}.pursuit-page button:focus-visible,.pursuit-page summary:focus-visible{outline:2px solid var(--ui-ink);outline-offset:3px}
-.pursuit-strategy,.pursuit-help,.pursuit-history{border-bottom:1px solid var(--ui-panel-raised);padding:16px 0}.pursuit-page details>summary{cursor:pointer;line-height:1.7;min-height:38px;color:var(--ui-muted)}.pursuit-strategy{margin-top:18px}.pursuit-page details p{color:var(--ui-muted);font-size:14px;line-height:1.8}.pursuit-inputs{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0}.pursuit-inputs>div{display:flex;gap:10px}.pursuit-inputs dt{font:13px var(--mono);color:var(--ui-muted)}.pursuit-inputs dd{font:14px var(--mono);color:var(--ui-ink);margin:0}.pursuit-strategy form>label{display:block;margin-bottom:12px;color:var(--ui-muted);font-size:15px}.pursuit-strategy textarea{width:100%;max-width:100%;box-sizing:border-box;min-height:180px;background:var(--ui-deep);color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:6px;padding:20px;font:16px/1.8 var(--mono);resize:vertical;tab-size:2}.pursuit-code-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}.pursuit-code-actions button{min-height:44px;color:var(--ui-ink);background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:5px;padding:11px 18px;font-size:14px}.pursuit-code-trace{background:var(--ui-deep);border:1px solid var(--ui-line);padding:18px;color:var(--ui-ink);overflow:auto;font:14px/1.8 var(--mono);white-space:pre-wrap}.pursuit-code-trace mark{background:var(--ui-line);color:#fff}.pursuit-history ol{display:grid;gap:12px;color:var(--ui-muted);font-size:14px;padding-inline-start:24px}
-.pursuit-result{border-inline-start:3px solid var(--ui-muted);padding:8px 22px;margin-block:28px;color:var(--ui-ink)}.pursuit-result h2{font-size:27px!important;color:var(--ui-ink)!important;margin:0 0 12px!important}.pursuit-result p{margin:7px 0;font-size:15px}.pursuit-result dl{display:flex;gap:30px}.pursuit-result dl>div{display:flex;gap:12px}.pursuit-result dt{font-size:13px}.pursuit-result dd{margin:0;font:17px var(--mono)}
-.pursuit-theatre.is-expanded{position:fixed;inset:0;z-index:80;border:0;border-radius:0;display:flex;flex-direction:column}.is-expanded .pursuit-scene{flex:1;min-height:180px;overflow:hidden}.is-expanded .pursuit-hud,.is-expanded .pursuit-controls,.is-expanded .pursuit-status,.is-expanded .pursuit-keyboard{flex:none}.pursuit-theatre.is-expanded .pursuit-keyboard{padding-bottom:8px}
-@media(max-width:800px){.pursuit-heading{align-items:flex-start;gap:15px}.pursuit-heading p{font-size:14px}.pursuit-hud{gap:15px;padding:12px 16px}.pursuit-energy{gap:12px}.pursuit-controls{flex-wrap:wrap;gap:12px;padding:12px 16px 8px}.pursuit-route{margin-inline-start:auto}.pursuit-status,.pursuit-keyboard{padding-inline:16px}}
-@media(max-width:560px){.chase-modes{margin-bottom:15px}.chase-modes button{font-size:13px;padding:9px 13px}.pursuit-heading{display:block;margin-bottom:18px}.pursuit-heading h1{font-size:32px}.pursuit-settings{max-width:none;margin-top:14px}.pursuit-settings>summary{display:inline-flex;font-size:12px;padding:7px 12px;min-height:40px}.pursuit-settings>div{inset-inline-end:0;min-width:min(290px,80vw)}.pursuit-hud{display:grid;grid-template-columns:1fr 1fr auto;gap:12px}.pursuit-hud>div>bdi{font-size:16px}.pursuit-hud>div:first-child>bdi{font-size:23px}.pursuit-energy{grid-row:2;grid-column:1/-1;display:flex;gap:16px;margin:0}.pursuit-energy label{flex:1;grid-template-columns:1fr 24px}.pursuit-hud>button{font-size:10px;padding:6px 8px;max-width:80px;min-height:40px}.pursuit-hud>div>span{font-size:10px}.pursuit-controls{display:block;padding:12px 12px 6px}.pursuit-actions{gap:6px;display:grid;grid-template-columns:1.1fr 1fr 1fr}.pursuit-controls button{font-size:12px;padding:10px 8px;gap:0;min-width:0;min-height:46px}.pursuit-controls kbd{display:none}.pursuit-route{margin-top:9px;display:flex;justify-content:flex-end;gap:6px}.pursuit-route button{min-width:60px;min-height:42px}.pursuit-keyboard{display:none}.pursuit-status{padding-inline:12px;font-size:12px;min-height:40px}.pursuit-page details p{font-size:13px}.pursuit-code-actions{gap:8px}.pursuit-code-actions button{font-size:12px;flex:1;padding:10px}.pursuit-strategy textarea{font-size:15px;padding:14px}.pursuit-inputs{gap:10px 18px}.pursuit-inputs dt,.pursuit-inputs dd{font-size:12px}.is-expanded .pursuit-scene{min-height:120px}.pursuit-theatre{scroll-margin-top:122px}}
-[dir=rtl] .pursuit-page .eyebrow{letter-spacing:0}
-.pursuit-practice{min-width:0;padding-block:14px;margin-bottom:18px;border-bottom:1px solid var(--pursuit-line)}.pursuit-practice>summary{font-weight:600}.pursuit-practice>label{display:block;margin-block:16px 10px;font-size:15px;color:var(--pursuit-muted)}.pursuit-practice button:disabled{opacity:.45;cursor:default}.pursuit-practice [data-pursuit-practice-status]{min-height:1.8em}.pursuit-inputs dt{font-family:inherit}.pursuit-inputs code{display:inline-block;margin-inline-start:6px;direction:ltr}.pursuit-practice textarea:focus-visible{outline:2px solid var(--ui-ink);outline-offset:3px}
-.pursuit-practice-hints{margin-block:16px}.pursuit-practice-hints button{background:transparent;border:0;border-bottom:1px solid var(--ui-line-active);color:var(--ui-ink);min-height:44px;padding:8px 4px;margin-inline-end:18px;font:inherit;font-size:14px;cursor:pointer}.pursuit-practice-hints ol{padding-inline-start:24px;color:var(--ui-muted);line-height:1.9;font-size:14px}.pursuit-practice-hints li+li{margin-top:10px}
-.pursuit-practice-situations{display:block;margin-block:18px;color:var(--ui-muted);font-size:14px}.pursuit-practice-situations select{display:block;box-sizing:border-box;width:100%;min-height:46px;margin-top:8px;padding:10px;color:var(--ui-ink);background:var(--ui-deep);border:1px solid var(--ui-line-active);border-radius:4px;font:inherit}.pursuit-practice-observation{display:flex;flex-wrap:wrap;gap:16px 36px;border-block:1px solid var(--ui-line);padding-block:16px}.pursuit-practice-observation dt{font-size:13px;color:var(--ui-muted)}.pursuit-practice-observation dd{margin:7px 0 0;color:var(--ui-ink);font-size:16px}.pursuit-practice-scene{border:1px solid var(--ui-line);border-radius:6px;overflow:hidden}.pursuit-practice [data-practice-replay]{max-width:900px}.pursuit-practice [data-practice-replay] .pursuit-code-actions{justify-content:flex-start}.pursuit-practice [data-practice-replay] button{flex:none}.pursuit-practice [data-replay-status]{min-height:1.8em}
-@media(max-width:800px){.pursuit-practice-observation{gap:16px 24px}.pursuit-practice-observation>div{min-width:calc(50% - 24px)}}
-.pursuit-practice-writing{min-width:0}.pursuit-practice-writing>label{display:block;margin-block:16px 10px;font-size:15px;color:var(--ui-muted)}.pursuit-practice-workbench:has([data-pursuit-practice-result]:not(:empty)){display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.3fr);gap:30px;align-items:start}.pursuit-practice-workbench [data-pursuit-practice-result]{min-width:0}.pursuit-practice-workbench .pursuit-practice-observation{gap:14px 24px}.pursuit-practice-workbench .pursuit-practice-observation>div{min-width:calc(50% - 24px)}
-@media(max-width:960px){.pursuit-practice-workbench:has([data-pursuit-practice-result]:not(:empty)){display:block}}
-.pursuit-current{display:flex;gap:12px;align-items:center;margin-top:14px;color:var(--ui-muted);font-size:14px}.pursuit-current strong{font-weight:550;color:var(--ui-ink);border-inline-end:1px solid var(--ui-line);padding-inline-end:12px}
+/* The long chase: twenty streets, played by hand or by a program. */
+.chase-modes{display:flex;gap:8px;margin:0 0 32px}
+.pursuit-page{color:var(--ui-ink)}
+.pursuit-heading{display:flex;justify-content:space-between;align-items:start;gap:28px;margin-bottom:28px}
+.learning-page .pursuit-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
+.pursuit-current{display:flex;gap:16px;margin-top:8px;font-size:15px;color:var(--ui-muted)}
+.pursuit-current strong{font-weight:600;color:#ffdf9a}
+.pursuit-theatre{scroll-margin-top:100px}
+.pursuit-hud{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:16px}
+.pursuit-hud>div>span,.pursuit-energy label>span{display:block;margin-bottom:2px;font-size:14px;color:var(--ui-muted)}
+.pursuit-hud>div>bdi{font:600 22px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.pursuit-energy{display:flex;flex-wrap:wrap;gap:8px 28px;margin-inline-start:auto}
+.pursuit-energy label{display:grid;grid-template-columns:96px 28px;gap:2px 10px;align-items:center}
+.pursuit-energy label>span{grid-column:1/-1}
+.pursuit-energy bdi{font:15px var(--mono)}
+.pursuit-scene{position:relative;min-width:0;line-height:0;background:#071722}
+.pursuit-scene:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+.pursuit-scene canvas{display:block;width:100%}
+.pursuit-scene>p{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;background:#071722;color:var(--ui-ink);line-height:1.8;text-align:center}
+.pursuit-scene>p[hidden]{display:none}
+.pursuit-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:16px}
+.pursuit-actions,.pursuit-route{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pursuit-controls button{touch-action:manipulation}
+.pursuit-controls kbd{color:var(--ui-muted);font:14px var(--mono)}
+.pursuit-route>small{font-size:15px;color:var(--ui-muted)}
+.pursuit-route .tab{font-family:var(--sans)}
+.pursuit-route .tab:disabled{opacity:.5;cursor:default}
+.pursuit-status{min-height:1.8em;margin:12px 0 0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.pursuit-page details>summary{display:flex;align-items:center;min-height:44px;color:var(--ui-ink);cursor:pointer}
+.learning-page .pursuit-page :is(.pursuit-strategy,.pursuit-help,.pursuit-history)>summary{font:400 22px/1.5 var(--display)}
+.pursuit-page details p{margin:0 0 12px;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.pursuit-strategy{margin-top:48px}
+.pursuit-strategy>.bench{margin-top:12px}
+.pursuit-help,.pursuit-history{margin-top:28px}
+.pursuit-help p{max-width:80ch}
+.pursuit-inputs{display:grid;gap:6px;margin:16px 0}
+.pursuit-inputs>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:15px}
+.pursuit-inputs dt{color:var(--ui-muted)}
+.pursuit-inputs code{display:inline-block;margin-inline-start:8px;color:#ffdf9a;font:15px var(--mono);direction:ltr}
+.pursuit-inputs dd{margin:0;font:600 15px var(--mono)}
+.pursuit-code-actions{display:flex;gap:12px 20px;flex-wrap:wrap}
+.pursuit-strategy [data-pursuit-report]{margin-top:16px}
+.pursuit-code-trace{margin:0 0 12px;padding:14px 16px;overflow:auto;background:#071722;font:14px/1.8 var(--mono);white-space:pre-wrap}
+.pursuit-code-trace mark{background:#e8b85c;color:#1f1708}
+.pursuit-history ol{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none;color:var(--ui-muted);font-size:15px}
+.pursuit-result{margin:32px 0}
+.learning-page .pursuit-result h2{margin:0 0 8px;font:400 24px/1.5 var(--display);color:#ffdf9a}
+.pursuit-result p{margin:4px 0;font-size:16px}
+.pursuit-result dl{display:flex;gap:28px;margin:12px 0 0;font-size:15px}
+.pursuit-result dl>div{display:flex;gap:12px}
+.pursuit-result dt{color:var(--ui-muted)}
+.pursuit-result dd{margin:0;font:600 16px var(--mono)}
+.pursuit-theatre.is-expanded{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;padding:16px;background:var(--ui-deep)}
+.is-expanded .pursuit-scene{flex:1;min-height:120px;overflow:hidden}
+.is-expanded :is(.pursuit-hud,.pursuit-controls,.pursuit-status){flex:none}
+.pursuit-practice{min-width:0;margin-top:28px}
+.pursuit-practice>summary{font-size:17px}
+.pursuit-practice-writing{min-width:0}
+.pursuit-practice [data-pursuit-practice-status]{min-height:1.8em;margin-top:12px}
+.pursuit-practice-hints{margin-top:12px}
+.pursuit-practice-hints button+button{margin-inline-start:20px}
+.pursuit-practice-hints ol{display:grid;gap:8px;margin:8px 0;padding-inline-start:24px;color:var(--ui-muted);line-height:1.8;font-size:15px}
+.pursuit-practice-hints ol[hidden]{display:none}
+.pursuit-practice-situations{display:block;color:var(--ui-muted);font-size:15px}
+.pursuit-practice-situations select{display:block;width:100%;margin-top:8px}
+.pursuit-practice-observation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:16px 0}
+.pursuit-practice-observation dt{font-size:14px;color:var(--ui-muted)}
+.pursuit-practice-observation dd{margin:2px 0 0;font-size:16px}
+.pursuit-practice-scene{overflow:hidden}
+.pursuit-practice [data-replay-status]{min-height:1.8em}
+.pursuit-practice-workbench:has([data-pursuit-practice-result]:not(:empty)){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.pursuit-practice-workbench [data-pursuit-practice-result]{min-width:0}
+@media(max-width:860px){.pursuit-practice-workbench:has([data-pursuit-practice-result]:not(:empty)){display:block}.pursuit-energy{margin:0}}
+@media(max-width:560px){.learning-page .pursuit-page h1{font-size:30px}.pursuit-energy{gap:8px 16px}.pursuit-energy label{grid-template-columns:72px 28px}.pursuit-actions{width:100%}.pursuit-actions .btn{flex:1;padding-inline:8px}.pursuit-actions .btn-main{flex:1 0 100%}.pursuit-controls kbd{display:none}.pursuit-theatre{scroll-margin-top:122px}}
