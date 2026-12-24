@@ -222,7 +222,7 @@ body[data-phase=typing] .account-entry,body[data-phase=pause] .account-entry{dis
 .account-form-area>.text-button{display:block;margin-top:14px;min-height:44px;white-space:normal;text-align:start}
 @media(max-width:700px){.account-workspace{grid-template-columns:1fr;gap:32px}.account-story{order:2;align-items:center;text-align:center;border-top:1px solid var(--ui-line);padding-top:24px}.account-story img{width:80px;height:90px;margin-bottom:12px}.account-page h1{font-size:32px}}
 @media(max-width:560px){.header-controls{gap:8px}.account-entry{font-size:11px;padding:7px 9px;max-width:120px}body[data-phase=welcome] .masthead .brand>span,body[data-view=learning] .masthead .brand>span{font-size:18px;letter-spacing:1px}body[data-phase=welcome] .masthead .brand .orbit-mark,body[data-view=learning] .masthead .brand .orbit-mark{width:30px;height:30px}}
-@media(max-width:380px){.account-entry{max-width:106px;padding-inline:6px}.masthead,.masthead:has(.account-entry){column-gap:8px}}
+@media(max-width:380px){.account-entry{max-width:88px;padding-inline:6px}.masthead,.masthead:has(.account-entry){column-gap:8px}}
 
 /* One restrained action colour, with a darker code surface inside each panel. */
 :root{color-scheme:dark;--paper:var(--ui-deep);--ink:var(--ui-panel);--night:var(--ui-deep);--cream:#f2f1ed;--muted:var(--ui-muted);--mint:var(--ui-muted);--line:color-mix(in srgb,var(--ui-line) 40%,transparent)}
