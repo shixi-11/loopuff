@@ -56,7 +56,7 @@
 .start-predict p{font-size:18px;line-height:1.75}
 .start-expected{margin-top:12px!important;color:var(--ui-muted);font-size:15px}
 .start-expected b{margin-inline-start:8px;color:var(--ui-ink);font:20px var(--mono)}
-.start-lesson canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border:2px solid var(--ui-line);background:var(--ui-space);image-rendering:pixelated;box-sizing:border-box}
+.start-lesson canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:max(240px,36vh);object-fit:contain;border:2px solid var(--ui-line);background:var(--ui-space);image-rendering:pixelated;box-sizing:border-box}
 .start-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:44px;color:var(--ui-muted);font-size:15px}
 .start-facts{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px}
 .start-facts div{display:flex;gap:10px}
