@@ -45,6 +45,9 @@ import {inspectWrite,writeIds,writeTask,writtenSource} from './write.js';
 import {newDiagnostic,normalizeDiagnostic} from './diagnostic.js';
 import { mountDiagnostic } from './diagnostic-ui.js';
 import {mountWorkshop,mountArena,mountRoadmap} from './academy-ui.js';
+import {loadAcademy} from './academy-work.js';
+import {loadArcadeCode,saveArcadeCode} from './arcade-code.js';
+import {ladderError,ladderReceipt} from './ladder-text.js';
 import { readGuideWork } from './guide.js';
 import { playSound, soundEnabled, setSoundEnabled } from './sfx.js';
 import { selectedLocale, languageUrl, parseRoute, routeUrl, learningRouteUrl } from './routing.js';
@@ -347,7 +350,7 @@ function renderDialog(){
     if(chaseLab)chaseGame=mountChase($('chase-game'),{text:messages.chase,errors:messages.ui,reduced});
     else pursuitGame=mountPursuit($('chase-game'),{text:messages.pursuit,practiceText:messages.pursuitPractice,roles:messages.chase,errors:messages.ui,reduced,saveUrl:routeUrl(location.href,lang,'saves').pathname,saveLabel:messages.saves.title,model:pursuitModel});return;
   }
-  if(phase==='leaderboard'){$('learning-content').innerHTML='<div id="arcade-board"></div>';const selected=new URL(location.href).searchParams.get('game');if(arcadeGameIds.includes(selected))arcadeModel.arcadeLeaderboard={game:selected};leaderboardPage=mountLeaderboard($('arcade-board'),{client:arcade,account,text:messages.leaderboard,games:messages.handheld.games,model:arcadeModel,urls:{account:routeUrl(location.href,lang,'account').pathname,play:routeUrl(location.href,lang,'play').pathname},onPlay:id=>{move('play');showHandheld(arcadeGameIds.indexOf(id));},onSelect:id=>{const url=new URL(location.href);url.searchParams.set('game',id);history.replaceState(null,'',url);}});return;}
+  if(phase==='leaderboard'){$('learning-content').innerHTML='<div id="arcade-board"></div>';const selected=new URL(location.href).searchParams.get('game');if(arcadeGameIds.includes(selected))arcadeModel.arcadeLeaderboard={...arcadeModel.arcadeLeaderboard,game:selected};leaderboardPage=mountLeaderboard($('arcade-board'),{client:arcade,account,text:messages.leaderboard,ladder:messages.academy.arena.ladder,locale:lang,games:messages.handheld.games,model:arcadeModel,urls:{account:routeUrl(location.href,lang,'account').pathname,play:routeUrl(location.href,lang,'play').pathname,arena:routeUrl(location.href,lang,'arena').pathname,arenaLabel:messages.academy.arena.title},onPlay:(id,board)=>{move('play');showHandheld(arcadeGameIds.indexOf(id),board==='hand'?'hand':'strategy');},onSelect:id=>{const url=new URL(location.href);url.searchParams.set('game',id);history.replaceState(null,'',url);}});return;}
   if(phase==='account'){$('learning-content').innerHTML='<div id="account-page"></div>';accountPage=mountAccount($('account-page'),{client:account,text:messages.account,locale:lang,saveNote:messages.leaderboard.login,homeUrl:routeUrl(location.href,lang,'home').pathname,savesUrl:routeUrl(location.href,lang,'saves').pathname,saveLabel:messages.saves.title,tokens:accountTokens(),clearTokens:clearAccountTokens});return;}
   if(phase==='saves'){
    $('learning-page').dataset.stage=phase;$('learning-content').innerHTML='<div id="saves-page"></div>';
@@ -367,8 +370,9 @@ function renderDialog(){
   function workshopLink(index){const link=$('handheld-workshop'),id=arcadeGameIds[index];if(!link||!id)return;const url=routeUrl(location.href,lang,'build');url.searchParams.set('game',id);link.href=url.pathname+url.search;link.querySelector('span').textContent=messages.academy.tracks[id].summary;link.querySelector('b').innerHTML=escape(messages.academy.navBuild)+' '+pixelIcon('next');}
   if(phase==='play'){
    $('learning-page').dataset.stage=phase;
-   $('learning-content').innerHTML=`<nav class="page-trail"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><span>${escape(messages.vault.arcade)}</span></nav><section class="arcade-page"><span class="eyebrow">${escape(ui('name'))}</span><h1 id="learning-title">${escape(messages.district.title)}</h1><p class="levels-intro">${escape(messages.district.intro)}</p><div id="game-district"></div><section id="handheld-area" hidden><div id="ranked-game"></div><div id="handheld-machine"></div><a class="handheld-workshop" id="handheld-workshop" dir="auto"><span></span><b></b></a></section>${journeyPanel()}<details class="district-curriculum" open><summary>${escape(messages.learningPaths.courseRoad)}</summary>${arcadeMissions()}</details></section>`;
-   handheldGame=mountHandheld($('handheld-machine'),{text:messages.handheld,errors:messages.ui,model:handheldModel,onStep:(dt,actions)=>rankedGame?.step(dt,actions),onEnd:()=>rankedGame?.end(),onReset:()=>rankedGame?.reset(),onSelect:index=>{const url=new URL(location.href);url.searchParams.set('game',arcadeGameIds[index]);history.replaceState(null,'',url);workshopLink(index);}});
+   $('learning-content').innerHTML=`<section class="arcade-page"><div id="arcade-street"><h1 id="learning-title">${escape(messages.district.title)}</h1><p class="page-lead">${escape(messages.district.intro)}</p><div id="game-district"></div></div><section id="handheld-area" hidden><div id="handheld-machine"></div><a class="handheld-workshop" id="handheld-workshop" dir="auto"><span></span><b></b></a></section>${journeyPanel()}<details class="district-curriculum" open><summary>${escape(messages.learningPaths.courseRoad)}</summary>${arcadeMissions()}</details></section>`;
+   handheldModel.strategies??=arcadeStrategies();
+   handheldGame=mountHandheld($('handheld-machine'),{text:messages.handheld,errors:messages.ui,model:handheldModel,onStep:(dt,actions)=>rankedGame?.step(dt,actions),onEnd:()=>rankedGame?.end(),onReset:()=>rankedGame?.reset(),onRank:rankStrategy,onCode:()=>saveArcadeCode(handheldModel),onSelect:index=>{const url=new URL(location.href);url.searchParams.set('game',arcadeGameIds[index]);history.replaceState(null,'',url);workshopLink(index);}});
    workshopLink(handheldModel.session.selected);
    rankedGame=mountRankedGame($('ranked-game'),{client:arcade,account,text:messages.leaderboard,model:arcadeModel,getGame:()=>arcadeGameIds[handheldModel.session.selected],getView:()=>handheldGame,onLogin:()=>move('account')});
    const shops=districtCatalog.map(shop=>({...shop,title:shop.id==='heist'?messages.heist.title:shop.id==='chase'?messages.pursuit.title:messages.handheld.games[arcadeGameIds.indexOf(shop.id)]}));
@@ -450,11 +454,21 @@ function submitProgram(){
     state.draft='';state.assessedSource=null;openRewrite(source);
   }catch(error){lastResult=null;feedback(error.code==='syntax'?'syntax':error.code==='name'?'nameError':'limit',false,error.code==='syntax'?` ${error.position+1}.`:'');}
 }
-function showHandheld(index){
- const root=$('handheld-machine');if(!root||!handheldGame)return;$('handheld-area').hidden=false;handheldGame.select(index);rankedGame?.refresh();
+/** What was last written at the machine, or else what passed in the workshop. */
+function arcadeStrategies(){
+ const {passed}=loadAcademy(),{strategies}=loadArcadeCode();
+ return Object.fromEntries(arcadeGameIds.map(id=>[id,strategies[id]??passed[`${id}.auto`]]).filter(([,source])=>typeof source==='string'));
+}
+async function rankStrategy(game,source,say){
+ const words=messages.academy.arena.ladder;if(!account.user){move('account');return;}
+ say(words.submitting);
+ try{say(ladderReceipt(words,await arcade.submitStrategy(game,source)));}catch(error){say(ladderError(words,error.code));}
+}
+function showHandheld(index,mode){
+ const root=$('handheld-machine');if(!root||!handheldGame)return;$('handheld-area').hidden=false;$('arcade-street').hidden=true;handheldGame.select(index);if(mode)handheldGame.mode(mode);rankedGame?.refresh();
  if(!root.querySelector('[data-handheld-back]')){const advanced=new URL(location.href).searchParams.get('path')==='advance';root.insertAdjacentHTML('afterbegin',`<button type="button" class="btn btn-text district-back" data-handheld-back data-action="${advanced?'open-advance':'open-district'}">${pixelIcon('previous')} ${escape(advanced?messages.learningPaths.backPath:messages.district.title)}</button>`);}
  const url=new URL(location.href);url.searchParams.set('game',arcadeGameIds[index]);history.replaceState(null,'',url);
- requestAnimationFrame(()=>{root.scrollIntoView({block:'start',behavior:'instant'});root.querySelector('canvas').focus({preventScroll:true});});
+ requestAnimationFrame(()=>{root.scrollIntoView({block:'start',behavior:'instant'});root.querySelector(handheldModel.mode==='hand'?'canvas':'#handheld-title').focus({preventScroll:true});});
 }
 function enterDistrict(id){
  const index=arcadeGameIds.indexOf(id);if(index>=0){showHandheld(index);return;}
@@ -489,7 +503,7 @@ document.addEventListener('click',event=>{
   if(action==='open-saves'){move('saves');return;}
   if(action==='open-play'){move('play');return;}
   if(arcadeGameIds.map(id=>'open-'+id).includes(action)){const index=arcadeGameIds.indexOf(action.slice(5));move('play');showHandheld(index);return;}
-  if(action==='open-district'){handheldGame?.pause();$('handheld-area').hidden=true;const url=new URL(location.href);url.searchParams.delete('game');history.replaceState(null,'',url);$('game-district').scrollIntoView({block:'start',behavior:'instant'});$('game-district').querySelector('canvas').focus({preventScroll:true});return;}
+  if(action==='open-district'){handheldGame?.pause();$('handheld-area').hidden=true;$('arcade-street').hidden=false;const url=new URL(location.href);url.searchParams.delete('game');history.replaceState(null,'',url);$('game-district').scrollIntoView({block:'start',behavior:'instant'});$('game-district').querySelector('canvas').focus({preventScroll:true});return;}
   if(action==='open-dispatch'){dispatchMission=dispatchIds.includes(target.dataset.mission)?target.dataset.mission:state.phase==='complete'?lessonApplication(lesson().id):null;move('dispatch');return;}
   if(action==='open-heist'){move('heist');return;}
   if(action==='open-vault'){move('vault');return;}

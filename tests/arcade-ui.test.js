@@ -3,10 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {mountLeaderboard, mountRankedGame} from '../src/arcade-ui.js';
 import {locales} from '../src/course.js';
+import {arcadeCodeKey, loadArcadeCode, saveArcadeCode} from '../src/arcade-code.js';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../public/locales/en.json', import.meta.url)));
 const text = catalog.leaderboard;
 const games = catalog.handheld.games;
+const ladder = catalog.academy.arena.ladder;
+const urls = {account: '/en/account/', play: '/en/play/', arena: '/en/guide/arena/', arenaLabel: catalog.academy.arena.title};
+const week = {id: 'w', startsAt: 0, endsAt: Date.now() + 3 * 86400000, current: true};
+const getStrategyBoard = async game => ({game, week, ladder: [], mine: null});
+const shown = words => words.replaceAll("'", '&#39;');
+const byHand = game => ({arcadeLeaderboard: {game, board: 'hand'}});
 const profile = {nickname: 'Pilot', coins: 25, achievements: ['game:snake:played', 'game:snake:won']};
 const run = {runId: 'run-1', game: 'snake', seed: 71234, expiresAt: 1800000};
 const receipt = {runId: run.runId, game: 'snake', score: 10, durationMs: 10000, won: false, awarded: 5, profile};
@@ -138,8 +145,8 @@ test('an invalidated old upload cannot lock or overwrite a newly recorded game',
 
 test('public board distinguishes loading, network failure and verified empty results', async () => {
   const root = rootNode(), late = deferred(); let fail = true;
-  const client = {getLeaderboard: () => fail ? late.promise : Promise.resolve({game: 'blocks', leaderboard: [], profile: null})};
-  const page = mountLeaderboard(root, {client, account: {user: null}, text, games, model: {}, urls: {account: '/en/account/', play: '/en/play/'}});
+  const client = {getStrategyBoard, getLeaderboard: () => fail ? late.promise : Promise.resolve({game: 'blocks', leaderboard: [], profile: null})};
+  const page = mountLeaderboard(root, {client, account: {user: null}, text, ladder, games, model: byHand('blocks'), urls});
   assert.ok(root.innerHTML.includes(text.loading)); assert.ok(!root.innerHTML.includes(text.empty));
   late.reject(Object.assign(Error(), {code: 'NETWORK'})); await settle(); assert.ok(root.innerHTML.includes(text.error)); assert.ok(!root.innerHTML.includes(text.empty));
   fail = false; await page.refresh(); assert.ok(root.innerHTML.includes(text.empty)); assert.ok(root.innerHTML.includes('/en/account/')); page.dispose();
@@ -147,8 +154,8 @@ test('public board distinguishes loading, network failure and verified empty res
 
 test('board ignores stale selections, escapes names and displays server ranks without email', async () => {
   const root = rootNode(), old = deferred(), fresh = deferred();
-  const client = {getLeaderboard: game => game === 'blocks' ? old.promise : fresh.promise};
-  const page = mountLeaderboard(root, {client, account: {user: {id: 'u', email: 'secret@example.com'}}, text, games, model: {}, urls: {account: '/en/account/', play: '/en/play/'}});
+  const client = {getStrategyBoard, getLeaderboard: game => game === 'blocks' ? old.promise : fresh.promise};
+  const page = mountLeaderboard(root, {client, account: {user: {id: 'u', email: 'secret@example.com'}}, text, ladder, games, model: byHand('blocks'), urls});
   root.select('snake');
   fresh.resolve({game: 'snake', leaderboard: [{rank: 1, nickname: '<img src=x onerror=alert(1)>', score: 42, durationMs: 18020, won: false}], profile}); await settle();
   assert.ok(root.innerHTML.includes('&lt;img')); assert.ok(!root.innerHTML.includes('<img')); assert.ok(root.innerHTML.includes('42')); assert.ok(!root.innerHTML.includes('secret@example.com'));
@@ -157,8 +164,8 @@ test('board ignores stale selections, escapes names and displays server ranks wi
 
 test('changing accounts clears the old profile and nickname draft immediately', async () => {
   const root = rootNode(), account = {user: {id: 'one'}}, late = deferred(); let calls = 0;
-  const client = {getLeaderboard: async () => ++calls === 1 ? {game: 'blocks', leaderboard: [], profile} : late.promise};
-  const page = mountLeaderboard(root, {client, account, text, games, model: {}, urls: {account: '/en/account/', play: '/en/play/'}});
+  const client = {getStrategyBoard, getLeaderboard: async () => ++calls === 1 ? {game: 'blocks', leaderboard: [], profile} : late.promise};
+  const page = mountLeaderboard(root, {client, account, text, ladder, games, model: byHand('blocks'), urls});
   await settle(); assert.ok(root.innerHTML.includes('Pilot'));
   root.emit('input', {target: {name: 'nickname', value: 'Old account draft'}});
   account.user = {id: 'two'}; const loading = page.refresh();
@@ -178,8 +185,43 @@ test('all twelve production catalogs provide the translated recording and reward
 
 test('saving a nickname refreshes the public board from the server before confirming completion',async()=>{
  const root=rootNode(),account={user:{id:'one'}};let name='Old name',reads=0;
- const client={profile:{...profile,nickname:name},getLeaderboard:async()=>{reads++;return{game:'blocks',leaderboard:[{rank:1,nickname:name,score:42,durationMs:12000,won:false}],profile:{...profile,nickname:name}};},saveNickname:async value=>{name=value;client.profile={...profile,nickname:name};return{profile:client.profile};}};
- const page=mountLeaderboard(root,{client,account,text,games,model:{},urls:{account:'/account',play:'/play'}});await settle();
+ const client={getStrategyBoard,profile:{...profile,nickname:name},getLeaderboard:async()=>{reads++;return{game:'blocks',leaderboard:[{rank:1,nickname:name,score:42,durationMs:12000,won:false}],profile:{...profile,nickname:name}};},saveNickname:async value=>{name=value;client.profile={...profile,nickname:name};return{profile:client.profile};}};
+ const page=mountLeaderboard(root,{client,account,text,ladder,games,model:byHand('blocks'),urls});await settle();
  root.emit('input',{target:{name:'nickname',value:'New name'}});root.emit('submit',{target:{matches:()=>true}});await settle();
  assert.ok(reads>=2,'the current leaderboard must be re-read');assert.ok(root.innerHTML.includes('<bdi>New name</bdi>'));assert.ok(!root.innerHTML.includes('<bdi>Old name</bdi>'));page.dispose();
+});
+
+test('the board opens on strategies ranked by the server and keeps scores played by hand one press away', async () => {
+  const root = rootNode(), asked = [], seen = [];
+  const client = {
+    getStrategyBoard: async (game, {previous}) => { asked.push([game, previous]); return {game, week: {...week, current: !previous}, ladder: previous ? [] : [{rank: 1, id: 'a', nickname: '<b>Ada</b>', score: 900, wins: 2}, {rank: 2, id: 'me', nickname: 'Pilot', score: 300, wins: 0}], mine: previous ? null : {rank: 2, id: 'me', nickname: 'Pilot', score: 300, wins: 0}}; },
+    getLeaderboard: async game => ({game, leaderboard: [{rank: 1, nickname: 'Old hand', score: 77, durationMs: 61000, won: false}], profile})
+  };
+  const model = {}, page = mountLeaderboard(root, {client, account: {user: {id: 'u', email: 'secret@example.com'}}, text, ladder, games, model, urls, onPlay: (...args) => seen.push(args)});
+  await settle(); await settle();
+  const press = (name, value) => root.emit('click', {target: {closest: selector => selector === `[data-${name}]` ? {dataset: {[name.replace(/-(\w)/g, (_, c) => c.toUpperCase())]: value}} : null}});
+  assert.ok(root.innerHTML.includes('&lt;b&gt;Ada')); assert.ok(!root.innerHTML.includes('<b>Ada')); assert.ok(root.innerHTML.includes('<tr data-me>'));
+  assert.ok(root.innerHTML.includes(text.write)); assert.ok(!root.innerHTML.includes('Old hand')); assert.ok(!root.innerHTML.includes('secret@example.com'));
+  press('arcade', 'play'); assert.deepEqual(seen, [['snake', 'strategy']]);
+  press('arcade-board', 'hand'); assert.ok(root.innerHTML.includes('Old hand')); assert.ok(root.innerHTML.includes('01:01')); assert.ok(!root.innerHTML.includes('Ada'));
+  press('arcade', 'play'); assert.deepEqual(seen.at(-1), ['snake', 'hand']);
+  press('arcade-board', 'strategy'); press('arcade-week', 'previous'); await settle(); await settle();
+  assert.deepEqual(asked, [['snake', false], ['snake', true]]); assert.ok(root.innerHTML.includes(shown(ladder.lastWeekEmpty))); assert.ok(!root.innerHTML.includes(ladder.mine.slice(0, 12)));
+  page.dispose();
+});
+
+test('one board failing leaves the other readable', async () => {
+  const root = rootNode(), model = {};
+  const page = mountLeaderboard(root, {client: {getStrategyBoard: async () => { throw Error(); }, getLeaderboard: async game => ({game, leaderboard: [{rank: 1, nickname: 'Old hand', score: 77, durationMs: 1000, won: false}], profile: null})}, account: {user: null}, text, ladder, games, model, urls});
+  await settle(); await settle(); assert.ok(root.innerHTML.includes(shown(ladder.errors.default)));
+  model.arcadeLeaderboard.board = 'hand'; await page.refresh(); assert.ok(root.innerHTML.includes('Old hand')); page.dispose();
+});
+
+test('code written at the machine is kept in this browser and a damaged copy is ignored', () => {
+  const store = new Map(), storage = {getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value)};
+  assert.deepEqual(loadArcadeCode(storage), {strategies: {}});
+  assert.equal(saveArcadeCode({strategies: {snake: 'up()', other: 'x'}, mode: 'hand'}, storage), true);
+  assert.deepEqual(loadArcadeCode(storage), {strategies: {snake: 'up()'}});
+  store.set(arcadeCodeKey, '{'); assert.deepEqual(loadArcadeCode(storage), {strategies: {}});
+  assert.equal(saveArcadeCode({}, {setItem() { throw Error(); }}), false);
 });

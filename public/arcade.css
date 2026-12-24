@@ -1,23 +1,83 @@
-.arcade-ranking,.arcade-toolbar{--arcade-line:var(--ui-line,#355154);--arcade-panel:var(--ui-panel,#12252b);--arcade-gold:var(--ui-gold,#cfad70);color:var(--ui-ink,#dce5df);font-family:var(--sans,sans-serif);line-height:1.65}
 .advanced-game-strategies{margin-block:36px}.advanced-game-strategies>p{max-width:70ch;color:var(--ui-muted);line-height:1.85}.advanced-game-strategies>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.advanced-game-strategies article{padding:22px;border:1px solid var(--ui-line);background:var(--ui-panel)}.advanced-game-strategies h3{font-size:22px;margin:0 0 12px}.advanced-game-strategies article p{font-size:15px;line-height:1.8;color:var(--ui-muted)}.advanced-game-strategies article a{display:inline-block;padding-block:8px;color:var(--ui-gold)}
 @media(max-width:850px){.advanced-game-strategies>div{grid-template-columns:1fr}}
-.arcade-ranking{max-width:66rem;margin-inline:auto;padding:clamp(1rem,4vw,3rem)}
-.arcade-ranking h1,.arcade-ranking h2,.arcade-toolbar h2{font-family:var(--display),sans-serif;line-height:1.35;letter-spacing:.025em}
-.arcade-ranking h1{font-size:clamp(1.8rem,4vw,3rem);margin-block:0 1rem}.arcade-ranking h2,.arcade-toolbar h2{font-size:1.1rem}
-.arcade-ranking header p{max-width:46rem;color:var(--ui-muted,#9fb5b1)}.arcade-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-block:1.8rem}
-.arcade-ranking button,.arcade-toolbar button{min-height:2.8rem;padding:.65rem .9rem;border:1px solid var(--arcade-line);border-radius:0;background:#1b3338;color:inherit;font:inherit;cursor:pointer;box-shadow:inset 0 -3px #0d1d21}
-.arcade-tabs button[aria-pressed=true]{border-color:var(--arcade-gold);background:#284044;color:#e8d3a3;box-shadow:inset 0 -3px #82704a}
-.arcade-ranking button:hover:enabled,.arcade-toolbar button:hover:enabled{background:#2a484a}.arcade-ranking button:disabled,.arcade-toolbar button:disabled{opacity:.55;cursor:default}
-.arcade-ranking :is(button,input,a):focus-visible,.arcade-toolbar button:focus-visible{outline:3px solid #8bbdb1;outline-offset:4px}
-.arcade-results{min-height:10rem;overflow-x:auto;border:1px solid var(--arcade-line);background:var(--arcade-panel);margin-block:1rem;padding:clamp(.6rem,2vw,1.25rem)}
-.arcade-results>p{padding:1rem}.arcade-leaderboard{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:start;min-width:28rem}
-.arcade-leaderboard caption{text-align:start;font-family:var(--display),sans-serif;padding-block:.25rem 1rem;color:var(--arcade-gold)}
-.arcade-leaderboard th,.arcade-leaderboard td{padding:.8rem .6rem;text-align:start;border-bottom:1px solid var(--ui-line,#355154);overflow-wrap:anywhere}.arcade-leaderboard th{color:var(--ui-muted,#9fb5b1);font-weight:600}.arcade-leaderboard td:nth-child(2){max-width:15rem}.arcade-leaderboard tbody tr:hover{background:#1b353a}
-.arcade-profile{background:var(--arcade-panel);border-inline-start:3px solid #82b8ac;margin-block:1.5rem;padding:1rem 1.3rem}.arcade-profile h2{margin-block:0 .4rem}.arcade-profile>p{overflow-wrap:anywhere;margin-block:.3rem 1rem}.arcade-profile dl{display:flex;gap:1.5rem;flex-wrap:wrap;margin:0}.arcade-profile dl div{display:flex;align-items:baseline;gap:.65rem}.arcade-profile dd{margin:0;color:var(--arcade-gold);font-size:1.3rem;font-variant-numeric:tabular-nums}
-.arcade-ranking form[data-arcade-name]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;max-width:40rem;margin-block:1.5rem}.arcade-ranking form label,.arcade-ranking form small{grid-column:1/-1}.arcade-ranking form input{min-width:0;min-height:2.8rem;padding:.65rem;background:#0d1d21;border:1px solid var(--arcade-line);color:inherit;font:inherit;border-radius:0}.arcade-ranking form small{color:var(--ui-muted,#9fb5b1)}.arcade-ranking a{color:#b1d1bf;text-underline-offset:.25em}
-.arcade-rules{margin-block:2.5rem;border-top:1px solid var(--arcade-line);padding-block:1rem}.arcade-rules ul{padding-inline-start:1.35rem;max-width:55rem}.arcade-rules li+li{margin-block-start:.65rem}
-.arcade-toolbar{border:1px solid var(--arcade-line);background:linear-gradient(120deg,#142d31,#102125);padding:clamp(.8rem,2vw,1.3rem);margin-block:1rem;box-shadow:4px 4px 0 #09171a}.arcade-toolbar>button+button{margin-inline-start:.65rem}.arcade-toolbar [role=status]{margin-block:.8rem;color:var(--ui-ink,#dce5df)}.arcade-toolbar>.arcade-profile{margin-block:1rem 0}.arcade-toolbar bdi{font-variant-numeric:tabular-nums}
-@media(max-width:520px){.arcade-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.arcade-tabs button{font-size:.92rem;padding:.6rem .4rem}.arcade-ranking form[data-arcade-name]{grid-template-columns:minmax(0,1fr)}.arcade-ranking form>*{grid-column:1}.arcade-toolbar>button{width:100%}.arcade-toolbar>button+button{margin-inline-start:0;margin-block-start:.65rem}.arcade-leaderboard{min-width:24rem;font-size:.9rem}.arcade-leaderboard th,.arcade-leaderboard td{padding:.65rem .45rem}}
-@media(prefers-reduced-motion:reduce){.arcade-ranking *,.arcade-toolbar *{scroll-behavior:auto}}
 
+/* The machine: the screen beside the code that drives it. */
+.handheld-station{margin:0 0 48px}
+.district-back{margin:0 0 12px}
+.handheld-station>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.learning-page .handheld-station h2{margin:0;font:400 36px/1.4 var(--display);color:var(--ui-ink)}
+.handheld-station h2:focus{outline:0}
+.handheld-workbench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.handheld-station .handheld-device{max-width:none;padding:0;border:0;background:none;box-shadow:none;color:var(--ui-muted)}
+.handheld-station .handheld-bezel{padding:16px;border:0;background:#10242d;box-shadow:inset 0 2px #284b53,inset 0 -4px #081319;color:var(--ui-muted)}
+.handheld-station :is(.handheld-screen-top,.handheld-screen-bottom){font-size:14px}
+.handheld-station .handheld-screen{border:0}
+.handheld-station .handheld-buttons{margin:0;padding:12px 24px 20px;background:#10242d;box-shadow:inset 0 -4px #081319}
+.handheld-station:not([data-mode=hand]) .handheld-buttons,.handheld-station:not([data-mode=strategy]) [data-panel=strategy],.handheld-station:not([data-mode=steps]) [data-panel=steps],.handheld-station:not([data-mode=hand]) [data-panel=hand]{display:none}
+.handheld-code{min-width:0}
+.handheld-modes{display:flex;gap:8px;margin-bottom:24px}
+.handheld-modes .tab{flex:1 1 0;min-width:0;padding:8px 8px 12px;font:15px/1.35 var(--sans);overflow-wrap:anywhere}
+.learning-page .handheld-line{margin:0 0 16px;font-size:15px;line-height:1.75;color:var(--ui-muted)}
+.learning-page .handheld-notice{min-height:28px;margin:16px 0 0;font-size:15px;line-height:1.75;color:#ffdf9a}
+.learning-page .handheld-facts h3{margin:20px 0 6px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
+.learning-page .handheld-moves{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;font:15px/1.8 var(--mono);color:var(--ui-ink)}
+.handheld-moves span{display:inline-flex;align-items:center;gap:8px}
+.handheld-facts pre{margin:0;padding:0;background:none;border:0;font:15px/1.8 var(--mono);color:var(--ui-ink);columns:2;column-gap:24px;white-space:pre-wrap}
+.learning-page .handheld-facts .scope-note{margin-top:12px}
+.handheld-facts dl{margin:0}
+.handheld-facts dl>div+div{margin-top:14px}
+.handheld-facts code{font:15px/1.7 var(--mono);color:var(--ui-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.handheld-facts dd{margin:2px 0 0;font-size:14px;line-height:1.75;color:var(--ui-muted)}
+.arcade-toolbar{margin-top:24px;font-size:15px;line-height:1.75;color:var(--ui-muted)}
+.arcade-toolbar :is(p,button){margin:0 20px 8px 0}
+[dir=rtl] .arcade-toolbar :is(p,button){margin:0 0 8px 20px}
+.learning-page .handheld-workshop{max-width:none;margin:0 0 40px;padding:14px 16px;border:0;background:#10242d;font-size:15px}
+.learning-page .handheld-workshop:is(:hover,:focus-visible){background:#17323b}
+@media(max-width:760px){
+ .handheld-workbench{grid-template-columns:minmax(0,1fr);gap:24px}
+ .learning-page .handheld-station h2{font-size:28px}
+ .handheld-station .handheld-bezel{padding:10px}
+ .handheld-modes .tab{flex-direction:column;gap:6px;font-size:14px}
+ .handheld-station .handheld-buttons{padding-inline:12px}
+}
 
+/* The board: strategies first, scores played by hand second. */
+.arcade-ranking{max-width:880px}
+.learning-page .arcade-ranking h1{margin:0 0 24px;font-size:36px;line-height:1.4;color:var(--ui-ink)}
+.arcade-boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.arcade-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.arcade-tabs .tab,.arcade-weeks .tab{padding:6px 14px 10px;font:15px/1.4 var(--sans)}
+.arcade-weeks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.arcade-weeks>div{display:flex;gap:8px}
+.arcade-weeks p{margin:0;font-size:14px;color:var(--ui-muted)}
+.arcade-results{min-height:120px;margin:16px 0 24px}
+.arcade-results>p{margin:0 0 16px;padding:24px 0;font-size:16px;color:var(--ui-muted)}
+.arcade-leaderboard{width:100%;border-collapse:collapse;font:16px/1.5 var(--sans);font-variant-numeric:tabular-nums;text-align:start}
+.arcade-leaderboard th{padding:8px 16px;font-size:14px;font-weight:400;text-align:start;color:var(--ui-muted)}
+.arcade-leaderboard td{padding:12px 16px;border-top:4px solid #0b1a21;background:#10242d;overflow-wrap:anywhere}
+.arcade-leaderboard td:not(:nth-child(2)){font-family:var(--mono)}
+.arcade-leaderboard th:first-child,.arcade-leaderboard td:first-child{width:1%;white-space:nowrap}
+.arcade-leaderboard tr[data-me] td{background:#1b3a44;color:#fff0be}
+.arcade-leaderboard em{margin-inline-start:8px;font-style:normal;font-size:14px;color:#ffcc68}
+.learning-page .arcade-mine{margin:0 0 16px;color:var(--ui-ink)}
+.arcade-name{margin-top:56px;font-size:15px;line-height:1.75}
+.learning-page .arcade-name>p{margin:0 0 12px;color:var(--ui-muted)}
+.arcade-name form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:560px}
+.arcade-name :is(label,small){grid-column:1/-1;margin:0}
+.arcade-name small{font-size:14px;color:#7f9a99}
+.arcade-name input{box-sizing:border-box;min-width:0;min-height:44px;padding:8px 14px;border:0;background:#071722;box-shadow:inset 0 2px #050f15;color:var(--ui-ink);font:16px/1.5 var(--sans)}
+.arcade-name input:focus{outline:2px solid #fff0be}
+.learning-page .arcade-profile h2{margin:0 0 8px;font:500 18px/1.5 var(--sans);overflow-wrap:anywhere}
+.arcade-profile dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 20px}
+.arcade-profile dl>div{display:flex;align-items:baseline;gap:10px}
+.arcade-profile dt .pixel-icon{margin-inline-end:8px}
+.arcade-profile dd{margin:0;font:16px var(--mono);color:#ffcc68}
+.arcade-rules{margin-top:40px}
+.learning-page .arcade-rules h2{margin:0 0 8px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
+.arcade-rules ul{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.9;color:#7f9a99}
+@media(max-width:520px){
+ .arcade-boards .pick,[dir=rtl] .arcade-boards .pick{padding-inline:12px 28px}
+ .arcade-boards .pick::after{top:20px;inset-inline-end:12px}
+ .arcade-leaderboard th,.arcade-leaderboard td{padding-inline:8px}
+ .arcade-ranking .btn-main{width:100%}
+}

@@ -1815,7 +1815,6 @@
   },
   "handheld": {
     "title": "Une console portable pilotée par votre code",
-    "intro": "Choisissez une cartouche, lancez une partie et commandez-la avec Tolang. Vous pouvez aussi commencer avec les boutons pour découvrir le jeu.",
     "open": "Ouvrir la console",
     "device": "Console portable programmable",
     "screen": "Écran de jeu. Les flèches déplacent ; Space ou Z correspond à A, X à B.",
@@ -1828,7 +1827,6 @@
       "Pousse-caisses"
     ],
     "select": "Choisir une cartouche",
-    "first": "Choisissez une cartouche, puis exécutez start(). Ajoutez une commande d’action et observez ce qui change à l’écran.",
     "console": "Vos commandes Tolang",
     "run": "Exécuter ces instructions",
     "commands": "Que puis-je écrire ?",
@@ -1841,10 +1839,9 @@
     "invalid": "Ce programme n'a pas pu commander la console. Vérifiez le code et les fonctions disponibles pour cette cartouche, corrigez-le et relancez-le.",
     "changed": "Le code a changé. Exécutez-le pour appliquer les nouvelles instructions.",
     "autopilot": "Commande automatique",
-    "autoNote": "Toutes les 0.25 secondes, la console lit l'état actuel du jeu et exécute à nouveau cette stratégie. Utilisez plutôt choose(), start(), pause() et finish() dans les commandes principales.",
+    "autoNote": "S’exécute toutes les 0,25 seconde : lisez les valeurs ci-dessous, choisissez le coup suivant.",
     "strategy": "Votre stratégie de commande",
-    "autoApply": "Appliquer la stratégie et jouer",
-    "manual": "Revenir aux boutons",
+    "autoApply": "Lancer la stratégie",
     "observations": "Valeurs que votre programme peut lire",
     "inputNotes": [
       "x et y situent le cadre de 4 × 4 de la pièce actuelle ; targetX suggère une colonne pour sa rotation actuelle. danger est la hauteur de l'empilement, de 0 à 20. Le cadre peut dépasser du plateau si les cases situées à l'extérieur sont vides.",
@@ -1883,7 +1880,14 @@
       "Mangez pour grandir et gardez de la place pour tourner.",
       "Renvoyez la balle avec la raquette et cassez toutes les briques.",
       "Planifiez vos poussées pour placer chaque caisse sur une cible."
-    ]
+    ],
+    "modes": [
+      "Écrire une stratégie",
+      "Pas à pas",
+      "Jouer à la main"
+    ],
+    "rank": "Envoyer au classement",
+    "moves": "Actions possibles"
   },
   "district": {
     "title": "Quartier des jeux",
@@ -1899,7 +1903,6 @@
   },
   "leaderboard": {
     "title": "Classement",
-    "intro": "Comparez les meilleurs scores séparément pour chaque jeu. Les pièces stellaires marquent des réussites uniques d’apprentissage et de jeu.",
     "nav": "Classement",
     "game": "Choisir un jeu",
     "rank": "Rang",
@@ -1946,7 +1949,16 @@
     "nicknameHint": "Utilisez 2 à 24 caractères : lettres, chiffres, espaces, tirets bas ou traits d’union.",
     "claimReward": "Recevoir la récompense d’apprentissage",
     "rewardSaving": "Enregistrement de la récompense d’apprentissage…",
-    "rewardError": "La récompense n’a pas encore été enregistrée. Réessayez. Votre progression d’apprentissage est conservée."
+    "rewardError": "La récompense n’a pas encore été enregistrée. Réessayez. Votre progression d’apprentissage est conservée.",
+    "boards": [
+      "Stratégies",
+      "À la main"
+    ],
+    "boardNotes": [
+      "Le serveur teste votre code sur des départs cachés",
+      "Meilleurs scores joués à la main"
+    ],
+    "write": "Écrire une stratégie et participer"
   },
   "arcadeLearning": {
     "title": "De votre première instruction au contrôle d’un jeu",
