@@ -1,7 +1,7 @@
 import {inspectPursuitInputs,pursuitInputs,newPursuit,startPursuit,deployPursuit,advancePursuit,pursuitSegment} from './pursuit.js';
 
 export const pursuitPracticeStarter='1.log()';
-export const pursuitPracticeSource='if obstacle < 4 then {\n  3.log()\n} else {\n  if energy > 35 then {\n    2.log()\n  } else {\n    1.log()\n  }\n}';
+export const pursuitPracticeSource='if obstacle < 4 then 3.log()\nelse if energy > 35 then 2.log()\nelse 1.log()';
 const stamp=(world,source)=>JSON.stringify([world.id,world.role,world.status,world.activeMs,world.draft,world.strategy,pursuitInputs(world),source]);
 export function currentPursuitPractice(world,source,report){return !!report&&report.stamp===stamp(world,source);}
 export function checkPursuitPractice(world,source){

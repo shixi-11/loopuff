@@ -10,14 +10,14 @@ export const arenaSeeds = Object.freeze([1, 147, 2026]);
 
 /** Rival programs use only the observations and commands any learner can use. The coach is also the workshop's reference autopilot. */
 export const arenaRivals = Object.freeze({
-  snake: {rookie: 'if foodX > headX then { right() } else { left() }',
-    coach: 'if foodX < headX and dangerLeft == 0 then { left() } else {\n  if foodX > headX and dangerRight == 0 then { right() } else {\n    if foodY < headY and dangerUp == 0 then { up() } else {\n      if foodY > headY and dangerDown == 0 then { down() } else {\n        if dangerUp == 0 then { up() } else {\n          if dangerDown == 0 then { down() } else {\n            if dangerLeft == 0 then { left() } else { right() }\n          }\n        }\n      }\n    }\n  }\n}'},
-  sokoban: {rookie: 'wait()', coach: 'if right == 3 then { 2.log() } else { wait() }'},
-  breakout: {rookie: 'if attached == 1 then { fire() } else { wait() }',
-    coach: 'if attached == 1 then { fire() } else {\n  if ballX > paddleX + 8 then { right() } else {\n    if ballX < paddleX - 8 then { left() } else { wait() }\n  }\n}'},
-  blocks: {rookie: 'drop()', coach: 'if x < targetX then { right() } else {\n  if x > targetX then { left() } else { drop() }\n}'},
-  tanks: {rookie: 'fire()', coach: 'if enemyX < 0 then { wait() } else {\n  if enemyX < x then { left() } else {\n    if enemyX > x then { right() } else { up() }\n  }\n};\nfire()'},
-  flight: {rookie: 'fire()', coach: 'if danger == 1 then { down() } else {\n  if enemyX > x + 4 then { right() } else {\n    if enemyX < x - 4 then { left() } else { wait() }\n  }\n};\nfire()'}
+  snake: {rookie: 'if foodX > headX then right()\nelse left()',
+    coach: 'if foodX < headX and dangerLeft == 0 then left()\nelse if foodX > headX and dangerRight == 0 then right()\nelse if foodY < headY and dangerUp == 0 then up()\nelse if foodY > headY and dangerDown == 0 then down()\nelse if dangerUp == 0 then up()\nelse if dangerDown == 0 then down()\nelse if dangerLeft == 0 then left()\nelse right()'},
+  sokoban: {rookie: 'wait()', coach: 'if right == 3 then 2.log()\nelse wait()'},
+  breakout: {rookie: 'if attached == 1 then fire()\nelse wait()',
+    coach: 'if attached == 1 then fire()\nelse if ballX > paddleX + 8 then right()\nelse if ballX < paddleX - 8 then left()\nelse wait()'},
+  blocks: {rookie: 'drop()', coach: 'if x < targetX then right()\nelse if x > targetX then left()\nelse drop()'},
+  tanks: {rookie: 'fire()', coach: 'if enemyX < 0 then wait()\nelse if enemyX < x then left()\nelse if enemyX > x then right()\nelse up()\nfire()'},
+  flight: {rookie: 'fire()', coach: 'if danger == 1 then down()\nelse if enemyX > x + 4 then right()\nelse if enemyX < x - 4 then left()\nelse wait()\nfire()'}
 });
 export const arenaRivalIds = Object.freeze(['rookie', 'coach']);
 export const rivalSource = (game, rival) => arenaRivals[game][rival];

@@ -71,7 +71,7 @@
     "predictionHint": "Tính lần lượt rồi nghĩ xem .log() hiển thị gì.",
     "close": "Đóng",
     "chapterNote": "13 nhiệm vụ · Nền tảng lập trình, Tolang và phối hợp",
-    "footer": "Từ câu hỏi đầu tiên đến chương trình đầu tiên.",
+    "footer": "Loopuff: vừa chơi vừa học Tolang.",
     "launch": "Đọc hiểu rồi bắt đầu gõ ↗",
     "navigation": "Điều hướng chính",
     "navHome": "Trang chủ",
@@ -166,7 +166,7 @@
     },
     {
       "title": "Đặt tên cho giá trị",
-      "intro": "let n = 5; gắn tên n với giá trị 5. Dùng n về sau là tham chiếu giá trị này. Dấu chấm phẩy kết thúc khai báo.",
+      "intro": "let n = 5 gắn tên n với giá trị 5. Dùng n về sau là tham chiếu giá trị này. Mỗi dòng viết một câu lệnh, không cần dấu chấm phẩy ở cuối.",
       "goal": "Dùng tên n trong phép tính mới.",
       "result": "n tham chiếu 5, nên n + 2 cho ra 7.",
       "question": "Vì sao n + 2 bằng 7?",
@@ -184,12 +184,12 @@
       "coach": [
         [
           "Đoạn mã",
-          "let n = 5; đặt tên n cho giá trị 5. Dấu chấm phẩy kết thúc khai báo.",
+          "let n = 5 đặt tên n cho giá trị 5.",
           "Dùng tên n trong phép tính mới."
         ],
         [
           "Đoạn mã",
-          "Xuống dòng giúp dễ đọc, không làm chương trình hiển thị dòng trống.",
+          "Xuống dòng để tách hai câu lệnh, không làm hiện ra dòng trống.",
           "Dùng tên n trong phép tính mới."
         ],
         [
@@ -320,11 +320,6 @@
         [
           "Đoạn mã",
           "Lệnh hiển thị này chỉ chạy khi điều kiện là false.",
-          "Dùng kết quả kiểm tra nhiên liệu để chọn một tín hiệu."
-        ],
-        [
-          "Đoạn mã",
-          "Đóng cấu trúc chọn nhánh.",
           "Dùng kết quả kiểm tra nhiên liệu để chọn một tín hiệu."
         ]
       ]
@@ -501,7 +496,7 @@
     },
     {
       "title": "Chuyển thông điệp hàng hóa",
-      "intro": "let parcel; tạo một kênh. ! gửi một giá trị; mẫu nhận gắn giá trị đến với một tên. | đặt các hoạt động này cạnh nhau để thực hiện đồng thời.",
+      "intro": "let parcel tạo một kênh. ! gửi một giá trị; ?( ) nhận giá trị và đặt tên cho nó.",
       "goal": "Gửi 7 và hiển thị giá trị nhận được từ parcel.",
       "result": "Mẫu nhận lấy thông điệp 7 và đặt tên là value. Phần thân hiển thị giá trị đó.",
       "question": "value lấy số của mình từ đâu?",
@@ -535,11 +530,6 @@
         [
           "Đoạn mã",
           "Hiển thị giá trị nhận được.",
-          "Gửi 7 và hiển thị giá trị nhận được từ parcel."
-        ],
-        [
-          "Đoạn mã",
-          "Đóng thân bên nhận và nhóm thực hiện đồng thời.",
           "Gửi 7 và hiển thị giá trị nhận được từ parcel."
         ]
       ]
@@ -585,11 +575,6 @@
         [
           "Đoạn mã",
           "Cộng hai giá trị nhận được và hiển thị kết quả.",
-          "Nhận cả hai báo cáo và hiển thị tổng."
-        ],
-        [
-          "Đoạn mã",
-          "Đóng bên nhận kết hợp và nhóm thực hiện đồng thời.",
           "Nhận cả hai báo cáo và hiển thị tổng."
         ]
       ]
@@ -659,7 +644,7 @@
         ],
         [
           "Đoạn mã",
-          "Đóng bên nhận và nhóm thực hiện đồng thời.",
+          "Ngoặc nhọn đóng kết thúc phần làm sau khi nhận.",
           "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
         ]
       ]
@@ -674,7 +659,7 @@
     },
     {
       "title": "Từ văn bản đến hành động",
-      "text": "Trình biên dịch phân tích văn bản và chuyển nó thành dạng mà môi trường chạy thực thi được. Trình thông dịch nhỏ trong trò chơi tạo cấu trúc rồi tính theo cấu trúc đó.",
+      "text": "Trình biên dịch phân tích văn bản và chuyển nó thành dạng mà môi trường chạy thực thi được. Trình thông dịch nhỏ trong trò chơi tạo cấu trúc rồi tính theo cấu trúc đó. Mọi đoạn mã trên trang này đều chạy bằng trình thông dịch đó, không phải TVM chính thức.",
       "code": "(2 + 3).log()",
       "takeaway": "Cấu trúc quyết định ý nghĩa: cộng trước, hiển thị sau. Trò chơi không chạy toàn bộ quy trình biên dịch Tolang."
     },
@@ -705,13 +690,13 @@
     {
       "title": "Trả về giá trị hoặc gửi phản hồi",
       "text": "sync fn với return value tạo kết quả qua ngăn xếp lời gọi. return ! value gửi phản hồi của hàm. Hãy viết lệnh trả về tường minh: hàm không tự động trả về biểu thức cuối cùng. Thiếu phản hồi có thể khiến nơi gọi tiếp tục chờ.",
-      "code": "fn boost(load) { return ! (load + 2) };\nboost(5).log()",
+      "code": "fn boost(load) { return ! (load + 2) }\nboost(5).log()",
       "takeaway": "Truyền ít đối số hơn có thể tạo một hàm được áp dụng một phần. Truyền quá nhiều đối số không tạo thêm tham số."
     },
     {
       "title": "Phối hợp thông điệp",
-      "text": "let parcel; tạo một tên dùng để giao tiếp. ! gửi và ? nhận. Phép nhận kết hợp dùng & để chờ đến khi có đủ mọi thông điệp khớp mẫu. | kết hợp các công việc đồng thời; sự có mặt của nó không đảm bảo đầu ra nào xuất hiện trước.",
-      "code": "let a; let b;\n{ a ! 4 | b ! 6 | ?(x <- a & y <- b) { (x + y).log() } }",
+      "text": "let parcel tạo một tên dùng để giao tiếp. ! gửi và ? nhận. Phép nhận kết hợp dùng & để chờ đến khi mọi thông điệp cần thiết đều tới. Có thể viết phép nhận trước phép gửi, nó sẽ chờ thông điệp. Khi nhiều việc chạy cùng lúc, thứ tự đầu ra không được đảm bảo.",
+      "code": "let a, b\na ! 4\nb ! 6\n?(x <- a & y <- b) (x + y).log()",
       "takeaway": "Nếu thiếu một thông điệp, phép nhận tiếp tục chờ. Dùng phép nhận kết hợp khi công việc tiếp theo cần cả hai giá trị."
     }
   ],
@@ -1217,7 +1202,7 @@
         "Dùng toc build để biên dịch thành mã byte TVM",
         "Gửi mã byte trong một giao dịch để mạng ALUX thực thi"
       ],
-      "scope": "Phần Web2 là phiên bản rút gọn của cách triển khai phổ biến. Các dự án thực tế còn phải xử lý đăng nhập, xung đột ghi dữ liệu, triển khai và vận hành."
+      "scope": "Phần Web2 là phiên bản rút gọn của cách triển khai phổ biến. Các dự án thực tế còn phải xử lý đăng nhập, xung đột ghi dữ liệu, triển khai và vận hành. Nút chạy ở đây dùng trình thông dịch luyện tập của trang này, không kết nối với mạng ALUX."
     },
     "reference": "Tài liệu chính thức của ngôn ngữ",
     "difference": "Lưu ý khi chuyển ngôn ngữ",
@@ -1854,7 +1839,7 @@
       "branch": {
         "term": "Điều kiện: lựa chọn theo tình huống",
         "meaning": "Giống như đủ nhiên liệu thì xuất phát, không đủ thì tiếp tế, điều kiện giúp máy tính chọn việc cần làm theo tình hình thực tế.",
-        "read": "let fuel = 6 ghi nhiên liệu là 6. if kiểm tra fuel > 4. Nếu đúng, nó chạy phần trong ngoặc nhọn sau then; nếu không, chạy phần trong ngoặc nhọn sau else. Ví dụ này chỉ hiển thị 1 hoặc 2, chứ không làm phi cơ di chuyển."
+        "read": "let fuel = 6 ghi nhiên liệu là 6. if kiểm tra fuel > 4. Nếu đúng, nó làm việc viết sau then; nếu không, làm việc viết sau else. Ví dụ này chỉ hiển thị 1 hoặc 2, chứ không làm phi cơ di chuyển."
       },
       "repeat": {
         "term": "Lặp lại: làm cùng một việc nhiều lần",
@@ -1884,7 +1869,7 @@
       "join": {
         "term": "Phối hợp: chờ đủ cả hai tin nhắn",
         "meaning": "Muốn tính tổng từ hai địa điểm, phải chờ cả hai báo cáo đến rồi mới xử lý chung.",
-        "read": "west ! 4 và east ! 6 lần lượt gửi 4 và 6. ?(a <- west & b <- east) phải nhận được số từ cả hai bên rồi mới chạy phép cộng trong ngoặc nhọn. Nếu thiếu một bên, nó sẽ chờ."
+        "read": "west ! 4 và east ! 6 lần lượt gửi 4 và 6. ?(a <- west & b <- east) phải nhận được số từ cả hai bên rồi mới làm phép cộng phía sau. Nếu thiếu một bên, nó sẽ chờ."
       },
       "coordination": {
         "term": "Kết hợp: nối các ý đã học lại với nhau",
@@ -1974,8 +1959,8 @@
     "nextHint": "Xem gợi ý tiếp theo",
     "hideHints": "Ẩn gợi ý",
     "hint1": "obstacle là khoảng cách đến chướng ngại vật phía trước, energy là thể lực. Kiểm tra chướng ngại vật trước: dưới 4 m thì cần nhảy. 1.log() là tiến đều, 2.log() là chạy nước rút, 3.log() là yêu cầu nhảy.",
-    "hint2": "Dùng if điều_kiện then {hành_động} else {hành_động_khác} để chọn. Lưu ý: obstacle < 4 không bao gồm 4, energy > 35 không bao gồm 35.",
-    "hint3": "Viết if obstacle < 4 then { 3.log() } trước. Trong else, kiểm tra thể lực để quyết định xuất 2 hay 1. Yêu cầu nhảy còn phụ thuộc vào thể lực thực tế và thời điểm bật nhảy.",
+    "hint2": "Dùng if điều_kiện then hành_động else hành_động_khác để chọn. Lưu ý: obstacle < 4 không bao gồm 4, energy > 35 không bao gồm 35.",
+    "hint3": "Viết if obstacle < 4 then 3.log() trước. Trong else, kiểm tra thể lực để quyết định xuất 2 hay 1. Yêu cầu nhảy còn phụ thuộc vào thể lực thực tế và thời điểm bật nhảy.",
     "executed": "Hành động này do đoạn mã được tô sáng xuất ra",
     "previewNote": "Xem thử một hành động: dùng nhân vật hiện tại để tái hiện thể lực và khoảng cách đến chướng ngại vật trên đoạn đường ngắn riêng biệt, mỗi bước 0.2 giây. Quan sát xem yêu cầu có thực sự giúp vượt chướng ngại vật không. Bản xem thử không tiếp tục chạy toàn bộ chiến lược.",
     "previousFrame": "Bước trước",
@@ -2064,7 +2049,7 @@
       "decide": {
         "title": "Chọn hành động theo vật cản",
         "goal": "obstacle là khoảng cách đến vật cản phía trước. Xuất 3 khi nhỏ hơn 4; các trường hợp còn lại xuất 1. Cùng một đoạn mã phải xử lý mọi đầu vào. Ở đây, bạn kiểm tra tín hiệu hành động; nhân vật sẽ thực hiện tín hiệu đó khi vào cuộc truy đuổi.",
-        "hint": "Dùng if obstacle < 4 then { ... } else { ... } để chia thành hai trường hợp. Đúng bằng 4 không phải là nhỏ hơn 4. Luôn xuất 3 không thể xử lý mọi tình huống."
+        "hint": "Dùng if obstacle < 4 then ... else ... để chia thành hai trường hợp. Đúng bằng 4 không phải là nhỏ hơn 4. Luôn xuất 3 không thể xử lý mọi tình huống."
       }
     }
   },
@@ -2484,7 +2469,7 @@
   "academy": {
     "eyebrow": "Vừa chơi vừa học",
     "title": "Xưởng làm game",
-    "intro": "Sáu trò chơi trên máy cầm tay trong khu phố đều có luật mà bạn có thể viết lại bằng Tolang. Mỗi bước chỉ viết một luật. Viết đúng thì luật được nạp vào máy cầm tay, và bạn chơi ngay được trò chơi do chính mình viết.",
+    "intro": "Ở đây có sáu trò chơi trên máy cầm tay. Mỗi bước bạn viết một luật của trò chơi bằng Tolang. Viết đúng thì luật được nạp vào máy và bạn chơi được ngay. Hình ảnh và các luật còn lại do máy lo.",
     "navBuild": "Xưởng làm game",
     "navArena": "Đấu trường chiến thuật",
     "concepts": {

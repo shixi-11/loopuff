@@ -5,7 +5,7 @@ export const dispatchIds=['branch','manifest','fuel','relay'];
 export const dispatchSourceLimit=3000;
 const hasId=id=>dispatchIds.includes(id);
 const list=values=>'['+values.join(', ')+']';
-const makeCase=(inputs,logs)=>({inputs,logs:logs.map(String),prefix:Object.entries(inputs).map(([name,value])=>`let ${name} = ${Array.isArray(value)?list(value):value};`).join('\n')+'\n'});
+const makeCase=(inputs,logs)=>{const code=Object.entries(inputs).map(([name,value])=>`let ${name} = ${Array.isArray(value)?list(value):value}`).join('\n');return {inputs,logs:logs.map(String),prefix:code+';\n',inputCode:code};};
 export function dispatchPuzzle(seed,id){
  if(!hasId(id))throw Error('Unknown dispatch mission');
  let state=(seed>>>0)^Math.imul(dispatchIds.indexOf(id)+1,2654435761);
@@ -15,14 +15,14 @@ export function dispatchPuzzle(seed,id){
  if(id==='branch'){
   cases=Array.from({length:10},(_,cargo)=>makeCase({cargo,threshold},[cargo<threshold?1:2]));
   require=['if','compare','name'];dataRequire=[];
-  starter='if cargo < threshold then {\n  1.log()\n} else {\n  1.log()\n}';
-  example='if cargo < threshold then { 1.log() } else { 2.log() }';
+  starter='if cargo < threshold then 1.log()\nelse 1.log()';
+  example='if cargo < threshold then 1.log()\nelse 2.log()';
  }else if(id==='manifest'){
   const routes=[[],[0],[1,3],[4,2,4],[3,0,2,1]];
   for(let i=0;i<5;i++)routes.push(Array.from({length:1+roll()%5},()=>roll()%6));
   cases=routes.map(docks=>makeCase({docks,offset},docks.map(dock=>dock+offset)));
   require=['for','name','add'];dataRequire=['for','add'];
-  starter='for dock in docks {\n  dock.log()\n}';
+  starter='for dock in docks { dock.log() }';
   example='for destination in docks { (destination + offset).log() }';
  }else if(id==='fuel'){
   cases=[];
@@ -32,20 +32,20 @@ export function dispatchPuzzle(seed,id){
    cases.push(sample);
   }
   require=['call','name','add'];dataRequire=['call','add'];
-  starter='sync fn fuel(cargo, reserve) {\n  return cargo\n}';
+  starter='sync fn fuel(cargo, reserve) { return cargo }';
   example='sync fn fuel(load, extra) { return load + extra }';
  }else{
   cases=[];
   for(let westLoad=0;westLoad<7;westLoad++)for(let eastLoad=0;eastLoad<7;eastLoad++){
    const total=westLoad+eastLoad;
    const sample=makeCase({westLoad,eastLoad,threshold,reserve},[total>threshold?total+reserve:total]);
-   sample.prefix=`let threshold = ${threshold};\nlet reserve = ${reserve};\nlet west; let east;\n{ west ! ${westLoad} | east ! ${eastLoad} | {\n`;
-   sample.suffix='\n} }';sample.inputCode=`let threshold = ${threshold};\nlet reserve = ${reserve};\nwest ! ${westLoad};\neast ! ${eastLoad}`;
+   sample.prefix=`let threshold = ${threshold}\nlet reserve = ${reserve}\nlet west, east\nwest ! ${westLoad}\neast ! ${eastLoad};\n`;
+   sample.inputCode=`let threshold = ${threshold}\nlet reserve = ${reserve}\nwest ! ${westLoad}\neast ! ${eastLoad}`;
    cases.push(sample);
   }
   require=['receive','join','call','if','compare','add'];dataRequire=['receive','join','call','add'];
   starter='';
-  example='sync fn total(a,b) { return a+b };\n?(a <- west & b <- east) {\n  let load = total(a,b);\n  if load > threshold then { (load + reserve).log() } else { load.log() }\n}';
+  example='sync fn total(a, b) { return a + b }\n?(a <- west & b <- east) {\n  let load = total(a, b)\n  if load > threshold then (load + reserve).log()\n  else load.log()\n}';
  }
  return {id,cases,require,dataRequire,starter,example,parameters:{threshold,reserve,offset}};
 }

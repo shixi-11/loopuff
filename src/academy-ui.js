@@ -161,7 +161,7 @@ ${track.id === 'controller' && step.kind === 'signal' ? `<section class="academy
       if (action === 'watch') { deviceError.hidden = true; device.watch(editor.value); }
       if (action === 'replay') { deviceError.hidden = true; device.replay(recorded); }
       if (action === 'clear-recording') { recorded = []; showRecording(); }
-      if (action === 'use-recording' && recorded.length) { editor.value = recorded.map(command => `${command}.log()`).join(';\n'); edited(); }
+      if (action === 'use-recording' && recorded.length) { editor.value = recorded.map(command => `${command}.log()`).join('\n'); edited(); }
     });
     root.querySelector('[data-record]')?.addEventListener('change', event => { recording = event.target.checked; showRecording(); });
     if (step.kind === 'signal') root.querySelector('.academy-actions').insertAdjacentHTML('beforeend', `<button type="button" class="text-button" data-run="play-program">${esc(text.ui.watch)}</button>`);

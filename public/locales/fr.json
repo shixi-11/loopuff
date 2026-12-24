@@ -71,7 +71,7 @@
     "predictionHint": "Suivez chaque calcul, puis examinez ce que .log() affiche.",
     "close": "Fermer",
     "chapterNote": "13 missions · Bases de programmation, Tolang et coordination",
-    "footer": "De votre première question à votre premier programme.",
+    "footer": "Loopuff : apprendre Tolang en jouant.",
     "launch": "Lire, puis écrire ↗",
     "navigation": "Navigation principale",
     "navHome": "Accueil",
@@ -166,7 +166,7 @@
     },
     {
       "title": "Donner un nom à une valeur",
-      "intro": "let n = 5; associe le nom n à 5. Utiliser n ensuite renvoie à cette valeur. Le point-virgule termine la déclaration.",
+      "intro": "let n = 5 associe le nom n à 5. Utiliser n ensuite renvoie à cette valeur. Écris une instruction par ligne ; il n’y a pas de point-virgule à mettre à la fin.",
       "goal": "Utilisez le nom n dans un nouveau calcul.",
       "result": "n désigne 5, donc n + 2 produit 7.",
       "question": "Pourquoi n + 2 produit-il 7 ?",
@@ -184,12 +184,12 @@
       "coach": [
         [
           "Fragment",
-          "let n = 5; donne le nom n à la valeur 5. Le point-virgule termine cette déclaration.",
+          "let n = 5 donne le nom n à la valeur 5.",
           "Utilisez le nom n dans un nouveau calcul."
         ],
         [
           "Fragment",
-          "Un saut de ligne rend ce programme plus lisible. Il n’affiche pas de ligne vide.",
+          "Le retour à la ligne sépare les deux instructions. Il n’affiche pas de ligne vide.",
           "Utilisez le nom n dans un nouveau calcul."
         ],
         [
@@ -320,11 +320,6 @@
         [
           "Fragment",
           "Cette sortie ne s’exécute que si la condition est fausse.",
-          "Utilisez la vérification du carburant pour choisir un signal."
-        ],
-        [
-          "Fragment",
-          "Fermez la structure de sélection des branches.",
           "Utilisez la vérification du carburant pour choisir un signal."
         ]
       ]
@@ -501,7 +496,7 @@
     },
     {
       "title": "Transmettre un message de cargaison",
-      "intro": "let parcel; crée un canal. ! envoie une valeur ; un motif de réception associe un nom à la valeur reçue. | place ces activités en parallèle.",
+      "intro": "let parcel crée un canal. ! envoie une valeur ; ?( ) en reçoit une et lui donne un nom.",
       "goal": "Envoyez 7 et affichez la valeur reçue depuis parcel.",
       "result": "Le motif de réception prend le message 7 et le nomme value. Le corps affiche cette valeur.",
       "question": "D’où vient le nombre de value ?",
@@ -535,11 +530,6 @@
         [
           "Fragment",
           "Affichez la valeur reçue.",
-          "Envoyez 7 et affichez la valeur reçue depuis parcel."
-        ],
-        [
-          "Fragment",
-          "Fermez le corps du récepteur et le groupe parallèle.",
           "Envoyez 7 et affichez la valeur reçue depuis parcel."
         ]
       ]
@@ -585,11 +575,6 @@
         [
           "Fragment",
           "Additionnez les deux valeurs reçues et affichez le résultat.",
-          "Recevez les deux rapports et affichez leur somme."
-        ],
-        [
-          "Fragment",
-          "Fermez la réception conjointe et le groupe parallèle.",
           "Recevez les deux rapports et affichez leur somme."
         ]
       ]
@@ -659,7 +644,7 @@
         ],
         [
           "Fragment",
-          "Fermez le récepteur et le groupe parallèle.",
+          "L’accolade fermante termine ce qui se fait après la réception.",
           "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
         ]
       ]
@@ -674,7 +659,7 @@
     },
     {
       "title": "Du texte à l’action",
-      "text": "Un compilateur analyse le texte et le traduit sous une forme qu’un environnement d’exécution peut exécuter. Le petit interpréteur de ce jeu construit d’abord une structure, puis l’évalue.",
+      "text": "Un compilateur analyse le texte et le traduit sous une forme qu’un environnement d’exécution peut exécuter. Le petit interpréteur de ce jeu construit d’abord une structure, puis l’évalue. Tout le code de ce site s’exécute dans cet interpréteur, pas dans la TVM officielle.",
       "code": "(2 + 3).log()",
       "takeaway": "Le sens vient de la structure : additionner d’abord, afficher ensuite. Ce jeu n’exécute pas toute la chaîne de compilation Tolang."
     },
@@ -705,13 +690,13 @@
     {
       "title": "Renvoyer une valeur ou répondre",
       "text": "sync fn avec return value produit un résultat via la pile d’appels. return ! value envoie une réponse de fonction. Écrivez le retour explicitement : une fonction ne renvoie pas automatiquement sa dernière expression. L’absence de réponse peut laisser l’appelant en attente.",
-      "code": "fn boost(load) { return ! (load + 2) };\nboost(5).log()",
+      "code": "fn boost(load) { return ! (load + 2) }\nboost(5).log()",
       "takeaway": "Fournir moins d’arguments peut créer une fonction partiellement appliquée. En fournir trop ne crée pas de paramètres supplémentaires."
     },
     {
       "title": "Coordonner des messages",
-      "text": "let parcel; crée un nom de communication. ! envoie et ? reçoit. Une réception conjointe utilise & pour attendre que tous les messages correspondants soient disponibles. | compose des activités concurrentes ; sa présence ne garantit pas quelle sortie apparaîtra en premier.",
-      "code": "let a; let b;\n{ a ! 4 | b ! 6 | ?(x <- a & y <- b) { (x + y).log() } }",
+      "text": "let parcel crée un nom de communication. ! envoie et ? reçoit. Une réception conjointe utilise & pour attendre l’arrivée de tous les messages nécessaires. La réception peut être écrite avant l’envoi : elle attend le message. Quand plusieurs choses se passent en même temps, l’ordre des sorties n’est pas garanti.",
+      "code": "let a, b\na ! 4\nb ! 6\n?(x <- a & y <- b) (x + y).log()",
       "takeaway": "S’il manque un message, la réception reste en attente. Utilisez une réception conjointe lorsque la suite du travail nécessite les deux valeurs."
     }
   ],
@@ -1217,7 +1202,7 @@
         "Compiler en bytecode TVM avec toc build",
         "Soumettre le bytecode dans une transaction pour l’exécuter sur le réseau ALUX"
       ],
-      "scope": "La partie Web2 présente une version simplifiée de l’approche habituelle. Les projets réels doivent également gérer l’authentification, les conflits d’écriture, le déploiement et l’exploitation."
+      "scope": "La partie Web2 présente une version simplifiée de l’approche habituelle. Les projets réels doivent également gérer l’authentification, les conflits d’écriture, le déploiement et l’exploitation. Ici, l’exécution utilise l’interpréteur d’exercice de ce site. Elle ne se connecte pas au réseau ALUX."
     },
     "reference": "Documentation officielle du langage",
     "difference": "À surveiller en changeant de langage",
@@ -1854,7 +1839,7 @@
       "branch": {
         "term": "Conditions : choisir selon la situation",
         "meaning": "Partir si le carburant suffit, sinon se ravitailler : une condition permet à l’ordinateur de choisir quoi faire.",
-        "read": "let fuel = 6 donne la valeur 6 à fuel. if vérifie fuel > 4. Si c’est vrai, le code entre les accolades après then s’exécute ; sinon, c’est celui après else. Cet exemple affiche 1 ou 2 ; il ne déplace pas l’avion."
+        "read": "let fuel = 6 donne la valeur 6 à fuel. if vérifie fuel > 4. Si c’est vrai, le code après then s’exécute ; sinon, c’est celui après else. Cet exemple affiche 1 ou 2 ; il ne déplace pas l’avion."
       },
       "repeat": {
         "term": "Répétition : refaire la même chose plusieurs fois",
@@ -1884,7 +1869,7 @@
       "join": {
         "term": "Coordination : attendre les deux messages",
         "meaning": "Pour calculer un total à partir de deux lieux, attends les deux rapports avant de les traiter ensemble.",
-        "read": "west ! 4 et east ! 6 envoient 4 et 6. ?(a <- west & b <- east) exige un nombre de chaque côté avant d’exécuter l’addition entre ses accolades. S’il en manque un, le programme attend."
+        "read": "west ! 4 et east ! 6 envoient 4 et 6. ?(a <- west & b <- east) exige un nombre de chaque côté avant de faire l’addition qui suit. S’il en manque un, le programme attend."
       },
       "coordination": {
         "term": "Composition : relier les notions apprises",
@@ -1974,8 +1959,8 @@
     "nextHint": "Afficher un autre indice",
     "hideHints": "Masquer les indices",
     "hint1": "obstacle est la distance du prochain obstacle ; energy représente ton endurance. Vérifie d’abord l’obstacle : saute s’il est à moins de 4 mètres. 1.log() fait avancer à allure régulière, 2.log() fait sprinter et 3.log() demande un saut.",
-    "hint2": "Choisis avec if condition then {action} else {other action}. Rappelle-toi que obstacle < 4 exclut 4 et que energy > 35 exclut 35.",
-    "hint3": "Commence par if obstacle < 4 then { 3.log() }. Dans else, vérifie energy pour choisir entre les sorties 2 et 1. La réussite d’une demande de saut dépend encore de l’endurance réelle et du moment du décollage.",
+    "hint2": "Choisis avec if condition then action else other action. Rappelle-toi que obstacle < 4 exclut 4 et que energy > 35 exclut 35.",
+    "hint3": "Commence par if obstacle < 4 then 3.log(). Dans else, vérifie energy pour choisir entre les sorties 2 et 1. La réussite d’une demande de saut dépend encore de l’endurance réelle et du moment du décollage.",
     "executed": "Le code surligné a produit cette action",
     "previewNote": "Aperçu d’une seule action : ton personnage rejoue cette énergie et cette distance d’obstacle dans une petite rue séparée, par pas de 0,2 seconde. Observe s’il franchit réellement l’obstacle. L’aperçu n’exécute pas toute ta stratégie en continu.",
     "previousFrame": "Étape précédente",
@@ -2064,7 +2049,7 @@
       "decide": {
         "title": "Choisir une action face à un obstacle",
         "goal": "obstacle est la distance du prochain obstacle. Affiche 3 en dessous de 4 ; sinon, affiche 1. Le même code doit gérer toutes les entrées. Tu vérifies ici des signaux d’action ; le personnage les utilise lorsque tu entres dans la poursuite.",
-        "hint": "Utilise if obstacle < 4 then { ... } else { ... } pour les deux situations. Exactement 4 n’est pas inférieur à 4. Afficher toujours 3 ne permet pas de gérer toutes les situations."
+        "hint": "Utilise if obstacle < 4 then ... else ... pour les deux situations. Exactement 4 n’est pas inférieur à 4. Afficher toujours 3 ne permet pas de gérer toutes les situations."
       }
     }
   },
@@ -2484,7 +2469,7 @@
   "academy": {
     "eyebrow": "Apprendre en jouant",
     "title": "Atelier de jeux",
-    "intro": "Les règles des six jeux de console portable du quartier peuvent toutes être réécrites en Tolang. À chaque étape, vous écrivez une seule règle. Si elle est juste, elle s’installe dans la console et vous jouez aussitôt au jeu que vous avez écrit.",
+    "intro": "Il y a ici six jeux de console portable. À chaque étape, vous écrivez une de leurs règles en Tolang. Si elle est juste, elle s’installe dans la console et vous pouvez jouer avec. La console s’occupe des images et des autres règles.",
     "navBuild": "Atelier de jeux",
     "navArena": "Arène des stratégies",
     "concepts": {

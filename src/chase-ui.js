@@ -4,7 +4,7 @@ import {progressStorage,browserStorage} from './save-data.js';
 const key='loopuff-chase-v1';
 const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=name=>new URL(`../assets/chase-${name}-idle.webp`,import.meta.url).href;
-const plan=moves=>moves.map(n=>`${n}.log()`).join(';\n');
+const plan=moves=>moves.map(n=>`${n}.log()`).join('\n');
 export function loadChase(){try{return restoreChase(JSON.parse(browserStorage().getItem(key)));}catch{return newChase();}}
 export function mountChase(root,{text:t,errors,reduced}){
   const state=loadChase();let scene=null,generation=0,disposed=false,playing=false,paused=false,report=null,saveFailed=false,practiceMode=false,practiceMoves=[],debugMode=false,debugCursor=0;

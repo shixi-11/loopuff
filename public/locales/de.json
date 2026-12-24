@@ -71,7 +71,7 @@
     "predictionHint": "Rechne der Reihe nach und überlege, was .log() anzeigt.",
     "close": "Schließen",
     "chapterNote": "13 Missionen · Programmiergrundlagen, Tolang und Koordination",
-    "footer": "Von der ersten Frage zum ersten Programm.",
+    "footer": "Loopuff: Tolang spielend lernen.",
     "launch": "Verstehen und eingeben ↗",
     "navigation": "Hauptnavigation",
     "navHome": "Startseite",
@@ -166,7 +166,7 @@
     },
     {
       "title": "Einem Wert einen Namen geben",
-      "intro": "let n = 5; bindet den Namen n an den Wert 5. Später verweist n auf diesen Wert. Das Semikolon beendet die Deklaration.",
+      "intro": "let n = 5 bindet den Namen n an den Wert 5. Später verweist n auf diesen Wert. Schreibe eine Anweisung pro Zeile; ein Semikolon am Ende ist nicht nötig.",
       "goal": "Nutze den Namen n in einer neuen Rechnung.",
       "result": "n verweist auf 5, also ergibt n + 2 den Wert 7.",
       "question": "Warum ergibt n + 2 den Wert 7?",
@@ -184,12 +184,12 @@
       "coach": [
         [
           "Abschnitt",
-          "let n = 5; gibt dem Wert 5 den Namen n. Das Semikolon beendet die Deklaration.",
+          "let n = 5 gibt dem Wert 5 den Namen n.",
           "Nutze den Namen n in einer neuen Rechnung."
         ],
         [
           "Abschnitt",
-          "Der Zeilenumbruch macht den Code lesbarer. Er gibt keine Leerzeile aus.",
+          "Der Zeilenumbruch trennt die beiden Anweisungen. Er zeigt keine leere Zeile an.",
           "Nutze den Namen n in einer neuen Rechnung."
         ],
         [
@@ -320,11 +320,6 @@
         [
           "Ausschnitt",
           "Diese Ausgabe wird nur ausgeführt, wenn die Bedingung false ist.",
-          "Wähle mit der Treibstoffprüfung ein Signal aus."
-        ],
-        [
-          "Ausschnitt",
-          "Schließe die Verzweigungsstruktur ab.",
           "Wähle mit der Treibstoffprüfung ein Signal aus."
         ]
       ]
@@ -501,7 +496,7 @@
     },
     {
       "title": "Übermittle eine Frachtnachricht",
-      "intro": "let parcel; erstellt einen Kanal. ! sendet einen Wert; ein Empfangsmuster bindet den eingehenden Wert an einen Namen. | ordnet diese Abläufe nebenläufig an.",
+      "intro": "let parcel erstellt einen Kanal. ! sendet einen Wert; ?( ) empfängt einen Wert und gibt ihm einen Namen.",
       "goal": "Sende 7 und gib den von parcel empfangenen Wert aus.",
       "result": "Das Empfangsmuster übernimmt die Nachricht 7 und nennt sie value. Der Rumpf gibt diesen Wert aus.",
       "question": "Woher erhält value seine Zahl?",
@@ -535,11 +530,6 @@
         [
           "Ausschnitt",
           "Gib den empfangenen Wert aus.",
-          "Sende 7 und gib den von parcel empfangenen Wert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Schließe den Empfängerrumpf und die nebenläufige Gruppe ab.",
           "Sende 7 und gib den von parcel empfangenen Wert aus."
         ]
       ]
@@ -585,11 +575,6 @@
         [
           "Ausschnitt",
           "Addiere die beiden empfangenen Werte und gib das Ergebnis aus.",
-          "Empfange beide Berichte und gib ihre Summe aus."
-        ],
-        [
-          "Ausschnitt",
-          "Schließe den gemeinsamen Empfänger und die nebenläufige Gruppe ab.",
           "Empfange beide Berichte und gib ihre Summe aus."
         ]
       ]
@@ -659,7 +644,7 @@
         ],
         [
           "Ausschnitt",
-          "Schließe den Empfänger und die nebenläufige Gruppe ab.",
+          "Die schließende Klammer beendet, was nach dem Empfang geschieht.",
           "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
         ]
       ]
@@ -674,7 +659,7 @@
     },
     {
       "title": "Vom Text zur Aktion",
-      "text": "Ein Compiler analysiert Text und übersetzt ihn in eine ausführbare Form. Der kleine Interpreter dieses Spiels baut zuerst eine Struktur auf und wertet sie dann aus.",
+      "text": "Ein Compiler analysiert Text und übersetzt ihn in eine ausführbare Form. Der kleine Interpreter dieses Spiels baut zuerst eine Struktur auf und wertet sie dann aus. Aller Code auf dieser Website läuft in diesem Interpreter, nicht in der offiziellen TVM.",
       "code": "(2 + 3).log()",
       "takeaway": "Die Struktur bestimmt die Bedeutung: erst addieren, dann ausgeben. Das Spiel führt nicht die vollständige Tolang-Kompilierung aus."
     },
@@ -705,13 +690,13 @@
     {
       "title": "Einen Wert zurückgeben oder antworten",
       "text": "sync fn mit return value liefert ein Ergebnis über den Aufrufstapel zurück. return ! value sendet eine Funktionsantwort. Schreibe die Rückgabe ausdrücklich hin: Eine Funktion gibt ihren letzten Ausdruck nicht automatisch zurück. Bei einer fehlenden Antwort kann der Aufrufer warten bleiben.",
-      "code": "fn boost(load) { return ! (load + 2) };\nboost(5).log()",
+      "code": "fn boost(load) { return ! (load + 2) }\nboost(5).log()",
       "takeaway": "Weniger Argumente können eine partiell angewendete Funktion erzeugen. Zu viele Argumente erzeugen keine zusätzlichen Parameter."
     },
     {
       "title": "Nachrichten koordinieren",
-      "text": "let parcel; erstellt einen Namen für die Kommunikation. ! sendet und ? empfängt. Ein gemeinsamer Empfang wartet mit &, bis alle passenden Nachrichten verfügbar sind. | verbindet nebenläufige Abläufe; seine Verwendung garantiert keine Reihenfolge der Ausgaben.",
-      "code": "let a; let b;\n{ a ! 4 | b ! 6 | ?(x <- a & y <- b) { (x + y).log() } }",
+      "text": "let parcel erstellt einen Namen für die Kommunikation. ! sendet und ? empfängt. Ein gemeinsamer Empfang wartet mit &, bis alle nötigen Nachrichten da sind. Der Empfang darf vor dem Senden stehen; er wartet auf die Nachricht. Läuft mehreres gleichzeitig, ist die Reihenfolge der Ausgaben nicht festgelegt.",
+      "code": "let a, b\na ! 4\nb ! 6\n?(x <- a & y <- b) (x + y).log()",
       "takeaway": "Fehlt eine Nachricht, wartet der Empfang weiter. Verwende einen gemeinsamen Empfang, wenn spätere Schritte beide Werte benötigen."
     }
   ],
@@ -1217,7 +1202,7 @@
         "Mit toc build zu TVM-Bytecode kompilieren",
         "Als Transaktion zur Ausführung im ALUX-Netzwerk übermitteln"
       ],
-      "scope": "Die Web2-Seite zeigt eine vereinfachte Variante der üblichen Implementierung. In realen Projekten kommen die Anmeldung, Schreibkonflikte, die Bereitstellung und der Betrieb hinzu."
+      "scope": "Die Web2-Seite zeigt eine vereinfachte Variante der üblichen Implementierung. In realen Projekten kommen die Anmeldung, Schreibkonflikte, die Bereitstellung und der Betrieb hinzu. Beim Ausführen auf dieser Seite läuft der Übungsinterpreter dieser Website. Eine Verbindung zum ALUX-Netzwerk besteht nicht."
     },
     "reference": "Offizielle Sprachdokumentation",
     "difference": "Darauf beim Wechsel achten",
@@ -1854,7 +1839,7 @@
       "branch": {
         "term": "Bedingungen: je nach Lage wählen",
         "meaning": "Wie „bei genug Treibstoff losfliegen, sonst Vorräte auffüllen“: Eine Bedingung lässt den Computer wählen, was er tut.",
-        "read": "let fuel = 6 hält den Treibstoff als 6 fest. if prüft fuel > 4. Stimmt das, wird ausgeführt, was nach then in den geschweiften Klammern steht, sonst das, was nach else in den geschweiften Klammern steht. Dieses Beispiel zeigt 1 oder 2 an; das Flugzeug bewegt es nicht."
+        "read": "let fuel = 6 hält den Treibstoff als 6 fest. if prüft fuel > 4. Stimmt das, wird ausgeführt, was nach then steht, sonst das, was nach else steht. Dieses Beispiel zeigt 1 oder 2 an; das Flugzeug bewegt es nicht."
       },
       "repeat": {
         "term": "Wiederholung: dasselbe mehrmals tun",
@@ -1884,7 +1869,7 @@
       "join": {
         "term": "Abstimmung: auf beide Nachrichten warten",
         "meaning": "Um eine Gesamtmenge aus zwei Orten zu berechnen, warte auf beide Berichte, bevor du sie zusammen verarbeitest.",
-        "read": "west ! 4 und east ! 6 schicken 4 und 6. ?(a <- west & b <- east) braucht Zahlen von beiden Seiten, bevor die Addition in seinen geschweiften Klammern ausgeführt wird. Fehlt eine, wird gewartet."
+        "read": "west ! 4 und east ! 6 schicken 4 und 6. ?(a <- west & b <- east) braucht Zahlen von beiden Seiten, bevor die Addition dahinter ausgeführt wird. Fehlt eine, wird gewartet."
       },
       "coordination": {
         "term": "Zusammensetzen: Gelerntes verbinden",
@@ -1974,8 +1959,8 @@
     "nextHint": "Nächster Hinweis",
     "hideHints": "Hinweise ausblenden",
     "hint1": "obstacle ist der Abstand zum nächsten Hindernis, energy die Energie. Prüfe zuerst das Hindernis: Bei weniger als 4 Metern ist ein Sprung nötig. 1.log() bedeutet gleichmäßig gehen, 2.log() sprinten und 3.log() einen Sprung anfordern.",
-    "hint2": "Wähle mit if Bedingung then {Aktion} else {andere Aktion}. Beachte: obstacle < 4 schließt 4 aus, energy > 35 schließt 35 aus.",
-    "hint3": "Schreibe zuerst if obstacle < 4 then { 3.log() }. Prüfe in else die Energie und gib entsprechend 2 oder 1 aus. Ob der angeforderte Sprung gelingt, hängt auch von der tatsächlichen Energie und dem Absprungzeitpunkt ab.",
+    "hint2": "Wähle mit if Bedingung then Aktion else andere Aktion. Beachte: obstacle < 4 schließt 4 aus, energy > 35 schließt 35 aus.",
+    "hint3": "Schreibe zuerst if obstacle < 4 then 3.log(). Prüfe in else die Energie und gib entsprechend 2 oder 1 aus. Ob der angeforderte Sprung gelingt, hängt auch von der tatsächlichen Energie und dem Absprungzeitpunkt ab.",
     "executed": "Diese Aktion stammt aus dem hervorgehobenen Code",
     "previewNote": "Vorschau einer einzelnen Aktion: Die aktuelle Figur startet auf einem separaten kurzen Straßenstück mit dieser Energie und diesem Hindernisabstand. Jeder Schritt dauert 0.2 Sekunden. Beobachte, ob die Anforderung die Figur tatsächlich über das Hindernis bringt. Die Vorschau führt die Strategie nicht weiter aus.",
     "previousFrame": "Vorheriger Schritt",
@@ -2064,7 +2049,7 @@
       "decide": {
         "title": "Eine Aktion für ein Hindernis wählen",
         "goal": "obstacle ist die Entfernung zum nächsten Hindernis. Gib 3 aus, wenn sie kleiner als 4 ist, sonst 1. Derselbe Code muss alle Eingaben verarbeiten. Hier prüfst du die Aktionssignale. Erst bei der Verfolgung führt die Figur sie aus.",
-        "hint": "Verwende if obstacle < 4 then { ... } else { ... } für die beiden Fälle. Genau 4 ist nicht kleiner als 4. Immer 3 auszugeben, passt nicht zu jeder Situation."
+        "hint": "Verwende if obstacle < 4 then ... else ... für die beiden Fälle. Genau 4 ist nicht kleiner als 4. Immer 3 auszugeben, passt nicht zu jeder Situation."
       }
     }
   },
@@ -2484,7 +2469,7 @@
   "academy": {
     "eyebrow": "Spielend lernen",
     "title": "Spielewerkstatt",
-    "intro": "Die Regeln der sechs Handheld-Spiele im Viertel kannst du alle selbst in Tolang neu schreiben. Pro Schritt schreibst du eine Regel. Stimmt sie, kommt sie in den Handheld, und du spielst sofort dein selbst geschriebenes Spiel.",
+    "intro": "Hier gibt es sechs Handheld-Spiele. In jedem Schritt schreibst du eine ihrer Regeln in Tolang. Stimmt sie, kommt sie in den Handheld und du kannst damit spielen. Um die Grafik und die übrigen Regeln kümmert sich der Handheld.",
     "navBuild": "Spielewerkstatt",
     "navArena": "Strategie-Arena",
     "concepts": {

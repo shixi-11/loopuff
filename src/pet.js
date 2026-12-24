@@ -103,7 +103,7 @@ export const battleTurnLimit = 30;
 export const rivals = Object.freeze({
   rookie: {stats: {power: 8, agility: 8, stamina: 8}, source: '1.log()'},
   coach: {stats: {power: 18, agility: 16, stamina: 18}, source:
-    'if myCharge == 1 then {\n  1.log()\n} else {\n  if luck < 6 then {\n    3.log()\n  } else {\n    1.log()\n  }\n}'},
+    'if myCharge == 1 then 1.log()\nelse if luck < 6 then 3.log()\nelse 1.log()'},
 });
 export const battleStarter = '1.log()';
 
@@ -179,7 +179,7 @@ export function petBattle(pet, source, rivalId) {
 // ---------------------------------------------------------------- browser save
 
 export const petStorageKey = 'loopuff-pet-v1';
-export const careStarter = 'if hunger < 50 then {\n  1.log()\n} else {\n  3.log()\n}';
+export const careStarter = 'if hunger < 50 then 1.log()\nelse 3.log()';
 
 export function normalizePetSave(value, now = 0) {
   const ok = v => typeof v === 'string' && v.length <= 4096;

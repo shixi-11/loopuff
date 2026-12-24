@@ -4,16 +4,18 @@ import {run} from './runner.js';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
-export const stackBoardSource = `let best; let submit;
-{ best ! 90
-| submit ! 120
-| ?(score <- submit & top <- best) {
-    if score > top then {
-      best ! score | score.log()
-    } else {
-      best ! top | top.log()
-    }
-  } }`;
+export const stackBoardSource = `let best, submit
+best ! 90
+submit ! 120
+?(score <- submit & top <- best) {
+  if score > top then {
+    best ! score
+    score.log()
+  } else {
+    best ! top
+    top.log()
+  }
+}`;
 
 export const stackWeb2Files = [
   {file: 'schema.sql', code: `CREATE TABLE board (

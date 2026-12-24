@@ -153,7 +153,7 @@ export function run(source,{trace=false,provenance=false}={}){
           const v=yield* expression(node.expr,env,flow);
           env.set(node.name,bind(controlled(derive(v,union(['bind'],node.type==='assign'?['assign']:[])),flow.concepts),node.type==='assign'?env.get(node.name).bindingId:undefined));record(node.type,node,{name:node.name,bindingId:env.get(node.name).bindingId,value:v.data,...(v.data?.kind==='channel'?{channel:v.data.id}:{})},env,flow);break;
         }
-        case 'channel':env.set(node.name,bind(value(fresh(),union(flow.concepts,['channel','bind']))));record('channel',node,{name:node.name,bindingId:env.get(node.name).bindingId,channel:env.get(node.name).data.id},env,flow);break;
+        case 'channel':for(const name of node.names){env.set(name,bind(value(fresh(),union(flow.concepts,['channel','bind']))));record('channel',node,{name,bindingId:env.get(name).bindingId,channel:env.get(name).data.id},env,flow);}break;
         case 'function':{
           const closure=new Map(env),fn=bind(value({kind:'function',node,closure,bound:[],...(provenance?{identity:++functionCount}:{})},['function']));
           closure.set(node.name,fn);env.set(node.name,fn);record('function',node,{name:node.name,params:node.params,kind:node.async?'reply':'sync'},env,flow);break;
@@ -239,22 +239,27 @@ export function run(source,{trace=false,provenance=false}={}){
           yield {kind:'tick'};break;
         }
         case 'receive':{
-          const targets=[];for(const binding of node.bindings)targets.push(yield* expression(binding.channel,env,flow));
-          const messages=yield {kind:'receive',channels:targets.map(v=>channel(v,node)),span:node.span,names:node.bindings.map(binding=>binding.name),context:flow.callId||0,request:trace?++requestSerial:0,references:trace?channelBindings(env):[],scalarNames:trace?scalarNames(env):{},scalarBindings:trace?Object.fromEntries([...env].filter(([,v])=>typeof v.data==='number'||typeof v.data==='boolean').map(([name,v])=>[name,v.bindingId])):{}};
-          const inner=new Map(env),next=control(flow,...messages.map(v=>v.delivery||[]),...targets.map(v=>v.concepts),['receive'],node.bindings.length>1?['join']:[]);
-          const group=node.bindings.map((_,index)=>`${++receiveId}:${index}`);
-          if(group.length>1)jointInputs.push(group);
-          node.bindings.forEach((binding,index)=>{
-            const received=derive(messages[index],['receive']);
-            inner.set(binding.name,bind({...received,inputs:union(received.inputs,[group[index]]),...(received.shapeInputs?{shapeInputs:union(received.shapeInputs,[group[index]])}:{})}));
-          });
-          record('received-names',node,{bindings:node.bindings.map(binding=>binding.name),values:messages.map(message=>message.data)},inner,flow);
-          const result=yield* execute(node.body,inner,next);if(result)return result;break;
+          // A receive never holds up the statements after it: its body becomes a
+          // task of its own, started once this sequence ends or has to wait.
+          const targets=[];for(const binding of node.bindings){const target=yield* expression(binding.channel,env,flow);channel(target,node);targets.push(target);}
+          yield {kind:'defer',task:receiver(node,targets,new Map(env),{...flow})};break;
         }
         default:fail('subset',node);
       }
     }
     return null;
+  }
+  function* receiver(node,targets,env,flow){
+    const messages=yield {kind:'receive',channels:targets.map(v=>v.data),span:node.span,names:node.bindings.map(binding=>binding.name),context:flow.callId||0,request:trace?++requestSerial:0,references:trace?channelBindings(env):[],scalarNames:trace?scalarNames(env):{},scalarBindings:trace?Object.fromEntries([...env].filter(([,v])=>typeof v.data==='number'||typeof v.data==='boolean').map(([name,v])=>[name,v.bindingId])):{}};
+    const next=control(flow,...messages.map(v=>v.delivery||[]),...targets.map(v=>v.concepts),['receive'],node.bindings.length>1?['join']:[]);
+    const group=node.bindings.map((_,index)=>`${++receiveId}:${index}`);
+    if(group.length>1)jointInputs.push(group);
+    node.bindings.forEach((binding,index)=>{
+      const received=derive(messages[index],['receive']);
+      env.set(binding.name,bind({...received,inputs:union(received.inputs,[group[index]]),...(received.shapeInputs?{shapeInputs:union(received.shapeInputs,[group[index]])}:{})}));
+    });
+    record('received-names',node,{bindings:node.bindings.map(binding=>binding.name),values:messages.map(message=>message.data)},env,flow);
+    yield* execute(node.body,env,next);
   }
   function send(target,message,node,flow,env){
     if(target.single&&target.spent)fail('replyUsed',node);
@@ -268,9 +273,10 @@ export function run(source,{trace=false,provenance=false}={}){
   queue.push({task:execute(program,new Map(),{concepts:new Set(),depth:0,sync:false,reply:null}),resume:undefined});
   try{while(queue.length){
     spend();if(queue.length+waiting.length>128)fail('limit');
-    const job=queue.shift(),next=job.task.next(job.resume);job.resume=undefined;
+    const job=queue.shift(),next=job.task.next(job.resume),event=next.value;job.resume=undefined;
+    if(!next.done&&event.kind==='defer'){(job.deferred??=[]).push(event.task);queue.unshift(job);continue;}
+    if(next.done||event.kind==='receive')for(const task of job.deferred?.splice(0)||[])queue.push({task,resume:undefined});
     if(!next.done){
-      const event=next.value;
       if(event.kind==='fork'){for(const task of event.tasks)queue.push({task,resume:undefined});queue.push(job);}
       else if(event.kind==='receive'){
         const messages=consume(event.channels,event);

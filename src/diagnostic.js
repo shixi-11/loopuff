@@ -5,7 +5,8 @@ import {diagnosticIds,diagnosticSourceLimit,normalizeDiagnostic} from '../server
 export {diagnosticIds,diagnosticSourceLimit,normalizeDiagnostic};
 const known=id=>{if(!diagnosticIds.includes(id))throw Error('Unknown diagnostic area');};
 const literal=value=>Array.isArray(value)?`[${value.join(', ')}]`:String(value);
-const sample=(inputs,logs,options={})=>({inputs,logs:logs.map(String),prefix:Object.entries(inputs).map(([key,value])=>`let ${key} = ${literal(value)};`).join('\n')+'\n',suffix:'',...options});
+// The hidden prefix ends in a semicolon, so an answer may start with a minus sign.
+const sample=(inputs,logs,options={})=>{const code=Object.entries(inputs).map(([key,value])=>`let ${key} = ${literal(value)}`).join('\n');return {inputs,logs:logs.map(String),prefix:code+';\n',suffix:'',inputCode:code,...options};};
 export const diagnosticLessons={names:['signal','addition','names'],branch:['comparison','branch'],repeat:['repeat'],counter:['counter'],function:['function'],reply:['reply'],message:['message'],join:['join'],coordination:['coordination']};
 export function diagnosticPuzzle(seed,id){
  known(id);if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Invalid diagnostic seed');
@@ -19,26 +20,26 @@ export function diagnosticPuzzle(seed,id){
  }else if(id==='branch'){
   const threshold=3+roll()%5;
   cases=[0,threshold-1,threshold,threshold+1,12,...Array.from({length:5},()=>roll()%14)].map(fuel=>sample({fuel,threshold},[fuel>threshold?1:2]));
-  require=['name','if','compare'];example='if fuel > threshold then { 1.log() } else { 2.log() }';
+  require=['name','if','compare'];example='if fuel > threshold then 1.log()\nelse 2.log()';
  }else if(id==='repeat'){
   const lists=[[],[0],[3,1,3],[-2,0,4],...Array.from({length:6},()=>Array.from({length:roll()%6},()=>roll()%11-3))];
   cases=lists.map(docks=>{const offset=roll()%5;return sample({docks,offset},docks.map(value=>value+offset));});
   require=['for','name','add'];dataRequire=['for','add'];example='for dock in docks { (dock + offset).log() }';
  }else if(id==='counter'){
   cases=[0,1,2,5,8,...Array.from({length:4},()=>roll()%9)].map(limit=>sample({limit},Array.from({length:limit},(_,i)=>i),{require:limit===1?['while','compare','name']:undefined}));
-  require=['while','compare','name','add'];dataRequire=['add','name'];example='let count = 0; while count < limit { count.log(); count = count + 1 }';
+  require=['while','compare','name','add'];dataRequire=['add','name'];example='let count = 0\nwhile count < limit {\n  count.log()\n  count = count + 1\n}';
  }else if(id==='function'||id==='reply'){
   const pairs=[[0,0],[0,7],[4,0],[-3,8],[6,-2],...Array.from({length:7},()=>[roll()%19-5,roll()%11-3])],name=id==='function'?'combine':'boost';
   cases=pairs.map(([cargo,reserve])=>sample({cargo,reserve},[cargo+reserve],{prefix:'',suffix:`\n${name}(${cargo}, ${reserve}).log()`,inputCode:`${name}(${cargo}, ${reserve})`}));
   require=['name','add','call',...(id==='reply'?['reply']:[])];dataRequire=['add','call',...(id==='reply'?['reply']:[])];
-  example=id==='function'?'sync fn combine(a,b) { return a + b }':'fn boost(a,b) { return ! (a + b) }';
+  example=id==='function'?'sync fn combine(a, b) { return a + b }':'fn boost(a, b) { return ! (a + b) }';
  }else if(id==='message'){
-  cases=[0,1,-3,9,...Array.from({length:6},()=>roll()%21-6)].map(parcel=>sample({parcel},[parcel+1],{prefix:`let mailbox;\n{ mailbox ! ${parcel} | {\n`,suffix:'\n} }',inputCode:`mailbox ! ${parcel}`}));
-  require=['name','receive','add'];dataRequire=['receive','add'];example='?(value <- mailbox) { (value + 1).log() }';
+  cases=[0,1,-3,9,...Array.from({length:6},()=>roll()%21-6)].map(parcel=>sample({parcel},[parcel+1],{prefix:`let mailbox\nmailbox ! ${parcel};\n`,inputCode:`mailbox ! ${parcel}`}));
+  require=['name','receive','add'];dataRequire=['receive','add'];example='?(value <- mailbox) (value + 1).log()';
  }else{
   const pairs=[[0,0],[0,5],[4,0],[-2,7],[3,-4],...Array.from({length:7},()=>[roll()%13-3,roll()%17-4])];
-  cases=pairs.map(([westLoad,eastLoad])=>sample({westLoad,eastLoad},[westLoad+eastLoad],{prefix:`let west; let east;\n{ west ! ${westLoad} | east ! ${eastLoad} | {\n`,suffix:'\n} }',inputCode:`west ! ${westLoad};\neast ! ${eastLoad}`}));
-  require=['name','receive','join','add'];dataRequire=['receive','join','add'];example='?(a <- west & b <- east) { (a + b).log() }';
+  cases=pairs.map(([westLoad,eastLoad])=>sample({westLoad,eastLoad},[westLoad+eastLoad],{prefix:`let west, east\nwest ! ${westLoad}\neast ! ${eastLoad};\n`,inputCode:`west ! ${westLoad}\neast ! ${eastLoad}`}));
+  require=['name','receive','join','add'];dataRequire=['receive','join','add'];example='?(a <- west & b <- east) (a + b).log()';
  }
  return {id,cases,require,dataRequire,example,lessons:diagnosticLessons[id],...(id==='function'||id==='reply'?{callKind:id==='function'?'sync':'reply'}:{})};
 }

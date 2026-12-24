@@ -87,7 +87,7 @@ export function verifyLegacy() {
   const expected=[
     ['signal','7.log()',[],['12'],'9.log()'],
     ['addition','(2 + 3).log()',['add'],['11'],'(2 + 6).log()'],
-    ['names','let n = 5;\n(n + 2).log()',['name','add'],['14'],'let n = 8;\n(n + 2).log()'],
+    ['names','let n = 5\n(n + 2).log()',['name','add'],['14'],'let n = 8\n(n + 2).log()'],
     ['leap','(2 + 3).log()',['add'],['6'],'(2 + 5).log()']
   ];
   assert.deepEqual(course.slice(0,4).map(item=>[item.id,item.source,item.independent.require,item.independent.logs,item.remix.source]),expected,

@@ -71,7 +71,7 @@
     "predictionHint": "Follow each calculation, then consider what .log() displays.",
     "close": "Close",
     "chapterNote": "13 missions · Programming foundations, Tolang and coordination",
-    "footer": "From your first question to your first program.",
+    "footer": "Loopuff: learn Tolang by playing.",
     "launch": "Read it, then write it ↗",
     "navigation": "Main navigation",
     "navHome": "Home",
@@ -166,7 +166,7 @@
     },
     {
       "title": "Give a value a name",
-      "intro": "let n = 5; binds the name n to 5. Using n later refers to that value. The semicolon ends the declaration.",
+      "intro": "let n = 5 binds the name n to 5. Using n later refers to that value. Write one statement per line; no semicolon is needed at the end.",
       "goal": "Use the name n in a new calculation.",
       "result": "n refers to 5, so n + 2 produces 7.",
       "question": "Why does n + 2 produce 7?",
@@ -184,12 +184,12 @@
       "coach": [
         [
           "Fragment",
-          "let n = 5; gives the value 5 the name n. The semicolon ends this declaration.",
+          "let n = 5 gives the value 5 the name n.",
           "Use the name n in a new calculation."
         ],
         [
           "Fragment",
-          "A line break makes this program easier to read. It does not display a blank line.",
+          "The line break separates the two statements. It does not display an empty line.",
           "Use the name n in a new calculation."
         ],
         [
@@ -320,11 +320,6 @@
         [
           "Fragment",
           "This output runs only when the condition is false.",
-          "Use the fuel check to choose one signal."
-        ],
-        [
-          "Fragment",
-          "Close the selected-branch structure.",
           "Use the fuel check to choose one signal."
         ]
       ]
@@ -501,7 +496,7 @@
     },
     {
       "title": "Deliver a cargo message",
-      "intro": "let parcel; creates a channel. ! sends a value; a receive pattern binds the arriving value. | places these activities alongside one another.",
+      "intro": "let parcel creates a channel. ! sends a value; ?( ) receives one and gives it a name.",
       "goal": "Send 7 and display the value received from parcel.",
       "result": "The receive pattern takes the message 7 and names it value. The body displays that value.",
       "question": "Where does value get its number?",
@@ -535,11 +530,6 @@
         [
           "Fragment",
           "Display the received value.",
-          "Send 7 and display the value received from parcel."
-        ],
-        [
-          "Fragment",
-          "Close the receiver body and the parallel group.",
           "Send 7 and display the value received from parcel."
         ]
       ]
@@ -585,11 +575,6 @@
         [
           "Fragment",
           "Add the two received values and display the result.",
-          "Receive both reports and display their sum."
-        ],
-        [
-          "Fragment",
-          "Close the joined receiver and the parallel group.",
           "Receive both reports and display their sum."
         ]
       ]
@@ -659,7 +644,7 @@
         ],
         [
           "Fragment",
-          "Close the receiver and the parallel group.",
+          "The closing brace ends what happens after receiving.",
           "Join both reports, call total, and add 5 only when the total is greater than 12."
         ]
       ]
@@ -674,7 +659,7 @@
     },
     {
       "title": "From text to action",
-      "text": "A compiler analyses text and translates it into a form a runtime can execute. This game's small interpreter first builds a structure, then evaluates it.",
+      "text": "A compiler analyses text and translates it into a form a runtime can execute. This game's small interpreter first builds a structure, then evaluates it. All code on this site runs on that interpreter, not on the official TVM.",
       "code": "(2 + 3).log()",
       "takeaway": "Meaning comes from structure: add first, then display. This game does not run the full Tolang compilation pipeline."
     },
@@ -705,13 +690,13 @@
     {
       "title": "Return a value or reply",
       "text": "sync fn with return value produces a call-stack result. return ! value sends a function reply. Write the return explicitly: a function does not automatically return its last expression. A missing reply can leave its caller waiting.",
-      "code": "fn boost(load) { return ! (load + 2) };\nboost(5).log()",
+      "code": "fn boost(load) { return ! (load + 2) }\nboost(5).log()",
       "takeaway": "Fewer arguments can create a partially applied function. Too many arguments do not create extra parameters."
     },
     {
       "title": "Coordinate messages",
-      "text": "let parcel; creates a communication name. ! sends and ? receives. A joint receive uses & to wait until all matching messages are available. | composes concurrent work; its appearance does not promise which output comes first.",
-      "code": "let a; let b;\n{ a ! 4 | b ! 6 | ?(x <- a & y <- b) { (x + y).log() } }",
+      "text": "let parcel creates a communication name. ! sends and ? receives. A joint receive uses & to wait until every message it needs has arrived. A receive may be written before the send; it waits for the message. When several things run at once, the order of their outputs is not guaranteed.",
+      "code": "let a, b\na ! 4\nb ! 6\n?(x <- a & y <- b) (x + y).log()",
       "takeaway": "If one message is missing, the receive stays waiting. Use a joint receive when later work requires both values."
     }
   ],
@@ -1217,7 +1202,7 @@
         "toc build compiles to TVM bytecode",
         "Submit it in a transaction for the ALUX network to run"
       ],
-      "scope": "The Web2 side is a trimmed version of the usual approach. Real projects also handle sign-in, write conflicts, deployment and operations."
+      "scope": "The Web2 side is a trimmed version of the usual approach. Real projects also handle sign-in, write conflicts, deployment and operations. Run here uses this site's practice interpreter. It does not connect to the ALUX network."
     },
     "reference": "Official language documentation",
     "difference": "Watch for this when switching",
@@ -1854,7 +1839,7 @@
       "branch": {
         "term": "Conditions: choose according to the situation",
         "meaning": "Like departing when there is enough fuel and resupplying otherwise, a condition lets the computer choose what to do.",
-        "read": "let fuel = 6 records fuel as 6. if checks fuel > 4. If true, it runs the braces after then; otherwise, the braces after else. This example displays 1 or 2; it does not move the aircraft."
+        "read": "let fuel = 6 records fuel as 6. if checks fuel > 4. If true, it does what follows then; otherwise, what follows else. This example displays 1 or 2; it does not move the aircraft."
       },
       "repeat": {
         "term": "Repetition: do the same thing several times",
@@ -1884,7 +1869,7 @@
       "join": {
         "term": "Coordination: wait for both messages",
         "meaning": "To calculate a total from two locations, wait for both reports before processing them together.",
-        "read": "west ! 4 and east ! 6 send 4 and 6. ?(a <- west & b <- east) requires numbers from both sides before running the addition inside its braces. It waits if one is missing."
+        "read": "west ! 4 and east ! 6 send 4 and 6. ?(a <- west & b <- east) requires numbers from both sides before doing the addition that follows. It waits if one is missing."
       },
       "coordination": {
         "term": "Composition: connect the ideas you have learned",
@@ -1974,8 +1959,8 @@
     "nextHint": "Show another hint",
     "hideHints": "Hide hints",
     "hint1": "obstacle is the distance to the next barrier; energy is your stamina. Check the barrier first: jump if it is less than 4 metres away. 1.log() moves steadily, 2.log() sprints, and 3.log() requests a jump.",
-    "hint2": "Choose with if condition then {action} else {other action}. Remember that obstacle < 4 excludes 4, and energy > 35 excludes 35.",
-    "hint3": "Start with if obstacle < 4 then { 3.log() }. Inside else, check energy to choose between output 2 and 1. A jump request still depends on actual stamina and take-off timing.",
+    "hint2": "Choose with if condition then action else other action. Remember that obstacle < 4 excludes 4, and energy > 35 excludes 35.",
+    "hint3": "Start with if obstacle < 4 then 3.log(). Inside else, check energy to choose between output 2 and 1. A jump request still depends on actual stamina and take-off timing.",
     "executed": "The highlighted code produced this action",
     "previewNote": "Single-action preview: your character re-enacts this energy and obstacle distance on a separate short street, in 0.2-second steps. Watch whether it actually clears the barrier. The preview does not keep running your whole strategy.",
     "previousFrame": "Previous step",
@@ -2064,7 +2049,7 @@
       "decide": {
         "title": "Choose an action for a barrier",
         "goal": "obstacle is the distance to the next barrier. Output 3 below 4; otherwise output 1. The same code must handle every input. Here you check action signals; a character acts on them when you enter the pursuit.",
-        "hint": "Use if obstacle < 4 then { ... } else { ... } for the two situations. Exactly 4 is not less than 4. Always outputting 3 cannot handle every situation."
+        "hint": "Use if obstacle < 4 then ... else ... for the two situations. Exactly 4 is not less than 4. Always outputting 3 cannot handle every situation."
       }
     }
   },
@@ -2484,7 +2469,7 @@
   "academy": {
     "eyebrow": "Learn by playing",
     "title": "Game Workshop",
-    "intro": "All six handheld games in the district run on rules you can rewrite in Tolang. Each step asks for one rule. Get it right and it goes into the handheld, so you can play the game you wrote straight away.",
+    "intro": "There are six handheld games here. In each step you write one of their rules in Tolang. When it is right, it goes into the handheld and you can play with it. The handheld takes care of the graphics and the other rules.",
     "navBuild": "Game Workshop",
     "navArena": "Strategy Arena",
     "concepts": {

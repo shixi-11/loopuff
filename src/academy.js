@@ -17,86 +17,86 @@ const rule = (id, inputs, outputs, cases, starter, reference, concepts) => ({id,
 export const academyGames = [
   {id: 'snake', defaults: snakeRules, steps: [
     rule('grow', ['score', 'eaten'], ['score', 'eaten'], [[0, 0], [10, 1], [90, 9]],
-      'score.log();\neaten.log()', '(score + 10).log();\n(eaten + 1).log()', ['calc']),
+      'score.log()\neaten.log()', '(score + 10).log()\n(eaten + 1).log()', ['calc']),
     rule('move', ['headX', 'headY', 'direction'], ['x', 'y'], product([[0, 0], [7, 6], [19, 13]], [1, 2, 3, 4]).map(([[x, y], d]) => [x, y, d]),
-      'sync fn stepX(d) {\n  if d == 2 then { return 1 } else { return 0 }\n};\n(headX + stepX(direction)).log();\nheadY.log()',
-      'sync fn stepX(d) {\n  if d == 1 then { return 0 - 1 } else {\n    if d == 2 then { return 1 } else { return 0 }\n  }\n};\nsync fn stepY(d) {\n  if d == 3 then { return 0 - 1 } else {\n    if d == 4 then { return 1 } else { return 0 }\n  }\n};\n(headX + stepX(direction)).log();\n(headY + stepY(direction)).log()',
+      'sync fn stepX(d) {\n  if d == 2 then return 1\n  else return 0\n}\n(headX + stepX(direction)).log()\nheadY.log()',
+      'sync fn stepX(d) {\n  if d == 1 then return -1\n  else if d == 2 then return 1\n  else return 0\n}\nsync fn stepY(d) {\n  if d == 3 then return -1\n  else if d == 4 then return 1\n  else return 0\n}\n(headX + stepX(direction)).log()\n(headY + stepY(direction)).log()',
       ['if', 'function']),
     rule('crash', ['x', 'y', 'columns', 'rows', 'body'], ['crash'],
       [[-1, 5], [0, 5], [19, 5], [20, 5], [5, -1], [5, 0], [5, 13], [5, 14], [8, 8]].map(([x, y]) => [x, y, 20, 14, 0]).concat([[8, 8, 20, 14, 1], [0, 13, 20, 14, 1]]),
-      'if x < 0 then {\n  1.log()\n} else {\n  0.log()\n}',
-      'if x < 0 or x >= columns or y < 0 or y >= rows or body == 1 then {\n  1.log()\n} else {\n  0.log()\n}', ['if', 'compare', 'logic']),
+      'if x < 0 then 1.log()\nelse 0.log()',
+      'if x < 0 or x >= columns or y < 0 or y >= rows or body == 1 then 1.log()\nelse 0.log()', ['if', 'compare', 'logic']),
     rule('turn', ['direction', 'pending', 'pressed'], ['pending'],
       product([1, 2, 3, 4], [0, 1], [1, 2, 3, 4]).map(([d, p, k]) => [d, p ? (d < 3 ? 3 : 1) : 0, k]),
       'pressed.log()',
-      'sync fn back(d) {\n  if d == 1 then { return 2 } else {\n    if d == 2 then { return 1 } else {\n      if d == 3 then { return 4 } else { return 3 }\n    }\n  }\n};\nif pending == 0 and pressed != direction and pressed != back(direction) then {\n  pressed.log()\n} else {\n  pending.log()\n}',
+      'sync fn back(d) {\n  if d == 1 then return 2\n  else if d == 2 then return 1\n  else if d == 3 then return 4\n  else return 3\n}\nif pending == 0 and pressed != direction and pressed != back(direction) then pressed.log()\nelse pending.log()',
       ['if', 'logic', 'function']),
     rule('speed', ['eaten'], ['ticks'], [[0], [1], [10], [17], [18], [19], [30]],
-      '(28 - eaten).log()', 'if 28 - eaten < 10 then {\n  10.log()\n} else {\n  (28 - eaten).log()\n}', ['if', 'compare']),
-    {id: 'auto', kind: 'strategy', starter: 'if foodX > headX then { right() } else { left() }'}
+      '(28 - eaten).log()', 'if 28 - eaten < 10 then 10.log()\nelse (28 - eaten).log()', ['if', 'compare']),
+    {id: 'auto', kind: 'strategy', starter: 'if foodX > headX then right()\nelse left()'}
   ]},
   {id: 'sokoban', defaults: sokobanRules, steps: [
     rule('reward', ['level'], ['points'], [[1], [2], [3], [4], [5]], '100.log()', '(level * 100).log()', ['calc']),
     rule('step', ['direction'], ['dx', 'dy'], [[1], [2], [3], [4]],
-      'sync fn dx(d) {\n  if d == 2 then { return 1 } else { return 0 }\n};\ndx(direction).log();\n0.log()',
-      'sync fn dx(d) {\n  if d == 2 then { return 1 } else {\n    if d == 4 then { return 0 - 1 } else { return 0 }\n  }\n};\nsync fn dy(d) {\n  if d == 3 then { return 1 } else {\n    if d == 1 then { return 0 - 1 } else { return 0 }\n  }\n};\ndx(direction).log();\ndy(direction).log()',
+      'sync fn dx(d) {\n  if d == 2 then return 1\n  else return 0\n}\ndx(direction).log()\n0.log()',
+      'sync fn dx(d) {\n  if d == 2 then return 1\n  else if d == 4 then return -1\n  else return 0\n}\nsync fn dy(d) {\n  if d == 3 then return 1\n  else if d == 1 then return -1\n  else return 0\n}\ndx(direction).log()\ndy(direction).log()',
       ['if', 'function']),
     rule('solved', ['boxes', 'onGoals'], ['solved'], [[1, 1], [1, 0], [2, 1], [3, 3], [3, 2]],
-      '0.log()', 'if onGoals == boxes then {\n  1.log()\n} else {\n  0.log()\n}', ['if', 'compare']),
+      '0.log()', 'if onGoals == boxes then 1.log()\nelse 0.log()', ['if', 'compare']),
     rule('push', ['target', 'beyond'], ['result'], product([0, 1, 2, 3, 4], [0, 1, 2, 3, 4]),
-      'if target == 1 then {\n  0.log()\n} else {\n  1.log()\n}',
-      'sync fn solid(code) {\n  if code == 1 or code == 3 or code == 4 then { return 1 } else { return 0 }\n};\nif target == 1 then {\n  0.log()\n} else {\n  if target == 3 or target == 4 then {\n    if solid(beyond) == 1 then { 0.log() } else { 2.log() }\n  } else {\n    1.log()\n  }\n}',
+      'if target == 1 then 0.log()\nelse 1.log()',
+      'sync fn solid(code) {\n  if code == 1 or code == 3 or code == 4 then return 1\n  else return 0\n}\nif target == 1 then 0.log()\nelse if target == 3 or target == 4 then {\n  if solid(beyond) == 1 then 0.log()\n  else 2.log()\n} else 1.log()',
       ['if', 'logic', 'function']),
     {id: 'auto', kind: 'strategy', starter: 'wait()'}
   ]},
   {id: 'breakout', defaults: breakoutRules, steps: [
     rule('serve', ['wave'], ['speed'], [[1], [2], [3]], '132.log()', '(132 + (wave - 1) * 14).log()', ['calc']),
     rule('brick', ['hp', 'wave'], ['points'], product([0, 1], [1, 2, 3]),
-      '10.log()', 'if hp == 0 then {\n  (50 * wave).log()\n} else {\n  10.log()\n}', ['if', 'calc']),
+      '10.log()', 'if hp == 0 then (50 * wave).log()\nelse 10.log()', ['if', 'calc']),
     rule('miss', ['lives'], ['lives', 'over'], [[3], [2], [1]],
-      'lives.log();\n0.log()', '(lives - 1).log();\nif lives - 1 == 0 then { 1.log() } else { 0.log() }', ['calc', 'if']),
+      'lives.log()\n0.log()', '(lives - 1).log()\nif lives - 1 == 0 then 1.log()\nelse 0.log()', ['calc', 'if']),
     rule('cleared', ['wave'], ['bonus', 'won'], [[1], [2], [3]],
-      '200.log();\n0.log()', 'if wave == 3 then {\n  500.log();\n  1.log()\n} else {\n  200.log();\n  0.log()\n}', ['if']),
-    {id: 'auto', kind: 'strategy', starter: 'if attached == 1 then { fire() } else { wait() }'}
+      '200.log()\n0.log()', 'if wave == 3 then {\n  500.log()\n  1.log()\n} else {\n  200.log()\n  0.log()\n}', ['if']),
+    {id: 'auto', kind: 'strategy', starter: 'if attached == 1 then fire()\nelse wait()'}
   ]},
   {id: 'blocks', defaults: blocksRules, steps: [
     rule('drop', ['distance'], ['bonus'], [[0], [1], [7], [18]], 'distance.log()', '(2 * distance).log()', ['calc']),
     rule('level', ['lines'], ['level'], [[0], [9], [10], [19], [20], [57]], '1.log()', '(1 + lines / 10).log()', ['calc']),
     rule('full', ['filled', 'width'], ['full'], [[10, 10], [9, 10], [0, 10], [1, 10]],
-      '0.log()', 'if filled == width then {\n  1.log()\n} else {\n  0.log()\n}', ['if', 'compare']),
+      '0.log()', 'if filled == width then 1.log()\nelse 0.log()', ['if', 'compare']),
     rule('points', ['count', 'level', 'combo'], ['points'], product([1, 2, 3, 4], [1, 3], [0, 2]),
       '(count * 100).log()',
-      'sync fn base(n) {\n  if n == 1 then { return 100 } else {\n    if n == 2 then { return 300 } else {\n      if n == 3 then { return 500 } else { return 800 }\n    }\n  }\n};\n(base(count) * level + combo * 50 * level).log()',
+      'sync fn base(n) {\n  if n == 1 then return 100\n  else if n == 2 then return 300\n  else if n == 3 then return 500\n  else return 800\n}\n(base(count) * level + combo * 50 * level).log()',
       ['if', 'function', 'calc']),
     {id: 'auto', kind: 'strategy', starter: 'drop()'}
   ]},
   {id: 'tanks', defaults: tanksRules, steps: [
     rule('kill', ['wave'], ['points'], [[1], [2], [3]], '100.log()', '(100 * wave).log()', ['calc']),
-    rule('wall', ['tile'], ['tile'], [[1], [2]], 'tile.log()', 'if tile == 1 then {\n  0.log()\n} else {\n  tile.log()\n}', ['if']),
+    rule('wall', ['tile'], ['tile'], [[1], [2]], 'tile.log()', 'if tile == 1 then 0.log()\nelse tile.log()', ['if']),
     rule('hurt', ['health', 'shielded'], ['health', 'over'], product([3, 2, 1], [0, 1]),
-      'health.log();\n0.log()',
-      'if shielded == 1 then {\n  health.log();\n  0.log()\n} else {\n  (health - 1).log();\n  if health - 1 <= 0 then { 1.log() } else { 0.log() }\n}', ['if', 'calc']),
+      'health.log()\n0.log()',
+      'if shielded == 1 then {\n  health.log()\n  0.log()\n} else {\n  (health - 1).log()\n  if health - 1 <= 0 then 1.log()\n  else 0.log()\n}', ['if', 'calc']),
     rule('quota', ['wave'], ['total', 'onScreen'], [[1], [2], [3]],
-      '6.log();\n2.log()', '(4 + wave * 2).log();\nif wave + 1 > 4 then { 4.log() } else { (wave + 1).log() }', ['calc', 'if']),
+      '6.log()\n2.log()', '(4 + wave * 2).log()\nif wave + 1 > 4 then 4.log()\nelse (wave + 1).log()', ['calc', 'if']),
     {id: 'auto', kind: 'strategy', starter: 'fire()'}
   ]},
   {id: 'flight', defaults: flightRules, steps: [
-    rule('kill', ['hp'], ['points'], [[0], [1]], '100.log()', 'if hp == 0 then {\n  100.log()\n} else {\n  0.log()\n}', ['if']),
-    rule('armor', ['wave'], ['hp'], [[1], [5], [6], [9]], '1.log()', 'if wave > 5 then {\n  2.log()\n} else {\n  1.log()\n}', ['if', 'compare']),
+    rule('kill', ['hp'], ['points'], [[0], [1]], '100.log()', 'if hp == 0 then 100.log()\nelse 0.log()', ['if']),
+    rule('armor', ['wave'], ['hp'], [[1], [5], [6], [9]], '1.log()', 'if wave > 5 then 2.log()\nelse 1.log()', ['if', 'compare']),
     rule('speed', ['dx', 'dy'], ['speed'], product([-1, 0, 1], [-1, 0, 1]),
-      '124.log()', 'if dx != 0 and dy != 0 then {\n  88.log()\n} else {\n  124.log()\n}', ['if', 'logic']),
+      '124.log()', 'if dx != 0 and dy != 0 then 88.log()\nelse 124.log()', ['if', 'logic']),
     rule('hurt', ['health', 'shielded'], ['health', 'over'], product([3, 2, 1], [0, 1]),
-      'health.log();\n0.log()',
-      'if shielded == 1 then {\n  health.log();\n  0.log()\n} else {\n  if health - 1 <= 0 then {\n    0.log();\n    1.log()\n  } else {\n    (health - 1).log();\n    0.log()\n  }\n}', ['if', 'calc']),
+      'health.log()\n0.log()',
+      'if shielded == 1 then {\n  health.log()\n  0.log()\n} else if health - 1 <= 0 then {\n  0.log()\n  1.log()\n} else {\n  (health - 1).log()\n  0.log()\n}', ['if', 'calc']),
     {id: 'auto', kind: 'strategy', starter: 'fire()'}
   ]}
 ];
 
 /** Controller track: the handheld only ever receives numbers; buttons are wiring. */
 export const academyController = {id: 'controller', game: 'blocks', steps: [
-  {id: 'signal', kind: 'signal', starter: 'right();\nright();\ndrop()', reference: '2.log();\n2.log();\n7.log()', expected: [2, 2, 7], concepts: ['signal']},
+  {id: 'signal', kind: 'signal', starter: 'right()\nright()\ndrop()', reference: '2.log()\n2.log()\n7.log()', expected: [2, 2, 7], concepts: ['signal']},
   {id: 'wire', kind: 'wire', inputs: ['key'], cases: [[1], [2], [3], [4], [5], [6]], starter: 'key.log()',
-    reference: 'if key == 5 then {\n  6.log()\n} else {\n  if key == 6 then { 7.log() } else { key.log() }\n}', concepts: ['if']}
+    reference: 'if key == 5 then 6.log()\nelse if key == 6 then 7.log()\nelse key.log()', concepts: ['if']}
 ]};
 
 /** Physical keys as numbers: 1 ←, 2 →, 3 ↑, 4 ↓, 5 A, 6 B. */

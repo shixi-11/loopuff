@@ -27,8 +27,8 @@ export function vaultPuzzle(seed, stage) {
   return {
     a,b,c,stage,
     goal:{logs:(stage===2?[a,a+b,a+b+c]:[a+b]).map(String),require:[]},
-    starter:stage===0?`(${a} + 0).log()`:stage===1?`let energy = ${a};\n(energy + 0).log()`:'',
-    example:stage===0?`(${a} + ${b}).log()`:stage===1?`let energy = ${a};\n(energy + ${b}).log()`:`let signal = ${a};\nsignal.log();\n(signal + ${b}).log();\n(signal + ${b} + ${c}).log()`
+    starter:stage===0?`(${a} + 0).log()`:stage===1?`let energy = ${a}\n(energy + 0).log()`:'',
+    example:stage===0?`(${a} + ${b}).log()`:stage===1?`let energy = ${a}\n(energy + ${b}).log()`:`let signal = ${a}\nsignal.log()\n(signal + ${b}).log()\n(signal + ${b} + ${c}).log()`
   };
 }
 export function inspectVault(state, source) {

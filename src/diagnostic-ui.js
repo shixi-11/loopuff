@@ -8,11 +8,11 @@ const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const code=source=>`<pre dir="ltr">${esc(source)}</pre>`;
 const freshSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const outlines={
- names:'(cargo + ___).log()',branch:'if fuel > ___ then {\n  ___.log()\n} else {\n  ___.log()\n}',
- repeat:'for dock in docks {\n  (dock + ___).log()\n}',counter:'let count = 0;\nwhile count < ___ {\n  count.log();\n  count = ___\n}',
- function:'sync fn combine(a, b) {\n  return ___\n}',reply:'fn boost(a, b) {\n  return ! ___\n}',
- message:'?(value <- mailbox) {\n  (___ + 1).log()\n}',join:'?(a <- west & b <- east) {\n  (___ + ___).log()\n}',
- coordination:'sync fn total(a, b) { return ___ };\n?(a <- west & b <- east) {\n  let load = total(___, ___);\n  if load > ___ then {\n    (load + ___).log()\n  } else { load.log() }\n}'
+ names:'(cargo + ___).log()',branch:'if fuel > ___ then ___.log()\nelse ___.log()',
+ repeat:'for dock in docks { (dock + ___).log() }',counter:'let count = 0\nwhile count < ___ {\n  count.log()\n  count = ___\n}',
+ function:'sync fn combine(a, b) { return ___ }',reply:'fn boost(a, b) { return ! ___ }',
+ message:'?(value <- mailbox) (___ + 1).log()',join:'?(a <- west & b <- east) (___ + ___).log()',
+ coordination:'sync fn total(a, b) { return ___ }\n?(a <- west & b <- east) {\n  let load = total(___, ___)\n  if load > ___ then (load + ___).log()\n  else load.log()\n}'
 };
 export function mountDiagnostic(root,{text:t,feedbackText:f,applicationText,applicationTitles,ui,errors,concepts,statuses,lessons,initial,model,urls,onChange=()=>true,onPassed=()=>{},onSelect=()=>{},reduced={matches:false}}){
  let disposed=false,timer=null,busy=null,caseIndex=0,outputIndex=0,resetArmed=false,saveSerial=0,saveFailed=false;

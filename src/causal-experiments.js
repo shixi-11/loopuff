@@ -9,10 +9,10 @@ export function experimentSource(kind,settings){
  if(!experimentKinds.includes(kind))throw Error('Unknown experiment');
  if(!['a','b'].every(key=>typeof settings[key]==='string'&&/^\d{1,2}$/.test(settings[key])))return null;
  const a=Number(settings.a),b=Number(settings.b);
- if(kind==='function')return `sync fn combine(a, b) {\n  return a + b\n};\nlet load = combine(${a}, ${b});\nload.log()`;
+ if(kind==='function')return `sync fn combine(a, b) {\n  return a + b\n}\nlet load = combine(${a}, ${b})\nload.log()`;
  if(typeof settings.west!=='boolean'||typeof settings.east!=='boolean')return null;
- const parts=[...(settings.west?[`west ! ${a}`]:[]),...(settings.east?[`east ! ${b}`]:[]),'?(a <- west & b <- east) {\n  (a + b).log()\n}'];
- return `let west; let east;\n{ ${parts.join('\n| ')}\n}`;
+ const parts=[...(settings.west?[`west ! ${a}`]:[]),...(settings.east?[`east ! ${b}`]:[]),'?(a <- west & b <- east) (a + b).log()'];
+ return `let west, east\n${parts.join('\n')}`;
 }
 export function runExperiment(kind,settings){
  const source=experimentSource(kind,settings);return source===null?null:observeProgram(source);

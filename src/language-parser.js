@@ -80,7 +80,8 @@ export function parse(source) {
     // The semicolon after a lone branch or body belongs to the statement around it.
     const start=position(),close=()=>{if(!alone)optional(';');};let node;
     if(optional('let')){
-      const id=name();node=optional('=')?{type:'bind',name:id,expr:expression()}:{type:'channel',name:id};
+      const names=[name()],commas=[];while(peek()===','){commas.push(position());cursor++;names.push(name());}
+      node=names.length===1&&optional('=')?{type:'bind',name:names[0],expr:expression()}:{type:'channel',names,commas};
       if(!alone&&!optional(';')&&!['}', '|', undefined].includes(peek())&&!lineBreak())take(';');
     }else if(peek()==='fn'||peek()==='sync'){
       const sync=optional('sync');take('fn');const id=name();take('(');const params=[];
@@ -166,7 +167,7 @@ function validate(nodes,names,context){
     const loopTail=context.loopTailEligible&&index===nodes.length-1;
     switch(node.type){
       case 'bind':check(node.expr);names.add(node.name);break;
-      case 'channel':names.add(node.name);break;
+      case 'channel':node.names.forEach(name=>names.add(name));break;
       case 'assign':
         if(!names.has(node.name))error('name',node);
         if(context.forBindings?.some(binding=>binding.name===node.name&&binding.collides))error('bindingScope',node);
@@ -202,7 +203,7 @@ function validate(nodes,names,context){
       case 'receive':
         if(context.sync)error('subset',node);
         node.bindings.forEach(binding=>check(binding.channel));
-        validate(node.body,new Set([...names,...node.bindings.map(binding=>binding.name)]),{...context,arm:false,tailCarry:null});break;
+        validate(node.body,new Set([...names,...node.bindings.map(binding=>binding.name)]),{...context,loop:false,state:null,forBindings:null,arm:false,tailCarry:null});break;
       default:check(node.expr);
     }
   }

@@ -5,7 +5,7 @@ const layouts = [[], [3, 7, 11], [2, 6, 10, 14]];
 export function chasePuzzle(stage) {
   if (!Number.isInteger(stage) || stage < 0 || stage > 2) throw Error('Unknown chase stage');
   return { finish:18, gap:4 + (stage === 2 ? 1 : 0), blocks:[...layouts[stage]], maxSignals:8,
-    starter:stage === 0 ? '1.log();\n1.log()' : stage === 1 ? 'let step = 1;\n(step + 1).log();\n(step + 1).log()' : '' };
+    starter:stage === 0 ? '1.log()\n1.log()' : stage === 1 ? 'let step = 1\n(step + 1).log()\n(step + 1).log()' : '' };
 }
 
 // Each integer is a game movement command. The runner still only prints values.
