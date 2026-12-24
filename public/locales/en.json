@@ -446,7 +446,7 @@
     "output": "Your output",
     "next": "Next mechanism",
     "replay": "New clues, another run",
-    "allDone": "All three mechanisms are open. Fresh clues let you try another solution; your stamps stay with you.",
+    "allDone": "All three mechanisms are open. Fresh clues let you try another solution.",
     "help": "Need a starting point?",
     "meaning": "let gives a value a name. + adds numbers. .log() sends the result to the output.",
     "running": "Sending signals…",
@@ -1531,7 +1531,7 @@
         "read": "First find where the data comes from, then how it is calculated, and finally how a condition decides the output. Follow that path one step at a time."
       }
     },
-    "vaultCompare": "Compare them with the target, edit the code, and run again. Match the numbers and their order to open the lock."
+    "vaultCompare": "Run it, then compare the numbers the lock received with the target. When the numbers and their order match, the lock opens."
   },
   "causalExperiments": {
     "functionTitle": "Try it: give two numbers to the same set of instructions",

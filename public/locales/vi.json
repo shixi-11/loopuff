@@ -446,7 +446,7 @@
     "output": "Kết quả của bạn",
     "next": "Cơ chế tiếp theo",
     "replay": "Đổi manh mối, chơi lại",
-    "allDone": "Cả ba cơ chế đã mở. Thử cách viết khác với manh mối mới; dấu ấn đã nhận vẫn được giữ lại.",
+    "allDone": "Cả ba cơ chế đã mở. Thử cách viết khác với manh mối mới.",
     "help": "Cần gợi ý?",
     "meaning": "let đặt tên cho giá trị, + cộng các số, .log() xuất kết quả.",
     "running": "Đang gửi tín hiệu…",
@@ -1531,7 +1531,7 @@
         "read": "Trước tiên xem dữ liệu đến từ đâu, tiếp theo xem nó được tính thế nào, cuối cùng xem điều kiện quyết định đầu ra ra sao. Hãy đi theo con đường đó từng bước một."
       }
     },
-    "vaultCompare": "So sánh với mục tiêu, sửa mã rồi chạy lại. Khi các con số và thứ tự khớp nhau, ổ khóa sẽ mở."
+    "vaultCompare": "Chạy mã, rồi so các số ổ khóa nhận được với mục tiêu. Khi các con số và thứ tự khớp nhau, ổ khóa sẽ mở."
   },
   "causalExperiments": {
     "functionTitle": "Thử nhé: đưa hai số cho cùng một cách làm",

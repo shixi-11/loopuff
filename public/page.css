@@ -1,6 +1,5 @@
 /* Pieces shared by the learning pages: a lead line, sections, an editor beside its result, tabs. */
 *,*::before,*::after,::file-selector-button{border-radius:0!important}
-.vault-instructions .btn{justify-self:start}
 .learning-page .hub>h1,.learning-page .hub>header h1,.learning-page .check-head h1{margin:0 0 12px;font-size:36px;line-height:1.4;color:var(--ui-ink);text-wrap:balance}
 .learning-page .page-lead{max-width:62ch;margin:0;font-size:17px;line-height:1.75;color:var(--ui-muted);text-wrap:pretty}
 .page-section{margin-top:72px}
@@ -186,3 +185,11 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .page-navigation a:not(.learning-navigation-item){display:inline-flex;align-items:center;gap:10px}
 .account-entry{display:inline-flex;align-items:center;gap:8px}
 .sound-toggle[aria-pressed=true] .pixel-icon:last-child,.sound-toggle[aria-pressed=false] .pixel-icon:first-child{display:none}
+
+/* Forced colours drop backgrounds and shadows, so edges and the chosen one are drawn as lines. */
+@media(forced-colors:active){
+ .btn:not(.btn-text),.pick,.tab,.arena-games button,.learning-page :is(.field,.editor){border:1px solid ButtonText}
+ .btn::before{display:none}
+ .learning-page :is(.field,.editor):focus{outline:2px solid Highlight}
+ :is(.tab,.pick,.arena-games button):is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false])),.step-path li[aria-current=step]{outline:2px solid Highlight;outline-offset:-4px}
+}

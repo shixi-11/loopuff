@@ -114,7 +114,7 @@
 .arena-choice{margin-bottom:28px}
 .arena-games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .arena-games button{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0 0 14px;border:0;background:#10242d;color:var(--ui-muted);font:15px/1.4 var(--sans);text-align:center;cursor:pointer}
-.arena-games button>span:last-child{padding-inline:8px}
+.arena-games button>span:last-child{padding-inline:8px;overflow-wrap:anywhere}
 .arena-game-art{display:block}
 .arena-game-art :is(img,svg){display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;image-rendering:pixelated}
 .arena-games button[aria-checked=true]{background:#1b3a44;color:#fff0be;box-shadow:inset 0 -4px #ffcc68}
@@ -160,9 +160,10 @@
 .handheld-workshop{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;color:var(--ui-ink);text-decoration:none;line-height:1.7}
 .handheld-workshop span{color:var(--ui-muted)}
 .handheld-workshop b{color:#ffdf9a;font-weight:600}
+@media(max-height:860px){.academy-machine{position:static}}
 @media(max-width:1000px){.academy-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-games{grid-template-columns:repeat(3,minmax(0,1fr))}.arena-rivals{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-machine{top:16px}}
 @media(max-width:860px){.academy-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"brief" "work" "machine";grid-template-rows:none}.academy-machine{position:static}}
-@media(max-width:560px){.learning-page .academy h1{font-size:30px}.academy-tracks{grid-template-columns:minmax(0,1fr);gap:32px}.academy-tracks li:first-child .academy-track{display:block}.academy-tracks li:first-child .academy-track-body{padding-top:16px}.academy-stepper a:not([aria-current])>span:last-child{display:none}.academy-seeds{grid-template-columns:minmax(0,1fr)}.arena-rivals{grid-template-columns:minmax(0,1fr)}.arena-screens{gap:8px}.arena-ladder-table :is(th,td){padding-inline:6px}.arena-ladder-table :is(th,td):nth-child(4){display:none}.academy-machine .handheld-buttons{padding-inline:12px}}
+@media(max-width:560px){.learning-page .academy h1{font-size:30px}.academy-tracks{grid-template-columns:minmax(0,1fr);gap:32px}.academy-tracks li:first-child .academy-track{display:block}.academy-tracks li:first-child .academy-track-body{padding-top:16px}.academy-stepper a:not([aria-current])>span:last-child{display:none}.academy-seeds{grid-template-columns:minmax(0,1fr)}.arena-games{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-rivals{grid-template-columns:minmax(0,1fr)}.arena-screens{gap:8px}.arena-ladder-table :is(th,td){padding-inline:6px}.arena-ladder-table :is(th,td):nth-child(4){display:none}.academy-machine .handheld-buttons{padding-inline:12px}}
 
 /* Pet page: the pet and its numbers beside the program that changes them. */
 .pet-page :is(h1,h2,h3,p){margin:0}

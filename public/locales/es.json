@@ -446,7 +446,7 @@
     "output": "Tu salida",
     "next": "Siguiente mecanismo",
     "replay": "Nuevas pistas, otra partida",
-    "allDone": "Los tres mecanismos están abiertos. Prueba otra solución con pistas nuevas; conservarás tus sellos.",
+    "allDone": "Los tres mecanismos están abiertos. Prueba otra solución con pistas nuevas.",
     "help": "¿Necesitas una pista?",
     "meaning": "let da un nombre a un valor, + suma números y .log() muestra el resultado.",
     "running": "Enviando señales…",
@@ -1531,7 +1531,7 @@
         "read": "Primero averigua de dónde vienen los datos, luego cómo se calculan y, por último, cómo una condición decide la salida. Sigue ese camino paso a paso."
       }
     },
-    "vaultCompare": "Compáralos con el objetivo, edita el código y vuelve a ejecutarlo. Si coinciden los números y su orden, la cerradura se abre."
+    "vaultCompare": "Ejecuta el código y compara los números que recibió la cerradura con el objetivo. Si coinciden los números y su orden, se abre."
   },
   "causalExperiments": {
     "functionTitle": "Pruébalo: da dos números al mismo conjunto de instrucciones",

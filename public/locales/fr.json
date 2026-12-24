@@ -446,7 +446,7 @@
     "output": "Votre sortie",
     "next": "Mécanisme suivant",
     "replay": "De nouveaux indices, un nouvel essai",
-    "allDone": "Les trois mécanismes sont ouverts. De nouveaux indices vous permettent d’essayer une autre solution ; vous conservez vos tampons.",
+    "allDone": "Les trois mécanismes sont ouverts. De nouveaux indices vous permettent d’essayer une autre solution.",
     "help": "Besoin d’un point de départ ?",
     "meaning": "let donne un nom à une valeur. + additionne des nombres. .log() envoie le résultat vers la sortie.",
     "running": "Envoi des signaux…",
@@ -1531,7 +1531,7 @@
         "read": "Repérez d’abord d’où viennent les données, puis comment elles sont utilisées dans le calcul et enfin comment une condition choisit le résultat à afficher. Suivez ce chemin étape par étape."
       }
     },
-    "vaultCompare": "Comparez-les à l’objectif, modifiez le code et exécutez-le de nouveau. Pour ouvrir la serrure, il faut les bons nombres dans le bon ordre."
+    "vaultCompare": "Exécutez le code, puis comparez les nombres reçus par la serrure à l’objectif. Les bons nombres dans le bon ordre l’ouvrent."
   },
   "causalExperiments": {
     "functionTitle": "À vous d’essayer : donner deux nombres aux mêmes instructions",

@@ -17,7 +17,7 @@ export function mountDispatchLayout(root,{view=globalThis.window,Observer=global
 // Removing a stale report shortens the review column. Keep an already-focused
 // desktop editor in view at that transition, without moving focus or the caret.
 export function keepDispatchEditorVisible(root,{view=globalThis.window,header=root.ownerDocument?.querySelector('.masthead')}={}){
- if(!view||view.innerWidth<=800)return;
+ if(!view||view.innerWidth<=860)return;
  const editor=root.querySelector('#dispatch-editor');if(!editor||root.ownerDocument?.activeElement!==editor)return;
  const box=editor.getBoundingClientRect(),headerHeight=header?.getBoundingClientRect().height||0;
  if(box.height>view.innerHeight-headerHeight-32)return;
