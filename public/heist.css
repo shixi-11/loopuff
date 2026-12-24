@@ -23,8 +23,8 @@
 .heist-resources>span{margin-inline-start:auto;color:#ffdf9a}
 .learning-page meter{appearance:none;display:inline-block;width:96px;height:12px;border:0;background:#1b3a44}
 .learning-page meter::-webkit-meter-inner-element{display:block;height:100%}
-.learning-page meter::-webkit-meter-bar{height:100%;border:0;background:#1b3a44}
-.learning-page meter::-webkit-meter-optimum-value{background:#ffcc68}
+.learning-page meter::-webkit-meter-bar{display:block;height:100%;border:0;border-radius:0;background:#1b3a44}
+.learning-page meter::-webkit-meter-optimum-value{height:100%;background:#ffcc68}
 .learning-page meter::-moz-meter-bar{background:#ffcc68}
 .heist-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:28px;margin-top:8px;font-size:15px}
 .heist-controls progress{width:96px;accent-color:#ffcc68}
