@@ -109,7 +109,7 @@
 
 .academy-machine{grid-area:machine;position:sticky;top:96px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .academy-machine .handheld-device{padding:18px 18px 22px;max-width:420px;margin-inline:auto;width:100%;box-sizing:border-box}
-.academy-machine .handheld-buttons{margin:20px 4px 12px}
+.academy-machine .handheld-buttons{margin:14px 4px 6px}
 .academy-machine .handheld-button-help{min-height:0;margin:0 4px 14px}
 .academy-device-error{margin:0;padding:12px 14px;border:1px solid #8a7347;border-radius:var(--ac-radius);background:#2a2617;color:#f0dfb7;font-size:14px;line-height:1.7}
 .academy-rules{margin-top:12px;border:1px solid var(--ui-line);border-radius:var(--ac-radius);padding:14px 16px;background:var(--ui-deep)}

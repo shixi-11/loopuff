@@ -14,7 +14,7 @@ import {mountLessonReward} from './lesson-reward-ui.js';
 import {mountDistrict} from './district-ui.js';
 import {districtCatalog} from './district-catalog.js';
 import {renderLearningNavigation,mountLearningNavigation} from './learning-navigation.js';
-import {cartridgeArt} from './cartridge-art.js';
+import {homeCover} from './home-covers.js';
 import {loadPursuit} from './pursuit-session.js';
 import { mountVault, loadVault } from './vault-ui.js';
 import { mountChase, loadChase } from './chase-ui.js';
@@ -248,7 +248,7 @@ function render(){
   $('home-content').hidden=phase!=='welcome';
   if(phase==='welcome'){
    const homeUrls=Object.fromEntries(['start','advance','play','vault','chase','dispatch','map','compare'].map(view=>[view,routeUrl(location.href,lang,view).pathname]));
-   $('home-content').innerHTML=homeSections({text:messages.homeExperience,paths:messages.learningPaths,guide:{mapLabel:messages.academy.map.title,compareLabel:messages.guideStudio.compareTitle},urls:homeUrls,games:[...['blocks','tanks','flight'].map((id,index)=>({id,title:messages.handheld.games[index],art:cartridgeArt(id),note:messages.handheld.short?.[index]||messages.handheld.help[index],href:homeUrls.play+'?game='+id}))]});
+   $('home-content').innerHTML=homeSections({text:messages.homeExperience,paths:messages.learningPaths,guide:{mapLabel:messages.academy.map.title,compareLabel:messages.guideStudio.compareTitle},urls:homeUrls,games:[...['blocks','tanks','flight'].map((id,index)=>({id,title:messages.handheld.games[index],art:homeCover(id),note:messages.handheld.short?.[index]||messages.handheld.help[index],href:homeUrls.play+'?game='+id}))]});
   }
   for(const id of ['flight-hud','code-coach','target','cockpit'])$(id).hidden=!typing;
   $('pause-button').hidden=!typing;
