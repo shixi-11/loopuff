@@ -35,6 +35,6 @@ export function mountTeaching(root,t){
  return {dispose(){root.removeEventListener('input',input);root.removeEventListener('click',click);}};
 }
 
-export function teachingReading(t,id){return `<section class="teaching-reading"><h2>${esc(t.syntaxTitle)}</h2><p>${esc(t.lessons[id])}</p></section>`;}
+export function teachingReading(t,id){return `<section class="teaching-reading"><h2>${esc(t.syntaxTitle)}</h2>${t.lessons[id].split('\n').map(line=>`<p>${esc(line)}</p>`).join('')}</section>`;}
 
 export function teachingSymbols(t){return `<div class="teaching-symbols">${parts.map((id,index)=>`<details open><summary><code dir="ltr">${['7','.','log','()'][index]}</code><span>${esc(t[id+'Label'])}</span></summary><p>${esc(t[id+'Text'])}</p></details>`).join('')}</div>`;}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {newPet, normalizePet, elapse, applyCare, runCare, petBattle, battleRound, battleStarter, rivals, careStarter, normalizePetSave, loadPetSave, savePetSave, petStorageKey} from '../src/pet.js';
+import {petState, petArt} from '../src/pet-ui.js';
 import {routeUrl, parseRoute} from '../src/routing.js';
 
 const hour = 3600000;
@@ -98,4 +99,12 @@ test('training growth is capped per Beijing day, so clicking faster does not ski
   const tomorrow = runCare({...pet, energy: 100, hunger: 100, mood: 100}, train, start + day);
   assert.equal(tomorrow.steps[0].refused, null);
   assert.equal(tomorrow.pet.power, 13);
+});
+
+test('the picture follows energy first, then mood', () => {
+  const look = (energy, mood) => petState({...newPet(0), energy, mood});
+  assert.deepEqual([look(19, 90), look(20, 29), look(70, 30), look(70, 69), look(70, 70)], ['sleep', 'low', 'calm', 'calm', 'happy']);
+  assert.match(petArt(newPet(0)), /data-state="happy"/);
+  const css = readFileSync(new URL('../public/academy.css', import.meta.url), 'utf8');
+  for (const state of ['calm', 'low', 'sleep']) assert.ok(css.includes(`.pet-lamp[data-state=${state}]`), state);
 });
