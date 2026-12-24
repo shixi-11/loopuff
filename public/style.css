@@ -189,7 +189,6 @@ body[data-view=game] .universe[data-phase=welcome] .welcome{position:relative;in
  #home-plane-slot,.home-plane{width:136px;height:156px}
  .universe[data-phase=welcome] .welcome-foot{margin-top:16px}
 }
-/* Exploration records: compact, readable{font-size:18px;margin:0;color:#242a46}
 .game-record{display:block;font-size:12px;line-height:1.6;color:#495176;margin:0 0 14px}
 @media(max-width:600px){
 
