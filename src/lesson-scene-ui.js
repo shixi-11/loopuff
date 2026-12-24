@@ -8,15 +8,15 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
  const title=event=>event?t.events[event.type==='receive'&&event.channels.length>1?'join':event.type]||t.processing:t.processing;
  const detail=(event,frame)=>{
   if(!event)return '…';
-  if(event.type==='calculate')return `${event.left} ${event.operator} ${event.right} → ${event.value}`;
+  if(event.type==='calculate')return `${event.left} ${event.operator} ${event.right} = ${event.value}`;
   if(event.type==='call'||event.type==='function')return `${event.name}(${(event.args||event.params).join(', ')})`;
-  if(event.type==='call-result')return `${event.name}(…) → ${event.value}`;
+  if(event.type==='call-result')return `${event.name}(…) = ${event.value}`;
   if(event.type==='bind'||event.type==='assign')return event.channel?event.name:`${event.name} = ${event.value}`;
   if(event.type==='channel')return event.name;
   if(event.type==='iteration')return `${event.name} = ${event.value}`;
   if(event.type==='list')return event.value;
-  if(event.type==='send')return `${event.value} → ${frame.channels.find(port=>port.id===event.channel)?.names.join(' / ')||'?'}`;
-  if(event.type==='receive')return event.values.map((value,index)=>`${event.bindings[index]?event.bindings[index]+' ← ':''}${value}`).join(' & ');
+  if(event.type==='send')return `${frame.channels.find(port=>port.id===event.channel)?.names.join(' / ')||'?'} ! ${event.value}`;
+  if(event.type==='receive')return event.values.map((value,index)=>`${event.bindings[index]?event.bindings[index]+' = ':''}${value}`).join(' & ');
   if(event.type==='wait')return event.channels.map(id=>frame.channels.find(port=>port.id===id)?.names.join(' / ')||'?').join(' & ');
   if(event.type==='received-names')return event.bindings.map((name,index)=>name+' = '+event.values[index]).join(', ');
   return event.value??'';

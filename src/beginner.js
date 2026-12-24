@@ -6,7 +6,7 @@ export function beginnerConcept(text,id){
 export function guideFirstStep(text,station,report){
  if(!report?.ok)return text.first;
  if(station.id==='signal'&&report.source!==station.source&&report.result.logs.length)
-  return text.result.replace('{value}',report.result.logs.join(' → '));
+  return text.result.replace('{value}',report.result.logs.join(', '));
  return text.change;
 }
 export function vaultFirstStep(text,puzzle,source=puzzle.starter){

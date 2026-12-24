@@ -31,9 +31,6 @@ body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 .learning-page .dialog-note{color:var(--ui-muted)}
 .learning-page .page-trail{color:var(--ui-muted);margin-bottom:28px}
 .learning-page .page-trail a{color:var(--ui-muted)}
-.learning-page .text-button{color:var(--ui-muted)}
-.learning-page .primary{background:var(--ui-deep);color:var(--ui-muted);border-color:var(--ui-line)}
-.learning-page .primary:hover{background:var(--ui-panel)}
 .learning-page .editor-label{color:var(--ui-muted)}
 .learning-page .practice-editor{border-color:var(--ui-line);background:var(--ui-panel);color:#f2e9d9}
 .learning-page .exercise-code{max-height:none;background:var(--ui-deep);border-color:var(--ui-line);color:var(--ui-muted)}
@@ -212,14 +209,11 @@ body[data-phase=typing] .account-entry,body[data-phase=pause] .account-entry{dis
 .account-form-area form{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 .account-form-area label{font-size:14px;color:var(--ui-muted)}
 .account-form-area input{display:block;min-height:50px;min-width:0;width:100%;border:1px solid var(--ui-line);border-radius:6px;background:var(--ui-deep);color:var(--ui-muted);padding:11px 14px;font-size:17px}
-.account-form-area .primary{margin-top:12px;min-height:50px;border-radius:6px;background:var(--ui-panel-raised);color:#f7f2e8;min-width:0}
-.account-form-area .text-button{font-size:14px;align-self:flex-start;padding-inline:0}
 .account-status{color:var(--ui-muted);line-height:1.8;font-size:14px;min-height:2em;margin:20px 0}
 .account-status[data-error=true]{color:#e5d1b0}
 .account-email{overflow-wrap:anywhere;color:var(--ui-muted);font-size:18px;margin:0 0 24px}
 .account-verify{font-size:15px;color:var(--ui-muted);margin:-12px 0 12px}.account-verify[data-verified=true]{color:var(--ui-ink)}
 .account-note{font-size:15px;line-height:1.8;color:var(--ui-muted);margin:0 0 16px}
-.account-form-area>.text-button{display:block;margin-top:14px;min-height:44px;white-space:normal;text-align:start}
 @media(max-width:700px){.account-workspace{grid-template-columns:1fr;gap:32px}.account-story{order:2;align-items:center;text-align:center;border-top:1px solid var(--ui-line);padding-top:24px}.account-story img{width:80px;height:90px;margin-bottom:12px}.account-page h1{font-size:32px}}
 @media(max-width:560px){.header-controls{gap:8px}.account-entry{font-size:11px;padding:7px 9px;max-width:120px}body[data-phase=welcome] .masthead .brand>span,body[data-view=learning] .masthead .brand>span{font-size:18px;letter-spacing:1px}body[data-phase=welcome] .masthead .brand .orbit-mark,body[data-view=learning] .masthead .brand .orbit-mark{width:30px;height:30px}}
 @media(max-width:380px){.account-entry{max-width:88px;padding-inline:6px}.masthead,.masthead:has(.account-entry){column-gap:8px}}
@@ -227,8 +221,6 @@ body[data-phase=typing] .account-entry,body[data-phase=pause] .account-entry{dis
 /* One restrained action colour, with a darker code surface inside each panel. */
 :root{color-scheme:dark;--paper:var(--ui-deep);--ink:var(--ui-panel);--night:var(--ui-deep);--cream:#f2f1ed;--muted:var(--ui-muted);--mint:var(--ui-muted);--line:color-mix(in srgb,var(--ui-line) 40%,transparent)}
 body[data-view=learning] .learning-page{background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--ui-panel-raised) 20%,transparent),transparent 55%),var(--ui-deep)}
-.learning-page .primary,.account-form-area .primary{background:var(--ui-muted);color:var(--ui-deep);border-color:var(--ui-muted)}
-.learning-page .primary:hover,.account-form-area .primary:hover{background:var(--ui-ink)}
 .learning-page .practice-editor{background:var(--ui-deep);color:var(--ui-ink)}
 
 :is(button,a,input,textarea,select,[tabindex]):focus-visible{outline-color:var(--ui-muted)}
@@ -288,7 +280,7 @@ body[data-phase=play] .arcade-vault-art,body[data-phase=play] .arcade-jump-art{m
 @media(max-width:640px){.arcade-missions{margin-block-start:36px}.arcade-track>summary{gap:12px}.arcade-track>summary strong{font-size:17px}.arcade-track>ol,[dir=rtl] .arcade-track>ol{padding:0}.arcade-track li>a{grid-template-columns:28px minmax(0,1fr);gap:8px 12px}.arcade-track li small{grid-column:2;max-width:none}.arcade-track li>a>span>span{font-size:13px}.mission-destination,[dir=rtl] .mission-destination{margin-inline:40px 0}}
 
 .learning-application{border-inline-start:2px solid var(--ui-muted);padding-inline-start:18px;margin-block:24px;text-align:start;max-width:760px}
-.learning-application h3{font-size:20px;line-height:1.5;margin:7px 0 10px}.learning-application p{font-size:15px;line-height:1.85;color:var(--ui-muted);margin:9px 0;overflow-wrap:anywhere}.learning-application .text-button{display:inline-block;min-height:44px;padding-block:10px;box-sizing:border-box;white-space:normal}
+.learning-application h3{font-size:20px;line-height:1.5;margin:7px 0 10px}.learning-application p{font-size:15px;line-height:1.85;color:var(--ui-muted);margin:9px 0;overflow-wrap:anywhere}
 [dir=rtl] .learning-application a>span{display:inline-block;transform:scaleX(-1)}
 
 .lesson-page-body.has-application{max-width:1080px}.completion-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-block:24px}

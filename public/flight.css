@@ -118,11 +118,9 @@ body:is([data-phase=typing],[data-phase=pause]) #flow-dialog .score-summary{bord
 body:is([data-phase=typing],[data-phase=pause]) #flow-dialog .score-summary small{color:var(--flight-muted)}
 body:is([data-phase=typing],[data-phase=pause]) #flow-dialog .score-summary strong{color:var(--flight-ink)}
 body:is([data-phase=typing],[data-phase=pause]) #flow-dialog select{color:var(--flight-ink);background:var(--flight-panel-raised);border-color:var(--flight-line)}
-body:is([data-phase=typing],[data-phase=pause]) .primary{background:var(--flight-green);color:#fdfbf8}
-body:is([data-phase=typing],[data-phase=pause]) .primary:hover{background:#212950}
-body:is([data-phase=typing],[data-phase=pause]) .text-button,
+
 body:is([data-phase=typing],[data-phase=pause]) .hint-button{color:#c2cadb}
-body:is([data-phase=typing],[data-phase=pause]) .text-button:hover,
+
 body:is([data-phase=typing],[data-phase=pause]) .hint-button:hover{color:var(--flight-ink)}
 
 body:is([data-phase=typing],[data-phase=pause]) :is(button,a,input,textarea,select,[tabindex]):focus-visible{
@@ -136,10 +134,6 @@ body:is([data-phase=typing],[data-phase=pause]) .masthead{background:#0f1324f5;b
 body:is([data-phase=typing],[data-phase=pause]) .page-navigation a[aria-current]{color:var(--flight-ink);border-color:#344265}
 body:is([data-phase=typing],[data-phase=pause]) .course-progress{color:#c1cadb;border-color:#344265;background:#101527}
 body:is([data-phase=typing],[data-phase=pause]) .code-coach{border-inline-start:3px solid #344265;border-radius:7px}
-body:is([data-phase=typing],[data-phase=pause]) .primary{background:#212950}
 
 body:is([data-phase=typing],[data-phase=pause]) .universe{min-height:max(760px,var(--flight-min-height,0px))}
 @media(max-width:560px){body:is([data-phase=typing],[data-phase=pause]) .universe{min-height:max(800px,var(--flight-min-height,0px))}}
-
-body:is([data-phase=typing],[data-phase=pause]) .primary{background:#b3c6f6;color:#10182d}
-body:is([data-phase=typing],[data-phase=pause]) .primary:hover{background:#c7d5fa}

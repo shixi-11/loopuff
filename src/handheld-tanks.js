@@ -1,3 +1,4 @@
+import {drawPixelIcon} from './pixel-icons.js';
 // Original geometric tank game. No ROM, sprites or third-party game code.
 const COLS=20,ROWS=14,TILE=16,DIR=[[0,-1],[1,0],[0,1],[-1,0]];
 function random(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
@@ -72,10 +73,10 @@ export function observeTanks(s){
 }
 function tank(ctx,t,color){ctx.fillStyle='#1a242c';ctx.fillRect(t.x-7,t.y-7,4,14);ctx.fillRect(t.x+3,t.y-7,4,14);ctx.fillStyle=color;ctx.fillRect(t.x-4,t.y-6,8,12);ctx.fillStyle='#e3ead5';ctx.fillRect(t.x-3,t.y-3,6,6);const [dx,dy]=DIR[t.dir];ctx.fillStyle=color;ctx.fillRect(t.x+Math.min(0,dx*10)-1,t.y+Math.min(0,dy*10)-1,dx?12:3,dy?12:3);}
 export function drawTanks(ctx,s,w,h){
- ctx.save();ctx.scale(w/320,h/240);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#0b171d';ctx.fillRect(0,0,320,240);ctx.fillStyle='#afc6bc';ctx.font='8px monospace';ctx.fillText(`↑${s.wave}  ${s.score}   ♥ ${s.player.health}   ⌂ ${s.base.health}`,5,11);ctx.translate(0,16);
+ ctx.save();ctx.scale(w/320,h/240);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#0b171d';ctx.fillRect(0,0,320,240);ctx.fillStyle='#afc6bc';ctx.font='8px monospace';ctx.fillText(s.score,5,11);[['goal',s.wave,90],['heart',s.player.health,150],['base',s.base.health,210]].forEach(([icon,value,x])=>{drawPixelIcon(ctx,icon,x,4);ctx.fillText(value,x+12,11);});ctx.translate(0,16);
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const wall=s.map[y][x];if(!wall)continue;ctx.fillStyle=wall===1?'#a66c43':'#8a9da3';ctx.fillRect(x*16,y*16,16,16);ctx.fillStyle=wall===1?'#4c342c':'#42565e';ctx.fillRect(x*16,y*16+7,16,2);ctx.fillRect(x*16+7,y*16,2,16);}
  ctx.fillStyle=s.base.health>0?'#e5c26b':'#574438';ctx.fillRect(s.base.x-7,s.base.y-7,14,14);ctx.fillStyle='#473d2a';ctx.fillRect(s.base.x-3,s.base.y-4,6,8);
  if(s.player.health>0){tank(ctx,s.player,'#8cddaa');if(s.player.shield>0){ctx.strokeStyle='#bce8ea';ctx.strokeRect(s.player.x-9,s.player.y-9,18,18);}}
  for(const e of s.enemies)tank(ctx,e,'#d6a076');for(const b of s.bullets){ctx.fillStyle=b.team==='player'?'#f7f3bb':'#ffb879';ctx.fillRect(Math.round(b.x)-1,Math.round(b.y)-1,3,3);}for(const e of s.effects){ctx.fillStyle=e.color;const r=3+(1-e.life/.22)*8;ctx.fillRect(e.x-r,e.y-2,r*2,4);ctx.fillRect(e.x-2,e.y-r,4,r*2);}
- if(s.over){ctx.fillStyle='#08151de6';ctx.fillRect(55,84,210,42);ctx.fillStyle='#e2eddb';ctx.font='bold 14px monospace';ctx.textAlign='center';ctx.fillText(s.won?'★ ★ ★':'×',160,111);}ctx.restore();
+ if(s.over){ctx.fillStyle='#08151de6';ctx.fillRect(55,84,210,42);ctx.fillStyle='#e2eddb';ctx.font='bold 14px monospace';ctx.textAlign='center';if(s.won)for(let i=0;i<3;i++)drawPixelIcon(ctx,'star',124+i*28,97,2);else drawPixelIcon(ctx,'wrong',152,97,2);}ctx.restore();
 }

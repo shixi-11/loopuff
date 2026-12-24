@@ -41,15 +41,15 @@ test('rewrite feedback compares real final output and retracts it on edit or run
  const m=setup();try{
   assert.equal(m.root.querySelector('[data-rewrite-outcome]').hidden,true);
   m.edit('3.log()');m.submit();assert.equal(m.root.querySelector('[data-rewrite-outcome]').hidden,false);assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'3');assert.equal(m.root.querySelector('[data-rewrite-status]').textContent,text.rewrite.retry);
-  m.edit('3.log(); 8.log()');assert.equal(m.root.querySelector('[data-rewrite-outcome]').hidden,true);assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'');m.submit();assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'3 → 8');assert.equal(m.root.querySelector('[data-rewrite="continue"]').disabled,false);
-  m.edit('3.log(); 8.log(); let pending; ?(x <- pending) {x.log()}');m.submit();assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'3 → 8');assert.equal(m.root.querySelector('[data-rewrite-status]').textContent,text.ui.waiting);assert.equal(m.root.querySelector('[data-rewrite="continue"]').disabled,true);
+  m.edit('3.log(); 8.log()');assert.equal(m.root.querySelector('[data-rewrite-outcome]').hidden,true);assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'');m.submit();assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'3, 8');assert.equal(m.root.querySelector('[data-rewrite="continue"]').disabled,false);
+  m.edit('3.log(); 8.log(); let pending; ?(x <- pending) {x.log()}');m.submit();assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'3, 8');assert.equal(m.root.querySelector('[data-rewrite-status]').textContent,text.ui.waiting);assert.equal(m.root.querySelector('[data-rewrite="continue"]').disabled,true);
   m.edit('unknown.log()');m.submit();assert.equal(m.root.querySelector('[data-rewrite-status]').textContent,text.ui.nameError);assert.equal(m.root.querySelector('[data-rewrite-outcome]').hidden,true);assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'');
  }finally{m.close();}
 });
 
 test('a missing contributing method is named from the actual assessment and removed after a new result',()=>{
  const m=setup(undefined,'addition');try{
-  m.edit('10.log();13.log()');m.submit();const actual=inspectRewrite('addition',m.source());assert.equal(actual.code,'conceptMissing');assert.equal(m.root.querySelector('[data-rewrite-missing]').hidden,false);assert.ok(m.root.querySelector('[data-rewrite-missing-list]').innerHTML.includes(text.assessment.concepts.add));assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'10 → 13');
+  m.edit('10.log();13.log()');m.submit();const actual=inspectRewrite('addition',m.source());assert.equal(actual.code,'conceptMissing');assert.equal(m.root.querySelector('[data-rewrite-missing]').hidden,false);assert.ok(m.root.querySelector('[data-rewrite-missing-list]').innerHTML.includes(text.assessment.concepts.add));assert.equal(m.root.querySelector('[data-rewrite-actual]').textContent,'10, 13');
   m.edit('(4 + 6).log();(8 + 5).log()');assert.equal(m.root.querySelector('[data-rewrite-missing]').hidden,true);assert.equal(m.root.querySelector('[data-rewrite-missing-list]').innerHTML,'');m.submit();assert.equal(m.root.querySelector('[data-rewrite-missing]').hidden,true);assert.equal(m.root.querySelector('[data-rewrite="continue"]').disabled,false);
  }finally{m.close();}
 });

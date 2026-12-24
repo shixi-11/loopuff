@@ -82,7 +82,7 @@ export const course = [
     "prediction": [
       "1",
       "2",
-      "1 → 2"
+      "1, 2"
     ],
     "predictionAnswer": 0,
     "remix": {
@@ -121,9 +121,9 @@ export const course = [
       "}"
     ],
     "prediction": [
-      "2 → 4 → 6",
+      "2, 4, 6",
       "6",
-      "2 → 2 → 2"
+      "2, 2, 2"
     ],
     "predictionAnswer": 0,
     "remix": {
@@ -170,8 +170,8 @@ export const course = [
       "}"
     ],
     "prediction": [
-      "1 → 2 → 3",
-      "1 → 2 → 3 → 4",
+      "1, 2, 3",
+      "1, 2, 3, 4",
       "1"
     ],
     "predictionAnswer": 0,
@@ -355,7 +355,7 @@ export const course = [
     ],
     "prediction": [
       "10",
-      "4 → 6",
+      "4, 6",
       "4"
     ],
     "predictionAnswer": 0,
@@ -410,7 +410,7 @@ export const course = [
     "prediction": [
       "18",
       "13",
-      "6 → 7"
+      "6, 7"
     ],
     "predictionAnswer": 0,
     "remix": {

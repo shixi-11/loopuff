@@ -47,7 +47,7 @@ test('all five scores stay in view after one run',async()=>{
 test('pause and finish remain distinct visible states, with actual movement and shot feedback',async()=>{
  const f=fixture('finish');try{f.run();await f.model.arcadeSavePromise;const result=f.root.querySelector('[data-arcade-lesson-result]').innerHTML;assert.ok(result.includes(catalog.handheld.paused));assert.equal(f.root.querySelector('[data-arcade-lesson-status]').dataset.passed,'false');
   f.edit('finish()');f.run();await f.model.arcadeSavePromise;assert.equal(f.root.querySelector('[data-arcade-lesson-status]').dataset.passed,'true');
-  f.select('control');f.edit(arcadeLearningSteps.find(s=>s.id==='control').example);f.run();await f.model.arcadeSavePromise;assert.match(f.root.querySelector('[data-arcade-lesson-result]').innerHTML,/72 → 79/);
+  f.select('control');f.edit(arcadeLearningSteps.find(s=>s.id==='control').example);f.run();await f.model.arcadeSavePromise;assert.match(f.root.querySelector('[data-arcade-lesson-result]').innerHTML,/72 <svg[^]*?<\/svg> 79/);
  }finally{f.close();}
 });
 test('syntax errors show the source position and a visible marked excerpt, not a dangling prompt',async()=>{

@@ -1,3 +1,4 @@
+import {drawPixelIcon} from './pixel-icons.js';
 // Original geometric arcade art and deterministic, serializable simulation.
 // Actions: 0 wait, 1 left, 2 right, 3 serve (press, release before next serve).
 const W=320,H=240,STEP=1/240,R=3,PADDLE_Y=216,PADDLE_HALF=25;
@@ -128,6 +129,6 @@ export function drawBreakout(ctx,s,width=W,height=H){
   for(let i=0;i<s.lives;i++){ctx.fillStyle='#d8bd78';ctx.fillRect(282+i*9,7,5,5);}
   for(let i=0;i<3;i++){ctx.fillStyle=i<s.wave?'#88b7b8':'#344a52';ctx.fillRect(148+i*9,8,5,3);}
   if(s.ball.attached&&!s.over){ctx.fillStyle='#88b7b8';ctx.fillRect(px-1,199,2,5);ctx.fillRect(px-3,201,6,2);}
-  if(s.over){ctx.fillStyle='#101d26df';ctx.fillRect(100,125,120,34);ctx.textAlign='center';ctx.fillStyle=s.won?'#d8bd78':'#c38a80';ctx.font='20px monospace';ctx.fillText(s.won?'★ ★ ★':'×',160,149);}
+  if(s.over){ctx.fillStyle='#101d26df';ctx.fillRect(100,125,120,34);ctx.textAlign='center';ctx.fillStyle=s.won?'#d8bd78':'#c38a80';ctx.font='20px monospace';if(s.won)for(let i=0;i<3;i++)drawPixelIcon(ctx,'star',124+i*28,134,2);else drawPixelIcon(ctx,'wrong',152,134,2);}
   ctx.restore();
 }

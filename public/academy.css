@@ -5,12 +5,6 @@
 .academy p,.roadmap p{line-height:1.8}
 .academy code,.roadmap code{font-family:var(--mono)}
 .academy .eyebrow,.roadmap .eyebrow{display:block;font:12px/1.8 var(--mono);letter-spacing:.08em;color:var(--ui-muted)}
-.academy .primary,.academy .text-button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:var(--ac-radius);font:600 14px/1.2 var(--sans);cursor:pointer;text-decoration:none}
-.academy .primary{background:var(--ui-gold);color:#14211f;border:1px solid #e2c88f;box-shadow:3px 3px 0 #06121a}
-.academy .primary:hover{background:#dcbd82}
-.academy .primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #06121a}
-.academy .text-button{background:transparent;color:var(--ui-ink);border:1px solid var(--ui-line)}
-.academy .text-button:hover{border-color:var(--ui-line-active);background:var(--ui-panel)}
 .academy :focus-visible,.roadmap :focus-visible{outline:2px solid var(--ui-gold);outline-offset:3px}
 .academy-muted{color:var(--ui-muted);font-size:14px}
 

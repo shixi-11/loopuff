@@ -1,3 +1,4 @@
+import {pixelIcon} from './pixel-icons.js';
 import { course, locales } from './course.js';
 import { run } from './runner.js';
 import { assessTask as assess, gradeTask as grade } from './assessment.js';
@@ -165,7 +166,7 @@ function applyStatic(){
   $('language-label').textContent=ui('language');$('language-select').setAttribute('aria-label',ui('language'));
   $('language-select').innerHTML=locales.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');$('language-select').value=lang;$('language-select').parentElement.dataset.name=locales.find(([id])=>id===lang)[1];
   $('home-plane').setAttribute('aria-label',ui('movePlane'));$('home-plane').title=ui('movePlane');
-  $('pause-button').innerHTML=`<span aria-hidden="true">Ⅱ</span> <span class="pause-word">${escape(ui('pause'))}</span>`;$('pause-button').setAttribute('aria-label',ui('pause'));document.querySelector('.header-controls').setAttribute('aria-label',ui('navigation'));
+  $('pause-button').innerHTML=`${pixelIcon('pause')} <span class="pause-word">${escape(ui('pause'))}</span>`;$('pause-button').setAttribute('aria-label',ui('pause'));document.querySelector('.header-controls').setAttribute('aria-label',ui('navigation'));
   const navigation=$('page-navigation');
   navigation.hidden=false;navigation.setAttribute('aria-label',ui('navigation'));
   learningNavigation?.dispose();
@@ -175,7 +176,7 @@ function applyStatic(){
   document.querySelector('.welcome .eyebrow').textContent=ui('pilot');
   document.querySelector('.welcome h1').innerHTML=ui('hero').split(/\\n|\n/).map(line=>{const accent=ui('heroAccent'),at=line.indexOf(accent);return at<0?escape(line):escape(line.slice(0,at))+`<span class="hero-accent">${escape(accent)}</span>`+escape(line.slice(at+accent.length));}).join('<br>');
   document.querySelector('.welcome-copy').innerHTML=escape(ui('lead')).replace(/(用 Tolang (?:写出|寫出))/,'<br>$1').replace(/自己的(?:程序|程式)/g,'<span class="text-phrase">$&</span>');
-  $('start').textContent=ui(homeDestination(state,guideModel.drafts).resumed?'resume':'start');$('how-button').textContent=messages.learningPaths.advancedTitle+' ↗';
+  $('start').textContent=ui(homeDestination(state,guideModel.drafts).resumed?'resume':'start');$('how-button').textContent=messages.learningPaths.advancedTitle;
   $('play-button').textContent=messages.vault.browse;
   $('welcome-foot').innerHTML=`<span>${escape(ui('welcomeFoot'))}</span><span>${escape(ui('learningLoop'))}</span>`;
   document.querySelector('.page-foot>span:first-child').textContent=ui('footer');
@@ -217,14 +218,14 @@ function selectDiagnostic(area){
   try{const value=state.diagnostic===undefined?newDiagnostic(crypto.getRandomValues(new Uint32Array(1))[0]):normalizeDiagnostic(state.diagnostic);state.diagnostic={...value,selected:area};}catch{}
 }
 function move(phase){rememberLesson(state,lesson().id);if(phase==='welcome'&&['brief','typing','predict','output','explain','remix','rewrite','independent','result','complete'].includes(state.phase))state.resumePhase=state.phase;state.phase=phase;notice='';feedbackState=null;lastResult=null;syncRoute();render();save();window.scrollTo(0,0);if(!$('learning-page').hidden)$('learning-page').focus({preventScroll:true});}
-function actions(buttons){return `<div class="dialog-actions">${buttons.map(([action,label,secondary])=>`<button type="button" class="btn ${secondary?'btn-text':'btn-main'}" data-action="${action}">${escape(label.replace(/\s*[↗→]\s*$/,''))}</button>`).join('')}</div>`;}
+function actions(buttons){return `<div class="dialog-actions">${buttons.map(([action,label,secondary])=>`<button type="button" class="btn ${secondary?'btn-text':'btn-main'}" data-action="${action}">${escape(label)}</button>`).join('')}</div>`;}
 function codeBlock(source){return `<pre class="exercise-code" dir="ltr">${escape(source)}</pre>`;}
 function arcadeMissions(){
  const next=course.findIndex(l=>!state.completed.includes(l.id)),active=course[next]?.track||'beginner';
  const tracks=[['beginner','trackBeginner',messages.vault.title,'vault'],['tolang','trackTolang',messages.dispatch.title,'dispatch'],['advanced','trackAdvanced',messages.dispatch.missions[3].title,'dispatch']];
  return `<section id="missions" class="arcade-missions" aria-label="${escape(ui('routeTitle'))}"><header><h2>${escape(ui('routeTitle'))}</h2><p>${escape(ui('routeIntro'))}</p></header>${tracks.map(([track,label,station,view])=>{
   const items=course.map((l,i)=>({l,i})).filter(({l})=>(l.track||'beginner')===track),completed=items.filter(({l})=>state.completed.includes(l.id)).length;
-  return `<details class="arcade-track"${track===active?' open':''}><summary><span><small>${escape(station)}</small><strong>${escape(ui(label))}</strong></span><bdi dir="ltr">${completed} / ${items.length}</bdi></summary><ol>${items.map(({l,i})=>`<li data-state="${state.completed.includes(l.id)?'done':i===next?'next':'available'}"><a href="${routeUrl(location.href,lang,'lesson',l.id).pathname}" data-lesson="${i}"><span class="mission-number" aria-hidden="true">${state.completed.includes(l.id)?'✓':String(i+1).padStart(2,'0')}</span><span><strong>${escape(messages.lessons[i].title)}</strong><span>${escape(messages.lessons[i].goal)}</span></span><small>${escape(ui(state.completed.includes(l.id)?'done':lessonWork(state,l.id)?'resume':i===next?'next':'open'))}</small></a></li>`).join('')}</ol><a class="mission-destination" data-action="open-${view}" href="${routeUrl(location.href,lang,view).pathname}">${escape(station)} <span aria-hidden="true">↗</span></a></details>`;
+  return `<details class="arcade-track"${track===active?' open':''}><summary><span><small>${escape(station)}</small><strong>${escape(ui(label))}</strong></span><bdi dir="ltr">${completed} / ${items.length}</bdi></summary><ol>${items.map(({l,i})=>`<li data-state="${state.completed.includes(l.id)?'done':i===next?'next':'available'}"><a href="${routeUrl(location.href,lang,'lesson',l.id).pathname}" data-lesson="${i}"><span class="mission-number" aria-hidden="true">${state.completed.includes(l.id)?pixelIcon('done'):String(i+1).padStart(2,'0')}</span><span><strong>${escape(messages.lessons[i].title)}</strong><span>${escape(messages.lessons[i].goal)}</span></span><small>${escape(ui(state.completed.includes(l.id)?'done':lessonWork(state,l.id)?'resume':i===next?'next':'open'))}</small></a></li>`).join('')}</ol><a class="mission-destination" data-action="open-${view}" href="${routeUrl(location.href,lang,view).pathname}">${escape(station)} ${pixelIcon('next')}</a></details>`;
  }).join('')}</section>`;
 }
 function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button type="button" class="choice pick" data-${action}="${index}">${prose(text||ui('noOutput'))}</button>`).join('')}</div>`;}
@@ -267,13 +268,13 @@ function render(){
   $('pause-button').hidden=!typing;
   if(phase!=='pause'){$('flow-dialog').close();$('dialog-content').textContent='';}
   if(typing)renderTyping();else if(phase!=='welcome')renderDialog();
-  if(['levels','play'].includes(phase))document.querySelector('.journey-panel')?.insertAdjacentHTML('beforeend',`<a class="journey-backup" data-action="open-saves" href="${routeUrl(location.href,lang,'saves').pathname}">${escape(messages.saves.title)} <span aria-hidden="true">↗</span></a>`);
+  if(['levels','play'].includes(phase))document.querySelector('.journey-panel')?.insertAdjacentHTML('beforeend',`<a class="journey-backup" data-action="open-saves" href="${routeUrl(location.href,lang,'saves').pathname}">${escape(messages.saves.title)} ${pixelIcon('next')}</a>`);
   const view=parseRoute(location.pathname)?.view||'home';
   pageMeta();
   attachLessonScene();attachJumpScene();if(phase==='result'&&state.assessedSource===state.draft&&grade(state.draft,lesson().independent).ok)showReward(lesson().id,state.assessedSource);
   const pathReturn=new URL(location.href).searchParams.get('path');
-  if(['start','advance'].includes(pathReturn)&&['lesson','result','check','compare','dispatch'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-${pathReturn}" href="${routeUrl(location.href,lang,pathReturn).pathname}">← ${escape(messages.learningPaths.backPath)}</a></p>`);
-  if(diagnosticReturn&&['lesson','result'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-check" href="${learningRouteUrl(location.href,lang,'check')}"><span aria-hidden="true">←</span> ${escape(messages.diagnosticFeedback.returnToDiagnostic)}</a></p>`);
+  if(['start','advance'].includes(pathReturn)&&['lesson','result','check','compare','dispatch'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-${pathReturn}" href="${routeUrl(location.href,lang,pathReturn).pathname}">${pixelIcon('previous')} ${escape(messages.learningPaths.backPath)}</a></p>`);
+  if(diagnosticReturn&&['lesson','result'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-check" href="${learningRouteUrl(location.href,lang,'check')}">${pixelIcon('previous')} ${escape(messages.diagnosticFeedback.returnToDiagnostic)}</a></p>`);
   requestAnimationFrame(()=>{refreshGeometry();if(state.phase==='typing')background();homePlane.refresh();});
 }
 function renderTyping(){
@@ -282,12 +283,12 @@ function renderTyping(){
   $('mission-title').textContent=copy().title;$('mission-hint').textContent=copy().goal;
   const meaning=copy().coach[state.fragment];$('meaning-title').textContent=meaning[0];$('meaning-text').innerHTML=prose(meaning[1]);$('meaning-connection').innerHTML=prose(meaning[2]);
   $('fragment-label').textContent=ui('fragment');$('fragment-count').textContent=`${state.fragment+1} / ${fragments().length}`;
-  $('target-word').innerHTML=[...fragment].map((c,i)=>`<span class="${i<typed.length&&typed[i]===c?'hit':i===typed.length?'active-letter':''}">${escape(c==='\n'?'↵':c)}</span>`).join('');
+  $('target-word').innerHTML=[...fragment].map((c,i)=>`<span class="${i<typed.length&&typed[i]===c?'hit':i===typed.length?'active-letter':''}">${c==='\n'?pixelIcon('key-enter'):escape(c)}</span>`).join('');
   $('typing-field').value=typed;$('typing-field').classList.toggle('wrong',!fragment.startsWith(typed));
   $('typing-help').textContent=ui(fragment.startsWith(typed)?'typeHelp':'wrong');
   $('assembled').textContent=fragments().slice(0,state.fragment).join('')||'…';
   $('fragment-progress').textContent=`${state.fragment} / ${fragments().length}`;
-  const next=fragment[typed.length];$('next-key').textContent=next===' '?'␣':next==='\n'?'↵':next||'✓';
+  const next=fragment[typed.length];$('next-key').innerHTML=next===' '?pixelIcon('key-space'):next==='\n'?pixelIcon('key-enter'):next?escape(next):pixelIcon('done');
   $('score').textContent=String(state.score).padStart(4,'0');
 }
 function onTyping(event){
@@ -306,7 +307,7 @@ function assessmentPanel(){
   const report=grade(state.draft,lesson().independent);
   const errorKey=report.result?.waiting&&!report.ok?'waiting':report.code==='name'?'nameError':report.code;
   const explanation=(report.ok?a.success:ui(errorKey)||ui('limit'))+(report.code==='syntax'?` ${report.position+1}.`:'');
-  const checks=report.checks.map(check=>`<li class="assessment-check" data-status="${check.status}"><div><span>${escape(a.labels[check.id])}</span><bdi dir="ltr">${check.points} / ${check.max}</bdi></div><small>${escape(a[check.status])}</small>${check.requirements?`<ul class="concept-checks">${check.requirements.map(item=>`<li><span aria-hidden="true">${check.status==='blocked'?'○':item.passed?'✓':'○'}</span> <span class="sr-only">${escape(check.status==='blocked'?a.blocked:item.passed?a.pass:a.fail)}: </span>${escape(a.concepts[item.concept])}</li>`).join('')}</ul>`:''}</li>`).join('');
+  const checks=report.checks.map(check=>`<li class="assessment-check" data-status="${check.status}"><div><span>${escape(a.labels[check.id])}</span><bdi dir="ltr">${check.points} / ${check.max}</bdi></div><small>${escape(a[check.status])}</small>${check.requirements?`<ul class="concept-checks">${check.requirements.map(item=>`<li>${pixelIcon(check.status!=='blocked'&&item.passed?'done':'todo')} <span class="sr-only">${escape(check.status==='blocked'?a.blocked:item.passed?a.pass:a.fail)}: </span>${escape(a.concepts[item.concept])}</li>`).join('')}</ul>`:''}</li>`).join('');
   return `<section class="result-report" data-score="${report.score}" data-passed="${report.ok}"><header class="result-hero"><div><span class="eyebrow">${escape(ui('mission'))} ${String(state.lesson+1).padStart(2,'0')} · ${escape(copy().title)}</span><h1 id="learning-title">${escape(a.title)}</h1><p>${escape(report.ok?a.success:a.retry)}</p></div><div class="score-orbit" style="--score:${report.score}%"><div><strong><bdi dir="ltr">${report.score}</bdi></strong><span>${escape(a.score)} <bdi dir="ltr">/ 100</bdi></span></div></div></header><div class="result-toolbar">${actions(report.ok?[['finish-assessment',a.continue],['edit-assessment',a.edit,true]]:[['edit-assessment',a.edit]])}<p class="scope-note">${escape(a.note)}</p></div><section class="result-breakdown"><h2>${escape(a.breakdown)}</h2><ul class="assessment-checks">${checks}</ul>${report.ok?'':`<p class="assessment-explanation" role="status">${prose(explanation)}</p>`}</section><div class="result-work"><section><h2>${escape(a.yourCode)}</h2>${codeBlock(state.assessedSource)}</section><section><h2>${escape(ui('output'))}</h2><div class="assessment-outputs"><div><small>${escape(a.expected)}</small>${codeBlock(lesson().independent.logs.join('\n'))}</div><div><small>${escape(a.actual)}</small>${codeBlock(report.result?report.result.logs.join('\n')||ui('noOutput'):a.notRun)}</div></div></section></div></section>`;
 }
 function journeyPanel(){
@@ -314,7 +315,7 @@ function journeyPanel(){
   const next=arcadeLearningIds.find(id=>!passed.has(id));
   const destination=routeUrl(location.href,lang,next?'start':'advance',next);
   const target=next?messages.arcadeLearning.steps[next].title:messages.learningPaths.advancedTitle;
-  return `<section class="journey-panel journey-compact" aria-label="${escape(t.title)}"><div class="journey-next"><a href="${destination.pathname+destination.search}"><span>${escape(t.next)}</span><strong>${escape(target)} <span aria-hidden="true">↗</span></strong></a></div><details class="journey-records" open><summary>${escape(messages.learningPaths.beginnerTitle)} <bdi dir="ltr">${passed.size} / ${arcadeLearningIds.length}</bdi></summary><small>${escape(t.local)}</small></details></section>`;
+  return `<section class="journey-panel journey-compact" aria-label="${escape(t.title)}"><div class="journey-next"><a href="${destination.pathname+destination.search}"><span>${escape(t.next)}</span><strong>${escape(target)} ${pixelIcon('next')}</strong></a></div><details class="journey-records" open><summary>${escape(messages.learningPaths.beginnerTitle)} <bdi dir="ltr">${passed.size} / ${arcadeLearningIds.length}</bdi></summary><small>${escape(t.local)}</small></details></section>`;
 }
 function renderDialog(){
   if(state.phase==='guide'){
@@ -387,7 +388,7 @@ function renderDialog(){
    vaultGame=mountVault($('vault-game'),{beginner:messages.beginner,text:messages.vault,errors:messages.ui,reduced});return;
   }
   // The workshop rebuilds the cartridge in play: a plain link keeps its ?game.
-  function workshopLink(index){const link=$('handheld-workshop'),id=arcadeGameIds[index];if(!link||!id)return;const url=routeUrl(location.href,lang,'build');url.searchParams.set('game',id);link.href=url.pathname+url.search;link.querySelector('span').textContent=messages.academy.tracks[id].summary;link.querySelector('b').textContent=messages.academy.navBuild+(document.documentElement.dir==='rtl'?' ←':' →');}
+  function workshopLink(index){const link=$('handheld-workshop'),id=arcadeGameIds[index];if(!link||!id)return;const url=routeUrl(location.href,lang,'build');url.searchParams.set('game',id);link.href=url.pathname+url.search;link.querySelector('span').textContent=messages.academy.tracks[id].summary;link.querySelector('b').innerHTML=escape(messages.academy.navBuild)+' '+pixelIcon('next');}
   if(phase==='play'){
    $('learning-page').dataset.stage=phase;
    $('learning-content').innerHTML=`<nav class="page-trail"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><span>${escape(messages.vault.arcade)}</span></nav><section class="arcade-page"><span class="eyebrow">${escape(ui('name'))}</span><h1 id="learning-title">${escape(messages.district.title)}</h1><p class="levels-intro">${escape(messages.district.intro)}</p><div id="game-district"></div><section id="handheld-area" hidden><div id="ranked-game"></div><div id="handheld-machine"></div><a class="handheld-workshop" id="handheld-workshop" dir="auto"><span></span><b></b></a></section>${journeyPanel()}<details class="district-curriculum" open><summary>${escape(messages.learningPaths.courseRoad)}</summary>${arcadeMissions()}</details></section>`;
@@ -416,7 +417,7 @@ function renderDialog(){
   if(phase==='complete'){
     const application=lessonApplication(lesson().id);
     title=ui('complete');
-    const summary=`<div class="signal">✧ ✧ ✧</div><p class="dialog-note">${prose(c.learned)}</p><p class="completed-grade">${escape(messages.assessment.score)} <bdi dir="ltr">${state.grades[lesson().id]?.score??100} / 100</bdi></p>${lesson().mode==='lab'?'':`<div class="score-summary"><div><small>${escape(ui('score'))}</small><strong>${state.score}</strong></div><div><small>${escape(ui('accuracy'))}</small><strong>${state.keys?Math.round(Math.max(0,1-state.errors/state.keys)*100):100}%</strong></div></div>`}<p class="scope-note">${escape(lesson().mode==='lab'?messages.assessment.note:ui('masteryNote'))}</p>`;
+    const summary=`<div class="signal">${pixelIcon('star').repeat(3)}</div><p class="dialog-note">${prose(c.learned)}</p><p class="completed-grade">${escape(messages.assessment.score)} <bdi dir="ltr">${state.grades[lesson().id]?.score??100} / 100</bdi></p>${lesson().mode==='lab'?'':`<div class="score-summary"><div><small>${escape(ui('score'))}</small><strong>${state.score}</strong></div><div><small>${escape(ui('accuracy'))}</small><strong>${state.keys?Math.round(Math.max(0,1-state.errors/state.keys)*100):100}%</strong></div></div>`}<p class="scope-note">${escape(lesson().mode==='lab'?messages.assessment.note:ui('masteryNote'))}</p>`;
     const controls=actions([[state.lesson<course.length-1?'next':'home',ui(state.lesson<course.length-1?'next':'home')],...(lesson().mode==='lab'&&!application?[['open-dispatch',messages.dispatch.title,true]]:[]),['open-chase',ui('practiceInChase'),true],['replay',ui('replay'),true],['lesson-diagnostic',messages.rewrite.transfer,true]]);
     body=application?`<div class="completion-grid"><div class="completion-summary">${summary}${controls}</div>${applicationPanel(application,{text:messages.learningTransfer,titles:messages.dispatch.missions.map(m=>m.title),context:'lesson',href:dispatchMissionUrl(location.href,lang,application).href})}</div>`:summary+controls;
   }
@@ -479,7 +480,7 @@ function attachJumpScene(){
   if(state.phase==='output')jumpLab.play(run(lesson().source).logs);
   if(state.phase==='result'&&state.assessedSource===state.draft){const report=grade(state.draft,lesson().independent);if(report.result)jumpLab.play(report.result.logs);else jumpLab.error();}
   if(['independent','remix'].includes(state.phase)){
-    const button=document.createElement('button');button.type='button';button.className='text-button';button.dataset.action='try-jump';button.textContent=messages.jump.try;
+    const button=document.createElement('button');button.type='button';button.className='btn btn-text';button.dataset.action='try-jump';button.textContent=messages.jump.try;
     $('program-form').querySelector('.dialog-actions').prepend(button);
   }
 }
@@ -514,7 +515,7 @@ function submitProgram(){
 }
 function showHandheld(index){
  const root=$('handheld-machine');if(!root||!handheldGame)return;$('handheld-area').hidden=false;handheldGame.select(index);rankedGame?.refresh();
- if(!root.querySelector('[data-handheld-back]')){const advanced=new URL(location.href).searchParams.get('path')==='advance';root.insertAdjacentHTML('afterbegin',`<button type="button" class="text-button district-back" data-handheld-back data-action="${advanced?'open-advance':'open-district'}">← ${escape(advanced?messages.learningPaths.backPath:messages.district.title)}</button>`);}
+ if(!root.querySelector('[data-handheld-back]')){const advanced=new URL(location.href).searchParams.get('path')==='advance';root.insertAdjacentHTML('afterbegin',`<button type="button" class="btn btn-text district-back" data-handheld-back data-action="${advanced?'open-advance':'open-district'}">${pixelIcon('previous')} ${escape(advanced?messages.learningPaths.backPath:messages.district.title)}</button>`);}
  const url=new URL(location.href);url.searchParams.set('game',arcadeGameIds[index]);history.replaceState(null,'',url);
  requestAnimationFrame(()=>{root.scrollIntoView({block:'start',behavior:'instant'});root.querySelector('canvas').focus({preventScroll:true});});
 }

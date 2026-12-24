@@ -1,3 +1,4 @@
+import {pixelIcon} from '../src/pixel-icons.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -51,7 +52,7 @@ test('editing and undo invalidate submitted output; navigating cancels deferred 
  const original=globalThis.matchMedia;globalThis.matchMedia=()=>({matches:false});
  const s=newDiagnostic(42),source=diagnosticPuzzle(42,'names').example;submitDiagnostic(s,'names',source);const m=mount(s);
  try{
-  await tick();assert.equal(m.model.reports.names.report.ok,true);assert.ok(m.root.querySelector('[data-diagnostic-inspector]').innerHTML.includes('✓'));
+  await tick();assert.equal(m.model.reports.names.report.ok,true);assert.ok(m.root.querySelector('[data-diagnostic-inspector]').innerHTML.includes(pixelIcon('done')));
   m.edit('0.log()');m.edit(source);await tick();assert.equal(m.model.state.submitted.names,null);assert.equal(m.model.reports.names,undefined);assert.ok(!m.root.querySelector('[data-diagnostic-result]').innerHTML.includes(text.diagnostic.allPassed));
   m.submit();m.edit('1.log()');await tick();assert.equal(m.model.state.submitted.names,null);
   m.edit(source);m.submit();m.page.dispose();await tick();assert.equal(m.model.state.submitted.names,null);

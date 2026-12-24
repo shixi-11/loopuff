@@ -23,7 +23,7 @@ test('dispatch repair feedback follows selection, opens the actual trace and pre
  try{
   await tick();assert.deepEqual(JSON.parse(values.get(key)),{...saved,selected:'manifest'});assert.deepEqual(selections,['manifest']);
   assert.ok(root.innerHTML.includes(catalog.dispatch.repair.contribution.replace('{number}','1')));
-  assert.ok(root.innerHTML.includes('data-dispatch-trace-output="0"'));assert.ok(root.innerHTML.includes('5.log() → 5'));
+  assert.ok(root.innerHTML.includes('data-dispatch-trace-output="0"'));assert.ok(root.innerHTML.includes('5.log(): 5'));
   const before=values.get(key);click({dispatchAction:'inspect'});
   assert.equal(root.querySelector('.dispatch-trace').open,true);assert.equal(root.querySelector('[data-dispatch-trace-output="0"]').focused,true);assert.equal(root.querySelector('[data-dispatch-trace-output="0"]').scrolled,true);
   await tick();assert.equal(values.get(key),before);

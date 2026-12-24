@@ -1,3 +1,4 @@
+import {drawPixelIcon} from './pixel-icons.js';
 import {loadChaseActors} from './chase-scene.js';
 import {heistWorld,heistPhase,heistRules} from './heist.js';
 export function mountHeistScene(root,{getState,text:t,onError=()=>{}}){
@@ -20,7 +21,7 @@ export function mountHeistScene(root,{getState,text:t,onError=()=>{}}){
    if(i===0){ctx.beginPath();ctx.arc(sx,ground-38,8,0,Math.PI*2);ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=3;ctx.stroke();ctx.fillRect(sx+5,ground-39,24,4);ctx.fillRect(sx+20,ground-39,4,11);}
    else if(i===1){ctx.fillStyle=s.door?'#8faed333':'#435a79';ctx.fillRect(sx-14,ground-180,28,180);ctx.strokeStyle='#b9cbee';ctx.strokeRect(sx-14,ground-180,28,180);if(!s.door){ctx.fillStyle='#e7ce8d';ctx.fillRect(sx-5,ground-88,10,15);}}
    else if(i===2){ctx.fillStyle=done?'#314b63':'#5b6f8b';ctx.fillRect(sx-25,ground-65,50,65);ctx.strokeStyle='#a5bad9';ctx.strokeRect(sx-25,ground-65,50,65);ctx.beginPath();ctx.arc(sx,ground-33,11,0,Math.PI*2);ctx.stroke();}
-   else {ctx.fillStyle='#9fbbe333';ctx.fillRect(sx-24,ground-170,48,170);ctx.strokeStyle='#b8cdec';ctx.strokeRect(sx-24,ground-170,48,170);ctx.fillStyle='#c3d7f6';ctx.fillText('→',sx,ground-80);}
+   else {ctx.fillStyle='#9fbbe333';ctx.fillRect(sx-24,ground-170,48,170);ctx.strokeStyle='#b8cdec';ctx.strokeRect(sx-24,ground-170,48,170);ctx.fillStyle='#c3d7f6';drawPixelIcon(ctx,'next',Math.round(sx)-12,ground-92,3);}
    ctx.fillStyle=i===heistPhase(s)?'#f7dc99':'#c2d1e8';ctx.fillText([t.key,t.door,t.safe,t.exit][i],sx,ground+25,100);
   }
   function person(kind,px,flip,hidden=false){if(!art||px<-100||px>width+100)return;const h=Math.min(150,height*.38),moving=s.status==='running'&&(kind==='police'||[1,2,5,6].includes(s.command)),frame=art.atlas[kind].frames[moving?1+Math.floor((kind==='police'?s.guardX:s.x)/900)%4:0],scale=h/frame[3];ctx.save();ctx.translate(px,ground);ctx.globalAlpha=hidden?.4:1;if(flip)ctx.scale(-1,1);ctx.drawImage(art[kind],...frame,-frame[2]*scale/2,-h,frame[2]*scale,h);ctx.restore();}
