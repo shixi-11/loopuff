@@ -2822,5 +2822,72 @@
       "arena": "Adapter une stratégie automatique à la situation et comparer deux versions au score.",
       "deep": "Écrire un programme où fonctions et messages travaillent ensemble."
     }
+  },
+  "tvm": {
+    "title": "Comment la TVM exécute un programme",
+    "lead": "La TVM est la machine virtuelle qui exécute les programmes Tolang. Choisissez un programme, lancez-le et regardez.",
+    "flow": [
+      "Vous écrivez du Tolang",
+      "Il est compilé en bytecode TVM",
+      "La TVM l’exécute"
+    ],
+    "run": "Exécuter",
+    "picture": "Le programme en marche",
+    "ready": "C’est modifié ? Lancez pour voir.",
+    "programs": {
+      "keep": {
+        "name": "Envoyer seulement",
+        "rule": "Une lettre que personne ne prend reste là",
+        "predict": "Ici, une lettre part et personne ne la prend. Devinez où elle va.",
+        "try": "Ajoutez la ligne `?(mail <- box) mail.log()` pour sortir la lettre."
+      },
+      "wait": {
+        "name": "Attendre seulement",
+        "rule": "Pas de lettre ? Il attend",
+        "predict": "Ici, on attend une lettre et personne n’en envoie. Devinez si c’est une erreur.",
+        "try": "Ajoutez `box ! 7` à la dernière ligne et le programme continue."
+      },
+      "meet": {
+        "name": "Envoi et attente",
+        "rule": "La suite s’exécute quand la lettre arrive",
+        "predict": "La ligne 2 attend d’abord, la ligne 3 envoie. Devinez ce qui s’affiche.",
+        "try": "Échangez les deux dernières lignes. Le résultat reste 7."
+      },
+      "hidden": {
+        "name": "Un nom caché",
+        "rule": "Sans le nom, la lettre est hors d’atteinte",
+        "predict": "Le nom safe n’existe qu’entre les accolades et la ligne 4 le demande de l’extérieur. Devinez ce qui se passe.",
+        "try": "Déplacez la ligne 4 entre les accolades et relancez."
+      }
+    },
+    "beats": {
+      "send": "{value} entre dans la boîte aux lettres.",
+      "receive": "La lettre est là, {value} en sort.",
+      "log": "{value} s’affiche.",
+      "wait": "La boîte est vide, alors il attend."
+    },
+    "ends": {
+      "received": "Le code placé après l’attente s’est exécuté à l’arrivée de la lettre. Il en a sorti {value}.",
+      "waiting": "Pas encore de lettre, alors le programme s’arrête ici et attend. Ce n’est pas une erreur. Il continue dès qu’une lettre arrive.",
+      "elsewhere": "La boîte où il attend est vide. {value} est dans une autre boîte, où personne ne le prend.",
+      "unread": "{value} est toujours dans la boîte et y reste tant que personne ne le prend.",
+      "nothing": "Rien n’a été envoyé et rien n’attend.",
+      "missing": "La ligne {line} utilise `{name}`, mais ce nom n’existe pas à cet endroit. Le programme n’a donc pas démarré."
+    },
+    "scene": {
+      "idle": "Loopy est assis au loin, la lampe de sa queue indique 7. La boîte est éteinte.",
+      "received": "Loopy est près de la boîte et sa lampe indique {value}. La boîte est vide.",
+      "waiting": "La boîte est éteinte et Loopy attend à côté.",
+      "elsewhere": "La boîte est allumée avec {value} à l’intérieur. Loopy est à côté.",
+      "unread": "La boîte est allumée avec {value} à l’intérieur. Loopy est à côté.",
+      "nothing": "La boîte est éteinte et Loopy est à côté.",
+      "error": "Loopy est au loin et n’a pas bougé. La boîte est éteinte."
+    },
+    "checked": {
+      "title": "Comparé à la TVM officielle",
+      "runner": "Ce site exécute le code avec son propre interpréteur pédagogique, pas avec la TVM. En décembre 2026, nous avons aussi exécuté des programmes du site sur la TVM officielle, sans trouver de différence.",
+      "pet": "programmes de soins avec le même résultat",
+      "site": "programmes tirés des leçons et des jeux avec la même sortie. Les 4 autres échouent des deux côtés"
+    }
   }
 }

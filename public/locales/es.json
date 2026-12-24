@@ -2822,5 +2822,72 @@
       "arena": "Ajustar una estrategia automática a la situación y comparar dos versiones por la puntuación.",
       "deep": "Escribir un programa en el que funciones y mensajes trabajan juntos."
     }
+  },
+  "tvm": {
+    "title": "Cómo ejecuta la TVM un programa",
+    "lead": "La TVM es la máquina virtual que ejecuta los programas de Tolang. Elige un programa, ejecútalo y mira qué hace.",
+    "flow": [
+      "Escribes Tolang",
+      "Se compila a bytecode de la TVM",
+      "La TVM lo ejecuta"
+    ],
+    "run": "Ejecutar",
+    "picture": "El programa en marcha",
+    "ready": "¿Lo has cambiado? Ejecútalo y mira.",
+    "programs": {
+      "keep": {
+        "name": "Solo enviar",
+        "rule": "La carta que nadie recoge se queda",
+        "predict": "Aquí se envía una carta y nadie la recoge. Adivina adónde va.",
+        "try": "Añade la línea `?(mail <- box) mail.log()` para sacar la carta."
+      },
+      "wait": {
+        "name": "Solo esperar",
+        "rule": "Si no hay carta, espera",
+        "predict": "Aquí se espera una carta y nadie la envía. Adivina si eso es un error.",
+        "try": "Añade `box ! 7` en la última línea y seguirá adelante."
+      },
+      "meet": {
+        "name": "Envío y espera se encuentran",
+        "rule": "Sigue cuando llega la carta",
+        "predict": "La línea 2 espera primero y la 3 envía. Adivina qué se muestra.",
+        "try": "Cambia el orden de las dos últimas líneas. Sigue saliendo 7."
+      },
+      "hidden": {
+        "name": "Un nombre escondido",
+        "rule": "Sin el nombre no se llega a la carta",
+        "predict": "El nombre safe solo existe dentro de las llaves y la línea 4 lo pide desde fuera. Adivina qué pasa.",
+        "try": "Mete la línea 4 dentro de las llaves y ejecuta otra vez."
+      }
+    },
+    "beats": {
+      "send": "{value} entra en el buzón.",
+      "receive": "Ha llegado la carta y sale {value}.",
+      "log": "Se muestra {value}.",
+      "wait": "El buzón está vacío, así que espera."
+    },
+    "ends": {
+      "received": "El código que va después de la espera se ejecutó al llegar la carta. Sacó {value}.",
+      "waiting": "Todavía no hay carta, así que se queda aquí esperando. No es un error. Cuando llegue una, seguirá.",
+      "elsewhere": "El buzón donde espera está vacío. {value} está en otro buzón y nadie lo recoge.",
+      "unread": "{value} sigue en el buzón y se queda ahí hasta que alguien lo recoja.",
+      "nothing": "No se ha enviado nada y nadie espera.",
+      "missing": "La línea {line} usa `{name}`, pero ahí ese nombre no existe. Por eso el programa no ha empezado."
+    },
+    "scene": {
+      "idle": "Loopy está sentado lejos, con un 7 en la lámpara de la cola. El buzón está apagado.",
+      "received": "Loopy está junto al buzón y su lámpara dice {value}. El buzón está vacío.",
+      "waiting": "El buzón está apagado y Loopy espera al lado.",
+      "elsewhere": "El buzón brilla con {value} dentro. Loopy está al lado.",
+      "unread": "El buzón brilla con {value} dentro. Loopy está al lado.",
+      "nothing": "El buzón está apagado y Loopy está al lado.",
+      "error": "Loopy sigue lejos y no se ha movido. El buzón está apagado."
+    },
+    "checked": {
+      "title": "Comparado con la TVM oficial",
+      "runner": "Este sitio ejecuta el código con su propio intérprete de aprendizaje, no con la TVM. En diciembre de 2026 ejecutamos también programas del sitio en la TVM oficial y no encontramos diferencias.",
+      "pet": "programas de cuidados con el mismo resultado",
+      "site": "programas de las lecciones y los juegos con la misma salida. Los otros 4 fallan en ambos"
+    }
   }
 }

@@ -2822,5 +2822,72 @@
       "arena": "Eine automatische Strategie an die Lage anpassen und zwei Varianten am Punktestand vergleichen.",
       "deep": "Ein Programm schreiben, in dem Funktionen und Nachrichten zusammenarbeiten."
     }
+  },
+  "tvm": {
+    "title": "Wie die TVM ein Programm ausführt",
+    "lead": "Die TVM ist die virtuelle Maschine, die Tolang-Programme ausführt. Wähl ein Programm, starte es und sieh zu.",
+    "flow": [
+      "Du schreibst Tolang",
+      "Es wird zu TVM-Bytecode",
+      "Die TVM führt es aus"
+    ],
+    "run": "Ausführen",
+    "picture": "Das laufende Programm",
+    "ready": "Geändert? Dann führ es aus.",
+    "programs": {
+      "keep": {
+        "name": "Nur senden",
+        "rule": "Ein Brief, den niemand holt, bleibt liegen",
+        "predict": "Hier wird ein Brief geschickt, aber niemand holt ihn. Rate, wo er landet.",
+        "try": "Füg die Zeile `?(mail <- box) mail.log()` hinzu und hol den Brief heraus."
+      },
+      "wait": {
+        "name": "Nur warten",
+        "rule": "Noch kein Brief? Dann wartet es",
+        "predict": "Hier wird auf einen Brief gewartet, aber niemand schickt einen. Rate, ob das ein Fehler ist.",
+        "try": "Schreib `box ! 7` in die letzte Zeile, dann geht es weiter."
+      },
+      "meet": {
+        "name": "Senden trifft Warten",
+        "rule": "Weiter geht es erst mit dem Brief",
+        "predict": "Zeile 2 wartet zuerst, Zeile 3 sendet. Rate, was angezeigt wird.",
+        "try": "Tausch die letzten beiden Zeilen. Es kommt wieder 7 heraus."
+      },
+      "hidden": {
+        "name": "Ein versteckter Name",
+        "rule": "Ohne den Namen kommt niemand an den Brief",
+        "predict": "Den Namen safe gibt es nur in den geschweiften Klammern, Zeile 4 fragt von außen danach. Rate, was passiert.",
+        "try": "Verschieb Zeile 4 in die Klammern und starte noch einmal."
+      }
+    },
+    "beats": {
+      "send": "{value} kommt in den Briefkasten.",
+      "receive": "Der Brief ist da, {value} wird herausgeholt.",
+      "log": "{value} wird angezeigt.",
+      "wait": "Der Briefkasten ist leer, also wird gewartet."
+    },
+    "ends": {
+      "received": "Der Code nach dem Warten lief erst, als der Brief da war. Herausgeholt wurde {value}.",
+      "waiting": "Noch kein Brief, also bleibt das Programm hier stehen und wartet. Das ist kein Fehler. Sobald einer kommt, geht es weiter.",
+      "elsewhere": "Der Briefkasten, an dem es wartet, ist leer. {value} liegt in einem anderen, den niemand leert.",
+      "unread": "{value} liegt noch im Briefkasten und bleibt dort, bis jemand den Brief holt.",
+      "nothing": "Es wurde nichts gesendet und nichts wartet.",
+      "missing": "In Zeile {line} steht `{name}`, aber diesen Namen gibt es dort nicht. Deshalb ist das Programm nicht gestartet."
+    },
+    "scene": {
+      "idle": "Loopy sitzt weit weg, auf der Lampe am Schwanz steht 7. Der Briefkasten ist dunkel.",
+      "received": "Loopy sitzt am Briefkasten, auf der Lampe steht {value}. Der Briefkasten ist leer.",
+      "waiting": "Der Briefkasten ist dunkel, Loopy wartet daneben.",
+      "elsewhere": "Der Briefkasten leuchtet, darin liegt {value}. Loopy sitzt daneben.",
+      "unread": "Der Briefkasten leuchtet, darin liegt {value}. Loopy sitzt daneben.",
+      "nothing": "Der Briefkasten ist dunkel, Loopy sitzt daneben.",
+      "error": "Loopy sitzt weit weg und hat sich nicht bewegt. Der Briefkasten ist dunkel."
+    },
+    "checked": {
+      "title": "Mit der offiziellen TVM verglichen",
+      "runner": "Diese Website führt Code mit ihrem eigenen Übungsinterpreter aus, nicht mit der TVM. Im Dezember 2026 haben wir Programme der Website auch auf der offiziellen TVM ausgeführt und keine Unterschiede gefunden.",
+      "pet": "Pflegeprogramme mit gleichem Ergebnis",
+      "site": "Programme aus Lektionen und Spielen mit gleicher Ausgabe. Die übrigen 4 brechen auf beiden Seiten ab"
+    }
   }
 }

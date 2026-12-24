@@ -2822,5 +2822,72 @@
       "arena": "Điều chỉnh chiến lược tự động theo tình huống và so sánh hai cách viết bằng điểm số.",
       "deep": "Viết chương trình mà các hàm và thông điệp phối hợp với nhau."
     }
+  },
+  "tvm": {
+    "title": "TVM chạy chương trình thế nào",
+    "lead": "TVM là máy ảo chạy các chương trình Tolang. Chọn một chương trình, chạy thử và xem nó làm gì.",
+    "flow": [
+      "Bạn viết Tolang",
+      "Biên dịch thành bytecode TVM",
+      "TVM chạy"
+    ],
+    "run": "Chạy",
+    "picture": "Cảnh chương trình đang chạy",
+    "ready": "Sửa xong rồi thì chạy thử xem.",
+    "programs": {
+      "keep": {
+        "name": "Chỉ gửi",
+        "rule": "Thư không ai lấy thì vẫn ở đó",
+        "predict": "Ở đây chỉ gửi thư, không ai nhận. Thử đoán xem thư đi đâu.",
+        "try": "Thêm dòng `?(mail <- box) mail.log()` để lấy thư ra."
+      },
+      "wait": {
+        "name": "Chỉ chờ",
+        "rule": "Chưa có thư thì chờ",
+        "predict": "Ở đây chỉ chờ thư, không ai gửi. Thử đoán xem có bị lỗi không.",
+        "try": "Thêm `box ! 7` vào dòng cuối, nó sẽ làm tiếp."
+      },
+      "meet": {
+        "name": "Gửi gặp chờ",
+        "rule": "Thư đến rồi mới chạy tiếp",
+        "predict": "Dòng 2 chờ trước, dòng 3 mới gửi. Thử đoán xem hiện ra gì.",
+        "try": "Đổi chỗ hai dòng cuối. Kết quả vẫn là 7."
+      },
+      "hidden": {
+        "name": "Tên được giấu",
+        "rule": "Không có tên thì không lấy được thư",
+        "predict": "Tên safe chỉ có trong ngoặc nhọn, còn dòng 4 hỏi từ bên ngoài. Thử đoán xem có lấy được không.",
+        "try": "Chuyển dòng 4 vào trong ngoặc nhọn rồi chạy lại."
+      }
+    },
+    "beats": {
+      "send": "Bỏ {value} vào hộp thư.",
+      "receive": "Thư đến rồi, lấy ra {value}.",
+      "log": "Hiện {value}.",
+      "wait": "Hộp thư chưa có gì nên chờ."
+    },
+    "ends": {
+      "received": "Thư đến thì phần mã phía sau mới chạy. Lấy ra được {value}.",
+      "waiting": "Chưa có thư nên dừng ở đây chờ. Đó không phải lỗi. Có thư là nó làm tiếp.",
+      "elsewhere": "Hộp thư nó đang chờ không có thư. {value} nằm ở hộp khác, không ai lấy.",
+      "unread": "{value} vẫn nằm trong hộp thư, ở đó cho đến khi có người lấy.",
+      "nothing": "Không gửi gì và cũng không chờ gì.",
+      "missing": "Dòng {line} dùng `{name}`, nhưng ở đó không có tên này nên chương trình chưa chạy."
+    },
+    "scene": {
+      "idle": "Loopy ngồi ở xa, đèn trên đuôi ghi số 7. Hộp thư tối.",
+      "received": "Loopy ngồi cạnh hộp thư, đèn trên đuôi ghi {value}. Hộp thư trống.",
+      "waiting": "Hộp thư tối, Loopy ngồi chờ bên cạnh.",
+      "elsewhere": "Hộp thư sáng, bên trong là {value}. Loopy ngồi bên cạnh.",
+      "unread": "Hộp thư sáng, bên trong là {value}. Loopy ngồi bên cạnh.",
+      "nothing": "Hộp thư tối, Loopy ngồi bên cạnh.",
+      "error": "Loopy vẫn ngồi ở xa, không di chuyển. Hộp thư tối."
+    },
+    "checked": {
+      "title": "Đối chiếu với TVM chính thức",
+      "runner": "Trang này chạy mã bằng trình thông dịch dạy học của riêng mình, không phải TVM. Tháng 12 năm 2026, chúng tôi cũng chạy một số chương trình của trang trên TVM chính thức và không thấy khác biệt.",
+      "pet": "chương trình chăm thú cho cùng kết quả",
+      "site": "chương trình lấy từ bài học và trò chơi cho cùng kết quả in ra. 4 chương trình còn lại báo lỗi ở cả hai bên"
+    }
   }
 }

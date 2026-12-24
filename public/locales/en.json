@@ -2822,5 +2822,72 @@
       "arena": "Tune an automatic strategy to the situation and compare two versions by score.",
       "deep": "Write a program whose functions and messages work together."
     }
+  },
+  "tvm": {
+    "title": "How the TVM runs a program",
+    "lead": "The TVM is the virtual machine that runs Tolang programs. Pick a program, run it and see what happens.",
+    "flow": [
+      "You write Tolang",
+      "It compiles to TVM bytecode",
+      "The TVM runs it"
+    ],
+    "run": "Run",
+    "picture": "The program running",
+    "ready": "Changed it? Run it and see.",
+    "programs": {
+      "keep": {
+        "name": "Only send",
+        "rule": "A letter nobody collects stays",
+        "predict": "This program sends a letter and nobody collects it. Guess where it goes.",
+        "try": "Add the line `?(mail <- box) mail.log()` to take the letter out."
+      },
+      "wait": {
+        "name": "Only wait",
+        "rule": "No letter yet? It waits",
+        "predict": "This program waits for a letter and nobody sends one. Guess whether that is an error.",
+        "try": "Add `box ! 7` as the last line and it carries on."
+      },
+      "meet": {
+        "name": "Send and wait meet",
+        "rule": "The rest runs once the letter arrives",
+        "predict": "Line 2 waits first and line 3 sends. Guess what gets printed.",
+        "try": "Swap the last two lines. The result is still 7."
+      },
+      "hidden": {
+        "name": "A hidden name",
+        "rule": "Without the name you cannot reach the letter",
+        "predict": "The name safe exists only inside the braces, and line 4 asks for it from outside. Guess what happens.",
+        "try": "Move line 4 inside the braces and run it again."
+      }
+    },
+    "beats": {
+      "send": "{value} goes into the mailbox.",
+      "receive": "The letter is here. {value} comes out.",
+      "log": "It prints {value}.",
+      "wait": "The mailbox is empty, so it waits."
+    },
+    "ends": {
+      "received": "The code after the wait ran only when the letter arrived. It took out {value}.",
+      "waiting": "No letter yet, so it stops here and waits. That is not an error. It carries on as soon as one arrives.",
+      "elsewhere": "The mailbox it waits at is empty. {value} is in another mailbox, where nobody collects it.",
+      "unread": "{value} is still in the mailbox. It stays there until somebody collects it.",
+      "nothing": "Nothing was sent and nothing is waiting.",
+      "missing": "Line {line} uses `{name}`, but that name does not exist there, so the program did not start."
+    },
+    "scene": {
+      "idle": "Loopy sits far off with a lamp on its tail that says 7. The mailbox is dark.",
+      "received": "Loopy sits by the mailbox and the lamp on its tail says {value}. The mailbox is empty.",
+      "waiting": "The mailbox is dark and Loopy waits beside it.",
+      "elsewhere": "The mailbox glows with {value} inside. Loopy sits beside it.",
+      "unread": "The mailbox glows with {value} inside. Loopy sits beside it.",
+      "nothing": "The mailbox is dark and Loopy sits beside it.",
+      "error": "Loopy sits far off and has not moved. The mailbox is dark."
+    },
+    "checked": {
+      "title": "Compared with the official TVM",
+      "runner": "This site runs code on its own teaching interpreter, not on the TVM. In December 2026 we also ran programs from the site on the official TVM and found no differences.",
+      "pet": "pet care programs with the same result",
+      "site": "programs taken from the lessons and games with the same output. The other 4 fail on both"
+    }
   }
 }
