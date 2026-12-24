@@ -228,7 +228,7 @@ function arcadeMissions(){
   return `<details class="arcade-track"${track===active?' open':''}><summary><span><small>${escape(station)}</small><strong>${escape(ui(label))}</strong></span><bdi dir="ltr">${completed} / ${items.length}</bdi></summary><ol>${items.map(({l,i})=>`<li data-state="${state.completed.includes(l.id)?'done':i===next?'next':'available'}"><a href="${routeUrl(location.href,lang,'lesson',l.id).pathname}" data-lesson="${i}"><span class="mission-number" aria-hidden="true">${state.completed.includes(l.id)?pixelIcon('done'):String(i+1).padStart(2,'0')}</span><span><strong>${escape(messages.lessons[i].title)}</strong><span>${escape(messages.lessons[i].goal)}</span></span><small>${escape(ui(state.completed.includes(l.id)?'done':lessonWork(state,l.id)?'resume':i===next?'next':'open'))}</small></a></li>`).join('')}</ol><a class="mission-destination" data-action="open-${view}" href="${routeUrl(location.href,lang,view).pathname}">${escape(station)} ${pixelIcon('next')}</a></details>`;
  }).join('')}</section>`;
 }
-function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button type="button" class="choice pick" data-${action}="${index}">${prose(text||ui('noOutput'))}</button>`).join('')}</div>`;}
+function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button type="button" class="choice pick" data-${action}="${index}"><span>${prose(text||ui('noOutput'))}</span></button>`).join('')}</div>`;}
 /** Title, canonical address and indexing of the address now showing. */
 function pageMeta(){
   const view=parseRoute(location.pathname)?.view||'home';
