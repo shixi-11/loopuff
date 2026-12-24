@@ -96,3 +96,14 @@ test('street entries request their real art before application startup and skip 
   assert.ok(home.includes('as="image" href="./assets/pixel-expedition.webp'));
  }
 });
+
+test('the home address works without its final slash and keeps its query',async()=>{
+ const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
+ const script=html.match(/<script>([^<]*location\.pathname[^<]*)<\/script>/);
+ assert.ok(script.index<html.indexOf('<base '),'the address is settled before relative links are read');
+ const open=(pathname,search='',hash='')=>{let url=pathname+search+hash;new Function('location','history',script[1])({pathname,search,hash},{replaceState:(_,__,next)=>{url=next;}});return url;};
+ assert.equal(open('/games/loopuff'),'/games/loopuff/');
+ assert.equal(open('/games/loopuff','?lang=en','#top'),'/games/loopuff/?lang=en#top');
+ assert.equal(open('/games/loopuff/'),'/games/loopuff/');
+ assert.equal(open('/games/loopuff/index.html'),'/games/loopuff/index.html');
+});
