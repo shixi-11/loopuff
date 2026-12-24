@@ -33,7 +33,8 @@ const html=(await readFile(resolve(out,'index.html'),'utf8'))
   .replace('<link rel="stylesheet" href="./vault.css">','')
   .replace('<link rel="stylesheet" href="./pixel.css">','')
   .replace('<link rel="stylesheet" href="./theme.css">','')
-  .replace('src="./src/app.js"',`src="./src/${scriptName}"`);
+  .replace('src="./src/app.js"',`src="./src/${scriptName}"`)
+  .replace(/<select id="language-select"[^>]*><\/select>/,select=>pixelIcon('globe')+select+pixelIcon('down'));
 await writeFile(resolve(out,'index.html'),html);
 const escape=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 for(const [locale] of locales){
@@ -49,7 +50,7 @@ for(const [locale] of locales){
     .replace('</head>',`<script id="initial-catalog" type="application/json" data-locale="${locale}">${JSON.stringify(messages).replace(/</g,'\\u003c')}</script></head>`)
     .replace('<span id="brand-name">Loopuff</span>',`<span id="brand-name">${escape(messages.ui.name)}</span>`)
     .replace('<a id="account-entry" class="account-entry" data-action="open-account" href="./zh/account/">登录 / 注册</a>',`<a id="account-entry" class="account-entry" data-action="open-account" href="./${locale}/account/">${escape(messages.account.entry)}</a>`)
-    .replace('<select id="language-select" aria-label="Language"></select>',`${pixelIcon('globe')}<select id="language-select" aria-label="${escape(messages.ui.language)}">${locales.map(([id,label])=>`<option value="${id}"${id===locale?' selected':''}>${escape(label)}</option>`).join('')}</select>${pixelIcon('down')}`)
+    .replace('<select id="language-select" aria-label="Language"></select>',`<select id="language-select" aria-label="${escape(messages.ui.language)}">${locales.map(([id,label])=>`<option value="${id}"${id===locale?' selected':''}>${escape(label)}</option>`).join('')}</select>`)
     .replace('<label class="language-control">',`<label class="language-control" data-name="${escape(locales.find(([id])=>id===locale)[1])}">`)
     .replace('<nav id="page-navigation" class="page-navigation" aria-label="主导航" hidden></nav>',`<nav id="page-navigation" class="page-navigation" aria-label="${escape(messages.ui.navigation)}">${[['',messages.ui.navHome],['play/',messages.vault.arcade],['guide/',messages.ui.navGuide],['leaderboard/',messages.leaderboard.title]].map(([path,label])=>path==='guide/'?renderLearningNavigation({label,shortLabel:messages.ui.navGuideShort,href:`./${locale}/guide/`,active:entry.startsWith('guide/'),items:[['map',messages.academy.map.title,['map','start','advance','check','compare']],['build',messages.academy.title,['build','arena']],['pet',messages.pet.title,['pet']]].map(([view,label,views])=>({label,href:`./${locale}/guide/${view}/`,action:'open-'+view,active:views.some(item=>entry.startsWith(`guide/${item}/`))}))}):`<a href="./${locale}/${path}"${entry===path||path==='guide/'&&entry.startsWith('guide/')||path==='play/'&&(entry==='levels/'||entry.startsWith('learn/')||entry.startsWith('play/'))?' aria-current="page"':''}>${path==='guide/'?`<span class="nav-label-full">${escape(label)}</span><span class="nav-label-short">${escape(messages.ui.navGuideShort)}</span>`:escape(label)}</a>`).join('')}</nav>`)
     .replace(/<h1>[\s\S]*?<\/h1>/,`<h1>${messages.ui.hero.split(/\\n|\n/).map(line=>escape(line).replace(escape(messages.ui.heroAccent),`<span class="hero-accent">${escape(messages.ui.heroAccent)}</span>`)).join('<br>')}</h1>`)
