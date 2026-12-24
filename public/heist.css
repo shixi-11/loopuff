@@ -60,5 +60,5 @@
 :is(.heist-settings,.pursuit-settings) a{display:inline-flex;align-items:center;min-height:44px;color:var(--ui-ink);font-size:15px;text-underline-offset:6px}
 .heist-theatre.is-expanded{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;padding:16px;background:var(--ui-deep)}
 .heist-theatre.is-expanded .heist-scene{flex:1;min-height:240px;overflow:hidden}
-@media(max-width:1000px){.heist-workspace{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:1000px){.heist-workspace{display:flex;flex-direction:column;align-items:stretch;gap:28px}.heist-workspace>div:first-child{display:contents}.heist-help{order:1;margin:0}.heist-history{order:2;margin:0}}
 @media(max-width:560px){.learning-page .heist-page h1{font-size:30px}.heist-heading,.pursuit-heading{display:block!important}:is(.heist-settings,.pursuit-settings){display:inline-block;margin-top:16px}:is(.heist-settings,.pursuit-settings)>div{inset-inline:0 auto}.heist-action-key{grid-template-columns:minmax(0,1fr)}.heist-resources>span{margin:0}}

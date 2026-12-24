@@ -11,7 +11,7 @@
 .save-totals{display:grid;gap:8px;margin:0 0 20px}
 .save-totals>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:16px}
 .save-totals dt{color:var(--ui-muted)}
-.save-totals dd{margin:0;text-align:end}
+.save-totals dd{flex:none;max-width:62%;margin:0;text-align:end}
 .save-totals dd small{display:block;font-size:14px;color:var(--ui-muted)}
 .save-import{margin-top:36px}
 .save-import input:focus-visible+label{outline:2px solid #fff0be;outline-offset:3px}

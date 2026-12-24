@@ -20,7 +20,7 @@ export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintTex
   missing.hidden=!requirements.length;root.querySelector('[data-rewrite-missing-list]').innerHTML=requirements.map(item=>`<li>${esc(assessmentText.concepts[item.concept])}</li>`).join('');
  }
  const sceneRoot=root.querySelector('[data-rewrite-scene]');
- if(id==='leap')sceneRoot.innerHTML=`<section class="jump-section"><header><h2>${esc(jumpText.title)}</h2><span>${esc(jumpText.target.replace('{n}',task.goal.logs[0]))}</span></header><p>${esc(jumpText.rule)}</p><div class="jump-lab" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite"></p></div></section>`;
+ if(id==='leap')sceneRoot.innerHTML=`<section class="jump-section"><h2 class="field-label">${esc(jumpText.target.replace('{n}',task.goal.logs[0]))}</h2><div class="jump-lab" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite"></p></div></section>`;
  const scene=id==='leap'?mountJumpLab(sceneRoot.querySelector('.jump-lab'),{text:jumpText,target:Number(task.goal.logs[0]),reduced}):mountLessonScene(sceneRoot,{text:sceneText,errors:ui,expected:task.goal.logs,getSource,reduced});
  if(id!=='leap')sceneRoot.querySelector('[data-scene-action="run"]').hidden=true;
  function persist(source){
