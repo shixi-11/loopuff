@@ -28,8 +28,8 @@
 .academy-track{display:grid;grid-template-rows:auto 1fr;height:100%;text-decoration:none;color:inherit;background:var(--ui-deep);border:1px solid var(--ui-line);border-radius:var(--ac-radius);overflow:hidden;transition:border-color .15s,transform .15s}
 .academy-track:hover{border-color:var(--ui-line-active);transform:translateY(-2px)}
 .academy-track[data-complete=true]{border-color:#6f8f6e}
-.academy-track-art{display:block;background:linear-gradient(180deg,#0f2229,#0a1920);border-bottom:1px solid var(--ui-line);padding:14px 0}
-.academy-track-art svg{display:block;width:100%;height:96px}
+.academy-track-art{display:block;background:#0a1920;border-bottom:1px solid var(--ui-line)}
+.academy-track-art img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
 .academy-track-body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px}
 .academy-track-index{font:12px/1 var(--mono);color:var(--ui-gold)}
 .academy-track strong{font:500 21px/1.3 var(--display);color:var(--ui-ink)}
@@ -134,8 +134,9 @@
 .arena-editor details summary{cursor:pointer;color:var(--ui-accent);font-size:14px;padding:4px 0}
 .arena-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .arena-games button,.arena-rivals button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px 12px;background:var(--ui-deep);border:1px solid var(--ui-line);border-radius:var(--ac-radius);color:var(--ui-ink);font:14px/1.4 var(--sans);cursor:pointer;text-align:start}
-.arena-games button svg{width:100%;height:54px}
-.arena-game-art{display:block;width:100%}
+.arena-games button{overflow:hidden}
+.arena-game-art{display:block;align-self:stretch;margin:-10px -12px 4px}
+.arena-game-art img,.roadmap-node-art img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover}
 .arena-games button[aria-checked=true],.arena-rivals button[aria-checked=true]{border-color:var(--ui-gold);background:var(--ui-panel);box-shadow:inset 0 0 0 1px var(--ui-gold)}
 .arena-games button:hover,.arena-rivals button:hover{border-color:var(--ui-line-active)}
 .arena-games em,.arena-rivals em{position:absolute;top:8px;inset-inline-end:8px;font:normal 11px/1 var(--sans);padding:4px 7px;border-radius:20px;background:#1c3a2b;color:#cfe8cc}
@@ -186,8 +187,8 @@
 .roadmap-nodes a[data-done=true]{border-color:#4f7a5e}
 .roadmap-nodes a[data-done=true] .roadmap-check{background:var(--ui-positive);border-color:var(--ui-positive)}
 .roadmap-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.roadmap-games a{flex-direction:column;align-items:flex-start;border-radius:var(--ac-radius);padding:10px 12px;height:100%;box-sizing:border-box}
-.roadmap-node-art{display:block;width:100%}.roadmap-node-art svg{display:block;width:100%;height:44px}
+.roadmap-games a{flex-direction:column;align-items:flex-start;border-radius:var(--ac-radius);padding:10px 12px;height:100%;box-sizing:border-box;overflow:hidden}
+.roadmap-node-art{display:block;align-self:stretch;margin:-10px -12px 2px}
 .roadmap-lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .roadmap-lanes h3{font:600 12px/1.6 var(--sans);color:var(--ui-accent);margin:0 0 8px;letter-spacing:.04em}
 .roadmap-lanes ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}

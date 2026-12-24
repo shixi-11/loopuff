@@ -26,7 +26,7 @@ class Scene:
         a,b=np.array(a,float),np.array(b,float);d=b-a;L=np.linalg.norm(d);d/=L
         u=np.cross(d,[0,0,1.]);u=u if np.linalg.norm(u)>1e-3 else np.cross(d,[1.,0,0]);u/=np.linalg.norm(u);w=np.cross(u,d)
         s.add(CAP,(a+b)/2,(rad,L/2,0),m,R=np.stack([u,d,w],1),**k)
-@njit(fastmath=True)
+@njit(fastmath=True,cache=True)
 def sd(P,i,x,y,z):
     p=P[i];t=p[0]
     x-=p[1];y-=p[2];z-=p[3]
@@ -50,14 +50,14 @@ def sd(P,i,x,y,z):
     # cone/frustum along y: bottom radius p13, half height p14, top radius p15
     rr=p[13]+(p[15]-p[13])*(b/p[14]*.5+.5);q=(math.sqrt(a*a+c*c)-rr)*.8;h=abs(b)-p[14]
     return max(q,h)
-@njit(fastmath=True)
+@njit(fastmath=True,cache=True)
 def mp(P,x,y,z):
     d=1e9;k=-1
     for i in range(P.shape[0]):
         v=sd(P,i,x,y,z)
         if v<d:d=v;k=i
     return d,k
-@njit(fastmath=True)
+@njit(fastmath=True,cache=True)
 def march(P,o,d,tmax,n):
     t=0.02
     for _ in range(n):
@@ -66,7 +66,7 @@ def march(P,o,d,tmax,n):
         t+=s
         if t>tmax:break
     return -1.,-1
-@njit(parallel=True,fastmath=True)
+@njit(parallel=True,fastmath=True,cache=True)
 def render(P,W,H,eye,F,R_,U,fov,L,amb,plights,tmax,ortho):
     out=np.zeros((H,W,12))
     for j in prange(H):
@@ -116,10 +116,15 @@ RAMPS=dict(
  cyan=hexs('#2f8fc0 #7fd4f4 #d4f6ff #ffffff'),
  brick=hexs('#1f1016 #452026 #743630 #a2523f #c97556 #e8a27c #fccfa6'),
  dark=hexs('#03090e #060f16 #0a1820 #11262f #1d3a42'),
+ teal=hexs('#08202a #0e3d48 #176470 #269497 #46c3bd #86e6dc #ccfaf2'),
+ wood=hexs('#1c120c #3a2416 #63411f #8d6230 #b98a48 #dcb671 #f3dca6'),
+ sage=hexs('#14262a #2b4647 #4c6c68 #718f86 #94ac9e #b6c7b4 #d8e0cb #f0f3e0'),
+ pcb=hexs('#061b17 #0b3329 #12503d #1d7152 #36986c #6cc48f'),
+ mint=hexs('#3f9f86 #8fe8c4 #d8ffe9 #ffffff'),
  white=hexs('#101d2a #22394a #41607a #6f91a8 #a3c0cc #d3e3e2 #f7f8ee'),
 )
 NAMES=list(RAMPS);M={n:i for i,n in enumerate(NAMES)}
-EMIT={M['lamp'],M['hot'],M['cyan']}
+EMIT={M['lamp'],M['hot'],M['cyan'],M['mint']}
 BAY=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])/16+1/32
 def shoot(sc,W,H,eye,at,fov=30,L=(-.5,.8,.6),amb=.3,ss=3,tmax=80,ortho=0,up=(0,1,0)):
     eye,at=np.array(eye,float),np.array(at,float);F=at-eye;F/=np.linalg.norm(F)
