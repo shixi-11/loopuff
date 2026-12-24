@@ -78,7 +78,7 @@
 [data-arcade-lesson-status][data-passed=true]{color:var(--ui-positive);font-weight:600}
 [data-learning-reflection]{font-size:16px;line-height:1.8}
 [data-arcade-lesson-save]{font-size:14px;color:var(--ui-warning)}
-[data-arcade-lesson-save]:empty{display:none}
+:is([data-arcade-lesson-save],[data-arcade-lesson-result]):empty{display:none}
 .start-panel>[data-arcade-lesson=next]{align-self:flex-start}
 [data-arcade-lesson-complete]{display:flex;flex-wrap:wrap;gap:12px}
 [data-arcade-lesson-complete] p{flex-basis:100%;font-size:16px;line-height:1.8}
@@ -105,6 +105,12 @@
 .start-pager small{display:block;color:var(--ui-muted);font-size:14px}
 .start-pager a[data-way=next]{text-align:end}
 .start-pager .pixel-icon{color:var(--ui-muted)}
+
+/* Star coins: one quiet line below the lesson. */
+.lesson-reward{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;max-width:1120px;margin:20px auto 0;color:var(--ui-muted);font-size:14px;line-height:1.6}
+.lesson-reward p{margin:0}
+.learning-page .lesson-reward :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ui-ink);font:14px/1.6 var(--sans);text-decoration:none;cursor:pointer}
+.learning-page .lesson-reward :is(a,button):hover{color:var(--ui-accent)}
 
 @media(max-width:850px){
  .start-lesson .page-trail{margin-bottom:8px}
