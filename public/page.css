@@ -1,5 +1,6 @@
 /* Pieces shared by the learning pages: a lead line, sections, an editor beside its result, tabs. */
-*,*::before,*::after{border-radius:0!important}
+*,*::before,*::after,::file-selector-button{border-radius:0!important}
+.vault-instructions .btn{justify-self:start}
 .learning-page .hub>h1,.learning-page .hub>header h1,.learning-page .check-head h1{margin:0 0 12px;font-size:36px;line-height:1.4;color:var(--ui-ink);text-wrap:balance}
 .learning-page .page-lead{max-width:62ch;margin:0;font-size:17px;line-height:1.75;color:var(--ui-muted);text-wrap:pretty}
 .page-section{margin-top:72px}
