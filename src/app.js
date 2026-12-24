@@ -3,7 +3,6 @@ import { course, locales } from './course.js';
 import { run } from './runner.js';
 import { assessTask as assess, gradeTask as grade } from './assessment.js';
 import { mountJumpLab } from './jump.js';
-import { drawPlane, aircraftUrl } from './plane.js';
 import { mountHomePlane } from './home-plane.js';
 import {homeDestination} from './home.js';
 import {homeSections} from './home-ui.js';
@@ -41,6 +40,7 @@ import {arcadeLearningIds} from './arcade-learning.js';
 import { mountLessonScene } from './lesson-scene-ui.js';
 import {mountRewrite} from './rewrite-ui.js';
 import {beginRewrite,lessonDiagnostic} from './rewrite.js';
+import {inspectWrite,writeIds,writeTask,writtenSource} from './write.js';
 import {newDiagnostic,normalizeDiagnostic} from './diagnostic.js';
 import { mountDiagnostic } from './diagnostic-ui.js';
 import {mountWorkshop,mountArena,mountRoadmap} from './academy-ui.js';
@@ -51,7 +51,7 @@ import { selectedLocale, languageUrl, parseRoute, routeUrl, learningRouteUrl } f
 const $ = id => document.getElementById(id);
 const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The phases of one lesson; in the header they all belong to the guide.
-const lessonPhases=['brief','typing','pause','predict','output','explain','remix','rewrite','independent','result','complete'];
+const lessonPhases=['brief','typing','predict','output','explain','remix','rewrite','independent','result','complete'];
 function prose(text){
   const pattern=/let [A-Za-z_]\w* = \d+;|\b[A-Za-z_]\w*\([^()\n]*\)|\([^\)\n]+\)(?:\.log\(\))?|\.log\(\)|\b(?:[A-Za-z_]\w*|\d+) \+ \d+\b|return\s*!|\bsync fn\b|\b(?:let|log|n|TVM|Tolang|ALUX|gas|return|fn|if|then|else|for|while|in|true|false|and|or|cargo|reserve|threshold|docks|offset|west|east|fuel)\b|\+/g;
   let cursor=0,result='';for(const match of String(text).matchAll(pattern)){result+=escape(text.slice(cursor,match.index))+`<bdi dir="ltr">${escape(match[0])}</bdi>`;cursor=match.index+match[0].length;}return result+escape(text.slice(cursor));
@@ -79,7 +79,9 @@ const initialCatalog=document.getElementById('initial-catalog');
 const catalogs=new Map(initialCatalog?[[initialCatalog.dataset.locale,JSON.parse(initialCatalog.textContent)]]:[]);
 let state={phase:'welcome',lesson:0,fragment:0,typed:'',draft:'',assessedSource:null,grades:{},score:0,errors:0,keys:0,completed:[],...saved.state};
 if(!state.grades||typeof state.grades!=='object'||Array.isArray(state.grades))state.grades={};
-if(!['welcome','levels','brief','typing','predict','output','explain','remix','rewrite','independent','result','complete','guide','pause','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(state.phase)) state.phase='welcome';
+// Saves from the version with a pause screen come back to the step behind it.
+if(state.phase==='pause')state.phase=state.previousPhase||'brief';
+if(!['welcome','levels','brief','typing','predict','output','explain','remix','rewrite','independent','result','complete','guide','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(state.phase)) state.phase='welcome';
 if(!Number.isInteger(state.lesson)||state.lesson<0||state.lesson>=course.length)state.lesson=0;
 state.completed=[...new Set(Array.isArray(state.completed)?state.completed.filter(id=>course.some(l=>l.id===id)):[])];
 rememberLesson(state,course[state.lesson].id);
@@ -98,14 +100,13 @@ function readRoute(){
   if(['play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(route?.view))state.phase=route.view;
   else if(route?.view==='result')state.phase='result';
   else if(route?.view==='levels'){state.phase='play';const target=routeUrl(location.href,lang,'play');target.hash='missions';history.replaceState(null,'',target);}
-  else if(['guide','start','advance','compare','map','build','arena','pet','check'].includes(route?.view)){if(!['guide','welcome','pause'].includes(state.phase))state.resumePhase=state.phase;state.phase='guide';guideView=route.view;}
+  else if(['guide','start','advance','compare','map','build','arena','pet','check'].includes(route?.view)){if(!['guide','welcome'].includes(state.phase))state.resumePhase=state.phase;state.phase='guide';guideView=route.view;}
   else if(route?.view==='lesson'){
     if(previousLesson!==state.lesson){if(state.phase==='result')state.phase='independent';}
     else if(state.phase==='result')state.phase='independent';
-    else if(state.phase==='pause')state.phase=state.previousPhase||'brief';
     else if(['welcome','levels','guide','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(state.phase))Object.assign(state,lessonWork(state,course[state.lesson].id)||{phase:'brief'});
   }else{
-    if(!['welcome','pause','guide'].includes(state.phase))state.resumePhase=state.phase;
+    if(!['welcome','guide'].includes(state.phase))state.resumePhase=state.phase;
     state.phase='welcome';
   }
   if(route?.view==='lesson'){
@@ -166,13 +167,13 @@ function applyStatic(){
   $('language-label').textContent=ui('language');$('language-select').setAttribute('aria-label',ui('language'));
   $('language-select').innerHTML=locales.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');$('language-select').value=lang;$('language-select').parentElement.dataset.name=locales.find(([id])=>id===lang)[1];
   $('home-plane').setAttribute('aria-label',ui('movePlane'));$('home-plane').title=ui('movePlane');
-  $('pause-button').innerHTML=`${pixelIcon('pause')} <span class="pause-word">${escape(ui('pause'))}</span>`;$('pause-button').setAttribute('aria-label',ui('pause'));document.querySelector('.header-controls').setAttribute('aria-label',ui('navigation'));
+  document.querySelector('.header-controls').setAttribute('aria-label',ui('navigation'));
   const navigation=$('page-navigation');
   navigation.hidden=false;navigation.setAttribute('aria-label',ui('navigation'));
   learningNavigation?.dispose();
   navigation.innerHTML=`<a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}" ${state.phase==='welcome'?'aria-current="page"':''}>${pixelIcon('home')}${escape(ui('navHome'))}</a><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}" ${!['welcome','guide','account','saves','leaderboard',...lessonPhases].includes(state.phase)?'aria-current="page"':''}>${pixelIcon('street')}${escape(messages.vault.arcade)}</a>${renderLearningNavigation({icon:'book',label:ui('navGuide'),shortLabel:ui('navGuideShort'),href:routeUrl(location.href,lang,'guide').pathname,active:['guide',...lessonPhases].includes(state.phase),items:[['map',messages.academy.map.title,['map','start','advance','check','compare']],['build',messages.academy.title,['build','arena']],['pet',messages.pet.title,['pet']]].map(([view,label,views])=>({label,href:routeUrl(location.href,lang,view).pathname,action:'open-'+view,active:state.phase==='guide'&&views.includes(guideView)}))})}<a data-action="open-leaderboard" href="${routeUrl(location.href,lang,'leaderboard').pathname}" ${state.phase==='leaderboard'?'aria-current="page"':''}>${pixelIcon('rank')}${escape(messages.leaderboard.nav)}</a>`;
   learningNavigation=mountLearningNavigation(navigation);
-  $('universe').setAttribute('aria-label',ui('map'));document.querySelector('.coordinate').textContent='LOOPUFF / 01';
+  $('universe').setAttribute('aria-label',ui('map'));
   document.querySelector('.welcome .eyebrow').textContent=ui('pilot');
   document.querySelector('.welcome h1').innerHTML=ui('hero').split(/\\n|\n/).map(line=>{const accent=ui('heroAccent'),at=line.indexOf(accent);return at<0?escape(line):escape(line.slice(0,at))+`<span class="hero-accent">${escape(accent)}</span>`+escape(line.slice(at+accent.length));}).join('<br>');
   document.querySelector('.welcome-copy').innerHTML=escape(ui('lead')).replace(/(用 Tolang (?:写出|寫出))/,'<br>$1').replace(/自己的(?:程序|程式)/g,'<span class="text-phrase">$&</span>');
@@ -181,16 +182,8 @@ function applyStatic(){
   $('welcome-foot').innerHTML=`<span>${escape(ui('welcomeFoot'))}</span><span>${escape(ui('learningLoop'))}</span>`;
   document.querySelector('.page-foot>span:first-child').textContent=ui('footer');
   $('save-status').textContent=ui('save');
-  document.querySelector('.flight-stats small').textContent=ui('score');
-  document.querySelector('.coach-label').textContent=ui('read');$('code-coach').setAttribute('aria-label',ui('read'));
-  document.querySelector('.rail-label').textContent=ui('assembled');
-  document.querySelector('.input-label').textContent=ui('typeLabel');
-  $('typing-field').placeholder=ui('typePlaceholder');$('typing-field').setAttribute('aria-label',ui('typePlaceholder'));
-  document.querySelector('.next-key small').textContent=ui('nextKey');$('cockpit').setAttribute('aria-label',ui('assembled'));
-  $('combo-text').textContent=ui('takeTime');
 }
 function syncRoute(){
-  if(state.phase==='pause')return;
   const view=state.phase==='welcome'?'home':state.phase==='guide'?guideView:['levels','result','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(state.phase)?state.phase:'lesson';
   const url=routeUrl(location.href,lang,view,view==='start'?startStep():lesson().id);url.hash='';
   if(view==='chase'&&chaseLab)url.searchParams.set('mode','lab');else url.searchParams.delete('mode');
@@ -251,8 +244,8 @@ function render(){
   rankedGame?.dispose();rankedGame=null;leaderboardPage?.dispose();leaderboardPage=null;rewardView?.dispose();rewardView=null;
   handheldGame?.dispose();handheldGame=null;
   districtGame?.dispose();districtGame=null;
-  applyStatic();const phase=state.phase, typing=phase==='typing';
-  const page=!['welcome','typing','pause'].includes(phase);
+  applyStatic();const phase=state.phase;
+  const page=phase!=='welcome';
   document.body.dataset.view=page?'learning':'game';
   document.body.dataset.phase=phase;
   $('universe').hidden=page;$('learning-page').hidden=!page;
@@ -264,10 +257,7 @@ function render(){
    const homeUrls=Object.fromEntries(['start','advance','play','vault','chase','dispatch','map','compare'].map(view=>[view,routeUrl(location.href,lang,view).pathname]));
    $('home-content').innerHTML=homeSections({text:messages.homeExperience,paths:messages.learningPaths,guide:{mapLabel:messages.academy.map.title,compareLabel:messages.guideStudio.compareTitle},urls:homeUrls,games:[...['blocks','tanks','flight'].map((id,index)=>({id,title:messages.handheld.games[index],art:homeCover(id),note:messages.handheld.short?.[index]||messages.handheld.help[index],href:homeUrls.play+'?game='+id}))]});
   }
-  for(const id of ['flight-hud','code-coach','target','cockpit'])$(id).hidden=!typing;
-  $('pause-button').hidden=!typing;
-  if(phase!=='pause'){$('flow-dialog').close();$('dialog-content').textContent='';}
-  if(typing)renderTyping();else if(phase!=='welcome')renderDialog();
+  if(page)renderDialog();
   if(['levels','play'].includes(phase))document.querySelector('.journey-panel')?.insertAdjacentHTML('beforeend',`<a class="journey-backup" data-action="open-saves" href="${routeUrl(location.href,lang,'saves').pathname}">${escape(messages.saves.title)} ${pixelIcon('next')}</a>`);
   const view=parseRoute(location.pathname)?.view||'home';
   pageMeta();
@@ -275,31 +265,7 @@ function render(){
   const pathReturn=new URL(location.href).searchParams.get('path');
   if(['start','advance'].includes(pathReturn)&&['lesson','result','check','compare','dispatch'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-${pathReturn}" href="${routeUrl(location.href,lang,pathReturn).pathname}">${pixelIcon('previous')} ${escape(messages.learningPaths.backPath)}</a></p>`);
   if(diagnosticReturn&&['lesson','result'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-check" href="${learningRouteUrl(location.href,lang,'check')}">${pixelIcon('previous')} ${escape(messages.diagnosticFeedback.returnToDiagnostic)}</a></p>`);
-  requestAnimationFrame(()=>{refreshGeometry();if(state.phase==='typing')background();homePlane.refresh();});
-}
-function renderTyping(){
-  const fragment=fragments()[state.fragment]||'',typed=state.typed;
-  $('mission-number').textContent=`${ui('mission')} ${String(state.lesson+1).padStart(2,'0')}`;
-  $('mission-title').textContent=copy().title;$('mission-hint').textContent=copy().goal;
-  const meaning=copy().coach[state.fragment];$('meaning-title').textContent=meaning[0];$('meaning-text').innerHTML=prose(meaning[1]);$('meaning-connection').innerHTML=prose(meaning[2]);
-  $('fragment-label').textContent=ui('fragment');$('fragment-count').textContent=`${state.fragment+1} / ${fragments().length}`;
-  $('target-word').innerHTML=[...fragment].map((c,i)=>`<span class="${i<typed.length&&typed[i]===c?'hit':i===typed.length?'active-letter':''}">${c==='\n'?pixelIcon('key-enter'):escape(c)}</span>`).join('');
-  $('typing-field').value=typed;$('typing-field').classList.toggle('wrong',!fragment.startsWith(typed));
-  $('typing-help').textContent=ui(fragment.startsWith(typed)?'typeHelp':'wrong');
-  $('assembled').textContent=fragments().slice(0,state.fragment).join('')||'…';
-  $('fragment-progress').textContent=`${state.fragment} / ${fragments().length}`;
-  const next=fragment[typed.length];$('next-key').innerHTML=next===' '?pixelIcon('key-space'):next==='\n'?pixelIcon('key-enter'):next?escape(next):pixelIcon('done');
-  $('score').textContent=String(state.score).padStart(4,'0');
-}
-function onTyping(event){
-  if(state.phase!=='typing'||event.isComposing)return;
-  const input=$('typing-field'),text=input.value,target=fragments()[state.fragment];
-  if(text.length>state.typed.length){state.keys+=text.length-state.typed.length;if(!target.startsWith(text))state.errors++;}
-  state.typed=text;
-  if(text===target){state.score+=100;shoot();burst(W*.5,targetY,16);state.fragment++;state.typed='';
-    if(state.fragment===fragments().length){move('predict');return;}
-  }
-  const position=input.selectionStart;renderTyping();input.setSelectionRange(Math.min(position,input.value.length),Math.min(position,input.value.length));save();
+  requestAnimationFrame(()=>homePlane.refresh());
 }
 function assessmentPanel(){
   const a=messages.assessment;
@@ -357,6 +323,12 @@ function renderDialog(){
   }
   const c=copy(),phase=state.phase;let title='',body='';
   const trail=`<nav class="page-trail" aria-label="${escape(ui('map'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span>${phase==='result'?`<a data-action="edit-assessment" href="${routeUrl(location.href,lang,'lesson',lesson().id).pathname}">${escape(c.title)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.assessment.title)}</span>`:`<span aria-current="page">${escape(phase==='guide'?ui('guide'):c.title)}</span>`}</nav>`;
+  if(phase==='typing'){
+   $('learning-page').dataset.stage='write';$('learning-content').innerHTML=`${trail}<div id="rewrite-page"></div>`;
+   state.typed=writtenSource(lesson(),state);state.fragment=0;
+   guidePage=mountRewrite($('rewrite-page'),{id:lesson().id,text:messages.rewrite,ui:messages.ui,sceneText:messages.lessonScene,assessmentText:messages.assessment,hintText:messages.diagnosticFeedback,jumpText:messages.jump,reduced,getSource:()=>state.typed,onChange:value=>{state.typed=value;return save();},onIndependent:()=>move('explain'),onDirect:()=>move('brief'),
+    page:{title:ui('independent'),goal:c.write,hint:c.writeHint,task:writeTask(lesson().id),inspect:inspectWrite,ready:ui('writeReady'),success:ui('writeDone'),next:ui('why'),direct:ui('writeBack'),example:{label:messages.arcadeLearning.exampleTitle,source:lesson().source}}});return;
+  }
   if(phase==='rewrite'){
    $('learning-page').dataset.stage=phase;$('learning-content').innerHTML=`${trail}<div id="rewrite-page"></div>`;
    guidePage=mountRewrite($('rewrite-page'),{id:lesson().id,text:messages.rewrite,ui:messages.ui,sceneText:messages.lessonScene,assessmentText:messages.assessment,hintText:messages.diagnosticFeedback,jumpText:messages.jump,reduced,getSource:()=>state.rewriteDraft,onChange:value=>{state.rewriteDraft=value;return save();},onIndependent:()=>{move('independent');$('program-editor')?.focus();}});return;
@@ -377,7 +349,7 @@ function renderDialog(){
   if(phase==='account'){$('learning-content').innerHTML='<div id="account-page"></div>';accountPage=mountAccount($('account-page'),{client:account,text:messages.account,locale:lang,saveNote:messages.leaderboard.login,homeUrl:routeUrl(location.href,lang,'home').pathname,savesUrl:routeUrl(location.href,lang,'saves').pathname,saveLabel:messages.saves.title,tokens:accountTokens(),clearTokens:clearAccountTokens});return;}
   if(phase==='saves'){
    $('learning-page').dataset.stage=phase;$('learning-content').innerHTML='<div id="saves-page"></div>';
-   savesPage=mountSaves($('saves-page'),{text:messages.saves,topics:{course:ui('navCourse'),guide:ui('navGuide'),vault:messages.vault.title,chase:messages.chase.title,dispatch:messages.dispatch.title,pursuit:messages.pursuit.title,heist:messages.heist.title,police:messages.chase.police,thief:messages.chase.thief,dispatchTasks:messages.dispatch.missions.map(m=>m.title)},pursuitText:messages.pursuit,heistText:messages.heist,diagnosticText:messages.diagnostic,rewriteText:messages.rewrite,pathText:messages.learningPaths,arcadeText:messages.arcadeLearning,academyText:messages.academy,petText:messages.pet,lessons:messages.lessons,phases:{brief:ui('mission'),typing:ui('assembled'),predict:ui('predict'),output:ui('output'),explain:ui('explain'),remix:ui('practice'),rewrite:messages.rewrite.title,independent:ui('independent'),result:messages.assessment.title,complete:ui('complete')},account,locale:lang,name:ui('name'),urls:{account:routeUrl(location.href,lang,'account').pathname},model:savesModel});return;
+   savesPage=mountSaves($('saves-page'),{text:messages.saves,topics:{course:ui('navCourse'),guide:ui('navGuide'),vault:messages.vault.title,chase:messages.chase.title,dispatch:messages.dispatch.title,pursuit:messages.pursuit.title,heist:messages.heist.title,police:messages.chase.police,thief:messages.chase.thief,dispatchTasks:messages.dispatch.missions.map(m=>m.title)},pursuitText:messages.pursuit,heistText:messages.heist,diagnosticText:messages.diagnostic,rewriteText:messages.rewrite,pathText:messages.learningPaths,arcadeText:messages.arcadeLearning,academyText:messages.academy,petText:messages.pet,lessons:messages.lessons,phases:{brief:ui('mission'),typing:ui('independent'),predict:ui('predict'),output:ui('output'),explain:ui('explain'),remix:ui('practice'),rewrite:messages.rewrite.title,independent:ui('independent'),result:messages.assessment.title,complete:ui('complete')},account,locale:lang,name:ui('name'),urls:{account:routeUrl(location.href,lang,'account').pathname},model:savesModel});return;
   }
   if(phase==='dispatch'){
     $('learning-page').dataset.stage=phase;
@@ -422,14 +394,9 @@ function renderDialog(){
   if(phase==='complete'){
     const application=lessonApplication(lesson().id);
     title=ui('complete');
-    const summary=`<div class="complete-stars">${pixelIcon('star').repeat(3)}</div><p class="dialog-note">${prose(c.learned)}</p><dl class="complete-facts"><div><dt>${escape(messages.assessment.score)}</dt><dd dir="ltr">${state.grades[lesson().id]?.score??100}</dd></div>${lesson().mode==='lab'?'':`<div><dt>${escape(ui('accuracy'))}</dt><dd dir="ltr">${state.keys?Math.round(Math.max(0,1-state.errors/state.keys)*100):100}%</dd></div>`}</dl>`;
+    const summary=`<div class="complete-stars">${pixelIcon('star').repeat(3)}</div><p class="dialog-note">${prose(c.learned)}</p><dl class="complete-facts"><div><dt>${escape(messages.assessment.score)}</dt><dd dir="ltr">${state.grades[lesson().id]?.score??100}</dd></div></dl>`;
     const controls=actions([[state.lesson<course.length-1?'next':'home',ui(state.lesson<course.length-1?'next':'home')],['replay',ui('replay'),true],['lesson-diagnostic',messages.rewrite.transfer,true]]);
     body=application?`<div class="lesson-columns"><div>${summary}${controls}</div>${applicationPanel(application,{text:messages.learningTransfer,titles:messages.dispatch.missions.map(m=>m.title),context:'lesson',href:dispatchMissionUrl(location.href,lang,application).href})}</div>`:summary+controls;
-  }
-  if(phase==='pause'){title=ui('pause');body=`<p class="dialog-note">${escape(ui('paused'))}</p>${actions([['resume',ui('resumePlay')],['restart',ui('restart'),true],['home',ui('home'),true]])}`;}
-  if(phase==='pause'){
-    $('flow-dialog').dataset.stage=phase;$('dialog-content').innerHTML=`<h2 id="dialog-title">${escape(title)}</h2>${body}`;
-    if(!$('flow-dialog').open)$('flow-dialog').showModal();return;
   }
   $('learning-page').dataset.stage=phase;
   $('learning-content').innerHTML=trail+(phase==='result'?assessmentPanel():`<div class="lesson-page-body${phase==='complete'&&lessonApplication(lesson().id)?' has-application':''}"><h1 id="learning-title">${escape(title)}</h1>${body}<p class="feedback" id="feedback" role="status" aria-live="polite">${prose(notice)}</p><div id="practice-output" class="practice-output" ${lastResult?'':'hidden'}>${lastResult?escape(ui('output'))+codeBlock(lastResult.logs.join('\n')||ui('noOutput')):''}</div></div>`);
@@ -492,7 +459,6 @@ function enterDistrict(id){
  if(['start','map','build','arena'].includes(id)){guideView=id;move('guide');return;}
  if(id==='chase')chaseLab=false;if(id==='dispatch')dispatchMission=null;move(id);
 }
-function pause(){if(state.phase==='welcome'||state.phase==='pause')return;state.previousPhase=state.phase;move('pause');}
 document.addEventListener('change',event=>{if(event.target.matches('[data-language],#language-select'))changeLanguage(event.target.value);});
 document.addEventListener('input',event=>{if(event.target.id==='program-editor'){
   state.draft=event.target.value;
@@ -511,7 +477,7 @@ document.addEventListener('click',event=>{
   const target=event.target.closest('button,a[data-action],a[data-lesson]');if(!target)return;
   if(target.tagName==='A'){if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();}
   if(target.dataset.prediction!==undefined){if(Number(target.dataset.prediction)===lesson().predictionAnswer)move('output');else feedback('predictionHint');return;}
-  if(target.dataset.answer!==undefined){if(Number(target.dataset.answer)===(lesson().explanationAnswer??0)){state.draft='';move('remix');}else feedback('answerHint',true);return;}
+  if(target.dataset.answer!==undefined){if(Number(target.dataset.answer)===(lesson().explanationAnswer??0)){state.draft='';if(writeIds.includes(lesson().id))openRewrite();else move('remix');}else feedback('answerHint',true);return;}
   if(target.dataset.lesson!==undefined){diagnosticReturn=target.dataset.diagnosticReturn==='true';const guideSource=guideModel.drafts[course[Number(target.dataset.lesson)].id];enterLesson(Number(target.dataset.lesson));if(target.dataset.practice==='rewrite')openRewrite(guideSource);else if(target.dataset.practice==='true')move('independent');return;}
   const action=target.dataset.action;
   if(action==='observe-program'){move('predict');return;}
@@ -528,7 +494,7 @@ document.addEventListener('click',event=>{
   if(action==='open-chase'){chaseLab=false;move('chase');return;}
   if(action==='chase-continuous'||action==='chase-lab'){chaseLab=action==='chase-lab';move('chase');return;}
   if(action==='open-levels'){move('play');return;}
-  if(['open-guide','open-start','open-advance','open-compare','open-map','open-build','open-arena','open-pet','open-check'].includes(action)){if(!['welcome','guide','pause'].includes(state.phase))state.resumePhase=state.phase;guideView=action==='open-guide'?'guide':action.slice(5);move('guide');return;}
+  if(['open-guide','open-start','open-advance','open-compare','open-map','open-build','open-arena','open-pet','open-check'].includes(action)){if(!['welcome','guide'].includes(state.phase))state.resumePhase=state.phase;guideView=action==='open-guide'?'guide':action.slice(5);move('guide');return;}
   if(action==='resume-course'){if(state.phase==='guide')enterLesson(state.lesson);else if(state.phase==='result')move('independent');return;}
   if(action==='rewrite-program'){openRewrite();return;}
   if(action==='lesson-diagnostic'){selectDiagnostic(lessonDiagnostic[lesson().id]);guideView='check';move('guide');return;}
@@ -536,103 +502,23 @@ document.addEventListener('click',event=>{
   if(action==='view-result'&&state.assessedSource!==null&&state.assessedSource===state.draft){move('result');return;}
   if(action==='finish-assessment'&&state.phase==='result'&&state.assessedSource===state.draft&&grade(state.draft,lesson().independent).ok){
     if(!state.completed.includes(lesson().id))state.completed.push(lesson().id);
-    beacon=1;burst(W*.5,H*.4,28);move('complete');return;
+    move('complete');return;
   }
-  if(action==='type'){state.fragment=0;state.typed='';state.score=0;state.keys=0;state.errors=0;move('typing');$('typing-field').focus();}
+  if(action==='type'){move('typing');$('rewrite-editor')?.focus();}
   if(action==='explain')move('explain');
   if(action==='hint')feedback(state.phase==='remix'?'remixHint':'independentHint',true);
   if(action==='next')enterLesson(state.lesson+1);
-  if(action==='replay'||action==='restart')begin(state.lesson);
+  if(action==='replay')begin(state.lesson);
   if(action==='home'){move('welcome');}
-  if(action==='resume')move(state.previousPhase||'typing');
 });
 $('start').onclick=()=>{const target=homeDestination(state,guideModel.drafts);if(target.view==='lesson')enterLesson(course.findIndex(item=>item.id===target.lessonId));else{guideView='start';move('guide');}};
 $('how-button').onclick=()=>{guideView='advance';move('guide');};
 $('play-button').onclick=()=>move('play');
-$('pause-button').onclick=pause;
-$('typing-field').addEventListener('input',onTyping);$('typing-field').addEventListener('compositionend',onTyping);
-$('flow-dialog').addEventListener('cancel',event=>{event.preventDefault();if(state.phase==='pause')move(state.previousPhase||'typing');else pause();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&state.phase==='typing')pause();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.phase==='typing')pause();});
 document.querySelector('.brand').onclick=event=>{event.preventDefault();move('welcome');};
 window.addEventListener('popstate',()=>{readRoute();notice='';feedbackState=null;lastResult=null;const locale=parseRoute(location.pathname)?.locale;if(locale&&locale!==lang)changeLanguage(locale);else{render();save();}window.scrollTo(0,0);});
 
-// Geometry is measured after layout changes, not on each animation frame.
-let flightTop=380,flightBottom=500,targetY=420,shipAnchor=600;
-function refreshGeometry(){
- if(state.phase!=='typing')return;
- const field=$('universe'),coach=$('code-coach'),target=$('target'),word=$('target-word');
- let world=field.getBoundingClientRect();
- const hud=$('flight-hud').getBoundingClientRect();
- coach.style.top=Math.ceil(hud.bottom-world.top+22)+'px';
- const note=coach.getBoundingClientRect(),card=word.getBoundingClientRect(),targetBox=target.getBoundingClientRect();
- let cockpit=$('cockpit').getBoundingClientRect();
- const noteBottom=note.bottom-world.top,wordOffset=card.top-targetBox.top,planeHalfHeight=115*1.15/2;
- const bottomInset=world.bottom-cockpit.bottom;
- // Make room for the actual translated note, code card and full aircraft.
- const required=Math.ceil(noteBottom+48+card.height+85+planeHalfHeight+8+cockpit.height+bottomInset);
- if(field.style.getPropertyValue('--flight-min-height')!==required+'px')field.style.setProperty('--flight-min-height',required+'px');
- world=field.getBoundingClientRect();cockpit=$('cockpit').getBoundingClientRect();
- shipAnchor=cockpit.top-world.top-85;
- flightTop=noteBottom+24;flightBottom=shipAnchor-planeHalfHeight-8-24-card.height;
- const cardTop=(flightTop+Math.max(flightTop,flightBottom))/2;
- targetY=cardTop-wordOffset+targetBox.height/2;
- target.style.top=targetY+'px';
-}
-
-
-// A cached 2D sky follows the rendered teaching panels in each locale.
-// Aircraft, beams and collectible debris are drawn over that quiet backdrop.
-const canvas=$('space'),ctx=canvas.getContext('2d'),back=document.createElement('canvas'),bg=back.getContext('2d');
 const homePlane=mountHomePlane($('home-flight-field'),$('home-plane'),$('home-plane-slot'));
-let W=1000,H=800,DPR=1,last=performance.now(),clock=0,beacon=0,effects=[];
-let seed=41;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-const stars=Array.from({length:36},()=>({x:rnd(),y:rnd(),r:.4+rnd()*.65,p:rnd()*6.28}));
-function resize(){const r=$('universe').getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;DPR=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);back.width=canvas.width;back.height=canvas.height;ctx.setTransform(DPR,0,0,DPR,0,0);bg.setTransform(DPR,0,0,DPR,0,0);refreshGeometry();background();homePlane.refresh();}
-// A quiet indigo sky; decorative bodies stay in the open flight lane.
-function background(){
- const wash=bg.createLinearGradient(0,0,W,H);wash.addColorStop(0,'#0b1229');wash.addColorStop(.55,'#131d3b');wash.addColorStop(1,'#171b36');bg.fillStyle=wash;bg.fillRect(0,0,W,H);
- const world=$('universe').getBoundingClientRect(),coach=$('code-coach').getBoundingClientRect(),cockpit=$('cockpit').getBoundingClientRect();
- const top=Math.max(140,coach.bottom-world.top+18),bottom=Math.min(H-60,cockpit.top-world.top-18);
- const r=Math.min(76,W*.072,Math.max(0,bottom-top)*.25),px=W*.87,py=(top+bottom)/2;
- if(r>10){
-  bg.save();bg.translate(px,py);bg.rotate(-.32);bg.strokeStyle='#6276a1';bg.lineWidth=1;bg.beginPath();bg.ellipse(0,0,r*1.48,r*.3,0,0,Math.PI*2);bg.stroke();bg.restore();
-  bg.save();bg.beginPath();bg.arc(px,py,r,0,Math.PI*2);bg.clip();bg.fillStyle='#6674a1';bg.fillRect(px-r,py-r,r*2,r*2);
-  bg.fillStyle='#384565';bg.beginPath();bg.ellipse(px+r*.72,py+r*.1,r*.58,r*1.14,-.2,0,Math.PI*2);bg.fill();
-  bg.strokeStyle='#8292bd';bg.lineWidth=1;for(const offset of [-.3,.26]){bg.beginPath();bg.moveTo(px-r,py+r*offset);bg.bezierCurveTo(px-r*.2,py+r*(offset+.15),px+r*.4,py+r*(offset-.13),px+r,py+r*offset);bg.stroke();}bg.restore();
- }
- if(bottom>top){
-  const y=top+(bottom-top)*.8;bg.strokeStyle='#425783';bg.lineWidth=1;bg.setLineDash([2,10]);bg.beginPath();bg.moveTo(W*.12,y);bg.bezierCurveTo(W*.3,y-28,W*.58,y+26,W*.78,y-14);bg.stroke();bg.setLineDash([]);
-  for(let n=0;n<3;n++){bg.fillStyle='#abc3ec';bg.beginPath();bg.arc(W*(.17+n*.16),y+(n===1?-6:3),2,0,Math.PI*2);bg.fill();}
- }
-}
-function shipX(){return state.phase==='welcome'?(homePlane.position?.x??W*.76):W*.5;}
-function shipY(){return state.phase==='welcome'?(homePlane.position?.y??H*.79):shipAnchor;}
-function shoot(){effects.push({kind:'beam',x:shipX(),y:shipY()-30,tx:W*.5,ty:targetY,life:.17,max:.17});}
-function burst(x,y,count){if(reduced.matches)count=Math.min(count,7);for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,speed=20+Math.random()*100;effects.push({kind:'spark',x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.45+Math.random()*.4,max:.85});}}
-function drawShip(t){
- const calm=reduced.matches,home=state.phase==='welcome';
- const x=shipX(),y=shipY()+(calm||homePlane.dragging?0:Math.sin(t*1.8)*4);
- const bank=home ? .18 : 0;
- const size=home?(W<=560?116:140):115;
- drawPlane(ctx,x,y,size,calm?0:t,bank-(home?.13:0)+(calm?0:Math.sin(t*.85)*.045));
-}
-function frame(now){
- const dt=Math.min((now-last)/1000,.05);last=now;clock+=dt;
- if($('universe').hidden||state.phase==='welcome'){requestAnimationFrame(frame);return;}
- ctx.clearRect(0,0,W,H);ctx.drawImage(back,0,0,back.width,back.height,0,0,W,H);
- for(const s of stars){ctx.globalAlpha=reduced.matches?.5:.35+(Math.sin(clock*.45+s.p)+1)*.12;ctx.fillStyle='#b4c9f1';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
-
- drawShip(clock);
- for(const e of effects){e.life-=dt;if(e.kind==='beam'){ctx.strokeStyle='#a0bfff';ctx.lineWidth=2;ctx.globalAlpha=Math.max(0,e.life/e.max);ctx.beginPath();ctx.moveTo(e.x-6,e.y);ctx.lineTo(e.tx,e.ty+25);ctx.moveTo(e.x+6,e.y);ctx.lineTo(e.tx,e.ty+25);ctx.stroke();}else{e.x+=e.vx*dt;e.y+=e.vy*dt;ctx.globalAlpha=Math.max(0,e.life/e.max);ctx.fillStyle=e.vx>0?'#b4894b':'#a7b8f2';ctx.fillRect(e.x,e.y,2.5,2.5);}}ctx.globalAlpha=1;effects=effects.filter(e=>e.life>0);
- if(beacon>0){beacon=Math.max(0,beacon-dt*.2);ctx.strokeStyle='#a0bfff';ctx.globalAlpha=beacon*.6;ctx.lineWidth=2;ctx.beginPath();ctx.arc(W*.78,H*.3,15+(1-beacon)*80,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;}
- requestAnimationFrame(frame);
-}
-new ResizeObserver(resize).observe($('universe'));
-const flightPanels=new ResizeObserver(()=>{if(state.phase==='typing'){refreshGeometry();background();}});
-for(const id of ['code-coach','target-word','cockpit'])flightPanels.observe($(id));
-resize();requestAnimationFrame(frame);
-
+new ResizeObserver(()=>homePlane.refresh()).observe($('universe'));
 
 await changeLanguage(lang);
 account.load();

@@ -23,20 +23,7 @@
     "done": "Terminée · rejouer",
     "open": "Prête à explorer",
     "locked": "Pas encore débloquée",
-    "pause": "Pause",
-    "paused": "Soufflez un peu. Votre code est toujours là.",
-    "resumePlay": "Continuer",
-    "restart": "Recommencer la mission",
-    "read": "CE QUE FAIT CE CODE",
-    "assembled": "Votre programme jusqu’ici",
-    "nextKey": "Prochaine touche",
-    "typeHelp": "Recopiez le fragment. Utilisez les signes de ponctuation du code, sans les adapter au français.",
-    "wrong": "Vérifiez le caractère suivant. La touche Retour arrière permet de le corriger.",
-    "typeLabel": "Votre clavier",
-    "typePlaceholder": "Recopiez le fragment…",
-    "takeTime": "Prenez votre temps",
     "mission": "Mission",
-    "fragment": "Fragment",
     "noOutput": "Aucune sortie",
     "predict": "Prévoyez le résultat avant de lancer",
     "predictionPrompt": "Devinez, qu’est-ce qui va s’afficher ?",
@@ -53,9 +40,6 @@
     "codeLabel": "Votre programme",
     "scope": "Cet interpréteur pédagogique prend en charge un ensemble limité d’entiers, de booléens, de listes, de calculs, de noms, de conditions, de boucles, de fonctions, de messages et de réceptions conjointes. Ce n’est ni le compilateur Tolang complet ni la TVM.",
     "complete": "Leçon apprise",
-    "score": "Points de vol",
-    "accuracy": "Précision de frappe",
-    "masteryNote": "Les scores de frappe mesurent l’entraînement, pas la maîtrise de la programmation.",
     "next": "Mission suivante",
     "home": "Retour à l’accueil",
     "replay": "Refaire la leçon",
@@ -72,7 +56,7 @@
     "close": "Fermer",
     "chapterNote": "13 missions · Bases de programmation, Tolang et coordination",
     "footer": "Loopuff : apprendre Tolang en jouant.",
-    "launch": "Compris, je commence à écrire",
+    "launch": "Écrire le mien",
     "navigation": "Navigation principale",
     "navHome": "Accueil",
     "navCourse": "Leçons",
@@ -91,7 +75,10 @@
     "zeroDivision": "La division et le reste ne peuvent pas avoir zéro pour diviseur.",
     "waiting": "Le programme attend une réponse ou des messages qui ne sont pas encore arrivés.",
     "bindingScope": "Ce nom ne peut pas être réaffecté ici. Vérifiez sa portée dans la branche conditionnelle ou pour l’élément de boucle.",
-    "replyUsed": "Cette fonction a déjà répondu. Un même appel ne peut pas utiliser son canal de réponse une seconde fois."
+    "replyUsed": "Cette fonction a déjà répondu. Un même appel ne peut pas utiliser son canal de réponse une seconde fois.",
+    "writeReady": "Écrivez votre programme, puis exécutez-le.",
+    "writeDone": "C’est réussi. Votre propre programme a fonctionné.",
+    "writeBack": "Revoir l’exemple"
   },
   "lessons": [
     {
@@ -111,23 +98,8 @@
         "Il ajoute un au nombre.",
         "Il stocke un message sur une blockchain."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "7 est un nombre : la valeur que nous voulons afficher.",
-          "Lisez chaque partie, puis envoyez le nombre 7."
-        ],
-        [
-          "Fragment",
-          "Le point relie la valeur à log, l’opération d’affichage.",
-          "Lisez chaque partie, puis envoyez le nombre 7."
-        ],
-        [
-          "Fragment",
-          "() appelle l’opération. Les parenthèses sont vides car cet appel ne reçoit aucun argument supplémentaire.",
-          "Lisez chaque partie, puis envoyez le nombre 7."
-        ]
-      ]
+      "write": "Écrivez une ligne qui affiche 4.",
+      "writeHint": "L’exemple affiche 7. Mettez 4 à sa place."
     },
     {
       "title": "Calculer un itinéraire",
@@ -146,23 +118,8 @@
         "Il assemble les chiffres pour former 23.",
         "Les parenthèses ajoutent un point supplémentaire."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "(2 + 3) additionne les deux nombres. Sa valeur est 5.",
-          "Calculez 2 + 3, puis affichez le résultat."
-        ],
-        [
-          "Fragment",
-          "Le point relie la valeur à log, l’opération d’affichage.",
-          "Calculez 2 + 3, puis affichez le résultat."
-        ],
-        [
-          "Fragment",
-          "() appelle l’opération. Les parenthèses sont vides car cet appel ne reçoit aucun argument supplémentaire.",
-          "Calculez 2 + 3, puis affichez le résultat."
-        ]
-      ]
+      "write": "Écrivez une addition : calculez 3 + 6 et affichez le résultat.",
+      "writeHint": "Mettez le calcul entre parenthèses, puis ajoutez .log()."
     },
     {
       "title": "Donner un nom à une valeur",
@@ -181,33 +138,8 @@
         "Le nom n signifie toujours 7.",
         "Le signe + remplace définitivement la valeur de n par 7."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "let n = 5 donne le nom n à la valeur 5.",
-          "Utilisez le nom n dans un nouveau calcul."
-        ],
-        [
-          "Fragment",
-          "Le retour à la ligne sépare les deux instructions. Il n’affiche pas de ligne vide.",
-          "Utilisez le nom n dans un nouveau calcul."
-        ],
-        [
-          "Fragment",
-          "(n + 2) lit la valeur nommée n et lui ajoute 2.",
-          "Utilisez le nom n dans un nouveau calcul."
-        ],
-        [
-          "Fragment",
-          "Le point relie la valeur à log, l’opération d’affichage.",
-          "Utilisez le nom n dans un nouveau calcul."
-        ],
-        [
-          "Fragment",
-          "() appelle l’opération. Les parenthèses sont vides car cet appel ne reçoit aucun argument supplémentaire.",
-          "Utilisez le nom n dans un nouveau calcul."
-        ]
-      ]
+      "write": "Donnez un nom à 4, ajoutez 5 à ce nom et affichez le résultat.",
+      "writeHint": "Utilisez let sur la première ligne, puis le nom sur la deuxième."
     },
     {
       "title": "Voler jusqu’à l’île suivante",
@@ -226,23 +158,8 @@
         "Il assemble les chiffres pour former 23.",
         "Les parenthèses ajoutent un point supplémentaire."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "(2 + 3) additionne les deux nombres. Sa valeur est 5.",
-          "Calculez 2 + 3, puis affichez le résultat."
-        ],
-        [
-          "Fragment",
-          "Le point relie la valeur à log, l’opération d’affichage.",
-          "Calculez 2 + 3, puis affichez le résultat."
-        ],
-        [
-          "Fragment",
-          "() appelle l’opération. Les parenthèses sont vides car cet appel ne reçoit aucun argument supplémentaire.",
-          "Calculez 2 + 3, puis affichez le résultat."
-        ]
-      ]
+      "write": "Obtenez 4 avec une addition et volez de quatre cases.",
+      "writeHint": "Choisissez deux nombres dont la somme est 4."
     },
     {
       "title": "Vérifier le carburant",
@@ -260,23 +177,6 @@
         "Un booléen : true.",
         "La quantité de carburant : 6.",
         "Le nombre 4."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Nommez la quantité de carburant pour que l’expression suivante puisse l’utiliser.",
-          "Vérifiez si la quantité de carburant est supérieure à 4."
-        ],
-        [
-          "Fragment",
-          "Comparez fuel à 4. L’expression produit true ou false.",
-          "Vérifiez si la quantité de carburant est supérieure à 4."
-        ],
-        [
-          "Fragment",
-          "Affichez le résultat de la comparaison.",
-          "Vérifiez si la quantité de carburant est supérieure à 4."
-        ]
       ]
     },
     {
@@ -295,33 +195,6 @@
         "La condition vraie sélectionne la branche then.",
         "Les deux branches s’exécutent, mais 2 est masqué.",
         "if choisit toujours la première branche."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Associez un nom à la valeur utilisée par la condition.",
-          "Utilisez la vérification du carburant pour choisir un signal."
-        ],
-        [
-          "Fragment",
-          "Une condition vraie fait entrer dans cette branche.",
-          "Utilisez la vérification du carburant pour choisir un signal."
-        ],
-        [
-          "Fragment",
-          "Voici la sortie de la branche correspondant à une condition vraie.",
-          "Utilisez la vérification du carburant pour choisir un signal."
-        ],
-        [
-          "Fragment",
-          "else introduit la branche correspondant à une condition fausse.",
-          "Utilisez la vérification du carburant pour choisir un signal."
-        ],
-        [
-          "Fragment",
-          "Cette sortie ne s’exécute que si la condition est fausse.",
-          "Utilisez la vérification du carburant pour choisir un signal."
-        ]
       ]
     },
     {
@@ -340,23 +213,6 @@
         "dock désigne un élément différent de la liste à chaque tour.",
         "log ajoute automatiquement 2.",
         "Seul le dernier élément est exécuté."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Prenez chaque valeur de dock dans l’ordre de la liste.",
-          "Affichez chaque numéro de quai dans l’ordre de la liste."
-        ],
-        [
-          "Fragment",
-          "Affichez l’élément de ce tour.",
-          "Affichez chaque numéro de quai dans l’ordre de la liste."
-        ],
-        [
-          "Fragment",
-          "Revenez pour l’élément suivant ; terminez quand la liste est épuisée.",
-          "Affichez chaque numéro de quai dans l’ordre de la liste."
-        ]
       ]
     },
     {
@@ -375,33 +231,6 @@
         "Quand tick atteint 4, la condition suivante est fausse.",
         "La boucle masque sa dernière sortie.",
         "while s’exécute toujours exactement trois fois."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Initialisez le compteur à 1.",
-          "Affichez 1, 2 et 3, puis arrêtez-vous avant 4."
-        ],
-        [
-          "Fragment",
-          "Vérifiez le compteur courant avant d’entrer dans le corps de la boucle.",
-          "Affichez 1, 2 et 3, puis arrêtez-vous avant 4."
-        ],
-        [
-          "Fragment",
-          "Affichez la valeur courante.",
-          "Affichez 1, 2 et 3, puis arrêtez-vous avant 4."
-        ],
-        [
-          "Fragment",
-          "Mettez le compteur à jour pour la vérification suivante de la condition.",
-          "Affichez 1, 2 et 3, puis arrêtez-vous avant 4."
-        ],
-        [
-          "Fragment",
-          "Revenez à la condition.",
-          "Affichez 1, 2 et 3, puis arrêtez-vous avant 4."
-        ]
       ]
     },
     {
@@ -420,33 +249,6 @@
         "L’appel renvoie a + b et cette valeur est associée à load.",
         "Nommer la fonction affiche automatiquement 7.",
         "Le point-virgule additionne les arguments."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Définissez une fonction synchrone avec deux paramètres.",
-          "Appelez combine et affichez la valeur renvoyée."
-        ],
-        [
-          "Fragment",
-          "Renvoyez la somme à l’appelant.",
-          "Appelez combine et affichez la valeur renvoyée."
-        ],
-        [
-          "Fragment",
-          "Fermez la définition de la fonction.",
-          "Appelez combine et affichez la valeur renvoyée."
-        ],
-        [
-          "Fragment",
-          "Appelez la fonction et nommez sa valeur de retour.",
-          "Appelez combine et affichez la valeur renvoyée."
-        ],
-        [
-          "Fragment",
-          "Affichez la valeur renvoyée par l’appel.",
-          "Appelez combine et affichez la valeur renvoyée."
-        ]
       ]
     },
     {
@@ -465,33 +267,6 @@
         "boost répond avec 5 sans le modifier.",
         "return ! répond avec 5 + 2 ; l’appelant utilise cette valeur.",
         "L’appelant remplace toujours une réponse absente par 0."
-      ],
-      "coach": [
-        [
-          "Fonction",
-          "boost reçoit une valeur nommée load.",
-          "Suivez une valeur à l’entrée d’une fonction, puis à son retour dans la réponse."
-        ],
-        [
-          "Réponse",
-          "return ! répond avec load + 2. Ce mécanisme diffère du retour par la pile d’appels utilisé dans une fonction sync.",
-          "Suivez une valeur à l’entrée d’une fonction, puis à son retour dans la réponse."
-        ],
-        [
-          "Définition",
-          "L’accolade fermante termine la définition de la fonction.",
-          "Suivez une valeur à l’entrée d’une fonction, puis à son retour dans la réponse."
-        ],
-        [
-          "Appel",
-          "L’appelant transmet 5 et nomme la réponse result.",
-          "Suivez une valeur à l’entrée d’une fonction, puis à son retour dans la réponse."
-        ],
-        [
-          "Affichage",
-          "Affichez la réponse désignée par result.",
-          "Suivez une valeur à l’entrée d’une fonction, puis à son retour dans la réponse."
-        ]
       ]
     },
     {
@@ -510,28 +285,6 @@
         "Il est associé au message reçu depuis parcel.",
         "Il vaut toujours 7, quel que soit le message envoyé.",
         "Le nom du canal est converti en nombre."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Créez le canal sans lui affecter de valeur numérique.",
-          "Envoyez 7 et affichez la valeur reçue depuis parcel."
-        ],
-        [
-          "Fragment",
-          "Envoyez le nombre 7 sur parcel.",
-          "Envoyez 7 et affichez la valeur reçue depuis parcel."
-        ],
-        [
-          "Fragment",
-          "Recevez un message de parcel et associez-le à value.",
-          "Envoyez 7 et affichez la valeur reçue depuis parcel."
-        ],
-        [
-          "Fragment",
-          "Affichez la valeur reçue.",
-          "Envoyez 7 et affichez la valeur reçue depuis parcel."
-        ]
       ]
     },
     {
@@ -550,33 +303,6 @@
         "Le récepteur attend ; son corps ne s’exécute pas encore.",
         "Le corps utilise 0 pour le message manquant.",
         "Le premier message est additionné deux fois."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Créez un canal pour chaque rapport.",
-          "Recevez les deux rapports et affichez leur somme."
-        ],
-        [
-          "Fragment",
-          "Envoyez le rapport west.",
-          "Recevez les deux rapports et affichez leur somme."
-        ],
-        [
-          "Fragment",
-          "Envoyez le rapport east.",
-          "Recevez les deux rapports et affichez leur somme."
-        ],
-        [
-          "Fragment",
-          "Attendez un message sur chaque canal et associez un nom à chacune des deux valeurs.",
-          "Recevez les deux rapports et affichez leur somme."
-        ],
-        [
-          "Fragment",
-          "Additionnez les deux valeurs reçues et affichez le résultat.",
-          "Recevez les deux rapports et affichez leur somme."
-        ]
       ]
     },
     {
@@ -595,58 +321,6 @@
         "Les deux rapports donnent 13 ; la branche vraie ajoute 5.",
         "Le récepteur affiche toujours 18, quels que soient ses messages.",
         "Les deux émetteurs affichent chacun 9."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Définissez le calcul réutilisable des rapports.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Renvoyez une somme qui dépend des deux entrées.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Terminez la fonction et créez deux canaux de rapport.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Envoyez un rapport sur chaque canal.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Attendez les deux rapports et nommez leurs valeurs.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Transmettez les deux valeurs reçues à la fonction.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Comparez le total calculé pour sélectionner une branche.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Calculez cette sortie à partir du total renvoyé.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "Sinon, affichez le total sans ajustement.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ],
-        [
-          "Fragment",
-          "L’accolade fermante termine ce qui se fait après la réception.",
-          "Réunissez les deux rapports, appelez total et ajoutez 5 seulement si le total est supérieur à 12."
-        ]
       ]
     }
   ],

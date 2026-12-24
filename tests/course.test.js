@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {writeIds} from '../src/write.js';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { course, locales } from '../src/course.js';
@@ -17,7 +18,7 @@ test('eleven complete catalogs cover the same course and controls', async()=>{
     for(const key of calledKeys)assert.ok(data.ui[key],`${id} missing ${key}`);
     assert.equal(data.ui.name,id==='zh'?'环灵':id==='zh-Hant'?'環靈':'Loopuff');
     assert.equal(data.lessons.length,course.length);
-    data.lessons.forEach((lesson,index)=>assert.equal(lesson.coach.length,course[index].fragments.length));
+    data.lessons.forEach((lesson,index)=>{for(const key of ['write','writeHint'])assert.equal(typeof lesson[key]==='string',writeIds.includes(course[index].id),`${id} ${course[index].id} ${key}`);});
     for(const lesson of course){
       for(const concept of lesson.independent.require)assert.ok(data.assessment.concepts[concept],`${id} missing concept ${concept}`);
       assert.ok((lesson.independent.dataRequire||[]).every(concept=>lesson.independent.require.includes(concept)),lesson.id);

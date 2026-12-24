@@ -4,7 +4,6 @@ body[data-phase=welcome] .masthead{position:relative;background:var(--ui-deep);b
 body[data-phase=welcome] .masthead .page-navigation a{color:var(--ui-muted)}
 .universe[data-phase=welcome]{height:auto;max-height:none;min-height:calc(100svh - 138px);padding:40px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;background:radial-gradient(ellipse at 88% 7%,color-mix(in srgb,var(--ui-panel-raised) 31%,transparent),transparent 24%),radial-gradient(ellipse at 5% 20%,color-mix(in srgb,var(--ui-panel-raised) 22%,transparent),transparent 28%),var(--ui-deep)}
 .universe[data-phase=welcome]::after{display:none}
-.universe[data-phase=welcome] #space,.universe[data-phase=welcome] .scene-grain{display:none}
 body[data-phase=welcome] .universe[data-phase=welcome] .welcome{position:relative;inset:auto;transform:none;flex:none;margin:0 auto;width:min(1120px,calc(100% - 64px));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:64px;text-align:start;align-items:center}
 body[data-phase=welcome] .welcome,body[data-phase=welcome] .welcome *{text-shadow:none}
 body[data-phase=welcome] .welcome .eyebrow{color:var(--ui-muted);font-family:var(--sans);letter-spacing:0;font-size:var(--home-small)}
