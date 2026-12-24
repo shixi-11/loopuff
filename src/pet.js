@@ -1,7 +1,9 @@
-// Pet care and battle. Every change to the pet comes from a learner program's
-// output (or the same action chosen by hand, shown as its code), so each stat
-// change can be traced to the line that caused it. Pure and deterministic.
+// Pet care and battle. The pet's rules are Tolang (pet-program.js); this file
+// starts it, passes letters to it and saves what it leaves, so each change can
+// be traced to the line that asked for it. Pure and deterministic.
 import {run} from './runner.js';
+import {petSource, petHelpers} from './pet-program.js';
+import {readLetters} from './pet-letters.js';
 import {browserStorage} from './save-data.js';
 
 export const petVersion = 1;
@@ -10,7 +12,7 @@ export const statKeys = Object.freeze(['power', 'agility', 'stamina']);
 export const careActions = Object.freeze({1: 'feed', 2: 'play', 3: 'rest', 4: 'power', 5: 'agility', 6: 'stamina'});
 export const battleMoves = Object.freeze({1: 'attack', 2: 'defend', 3: 'charge'});
 export const maxActionsPerCare = 4;
-/** Training raises each stat by at most this much per Beijing calendar day, so growth follows days of care, not clicks. */
+/** Training raises each stat by at most this much per Beijing calendar day, so growth follows days of care, not clicks. The pet's code holds the rule; saves check it. */
 export const dailyGain = 6;
 export const petDay = now => Math.floor((now + 8 * 3600000) / 86400000);
 const hourMs = 3600000;
@@ -34,9 +36,34 @@ export function normalizePet(input, now = 0) {
   return pet;
 }
 
+const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, source[key]]));
+const today = (pet, now) => pet.day === petDay(now) ? pet.gained : {power: 0, agility: 0, stamina: 0};
+/** The pet's own code as it runs now, with its current numbers written in. */
+export const petCode = (pet, now = 0, notes) => petSource({needs: pick(pet, needKeys), stats: pick(pet, statKeys), gained: today(pet, now)}, notes);
+
+/** Start the pet, run one program beside it, and read what the pet left behind. */
+function visit(pet, now, program, inputs = '') {
+  const front = petCode(pet, now) + petHelpers + inputs, base = front.length;
+  try {
+    const result = run(front + program, {services: true, trace: true, maxLength: 16384, maxEvents: 8192, watch: ['pet', 'home', 'today']});
+    const {letters, beats, end} = readLetters(result, base, front);
+    const trained = result.states.filter(state => state.name === 'today');
+    const next = {...pet};
+    for (const key of needKeys) next[key] = clamp(end[key], 0, 100);
+    for (const key of statKeys) next[key] = clamp(end[key], 1, 99);
+    if (trained.length > 1 && letters.some(letter => letter.words[0] === 'train' && ['ok', 'max'].includes(letter.answer))) { next.day = petDay(now); next.gained = Object.fromEntries(trained.at(-1).data.entries); }
+    return {pet: next, letters, beats, outputs: result.outputs.filter(output => output.start >= base).map(output => ({...output, start: output.start - base, end: output.end - base}))};
+  } catch (caught) {
+    const position = (caught.position ?? 0) - base;
+    throw Object.assign(new Error(caught.code || 'syntax'), {code: caught.code || caught.message || 'syntax', position: Math.max(0, position)});
+  }
+}
+const letterFor = {feed: 'tell("feed")', play: 'tell("play")', rest: 'tell("rest")', power: 'train("power")', agility: 'train("agility")', stamina: 'train("stamina")'};
+
 /**
  * Real time passing between visits. Gentle and bounded: at most a day counts,
  * and needs never fall below 10, so a beginner who is away is not punished.
+ * The clock sends the pet a letter; the pet decides what an hour costs.
  */
 export function elapse(pet, now) {
   const gap = Math.max(0, now - pet.updatedAt);
@@ -44,56 +71,61 @@ export function elapse(pet, now) {
   const hours = Math.min(24, whole);
   if (!hours) return pet;
   // The whole absence is used up, even the part beyond the 24-hour cap, so it never counts twice.
-  return {...pet, hunger: Math.max(Math.min(pet.hunger, 10), pet.hunger - 2 * hours), mood: Math.max(Math.min(pet.mood, 10), pet.mood - hours), updatedAt: pet.updatedAt + whole * hourMs};
+  return {...visit(pet, now, `let r\npet ! ("away", ${hours}, r)`).pet, updatedAt: pet.updatedAt + whole * hourMs};
 }
 
 /** One action applied to the pet. A refused action changes nothing and says why. */
 export function applyCare(pet, code, now = 0) {
   const action = careActions[code];
   if (!action) return {pet, action: null, refused: 'unknown'};
-  const next = {...pet};
-  const add = (key, amount) => { next[key] = clamp(next[key] + amount, 0, 100); };
-  if (action === 'feed') { if (pet.hunger >= 100) return {pet, action, refused: 'full'}; add('hunger', 30); }
-  else if (action === 'play') { if (pet.energy < 10) return {pet, action, refused: 'tired'}; add('mood', 25); add('energy', -10); add('hunger', -5); }
-  else if (action === 'rest') { add('energy', 35); add('hunger', -5); }
-  else {
-    if (pet.energy < 20) return {pet, action, refused: 'tired'};
-    if (pet.hunger < 20) return {pet, action, refused: 'hungry'};
-    if (pet.mood < 20) return {pet, action, refused: 'sad'};
-    const gained = pet.day === petDay(now) ? pet.gained : {power: 0, agility: 0, stamina: 0};
-    if (gained[action] >= dailyGain) return {pet, action, refused: 'enough'};
-    next.day = petDay(now); next.gained = {...gained, [action]: gained[action] + 2};
-    add('energy', -20); add('hunger', -10); add('mood', -5);
-    if (pet[action] >= 99) return {pet: next, action, refused: 'max'};
-    next[action] = Math.min(99, pet[action] + 2);
-  }
-  return {pet: next, action, refused: null};
+  const result = visit(pet, now, `let answer = ${letterFor[action]}`), {answer} = result.letters[0];
+  return {pet: answer === 'ok' || answer === 'max' ? result.pet : pet, action, refused: answer === 'ok' ? null : answer};
 }
 
 export const careInputs = pet => [...needKeys, ...statKeys].map(key => `let ${key} = ${pet[key]};`).join('\n') + '\n';
+/** Programs from before the pet had a mailbox print action numbers instead of sending letters. */
+export const writesLetters = source => /\b(?:pet|tell|train)\b/.test(source.replace(/"[^"\n]*"/g, '""').replace(/\/\/[^\n]*/g, ''));
 
 /**
- * Run a care program once against the pet. The program reads the pet's state
- * and prints action numbers; each printed number is applied in order.
- * Returns the steps with their source spans so the page can show which line acted.
+ * Run a care program once beside the pet. It sends letters, and every change
+ * comes from the pet's own code answering one. Returns the letters with the
+ * line that sent each, and `beats`, the same run in order for the scene.
  */
 export function runCare(pet, source, now = 0) {
-  if (typeof source !== 'string' || !source.trim() || source.length > 4096) return {ok: false, pet, steps: [], error: {code: 'limit', position: 0}};
+  if (typeof source !== 'string' || !source.trim() || source.length > 4096) return {ok: false, pet, steps: [], letters: [], beats: [], error: {code: 'limit', position: 0}};
+  if (writesLetters(source)) {
+    let result;
+    try { result = visit(pet, now, source, careInputs(pet)); }
+    catch (caught) { return {ok: false, pet, steps: [], letters: [], beats: [], error: {code: caught.code, position: caught.position}}; }
+    // `let train = 1` in an old program is only a name; its numbers still count.
+    if (result.letters.length || !result.outputs.some(output => /^-?\d+$/.test(output.value))) {
+      const steps = result.letters.filter(letter => !['look', 'away'].includes(letter.words[0])).map(letter => {
+        const action = letter.words[0] === 'train' ? letter.words[1] : letter.words[0], known = Object.values(careActions).includes(action);
+        const before = {...pet, ...letter.before}, after = {...pet, ...(letter.after || letter.before)};
+        return {code: letter.words.join(' '), action: known && letter.answer !== null ? action : null, refused: letter.missing === 'nobody' ? 'unknown' : letter.missing || (letter.answer === 'ok' ? null : letter.answer), span: letter.asked || {start: 0, end: 0}, before, after};
+      });
+      return {ok: true, pet: {...result.pet, cares: pet.cares + 1}, steps, letters: result.letters, beats: result.beats, error: null};
+    }
+  }
   const prelude = careInputs(pet);
   let result;
   try { result = run(prelude + source); }
-  catch (caught) { return {ok: false, pet, steps: [], error: {code: caught.code || caught.message || 'syntax', position: Math.max(0, (caught.position ?? 0) - prelude.length)}}; }
-  const steps = [];
+  catch (caught) { return {ok: false, pet, steps: [], letters: [], beats: [], error: {code: caught.code || caught.message || 'syntax', position: Math.max(0, (caught.position ?? 0) - prelude.length)}}; }
+  const steps = [], letters = [], beats = [];
   let current = pet;
   for (const output of result.outputs) {
     const value = Number(output.value), span = {start: Math.max(0, output.start - prelude.length), end: Math.max(0, output.end - prelude.length)};
     if (steps.length >= maxActionsPerCare) { steps.push({code: value, action: null, refused: 'limit', span, before: current, after: current}); break; }
     if (!Number.isInteger(value)) { steps.push({code: value, action: null, refused: 'unknown', span, before: current, after: current}); continue; }
-    const applied = applyCare(current, value, now);
-    steps.push({code: value, action: applied.action, refused: applied.refused, span, before: current, after: applied.pet});
-    current = applied.pet;
+    const action = careActions[value];
+    if (!action) { steps.push({code: value, action: null, refused: 'unknown', span, before: current, after: current}); continue; }
+    const result = visit(current, now, `let answer = ${letterFor[action]}`), letter = result.letters[0];
+    letter.asked = span; letters.push(letter);
+    beats.push(...result.beats.map(beat => beat.type === 'send' ? {...beat, mine: span} : beat));
+    steps.push({code: value, action, refused: letter.answer === 'ok' ? null : letter.answer, span, before: current, after: result.pet});
+    current = result.pet;
   }
-  return {ok: true, pet: {...current, cares: pet.cares + 1}, steps, error: null};
+  return {ok: true, pet: {...current, cares: pet.cares + 1}, steps, letters, beats, error: null};
 }
 
 // ---------------------------------------------------------------- battle
