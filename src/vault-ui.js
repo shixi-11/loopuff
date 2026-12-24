@@ -13,7 +13,7 @@ export function vaultScene(){
   const cx=80,cy=48;
   const bricks=Array.from({length:11},(_,row)=>Array.from({length:12},(_,i)=>{const x=i*16-(row%2?16:8),y=row*8,shade=(row*5+i*3)%7;return box(x,y,15,7,shade<2?'#17343e':shade<4?'#132b34':'#10242d')+box(x,y,15,1,shade<2?'#284b53':'#1b3a44');}).join('')).join('');
   const bolts=(r,size,fill)=>Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return box(Math.round(cx+Math.cos(a)*r)-1,Math.round(cy+Math.sin(a)*r)-1,size,size,fill);}).join('');
-  const coins=Array.from({length:6},(_,row)=>Array.from({length:9-row},(_,i)=>{const x=cx-(9-row)*4+i*8,y=70-row*4;return box(x,y,7,3,'#e8b85c')+box(x,y,7,1,'#ffdf9a')+box(x,y+2,7,1,'#9a6227');}).join('')).join('');
+  const coins=Array.from({length:5},(_,row)=>Array.from({length:6-row},(_,i)=>{const x=cx-(6-row)*4+i*8,y=69-row*4;return box(x,y,7,3,'#e8b85c')+box(x,y,7,1,'#ffdf9a')+box(x,y+2,7,1,'#9a6227');}).join('')).join('');
   const spokes=[[-1,-26,2,52],[-26,-1,52,2]].map(([x,y,w,h])=>box(cx+x,cy+y,w,h,'#9fb5b1')).join('')+Array.from({length:19},(_,i)=>box(cx-19+i*2,cy-19+i*2,2,2,'#688c89')+box(cx+17-i*2,cy-19+i*2,2,2,'#688c89')).join('');
   const door=disc(cx,cy,33,'#0a1a22')+disc(cx,cy,32,'#41686c')+disc(cx+1,cy+1,30,'#1b3a44')+disc(cx,cy,29,'#25505b')+bolts(27,2,'#9fb5b1')+disc(cx,cy,23,'#17343e')+spokes+disc(cx,cy,16,'#0a1a22')+disc(cx,cy,15,'#688c89')+disc(cx,cy,13,'#071722');
   return `<svg viewBox="0 0 160 100" shape-rendering="crispEdges">${box(0,0,160,100,'#0a1a22')}${bricks}${box(0,86,160,14,'#17343e')}${box(0,86,160,1,'#41686c')}${Array.from({length:8},(_,i)=>box(i*22-6,90+(i%2)*4,14,1,'#10242d')).join('')}${disc(cx,cy,41,'#0a1a22')}${disc(cx,cy,39,'#284b53')}${disc(cx,cy,37,'#1b3a44')}${bolts(38,2,'#688c89')}${disc(cx,cy,34,'#050f15')}<g class="vault-coins">${coins}</g><g class="vault-door">${door}</g><g class="vault-lamps">${[68,78,88].map(x=>box(x-1,1,6,5,'#0a1a22')+`<path class="vault-lamp" d="M${x} 2h4v3h-4z"/>`).join('')}</g></svg>`;
@@ -43,7 +43,7 @@ export function mountVault(root,{text:t,errors,reduced,beginner}){
         <div class="vault-theatre" data-vault-scene data-state="idle" aria-hidden="true">${vaultScene()}<span class="vault-dial" data-vault-dial>—</span></div>
         <div class="vault-receivers" aria-label="${html(t.receivers)}" dir="ltr">${p.goal.logs.map((value,i)=>`<span data-receiver="${i}"><small>${pixelIcon('goal')}${html(value)}</small><b>—</b></span>`).join('')}</div>
         <div class="vault-feedback" data-vault-feedback data-kind="idle" role="status" aria-live="polite"><strong data-vault-status>${html(t.ready)}</strong><p data-vault-detail>${html(t.signalRule)}</p><div data-vault-output hidden><span>${html(t.output)}</span><code dir="ltr"></code></div></div>
-        <div class="vault-next" data-vault-next hidden><button class="btn btn-main" type="button" data-vault-action="next">${pixelIcon('next')}${html(state.stage===2?t.replay:t.next)}</button><p>${html(state.stage===2?t.allDone:s.learned)}</p></div>
+        <div class="vault-next" data-vault-next hidden><button class="btn btn-main" type="button" data-vault-action="next">${pixelIcon('next')}${html(state.stage===2?t.replay:t.next)}</button>${state.stage===2?`<p>${html(t.allDone)}</p>`:''}</div>
       </section></div></section>`;
     if(report)present(report,false);
   }
