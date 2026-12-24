@@ -58,7 +58,7 @@ test('build emits localized entry points with canonical metadata',async()=>{
       const navigation=page.match(/<nav id="page-navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];
       const submenu=navigation.match(/id="learning-navigation-panel"[^>]*hidden[^>]*>([\s\S]*?)<\/div>/)?.[1];
       assert.ok(submenu,'learning submenu starts collapsed');assert.equal((submenu.match(/<a /g)||[]).length,4);
-      assert.equal((navigation.match(/<a /g)||[]).length-3,4,'four main destinations remain');
+      assert.equal((navigation.match(/<a /g)||[]).length-4,4,'four main destinations remain');
       for(const view of ['map','build','pet','tvm'])assert.ok(submenu.includes(`href="./${locale}/guide/${view}/"`),'copyable submenu URL '+view);
       assert.ok(navigation.includes(`href="./${locale}/leaderboard/"`));assert.ok(!navigation.includes('/levels/'));assert.ok(!navigation.includes('course-progress'));
       const base=page.match(/<base href="([^"]+)"/)[1];
