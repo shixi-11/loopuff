@@ -81,7 +81,7 @@
 
 .start-explain,.start-words{margin-top:64px}
 .learning-page .start-lesson :is(.start-explain,.start-words) h2{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:24px;line-height:1.5}
-.start-example{display:flex;gap:40px;align-items:flex-start}
+.start-example{display:flex;gap:56px;align-items:flex-start}
 .start-example>*{flex:1 1 0;min-width:0}
 .start-example pre{margin-bottom:14px;padding:16px 18px;background:#071722;box-shadow:inset 0 2px #050f15;color:var(--ui-ink);font:18px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
 .start-example-result:not(:empty){margin-top:16px}
