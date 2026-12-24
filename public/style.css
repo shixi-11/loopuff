@@ -53,11 +53,6 @@ body[data-view=learning] .page-foot{position:static;max-width:1240px;margin:0 au
 .result-work .assessment-outputs small{display:block;margin-bottom:10px}
 .result-work .assessment-outputs pre{margin-top:0}
 .empty-report{max-width:700px;padding:40px 0 90px}
-.learning-page[data-stage=complete] .lesson-page-body{text-align:center;padding:40px 0}
-.learning-page[data-stage=complete] .dialog-actions{justify-content:center}
-.learning-page[data-stage=complete] .scope-note{margin-inline:auto}
-.learning-page[data-stage=complete] .score-summary{justify-content:space-evenly}
-.learning-page[data-stage=complete] .signal{font-size:60px;margin:20px 0}
 @media(max-width:850px){
  .learning-content{padding:24px 30px 50px}.page-trail{margin-bottom:32px}
  .challenge-layout{gap:30px;grid-template-columns:1fr}.challenge-layout .practice-editor{min-height:260px}

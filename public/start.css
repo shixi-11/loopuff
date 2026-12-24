@@ -105,7 +105,7 @@
 /* Star coins: one quiet line below the lesson. */
 .lesson-reward{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;max-width:1360px;margin:20px auto 0;color:var(--ui-muted);font-size:14px;line-height:1.6}
 .lesson-reward p{margin:0}
-.learning-page .lesson-reward :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ui-ink);font:14px/1.6 var(--sans);text-decoration:none;cursor:pointer}
+.learning-page .lesson-reward :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ui-ink);font:14px/1.6 var(--sans);text-decoration:none;cursor:pointer}
 .learning-page .lesson-reward :is(a,button):hover{color:var(--ui-accent)}
 
 @media(max-width:850px){
