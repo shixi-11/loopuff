@@ -2,7 +2,6 @@
 body[data-phase=welcome]{--home-ink:var(--ui-ink);--home-accent:var(--ui-muted);--home-muted:var(--ui-muted);--home-display:56px;--home-section:30px;--home-title:22px;--home-body:16px;--home-small:14px;--home-code:24px;--mint:var(--ui-muted);background:var(--ui-deep);color:var(--home-ink)}
 body[data-phase=welcome] .masthead{position:relative;background:var(--ui-deep);border-bottom:1px solid var(--ui-line);backdrop-filter:none}
 body[data-phase=welcome] .masthead .page-navigation a{color:var(--ui-muted)}
-body[data-phase=welcome] .language-control select{background-color:var(--ui-deep);color:var(--ui-ink);border-color:var(--ui-line)}
 .universe[data-phase=welcome]{height:auto;max-height:none;min-height:calc(100svh - 138px);padding:40px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;background:radial-gradient(ellipse at 88% 7%,color-mix(in srgb,var(--ui-panel-raised) 31%,transparent),transparent 24%),radial-gradient(ellipse at 5% 20%,color-mix(in srgb,var(--ui-panel-raised) 22%,transparent),transparent 28%),var(--ui-deep)}
 .universe[data-phase=welcome]::after{display:none}
 .universe[data-phase=welcome] #space,.universe[data-phase=welcome] .scene-grain{display:none}

@@ -38,16 +38,11 @@ body:is([data-phase=typing],[data-phase=pause]) .brand .mark-plane{fill:var(--fl
 body:is([data-phase=typing],[data-phase=pause]) .brand .mark-cockpit{fill:var(--flight-bg)}
 body:is([data-phase=typing],[data-phase=pause]) .brand .mark-star{fill:var(--flight-green)}
 body:is([data-phase=typing],[data-phase=pause]) .edition,
-body:is([data-phase=typing],[data-phase=pause]) .page-navigation a,
-body:is([data-phase=typing],[data-phase=pause]) .language-control{color:var(--flight-muted)}
-body:is([data-phase=typing],[data-phase=pause]) .nav-button,
-body:is([data-phase=typing],[data-phase=pause]) .language-control select{
+body:is([data-phase=typing],[data-phase=pause]) .page-navigation a{color:var(--flight-muted)}
+body:is([data-phase=typing],[data-phase=pause]) .nav-button{
  color:var(--flight-ink);background-color:var(--flight-panel);border-color:var(--flight-line)
 }
 body:is([data-phase=typing],[data-phase=pause]) .nav-button:hover{background:#101528}
-body:is([data-phase=typing],[data-phase=pause]) .language-control select{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23536f63' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E")
-}
 
 body:is([data-phase=typing],[data-phase=pause]) .flight-hud .eyebrow,
 body:is([data-phase=typing],[data-phase=pause]) .coach-label{color:var(--flight-green)}
@@ -148,4 +143,3 @@ body:is([data-phase=typing],[data-phase=pause]) .universe{min-height:max(760px,v
 
 body:is([data-phase=typing],[data-phase=pause]) .primary{background:#b3c6f6;color:#10182d}
 body:is([data-phase=typing],[data-phase=pause]) .primary:hover{background:#c7d5fa}
-body:is([data-phase=typing],[data-phase=pause]) .language-control select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23bdcbed' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E")}
