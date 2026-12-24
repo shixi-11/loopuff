@@ -33,6 +33,7 @@
 .handheld-facts code{font:15px/1.7 var(--mono);color:var(--ui-ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .handheld-facts dd{margin:2px 0 0;font-size:14px;line-height:1.75;color:var(--ui-muted)}
 .arcade-toolbar{margin-top:24px;font-size:15px;line-height:1.75;color:var(--ui-muted)}
+.arcade-toolbar .btn-text{min-width:0}
 .arcade-toolbar :is(p,button){margin:0 20px 8px 0}
 [dir=rtl] .arcade-toolbar :is(p,button){margin:0 0 8px 20px}
 .learning-page .handheld-workshop{max-width:none;margin:0 0 40px;padding:14px 16px;border:0;background:#10242d;font-size:15px}
