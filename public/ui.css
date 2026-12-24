@@ -243,9 +243,7 @@ body[data-phase=play] .arcade-page>.levels-intro{margin-block:0 22px}
 .journey-compact .journey-backup{margin:0;font-size:13px;min-height:44px;display:flex;align-items:center}
 .journey-records>summary{min-height:44px;display:flex;align-items:center;gap:16px;color:var(--ui-muted);font-size:13px;cursor:pointer;list-style:none}
 .journey-records>summary::-webkit-details-marker{display:none}
-.journey-records>summary::after{content:'⌄';color:var(--ui-muted)}
 .journey-records[open]{flex-basis:100%;order:4;border-block-start:1px solid var(--work-line);padding-block-start:10px}
-.journey-records[open]>summary::after{content:'⌃'}
 .journey-records>summary>bdi{color:var(--ui-ink);font:14px var(--mono)}
 .journey-records>p,.journey-records>small{color:var(--ui-muted);line-height:1.75;font-size:13px}
 body[data-phase=play] .arcade-game{min-height:235px}
@@ -258,8 +256,6 @@ body[data-phase=play] .arcade-vault-art,body[data-phase=play] .arcade-jump-art{m
 .arcade-track:last-child{border-block-end:1px solid var(--work-line)}
 .arcade-track>summary{display:flex;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none;min-height:72px}
 .arcade-track>summary::-webkit-details-marker{display:none}
-.arcade-track>summary::before{content:'+';font:24px var(--mono);color:var(--ui-muted);width:22px;flex-shrink:0}
-.arcade-track[open]>summary::before{content:'−'}
 .arcade-track>summary>span{flex:1;display:grid;gap:5px}
 .arcade-track>summary small{font-size:12px;color:var(--ui-muted)}
 .arcade-track>summary strong{font-size:19px;font-weight:600;color:var(--ui-ink)}
