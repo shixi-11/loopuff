@@ -35,7 +35,6 @@ body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 .learning-page .signal{color:var(--ui-muted)}
 .learning-page .choice{background:var(--ui-deep);border-color:var(--ui-line);color:var(--ui-muted)}
 .learning-page .choice:hover{background:var(--ui-deep);border-color:var(--ui-line)}
-.learning-page .choice>span:first-child{color:var(--ui-muted)}
 .learning-page .concept-path,.learning-page .concept-question{color:var(--ui-muted)}
 .learning-page .step-dots i{background:var(--ui-panel)}
 .learning-page .step-dots i.active{background:var(--ui-panel-raised)}

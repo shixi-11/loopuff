@@ -10,6 +10,7 @@
 .learning-page .lesson-columns .teaching-reading h2{margin:0 0 12px;font:400 20px/1.5 var(--display);color:var(--ui-ink)}
 .lesson-columns .teaching-reading p{margin:0 0 8px;font-size:16px;line-height:1.8;color:var(--ui-muted)}
 .learning-page .lesson-columns .dialog-actions{margin:28px 0 0}
+.lesson-verdict>.exercise-code{margin-bottom:20px!important}
 .lesson-columns .choices{margin:0;gap:8px}
 .learning-page .choice.pick{border:0;border-radius:0;background:#10242d;color:var(--ui-ink);font-size:17px;min-height:56px}
 .learning-page .choice.pick:hover{background:#1b3a44}
