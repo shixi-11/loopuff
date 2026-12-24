@@ -3,7 +3,7 @@
 body,body[data-view=learning],body[data-phase=welcome]{background:#08131b;color:#dce5df;--home-ink:#e1e8df;--home-accent:#c4d1b8;--home-muted:#9faeac;--mint:#c4d1b8}
 body[data-entry=learning]:not([data-view=game]),body[data-view=learning]{--work-ink:#dce5df;--work-muted:#9fb5aa;--work-line:#536f6a;background:#08131b;color:#dce5df}
 body[data-view=learning] .learning-page{background:#0c1820}
-body[data-view=learning] .journey-panel,body[data-view=learning] .dispatch-console,body[data-view=learning] .dispatch-inspector,body[data-view=learning] .dispatch-results,body[data-view=learning] .dispatch-editing{background:#13242d;border-color:#536f6a80;border-radius:3px}
+body[data-view=learning] .dispatch-console,body[data-view=learning] .dispatch-inspector,body[data-view=learning] .dispatch-results,body[data-view=learning] .dispatch-editing{background:#13242d;border-color:#536f6a80;border-radius:3px}
 body[data-view=learning] .dispatch-missions button{background:#11232b;border-color:#536f6a80;border-radius:2px;color:#bdcdc3}body[data-view=learning] .dispatch-missions button[aria-current=step]{background:#29413d;border-color:#b0c1a2}
 [data-dispatch-preview]{display:flex;flex-direction:column}.dispatch-preview-heading{order:0}.dispatch-cargo-yard{order:1}.dispatch-signals{order:2}.dispatch-input{order:3}.dispatch-repair{order:4}.dispatch-trace{order:5}
 body[data-phase=welcome] .masthead,body[data-view=learning] .masthead,.masthead{background:#08131bf5;border-bottom:1px solid #6c8b8938;backdrop-filter:none}
@@ -16,7 +16,7 @@ body[data-phase=welcome] .masthead,body[data-view=learning] .masthead,.masthead{
 .learning-page .path-observation,.teaching-intro,.causal-experiment,.teaching-worked details{background:#13242d;border-color:#536f6a80;border-radius:3px;box-shadow:none}
 .learning-page a{color:#bfcebf}.teaching-intro{background:#13242d}.teaching-options button[aria-pressed=true],.teaching-tokens button[aria-pressed=true]{background:#2a4345;border-color:#b8ccbd}
 .teaching-tokens button,.teaching-symbols details{border-radius:2px;background:#0c1b24;border-color:#6d8c814d}.teaching-flow input{background:#0c1b24;color:#e1e8df;border-radius:2px}
-.path-heading{border-color:#6c8b8938}.journey-panel{background:#182d31;border-color:#536f6a80;border-radius:3px;color:#d1ded5}.journey-panel h2,.journey-next strong{color:#dce6dc!important}.journey-totals dt,.journey-heading>span,.journey-next>a>span,.journey-next p{color:#b1c3bb!important}
+.path-heading{border-color:#6c8b8938}
 body[data-phase=welcome] .universe[data-phase=welcome]{padding:0;background:#08131b}
 body[data-phase=welcome] .universe[data-phase=welcome] .welcome{display:block;position:relative;width:100%;min-height: min(760px,calc(100svh - 80px));margin:0;padding:0;isolation:isolate;overflow:hidden}
 .expedition-hero{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;pointer-events:none;image-rendering:auto}
