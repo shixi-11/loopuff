@@ -38,6 +38,8 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
   root.querySelector('[data-scene-context]').textContent=frame.context?t.inCall.replace('{name}',frame.context.name+'('+frame.context.args.join(', ')+')'):t.main;
   const names=root.querySelector('[data-scene-names]');names.innerHTML=Object.entries(frame.names).map(([name,value])=>code(name+' = '+value)).join('');names.closest('.program-values').hidden=!frame.channels.length||!Object.keys(frame.names).length;
   const source=report?.source??getSource();let from=event?.start,to=event?.end;
+  // A step that opens a block lights the line that opens it, not the whole body.
+  if(event&&source.slice(from,to).includes('\n'))to=source.indexOf('\n',from);
   if(ended&&report&&!report.ok&&!report.truncated){from=report.position;to=Math.min(source.length,from+1);}
   root.querySelector('[data-scene-source]').innerHTML=from!==undefined?esc(source.slice(0,from))+`<mark>${esc(source.slice(from,to))}</mark>`+esc(source.slice(to)):esc(source);
   root.querySelector('[data-scene-step]').textContent=t.step.replace('{number}',cursor).replace('{total}',frame.total);
