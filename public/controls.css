@@ -20,7 +20,7 @@
 .btn:is(.btn-main,.btn-side,.btn-icon):active::before{inset-block-start:2px}
 .btn:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .btn:is(:disabled,[aria-disabled=true]),.btn:is(:disabled,[aria-disabled=true]):hover{--face:#10242b;--lit:#1b343c;--foot:#081319;--ink:#7f9a99;color:var(--ink);opacity:1;cursor:default}
-.btn.btn-text:is(:disabled,[aria-disabled=true]){text-decoration-color:transparent}
+.btn.btn-text:is(:disabled,[aria-disabled=true]){--face:transparent;--lit:transparent;--foot:transparent;text-decoration-color:transparent}
 /* Busy: three squares step in place of the icon; the words stay. */
 .btn[aria-busy=true]{cursor:progress}
 .btn[aria-busy=true] .pixel-icon{display:none}

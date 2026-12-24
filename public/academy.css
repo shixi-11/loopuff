@@ -288,6 +288,7 @@ html[dir=rtl] :is(.academy,.roadmap) :is(.eyebrow,h2,h3,.academy-switch a){lette
 .pet-codes{border-collapse:collapse;margin:32px 0 12px;font-size:15px;line-height:1.7}
 .pet-codes :is(td,th){padding:5px 24px 5px 0;text-align:start;vertical-align:baseline;color:var(--ui-muted);font-weight:400}
 [dir=rtl] .pet-codes :is(td,th){padding:5px 0 5px 24px}
+.pet-codes td span{display:inline-block}
 .pet-codes th{color:var(--ui-ink);white-space:nowrap}
 .pet-codes code{font:15px/1.7 var(--mono);color:var(--ui-gold);white-space:nowrap}
 .pet-steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
