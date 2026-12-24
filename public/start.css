@@ -139,6 +139,9 @@
 .message-picture{order:2;flex:11 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
 .message-workbench>.start-panel{flex:9 1 0;min-width:0;box-sizing:border-box}
 .message-picture canvas{aspect-ratio:2/1;max-height:none}
+.message-stage{position:relative}
+.message-output{position:absolute;inset-block-start:12px;inset-inline-start:14px;margin:0;display:flex;align-items:baseline;gap:10px;color:var(--ui-muted);font-size:14px;pointer-events:none}
+.message-output output{color:var(--ui-ink);font:600 24px/1.2 var(--mono)}
 .message-words{display:grid;gap:6px;align-content:start;min-height:64px}
 .message-caption{font-size:17px;line-height:1.75;text-wrap:pretty}
 .message-editor{position:relative;overflow:hidden;background:var(--ui-space)}

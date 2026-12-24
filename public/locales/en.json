@@ -3115,47 +3115,47 @@
   },
   "messageLearning": {
     "title": "Mailboxes and messages",
-    "picture": "Mailbox",
+    "picture": "The letter on its way",
     "ready": "Ready? Run it and watch where the letter goes.",
-    "runner": "This code runs on Loopuff's own teaching runner, not yet on Tolang's official virtual machine.",
+    "runner": "This code runs on Loopuff's practice interpreter, not on Tolang's official virtual machine.",
     "beats": {
-      "send": "{value} is on its way into the mailbox.",
-      "receive": "Mail! The robot takes out {value}.",
-      "log": "It shows the number from the letter on the board.",
-      "wait": "The mailbox is empty, so it waits."
+      "send": "Loopy puts {value} into the mailbox.",
+      "receive": "The letter has arrived. Loopy takes out {value}.",
+      "log": "The number in the letter is displayed: {value}.",
+      "wait": "There is no letter in the mailbox, so Loopy waits beside it."
     },
     "outcomes": {
       "passed": "It arrived!",
-      "waiting": "With no letter, it simply keeps waiting. That is not an error. Send it one.",
-      "wrong": "It got {value}, but this time it hopes for {goal}. Change the number in the letter.",
-      "silent": "The letter was taken, but the board is empty. Is `mail.log()` still there?",
-      "unread": "The letter is lying in the mailbox and nobody takes it. Put the waiting line back.",
-      "shortcut": "The board shows {goal}, but it did not come from a letter. Try sending it.",
+      "waiting": "There is no letter, so Loopy keeps waiting. That is not an error. Send one.",
+      "wrong": "The letter says {value}, but it should be {goal}. Change the number in the letter.",
+      "silent": "The letter was taken out, but its number was not displayed. Is `mail.log()` still there?",
+      "unread": "The letter is still in the mailbox and nobody takes it. Put the waiting line back.",
+      "shortcut": "{goal} was displayed, but it did not come from a letter. Try sending it.",
       "nothing": "Nothing happened. Put up a mailbox first, then send a letter."
     },
     "scene": {
-      "idle": "A small robot stands by an empty mailbox, thinking of a letter with {goal} on it.",
-      "passed": "The robot holds the letter with {goal}, arms up in joy. The board shows {goal}.",
-      "waiting": "The mailbox is empty. The robot has fallen asleep waiting.",
-      "wrong": "The robot holds a letter with {value} and looks puzzled. It hoped for {goal}.",
-      "silent": "The robot holds a letter with {value}. The board is empty.",
-      "unread": "A letter with {value} lies in the mailbox. The robot looks at it.",
-      "shortcut": "The board shows {goal}, but the robot has no such letter.",
-      "nothing": "The mailbox and the board are empty."
+      "idle": "At night, Loopy sits at a distance with a lamp on its tail. The lamp says {goal}. The mailbox is dark.",
+      "passed": "Loopy sits by the mailbox. The lamp on its tail is lit and says {goal}.",
+      "waiting": "The mailbox is dark. Loopy sits beside it and waits.",
+      "wrong": "Loopy puts the lamp that says {value} on the ground and leans back.",
+      "silent": "Loopy sits by the mailbox with a lamp that says {value}.",
+      "unread": "The mailbox window is lit and shows {value}. Loopy sits beside it.",
+      "shortcut": "The mailbox is dark. Loopy sits beside it without a lamp.",
+      "nothing": "The mailbox is dark. Loopy sits beside it."
     },
     "steps": {
       "send": {
-        "title": "Send the robot a letter",
-        "goal": "The small robot is waiting by its mailbox. Add one line of code that sends it a {goal}.",
+        "title": "Help Loopy send a letter",
+        "goal": "The lamp on Loopy's tail is the letter, with a number in it. Add one line of code that sends {goal} into the mailbox.",
         "hint": "Add `box ! 7` as the last line. The mailbox goes left of the exclamation mark, the number to send goes right.",
-        "predict": "Take a guess: what happens if you run it without sending a letter?",
+        "predict": "Take a guess: what happens if you run it without that line?",
         "passed": "It arrived!",
-        "reflect": "`!` puts a letter in the mailbox, `?` waits beside it. You can write the waiting first: the letter is taken as soon as it arrives.",
+        "reflect": "`!` puts a letter in the mailbox. `?` waits beside it and takes the letter out when it arrives. You can write the waiting first.",
         "parts": [
           "Put up a new mailbox and call it box.",
           "Send 3 into the mailbox.",
           "Wait at the mailbox. When a letter comes, take it out and call it mail.",
-          "Show the number from the letter."
+          "Display the number in the letter."
         ]
       }
     }

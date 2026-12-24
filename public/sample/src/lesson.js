@@ -149,8 +149,13 @@ function parse(source) {
     };
     let node;
     if (optional("let")) {
-      const id = name();
-      node = optional("=") ? { type: "bind", name: id, expr: expression() } : { type: "channel", name: id };
+      const names = [name()], commas = [];
+      while (peek() === ",") {
+        commas.push(position());
+        cursor++;
+        names.push(name());
+      }
+      node = names.length === 1 && optional("=") ? { type: "bind", name: names[0], expr: expression() } : { type: "channel", names, commas };
       if (!alone && !optional(";") && !["}", "|", void 0].includes(peek()) && !lineBreak()) take(";");
     } else if (peek() === "fn" || peek() === "sync") {
       const sync = optional("sync");
@@ -302,7 +307,7 @@ function validate(nodes, names, context) {
         names.add(node.name);
         break;
       case "channel":
-        names.add(node.name);
+        node.names.forEach((name) => names.add(name));
         break;
       case "assign":
         if (!names.has(node.name)) error("name", node);
@@ -586,8 +591,10 @@ function run(source, { trace = false, provenance = false } = {}) {
           break;
         }
         case "channel":
-          env.set(node.name, bind(value(fresh(), union(flow.concepts, ["channel", "bind"]))));
-          record("channel", node, { name: node.name, bindingId: env.get(node.name).bindingId, channel: env.get(node.name).data.id }, env, flow);
+          for (const name of node.names) {
+            env.set(name, bind(value(fresh(), union(flow.concepts, ["channel", "bind"]))));
+            record("channel", node, { name, bindingId: env.get(name).bindingId, channel: env.get(name).data.id }, env, flow);
+          }
           break;
         case "function": {
           const closure = new Map(env), fn = bind(value({ kind: "function", node, closure, bound: [], ...provenance ? { identity: ++functionCount } : {} }, ["function"]));
@@ -873,19 +880,10 @@ function observeProgram(source) {
   }
 }
 
-// src/mailbox-scene.js
-var sceneSize = { width: 240, height: 120, scale: 4 };
-var sceneSheet = new URL("../assets/mailbox-scene.webp?v=1", import.meta.url).href;
-var flag = { sx: 59, sy: 120, w: 38, h: 48, x: 113, y: 45 };
-var arms = { sx: 0, sy: 120, w: 59, h: 37, x: 134, y: 61 };
-var box = { x: 102, y: 65 };
-var hands = { x: 159, y: 82 };
-var board = { x: 206, y: 60 };
-var durations = { send: 950, receive: 750, log: 650, wait: 1300 };
-var color = { paper: "#f7f8ee", shade: "#a3c0cc", ink: "#0b1a21", stamp: "#ea735f", eye: "#7fd4f4", gold: "#f6bd4c", green: "#82e0ae", dark: "#0a1820", cloud: "#dce5df" };
-function mailboxBeats(report, goal) {
-  const beats = [], state = { box: [], held: null, board: [], waiting: false };
-  const push = (kind, event, value2) => beats.push({ kind, value: value2, start: event.start, end: event.end, duration: durations[kind], after: structuredClone(state) });
+// src/message-run.js
+function messageBeats(report, goal) {
+  const beats = [], state = { box: [], held: null, shown: [], waiting: false };
+  const push = (kind, event, value2) => beats.push({ kind, value: value2, start: event.start, end: event.end, after: structuredClone(state) });
   for (const event of report?.events || []) {
     if (event.reply) continue;
     if (event.type === "send") {
@@ -903,143 +901,18 @@ function mailboxBeats(report, goal) {
       push("receive", event, state.held);
     }
     if (event.type === "log") {
-      state.board.push(event.value);
+      state.shown.push(event.value);
       push("log", event, event.value);
     }
   }
-  return { beats, length: beats.reduce((sum, beat) => sum + beat.duration, 0), outcome: mailboxOutcome(report, state, goal), state };
+  return { beats, outcome: messageOutcome(report, state, goal), state };
 }
-function mailboxOutcome(report, state, goal) {
+function messageOutcome(report, state, goal) {
   if (!report) return "idle";
   if (!report.ok) return "error";
-  const got = state.board.join("\n") === goal.join("\n");
+  const got = state.shown.join("\n") === goal.join("\n");
   if (state.held === null) return state.waiting ? got ? "shortcut" : "waiting" : state.box.length ? "unread" : got ? "shortcut" : "nothing";
-  return got ? "passed" : state.board.length ? "wrong" : "silent";
-}
-var glyphs = { 0: "0e11191513110e", 1: "040c040404040e", 2: "0e11010204081f", 3: "1f02040201110e", 4: "02060a121f0202", 5: "1f101e0101110e", 6: "0608101e11110e", 7: "1f010204080808", 8: "0e11110e11110e", 9: "0e11110f01020c", "-": "0000001f000000", "\u2026": "00000000000015" };
-var digits = (value2) => {
-  const text2 = String(value2);
-  return /^-?\d{1,5}$/.test(text2) ? text2 : "\u2026";
-};
-function number(ctx, value2, x, y, size, fill) {
-  ctx.fillStyle = fill;
-  for (const char of digits(value2)) {
-    for (let row = 0; row < 7; row++) {
-      const bits = parseInt(glyphs[char].slice(row * 2, row * 2 + 2), 16);
-      for (let col = 0; col < 5; col++) if (bits & 16 >> col) ctx.fillRect(x + col * size, y + row * size, size, size);
-    }
-    x += 6 * size;
-  }
-}
-var wide = (value2, size = 1) => (digits(value2).length * 6 - 1) * size;
-function letter(ctx, value2, cx, cy) {
-  const w = Math.max(17, wide(value2) + 10), h = 13, x = Math.round(cx - w / 2), y = Math.round(cy - h / 2);
-  ctx.fillStyle = color.ink;
-  ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
-  ctx.fillStyle = color.shade;
-  ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = color.paper;
-  ctx.fillRect(x, y, w - 1, h - 1);
-  ctx.fillStyle = color.stamp;
-  ctx.fillRect(x + w - 5, y + 1, 3, 4);
-  number(ctx, value2, x + 3, y + 3, 1, color.ink);
-}
-function thought(ctx, paint) {
-  ctx.fillStyle = color.cloud;
-  for (const [x, y, w, h] of [[137, 10, 30, 26], [135, 13, 34, 20], [153, 38, 4, 3], [157, 42, 2, 2]]) ctx.fillRect(x, y, w, h);
-  paint(152, 23);
-}
-function face(ctx, mood, look) {
-  const eye = (x, y, w, h) => ctx.fillRect(x + look, y, w, h);
-  ctx.fillStyle = color.eye;
-  if (mood === "closed") {
-    eye(152, 65, 4, 1);
-    eye(162, 65, 4, 1);
-  } else if (mood === "happy") {
-    for (const x of [152, 162]) {
-      eye(x, 64, 1, 2);
-      eye(x + 1, 62, 2, 2);
-      eye(x + 3, 64, 1, 2);
-    }
-    ctx.fillRect(157, 67, 4, 1);
-    ctx.fillRect(156, 66, 1, 1);
-    ctx.fillRect(161, 66, 1, 1);
-  } else if (mood === "puzzled") {
-    eye(152, 61, 3, 5);
-    eye(162, 64, 3, 2);
-    ctx.fillRect(157, 68, 3, 1);
-    ctx.fillRect(160, 67, 1, 1);
-  } else {
-    eye(152, 61, 3, 5);
-    eye(162, 61, 3, 5);
-  }
-}
-var ease = (t) => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
-var mix = (a, b, t) => a + (b - a) * t;
-function drawMailbox(ctx, sheet, run2, at, clock = 0, goal = [], still = false) {
-  const { width, height, scale } = sceneSize;
-  ctx.imageSmoothingEnabled = false;
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  let left = at ?? 0, index = 0;
-  const beats = at === null ? [] : run2.beats;
-  while (index < beats.length && left >= beats[index].duration) left -= beats[index++].duration;
-  const beat = beats[index], before = beats[index - 1]?.after || { box: [], held: null, board: [], waiting: false }, t = beat ? ease(left / beat.duration) : 1, done = at !== null && !beat, outcome = done ? run2.outcome : "";
-  let { box: inside, held, board: shown, waiting } = before;
-  if (beat?.kind === "receive") {
-    inside = beat.after.box;
-    held = null;
-    waiting = false;
-  }
-  if (beat?.kind === "log" && t > 0.5) shown = beat.after.board;
-  if (beat?.kind === "wait") waiting = true;
-  const joy = outcome === "passed", asleep = waiting && done && (still || left > 2600), image = (p) => ctx.drawImage(sheet, p.sx, p.sy, p.w, p.h, p.x, p.y, p.w, p.h);
-  ctx.drawImage(sheet, 0, 0, width, height, 0, 0, width, height);
-  if (inside.length || beat?.kind === "receive") image(flag);
-  if (joy) image(arms);
-  inside.slice(0, 4).map((value2, i) => [value2, i]).reverse().forEach(([value2, i]) => letter(ctx, value2, box.x, box.y - i * 4));
-  const blink = !still && clock % 4200 < 140, toBox = beat?.kind === "send" || waiting || at === null || outcome === "unread";
-  face(ctx, asleep || blink && !joy ? "closed" : joy ? "happy" : outcome === "wrong" || outcome === "silent" || outcome === "shortcut" ? "puzzled" : "open", toBox ? -1 : beat?.kind === "log" ? 1 : 0);
-  if (asleep) {
-    ctx.fillStyle = "#7a4414";
-    ctx.fillRect(158, 43, 4, 4);
-  }
-  if (held !== null) letter(ctx, held, hands.x, hands.y);
-  if (shown.length) {
-    if (shown.length === 1 && wide(shown[0], 2) <= 34) number(ctx, shown[0], Math.round(board.x - wide(shown[0], 2) / 2), board.y - 7, 2, color.gold);
-    else shown.slice(-2).forEach((value2, i) => number(ctx, value2, Math.round(board.x - wide(value2) / 2), board.y - 9 + i * 10, 1, color.gold));
-  }
-  if (beat?.kind === "log" && t <= 0.5) {
-    ctx.fillStyle = color.gold;
-    const x = Math.round(mix(172, 190, t * 2));
-    ctx.fillRect(x, 64, 2, 2);
-    ctx.fillRect(x - 4, 64, 1, 1);
-  }
-  if (joy) {
-    ctx.fillStyle = color.green;
-    ctx.fillRect(185, 41, 4, 4);
-    ctx.fillRect(222, 41, 4, 4);
-    if (still || left < 1500) for (let i = 0; i < 10; i++) {
-      const p = still ? 0.55 : left / 1500, angle = i * 0.63 + 3.3, r = 10 + p * (18 + i % 3 * 6), x = Math.round(159 + Math.cos(angle) * r * 1.2), y = Math.round(52 + Math.sin(angle) * r + p * p * 8);
-      ctx.fillStyle = [color.gold, color.eye, color.stamp, color.green][i % 4];
-      if (p < 0.9 || i % 2) ctx.fillRect(x, y, 2, 2);
-    }
-  }
-  if (waiting && !asleep) thought(ctx, (x, y) => {
-    for (let i = 0; i < 3; i++) {
-      ctx.fillStyle = still || Math.floor(clock / 350) % 4 > i ? color.ink : color.shade;
-      ctx.fillRect(x - 9 + i * 8, y - 1, 3, 3);
-    }
-  });
-  else if (at === null || outcome === "wrong") thought(ctx, (x, y) => letter(ctx, goal[0], x, y));
-  if (beat?.kind === "send") {
-    const y = mix(46, box.y, t) - Math.sin(t * Math.PI) * 24;
-    letter(ctx, beat.value, mix(-12, box.x, t), y);
-  }
-  if (beat?.kind === "receive") {
-    const y = mix(box.y, hands.y, t) - Math.sin(t * Math.PI) * 22;
-    letter(ctx, beat.value, mix(box.x, hands.x, t), y);
-  }
-  return { beat: beat || null, done };
+  return got ? "passed" : state.shown.length ? "wrong" : "silent";
 }
 
 // src/message-learning.js
@@ -1059,9 +932,227 @@ var messageStepIds = messageSteps.map((step) => step.id);
 function inspectMessage(id, source) {
   const step = messageSteps.find((item) => item.id === id);
   if (!step) throw new RangeError("Unknown message step");
-  const report = observeProgram(source), run2 = mailboxBeats(report, step.logs), grade = gradeTask(source, { logs: step.logs, require: step.require, dataRequire: step.dataRequire });
+  const report = observeProgram(source), run2 = messageBeats(report, step.logs), grade = gradeTask(source, { logs: step.logs, require: step.require, dataRequire: step.dataRequire });
   if (run2.outcome === "passed" && !grade.ok) run2.outcome = run2.state.held === step.logs[0] ? "shortcut" : "wrong";
   return { ok: run2.outcome === "passed", outcome: run2.outcome, code: report.ok ? null : report.code, position: report.position ?? null, run: run2, logs: report.result.logs };
+}
+
+// src/lamp-art.js
+var stage = { width: 320, height: 160, ground: 132 };
+var box = { x: 216, slot: [207, 82], window: [210, 105] };
+var CELL = { w: 128, h: 104, x: 50, y: 92 };
+var PUT_X = 159;
+var SIT_X = 148;
+var HOME_X = 62;
+var walkTime = (from) => Math.round(Math.abs(PUT_X - from) * 10.5);
+var frames = { walk: 8, put: 8, "walk-dark": 8, "sit-dark": 16, "sit-lit": 16, "sit-ring": 16, refuse: 10 };
+var tips = {
+  "walk": [[31.5, -47.8], [33, -47.8], [33.7, -47.8], [33, -47.8], [31.5, -47.8], [30, -47.8], [29.3, -47.8], [30, -47.8]],
+  "put": [[31.5, -47.8], [32.4, -48.1], [34.7, -48.9], [37.9, -50], [41.3, -51.2], [44.5, -52.4], [46.8, -53.2], [47.7, -53.5]],
+  "walk-dark": [[31.5, -47.8], [33, -47.8], [33.7, -47.8], [33, -47.8], [31.5, -47.8], [30, -47.8], [29.3, -47.8], [30, -47.8]],
+  "sit-dark": [[27, -51.3], [28.1, -51.3], [29, -51.3], [29.7, -51.3], [29.9, -51.3], [29.7, -51.3], [29, -51.3], [28.1, -51.3], [27, -51.3], [25.9, -51.3], [25, -51.3], [24.3, -51.3], [24.1, -51.3], [24.3, -51.3], [25, -51.3], [25.9, -51.3]],
+  "sit-lit": [[27, -51.3], [28.1, -51.3], [29, -51.3], [29.7, -51.3], [29.9, -51.3], [29.7, -51.3], [29, -51.3], [28.1, -51.3], [27, -51.3], [25.9, -51.3], [25, -51.3], [24.3, -51.3], [24.1, -51.3], [24.3, -51.3], [25, -51.3], [25.9, -51.3]],
+  "sit-ring": [[27, -51.3], [28.1, -51.3], [29, -51.3], [29.7, -51.3], [29.9, -51.3], [29.7, -51.3], [29, -51.3], [28.1, -51.3], [27, -51.3], [25.9, -51.3], [25, -51.3], [24.3, -51.3], [24.1, -51.3], [24.3, -51.3], [25, -51.3], [25.9, -51.3]],
+  "refuse": [[27, -51.3], [27.6, -50], [29.1, -46.4], [31.3, -41.2], [34, -35], [36.8, -28.6], [39.4, -22.4], [41.6, -17.2], [43.2, -13.6], [43.7, -12.3]]
+};
+var files = ["back", "ground-light", "ring", "box-empty", "box-lit", "box-slot", ...Object.keys(frames).map((name) => `beast-${name}`)];
+var lasts = { put: 1900, waiting: null, nothing: null, take: 1500, taken: null, wrong: 1300 };
+var clamp = (value2) => Math.max(0, Math.min(1, value2));
+function draw(state, ms, { value: value2 = "", from = -70, inside = "" } = {}) {
+  const list = [{ file: "back", x: 0, y: 0 }], text2 = [];
+  const at = (file, x, y, extra) => list.push({ file, x: Math.round(x), y: Math.round(y), ...extra });
+  const boxAt = (kind, alpha = 1) => at(`box-${kind}`, box.x - 32, stage.ground - 86, { alpha });
+  const light = (x, alpha = 1, y = stage.ground) => at("ground-light", x - 58, y - 11, { alpha });
+  const beast = (name, frame, x, alpha = 1) => at(`beast-${name}`, x - CELL.x, stage.ground - CELL.y, { sx: frame * CELL.w, sw: CELL.w, alpha });
+  const ring = (cx, cy, frame = 0, show = true) => {
+    at("ring", cx - 24, cy - 24, { sx: frame * 48, sw: 48 });
+    if (show && value2 !== "") text2.push({ value: String(value2), x: Math.round(cx), y: Math.round(cy), on: "ring" });
+  };
+  const held = (name, frame, x, look = 0) => {
+    const [tx, ty] = tips[name][frame];
+    return () => ring(x + tx, stage.ground + ty, look);
+  };
+  const loop = (name, step) => Math.floor(ms / step) % frames[name];
+  const inWindow = () => {
+    const seen = inside !== "" ? inside : value2;
+    if (seen !== "") text2.push({ value: String(seen), x: box.window[0], y: box.window[1], on: "window" });
+  };
+  const other = () => {
+    if (inside !== "") {
+      boxAt("lit");
+      text2.push({ value: String(inside), x: box.window[0], y: box.window[1], on: "window" });
+    }
+  };
+  if (state === "home") {
+    const frame = loop("sit-ring", 210);
+    light(HOME_X + tips["sit-ring"][frame][0]);
+    boxAt("empty");
+    beast("sit-ring", frame, HOME_X);
+    held("sit-ring", frame, HOME_X)();
+  } else if (state === "arrive") {
+    const x = from + (PUT_X - from) * clamp(ms / walkTime(from)), frame = loop("walk", 95);
+    light(x + 30);
+    boxAt("empty");
+    other();
+    beast("walk", frame, x);
+    held("walk", frame, x)();
+  } else if (state === "come") {
+    const x = from + (SIT_X - from) * clamp(ms / walkTime(from)), frame = loop("walk-dark", 95);
+    boxAt("empty");
+    other();
+    beast("walk-dark", frame, x);
+  } else if (state === "put") {
+    const reach = Math.min(7, Math.floor(ms / 90)), slip = Math.floor((ms - 760) / 65), back = Math.floor((ms - 1220) / 60);
+    if (slip < 0) {
+      light(PUT_X + tips.put[reach][0]);
+      boxAt("empty");
+      other();
+      if (reach > 4) boxAt("slot", (reach - 4) / 3);
+      beast("put", reach, PUT_X);
+      held("put", reach, PUT_X)();
+    } else if (slip < 6) {
+      light(box.slot[0], 1 - slip / 8);
+      boxAt("slot");
+      beast("put", 7, PUT_X);
+      const [tx, ty] = tips.put[7];
+      ring(PUT_X + tx + slip * 0.7, stage.ground + ty, 2 + slip, false);
+    } else {
+      const lit = clamp((ms - 1150) / 260), sit = clamp((ms - 1560) / 240);
+      light(box.window[0], lit);
+      boxAt("empty");
+      boxAt("lit", lit);
+      if (sit < 1) beast(back < 7 ? "put" : "walk-dark", back < 7 ? 7 - Math.max(0, back) : 0, PUT_X, 1);
+      if (sit === 1) beast("sit-lit", 0, SIT_X);
+      if (lit > 0.6) inWindow();
+    }
+  } else if (state === "waiting") {
+    const glow = 0.92 + 0.08 * Math.sin(ms / 900);
+    light(box.window[0], glow);
+    boxAt("lit");
+    beast("sit-lit", loop("sit-lit", 210), SIT_X);
+    inWindow();
+  } else if (state === "nothing") {
+    boxAt("empty");
+    beast("sit-dark", loop("sit-dark", 230), SIT_X);
+  } else if (state === "take") {
+    const slip = 5 - Math.floor(ms / 65), reach = 7 - Math.floor((ms - 430) / 90);
+    if (ms < 390) {
+      light(box.slot[0], 1 - Math.max(0, slip) / 8);
+      boxAt("slot");
+      beast("put", 7, PUT_X);
+      const [tx, ty] = tips.put[7];
+      ring(PUT_X + tx + slip * 0.7, stage.ground + ty, 2 + slip, false);
+    } else {
+      const f = Math.max(0, Math.min(7, reach));
+      light(PUT_X + tips.put[f][0]);
+      boxAt("empty");
+      beast("put", f, PUT_X);
+      held("put", f, PUT_X)();
+    }
+  } else if (state === "taken") {
+    const frame = loop("sit-ring", 210);
+    light(SIT_X + tips["sit-ring"][frame][0]);
+    boxAt("empty");
+    beast("sit-ring", frame, SIT_X);
+    held("sit-ring", frame, SIT_X)();
+  } else if (state === "wrong") {
+    const frame = Math.min(9, Math.floor(Math.max(0, ms - 250) / 90)), [tx] = tips.refuse[frame];
+    light(SIT_X + tx, 1 - frame * 0.055);
+    boxAt("empty");
+    beast("refuse", frame, SIT_X);
+    held("refuse", frame, SIT_X, frame > 6 ? 1 : 0)();
+  }
+  return { list, text: text2 };
+}
+function paint(ctx, images, state, ms, options) {
+  const { list, text: text2 } = draw(state, ms, options);
+  ctx.imageSmoothingEnabled = false;
+  for (const { file, x, y, sx = 0, sw, alpha = 1 } of list) {
+    const image = images[file], width = sw || image.width;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(image, sx, 0, width, image.height, x, y, width, image.height);
+  }
+  ctx.globalAlpha = 1;
+  return text2;
+}
+
+// src/lamp-scene.js
+var sceneSize = { width: stage.width, height: stage.height, scale: 4 };
+function loadScene(ready) {
+  const images = {};
+  let left = files.length;
+  for (const file of files) {
+    const image = images[file] = new Image();
+    image.onload = () => {
+      if (--left === 0) ready();
+    };
+    image.src = new URL(`../assets/lamp/${file}.webp?v=1`, import.meta.url).href;
+  }
+  return images;
+}
+function sceneShots(run2) {
+  const shots = [], add = (state, length, beat, options = {}) => shots.push({ state, length, beat, ...options });
+  let near = false, inside = [], held = "";
+  for (const beat of run2.beats) {
+    if (beat.kind === "send") {
+      const from = near ? -70 : HOME_X, options = { value: beat.value, from, inside: inside[0] ?? "" };
+      add("arrive", walkTime(from), beat, options);
+      add("put", lasts.put, beat, options);
+      inside = beat.after.box;
+      near = true;
+    }
+    if (beat.kind === "wait") {
+      if (!near) add("come", walkTime(HOME_X), beat, { from: HOME_X });
+      add("nothing", 900, beat);
+      near = true;
+    }
+    if (beat.kind === "receive") {
+      if (!near) add("come", walkTime(HOME_X), beat, { from: HOME_X });
+      add("take", lasts.take, beat, { value: beat.value });
+      inside = beat.after.box;
+      held = beat.value;
+      near = true;
+    }
+    if (beat.kind === "log") add(held !== "" ? "taken" : inside.length ? "waiting" : near ? "nothing" : "home", 1100, beat, { value: held !== "" ? held : inside[0] ?? "" });
+  }
+  if (run2.outcome !== "error" && !near) add("come", walkTime(HOME_X), null, { from: HOME_X });
+  const last = run2.outcome === "error" && !near ? { state: "home" } : run2.outcome === "wrong" && held !== "" ? { state: "wrong", value: held, hold: lasts.wrong } : held !== "" ? { state: "taken", value: held } : inside.length ? { state: "waiting", value: inside[0] } : { state: "nothing" };
+  return { shots, last, length: shots.reduce((sum, shot) => sum + shot.length, 0) };
+}
+var glyphs = { 0: "0e11191513110e", 1: "040c040404040e", 2: "0e11010204081f", 3: "1f02040201110e", 4: "02060a121f0202", 5: "1f101e0101110e", 6: "0608101e11110e", 7: "1f010204080808", 8: "0e11110e11110e", 9: "0e11110f01020c", "-": "0000001f000000", "\u2026": "00000000000015" };
+var ink = { ring: "#fff0c8", window: "#40220a" };
+function number(ctx, { value: value2, x, y, on }) {
+  const text2 = /^-?\d{1,3}$/.test(value2) && value2.length < 4 ? value2 : "\u2026", size = [1.5, 1.25, 0.75][text2.length - 1];
+  ctx.fillStyle = ink[on];
+  let left = x - (text2.length * 6 - 1) * size / 2;
+  const top = y - 3.5 * size;
+  for (const char of text2) {
+    for (let row = 0; row < 7; row++) {
+      const bits = parseInt(glyphs[char].slice(row * 2, row * 2 + 2), 16);
+      for (let col = 0; col < 5; col++) if (bits & 16 >> col) ctx.fillRect(left + col * size, top + row * size, size, size);
+    }
+    left += 6 * size;
+  }
+}
+function playScene(ctx, images, run2, at, clock = 0, goal = [], still = false) {
+  const { scale } = sceneSize;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const show = (state, ms, options) => paint(ctx, images, state, ms, options).forEach((item) => number(ctx, item));
+  if (at === null || !run2) {
+    show("home", still ? 0 : clock, { value: goal[0] });
+    return { beat: null, done: false, shown: [] };
+  }
+  const { shots, last } = run2.scene ??= sceneShots(run2);
+  let left = at, index = 0;
+  while (index < shots.length && left >= shots[index].length) left -= shots[index++].length;
+  const shot = shots[index];
+  if (!shot) {
+    show(last.state, last.hold ? Math.min(last.hold, still ? last.hold : left) : still ? 0 : left, { value: last.value ?? "" });
+    return { beat: null, done: true, shown: run2.state.shown };
+  }
+  show(shot.state, left, shot);
+  const before = run2.beats[run2.beats.indexOf(shot.beat) - 1]?.after.shown || [];
+  return { beat: shot.beat, done: false, shown: shot.beat ? shot.beat.kind === "log" ? shot.beat.after.shown : before : [] };
 }
 
 // src/pixel-icons.js
@@ -1100,27 +1191,30 @@ function mountMessageLearning(root, { text: t, common: c, pathText, errors, mode
   const id = messageStepIds.includes(initialStep) ? initialStep : messageStepIds[0], step = messageSteps.find((item) => item.id === id), copy = t.steps[id], key = `message:${id}`, goal = step.logs, values = { goal: goal[0], run: c.run };
   let report = null, began = null, hint = false, armed = false, disposed = false, raf = 0, drawn = -1, settled = false, said = "";
   const el = (selector) => root.querySelector(selector), source = () => typeof model.drafts[key] === "string" ? model.drafts[key] : step.starter;
-  const sheet = new Image();
-  sheet.onload = () => {
+  let loaded = false;
+  const images = loadScene(() => {
+    loaded = true;
     drawn = -1;
     frame(performance.now());
-  };
-  sheet.src = sceneSheet;
+  });
   const rows = () => Math.max(4, Math.min(14, source().split("\n").length + 1));
   function describe(moment) {
     if (!report) return prose(source().trim() === step.starter.trim() ? copy.predict : t.ready, values);
-    if (!moment.done) return prose(t.beats[moment.beat.kind], { value: moment.beat.value });
+    if (!moment.done) return moment.beat ? prose(t.beats[moment.beat.kind], { value: moment.beat.value }) : "";
     return report.ok ? prose(copy.reflect, values) : "";
   }
   function frame(now) {
-    if (disposed || !sheet.complete || !sheet.naturalWidth) return;
+    if (disposed || !loaded) return;
     const canvas = el("canvas");
     if (!canvas) return;
     const still = reduced.matches, at = began === null ? null : still ? Infinity : now - began;
-    const moment = drawMailbox(canvas.getContext("2d"), sheet, report?.run, at, now, goal, still);
+    const moment = playScene(canvas.getContext("2d"), images, report?.run, at, now, goal, still);
     const line = moment.beat ? source().slice(0, moment.beat.start).split("\n").length - 1 : -1, editor = el(".message-editor");
     editor.style.setProperty("--line", line);
     editor.toggleAttribute("data-marked", line >= 0);
+    const output = el("[data-message-output]");
+    output.hidden = !moment.shown.length;
+    output.lastElementChild.textContent = moment.shown.slice(-3).join("  ");
     const words = describe(moment);
     if (words !== said) {
       said = words;
@@ -1171,7 +1265,7 @@ function mountMessageLearning(root, { text: t, common: c, pathText, errors, mode
     el("[data-message=cancel]").hidden = !armed;
   }
   const place = pathText ? `<nav class="page-trail"><a data-action="open-guide" href="${esc(urls.guide)}">${esc(pathText.backGuide)}</a><span aria-hidden="true">/</span><span>${esc(t.title)}</span></nav>` : "";
-  root.innerHTML = `<section class="start-lesson message-lesson">${place}<header class="start-goal"><h1 id="learning-title" tabindex="-1">${esc(copy.title)}</h1><p class="start-task">${pixelIcon("goal")}<span>${prose(copy.goal, values)}</span></p></header><div class="message-workbench"><section class="message-picture" aria-label="${esc(t.picture)}"><canvas width="${sceneSize.width * sceneSize.scale}" height="${sceneSize.height * sceneSize.scale}" role="img"></canvas><div class="message-words"><p data-message-status data-arcade-lesson-status role="status" aria-live="polite" hidden></p><p class="message-caption" data-message-caption></p><pre data-message-error data-arcade-lesson-error dir="ltr" hidden></pre></div><div class="start-actions">${urls.next ? `<a class="primary" data-message-next href="${esc(urls.next)}" hidden>${esc(c.next)}${pixelIcon("next")}</a>` : ""}<button type="button" class="start-quiet" data-message="replay" hidden>${pixelIcon("run")}${esc(c.replay)}</button></div></section><form class="start-panel" id="message-form"><label class="start-panel-title" for="message-source">${pixelIcon("code")}${esc(c.editor)}</label><div class="message-editor"><textarea id="message-source" rows="${rows()}" maxlength="4096" dir="ltr" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(source())}</textarea></div><div class="start-actions"><button class="primary" type="submit" data-message="run">${pixelIcon("run")}${esc(c.run)}</button><button class="start-quiet" type="button" data-message="hint" aria-expanded="false" aria-controls="message-hint">${pixelIcon("hint")}${esc(c.hint)}</button><button type="button" class="start-quiet" data-message="reset"></button><button type="button" class="start-quiet" data-message="cancel" hidden>${esc(c.cancel)}</button></div><p id="message-hint" data-arcade-lesson-hint hidden>${prose(copy.hint, values)}</p></form></div><section class="start-explain" aria-labelledby="message-example"><h2 id="message-example">${pixelIcon("book")}${esc(c.exampleTitle)}</h2><div class="start-example"><pre dir="ltr">${esc(step.example)}</pre><dl class="start-parts">${step.parts.map((code, i) => `<div><dt><code dir="ltr">${esc(code)}</code></dt><dd>${prose(copy.parts[i])}</dd></div>`).join("")}</dl></div><p class="message-runner">${esc(t.runner)}</p></section></section>`;
+  root.innerHTML = `<section class="start-lesson message-lesson">${place}<header class="start-goal"><h1 id="learning-title" tabindex="-1">${esc(copy.title)}</h1><p class="start-task">${pixelIcon("goal")}<span>${prose(copy.goal, values)}</span></p></header><div class="message-workbench"><section class="message-picture" aria-label="${esc(t.picture)}"><div class="message-stage"><canvas width="${sceneSize.width * sceneSize.scale}" height="${sceneSize.height * sceneSize.scale}" role="img"></canvas><p class="message-output" data-message-output aria-hidden="true" hidden><span>${esc(c.output)}</span><output dir="ltr"></output></p></div><div class="message-words"><p data-message-status data-arcade-lesson-status role="status" aria-live="polite" hidden></p><p class="message-caption" data-message-caption></p><pre data-message-error data-arcade-lesson-error dir="ltr" hidden></pre></div><div class="start-actions">${urls.next ? `<a class="primary" data-message-next href="${esc(urls.next)}" hidden>${esc(c.next)}${pixelIcon("next")}</a>` : ""}<button type="button" class="start-quiet" data-message="replay" hidden>${pixelIcon("run")}${esc(c.replay)}</button></div></section><form class="start-panel" id="message-form"><label class="start-panel-title" for="message-source">${pixelIcon("code")}${esc(c.editor)}</label><div class="message-editor"><textarea id="message-source" rows="${rows()}" maxlength="4096" dir="ltr" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(source())}</textarea></div><div class="start-actions"><button class="primary" type="submit" data-message="run">${pixelIcon("run")}${esc(c.run)}</button><button class="start-quiet" type="button" data-message="hint" aria-expanded="false" aria-controls="message-hint">${pixelIcon("hint")}${esc(c.hint)}</button><button type="button" class="start-quiet" data-message="reset"></button><button type="button" class="start-quiet" data-message="cancel" hidden>${esc(c.cancel)}</button></div><p id="message-hint" data-arcade-lesson-hint hidden>${prose(copy.hint, values)}</p></form></div><section class="start-explain" aria-labelledby="message-example"><h2 id="message-example">${pixelIcon("book")}${esc(c.exampleTitle)}</h2><div class="start-example"><pre dir="ltr">${esc(step.example)}</pre><dl class="start-parts">${step.parts.map((code, i) => `<div><dt><code dir="ltr">${esc(code)}</code></dt><dd>${prose(copy.parts[i])}</dd></div>`).join("")}</dl></div><p class="message-runner">${esc(t.runner)}</p></section></section>`;
   reset();
   verdict();
   if (reduced.matches) frame(performance.now());
@@ -1243,5 +1337,5 @@ function mountMessageLearning(root, { text: t, common: c, pathText, errors, mode
 }
 
 // ../render/sample-entry.js
-var text = { "messageLearning": { "title": "\u4FE1\u7BB1\u548C\u6D88\u606F", "picture": "\u4FE1\u7BB1", "ready": "\u6539\u597D\u4E86\u5C31\u8FD0\u884C\uFF0C\u770B\u770B\u4FE1\u4F1A\u600E\u4E48\u8D70\u3002", "runner": "\u8FD9\u91CC\u7684\u4EE3\u7801\u7531\u73AF\u7075\u81EA\u5E26\u7684\u6559\u5B66\u8FD0\u884C\u5668\u6267\u884C\uFF0C\u8FD8\u4E0D\u662F Tolang \u7684\u6B63\u5F0F\u865A\u62DF\u673A\u3002", "beats": { "send": "{value} \u6B63\u98DE\u8FDB\u4FE1\u7BB1\u3002", "receive": "\u4FE1\u5230\u4E86\uFF0C\u5C0F\u673A\u5668\u4EBA\u628A {value} \u53D6\u51FA\u6765\u3002", "log": "\u5B83\u628A\u4FE1\u91CC\u7684\u6570\u663E\u793A\u5728\u724C\u5B50\u4E0A\u3002", "wait": "\u4FE1\u7BB1\u662F\u7A7A\u7684\uFF0C\u5B83\u5148\u7B49\u7740\u3002" }, "outcomes": { "passed": "\u6536\u5230\u4E86\uFF01", "waiting": "\u4FE1\u7BB1\u91CC\u6CA1\u6709\u4FE1\uFF0C\u5B83\u5C31\u4E00\u76F4\u7B49\u3002\u8FD9\u4E0D\u7B97\u51FA\u9519\uFF0C\u7ED9\u5B83\u5BC4\u4E00\u5C01\u5C31\u597D\u3002", "wrong": "\u5B83\u6536\u5230\u7684\u662F {value}\uFF0C\u8FD9\u6B21\u60F3\u8981\u7684\u662F {goal}\u3002\u6539\u4E00\u6539\u4FE1\u91CC\u7684\u6570\u3002", "silent": "\u4FE1\u53D6\u5230\u4E86\uFF0C\u53EF\u662F\u724C\u5B50\u4E0A\u6CA1\u6709\u5B57\u3002\u770B\u770B `mail.log()` \u8FD8\u5728\u4E0D\u5728\u3002", "unread": "\u4FE1\u8EBA\u5728\u4FE1\u7BB1\u91CC\uFF0C\u6CA1\u6709\u4EBA\u6765\u53D6\u3002\u628A\u7B49\u4FE1\u7684\u90A3\u4E00\u884C\u52A0\u56DE\u6765\u3002", "shortcut": "\u724C\u5B50\u4E0A\u6709 {goal} \u4E86\uFF0C\u53EF\u5B83\u4E0D\u662F\u4ECE\u4FE1\u91CC\u6765\u7684\u3002\u8BD5\u7740\u628A\u5B83\u5BC4\u8FC7\u53BB\u3002", "nothing": "\u4EC0\u4E48\u4E5F\u6CA1\u6709\u53D1\u751F\u3002\u5148\u653E\u4E00\u4E2A\u4FE1\u7BB1\uFF0C\u518D\u5BC4\u4E00\u5C01\u4FE1\u3002" }, "scene": { "idle": "\u5C0F\u673A\u5668\u4EBA\u7AD9\u5728\u7A7A\u4FE1\u7BB1\u65C1\uFF0C\u60F3\u7740\u4E00\u5C01\u5199\u7740 {goal} \u7684\u4FE1\u3002", "passed": "\u5C0F\u673A\u5668\u4EBA\u62FF\u7740\u5199\u7740 {goal} \u7684\u4FE1\uFF0C\u9AD8\u5174\u5730\u4E3E\u8D77\u624B\uFF0C\u724C\u5B50\u4E0A\u663E\u793A {goal}\u3002", "waiting": "\u4FE1\u7BB1\u7A7A\u7740\uFF0C\u5C0F\u673A\u5668\u4EBA\u7B49\u5F97\u7761\u7740\u4E86\u3002", "wrong": "\u5C0F\u673A\u5668\u4EBA\u62FF\u7740\u5199\u7740 {value} \u7684\u4FE1\uFF0C\u6709\u70B9\u7591\u60D1\uFF0C\u5B83\u60F3\u8981\u7684\u662F {goal}\u3002", "silent": "\u5C0F\u673A\u5668\u4EBA\u62FF\u7740\u5199\u7740 {value} \u7684\u4FE1\uFF0C\u724C\u5B50\u662F\u7A7A\u7684\u3002", "unread": "\u5199\u7740 {value} \u7684\u4FE1\u8EBA\u5728\u4FE1\u7BB1\u91CC\uFF0C\u5C0F\u673A\u5668\u4EBA\u770B\u7740\u5B83\u3002", "shortcut": "\u724C\u5B50\u4E0A\u663E\u793A\u4E86 {goal}\uFF0C\u4F46\u5C0F\u673A\u5668\u4EBA\u6CA1\u6709\u6536\u5230\u8FD9\u5C01\u4FE1\u3002", "nothing": "\u4FE1\u7BB1\u548C\u724C\u5B50\u90FD\u662F\u7A7A\u7684\u3002" }, "steps": { "send": { "title": "\u7ED9\u5C0F\u673A\u5668\u4EBA\u5BC4\u5C01\u4FE1", "goal": "\u5C0F\u673A\u5668\u4EBA\u5B88\u5728\u4FE1\u7BB1\u8FB9\u7B49\u4FE1\u3002\u52A0\u4E00\u884C\u4EE3\u7801\uFF0C\u7ED9\u5B83\u5BC4\u4E00\u4E2A {goal}\u3002", "hint": "\u5728\u6700\u540E\u52A0\u4E00\u884C `box ! 7`\u3002\u611F\u53F9\u53F7\u5DE6\u8FB9\u662F\u4FE1\u7BB1\uFF0C\u53F3\u8FB9\u662F\u8981\u5BC4\u7684\u6570\u3002", "predict": "\u5148\u731C\u4E00\u731C\uFF1A\u4E00\u5C01\u4FE1\u4E5F\u4E0D\u5BC4\u5C31\u8FD0\u884C\uFF0C\u5B83\u4F1A\u600E\u4E48\u6837\uFF1F", "passed": "\u6536\u5230\u4E86\uFF01", "reflect": "`!` \u628A\u4FE1\u653E\u8FDB\u4FE1\u7BB1\uFF0C`?` \u5728\u4FE1\u7BB1\u8FB9\u7B49\u3002\u5148\u5199\u7B49\u3001\u540E\u5199\u5BC4\u4E5F\u53EF\u4EE5\uFF0C\u4FE1\u4E00\u5230\u5B83\u5C31\u53D6\u8D70\u3002", "parts": ["\u653E\u4E00\u4E2A\u65B0\u4FE1\u7BB1\uFF0C\u53EB\u5B83 box\u3002", "\u628A 3 \u5BC4\u8FDB\u4FE1\u7BB1\u3002", "\u5728\u4FE1\u7BB1\u8FB9\u7B49\u3002\u4FE1\u6765\u4E86\u5C31\u53D6\u51FA\u6765\uFF0C\u53EB\u5B83 mail\u3002", "\u628A\u4FE1\u91CC\u7684\u6570\u663E\u793A\u51FA\u6765\u3002"] } } }, "arcadeLearning": { "editor": "\u4F60\u7684 Tolang \u4EE3\u7801", "run": "\u8FD0\u884C\u5E76\u68C0\u67E5", "hint": "\u770B\u63D0\u793A", "reset": "\u6062\u590D\u539F\u6765\u7684\u4EE3\u7801", "confirmReset": "\u786E\u5B9A\u6062\u590D", "cancel": "\u4FDD\u7559\u6211\u5199\u7684", "next": "\u4E0B\u4E00\u6B65", "replay": "\u91CD\u770B\u4E00\u904D", "syntaxAt": "\u7B2C {n} \u4E2A\u5B57\u9644\u8FD1\u5199\u5F97\u4E0D\u5BF9\uFF0C\u7535\u8111\u8BFB\u4E0D\u61C2\u3002\u770B\u4E0B\u9762\u6807\u51FA\u6765\u7684\u5730\u65B9\u3002", "exampleTitle": "\u770B\u4E00\u4E2A\u4F8B\u5B50" }, "ui": { "syntax": "\u68C0\u67E5\u8FD9\u4E2A\u5B57\u7B26\u9644\u8FD1\u7684\u8BED\u6CD5\uFF1A", "nameError": "\u4F7F\u7528\u540D\u5B57\u4E4B\u524D\uFF0C\u5148\u7528 let \u58F0\u660E\u5B83\u3002", "type": "\u6570\u503C\u7C7B\u578B\u4E0D\u9002\u5408\u8FD9\u9879\u64CD\u4F5C\u3002\u6761\u4EF6\u9700\u8981true\u6216false\uFF0C\u7B97\u672F\u9700\u8981\u6574\u6570\u3002", "limit": "\u7A0B\u5E8F\u8D85\u51FA\u4E86\u5165\u95E8\u89E3\u91CA\u5668\u7684\u8FD0\u884C\u9650\u5236\u3002", "subset": "\u8FD9\u79CD\u5199\u6CD5\u5C1A\u672A\u5728\u7EC3\u4E60\u8FD0\u884C\u5668\u4E2D\u5F00\u653E\uFF0C\u8BF7\u4F7F\u7528\u8BFE\u7A0B\u5C55\u793A\u7684\u5199\u6CD5\u3002", "arity": "\u8FD9\u6B21\u8C03\u7528\u4F20\u5165\u7684\u6570\u503C\u591A\u4E8E\u51FD\u6570\u63A5\u53D7\u7684\u53C2\u6570\u3002", "zeroDivision": "\u9664\u6CD5\u548C\u6C42\u4F59\u7684\u9664\u6570\u4E0D\u80FD\u4E3A0\u3002", "replyUsed": "\u8FD9\u4E2A\u51FD\u6570\u5DF2\u7ECF\u53D1\u56DE\u56DE\u590D\uFF0C\u4E0D\u80FD\u518D\u6B21\u4F7F\u7528\u540C\u4E00\u6B21\u8C03\u7528\u7684\u56DE\u590D\u901A\u9053\u3002", "bindingScope": "\u8FD9\u91CC\u4E0D\u80FD\u8FD9\u6837\u91CD\u65B0\u7ED1\u5B9A\u540D\u5B57\uFF0C\u8BF7\u68C0\u67E5\u6761\u4EF6\u5206\u652F\u6216\u5FAA\u73AF\u5143\u7D20\u7684\u4F5C\u7528\u57DF\u3002", "noOutput": "\u6CA1\u6709\u8F93\u51FA" } };
+var text = { "messageLearning": { "title": "\u4FE1\u7BB1\u548C\u6D88\u606F", "picture": "\u5BC4\u4FE1\u7684\u753B\u9762", "ready": "\u6539\u597D\u4E86\u5C31\u8FD0\u884C\uFF0C\u770B\u770B\u4FE1\u4F1A\u600E\u4E48\u8D70\u3002", "runner": "\u8FD9\u91CC\u7684\u4EE3\u7801\u7531\u73AF\u7075\u7684\u7EC3\u4E60\u89E3\u91CA\u5668\u8FD0\u884C\uFF0C\u4E0D\u662F Tolang \u7684\u5B98\u65B9\u865A\u62DF\u673A\u3002", "beats": { "send": "\u5C0F\u73AF\u628A {value} \u653E\u8FDB\u4FE1\u7BB1\u3002", "receive": "\u4FE1\u5230\u4E86\uFF0C\u5B83\u628A {value} \u53D6\u51FA\u6765\u3002", "log": "\u4FE1\u91CC\u7684\u6570\u663E\u793A\u51FA\u6765\u4E86\uFF1A{value}\u3002", "wait": "\u4FE1\u7BB1\u91CC\u6CA1\u6709\u4FE1\uFF0C\u5B83\u5728\u65C1\u8FB9\u7B49\u3002" }, "outcomes": { "passed": "\u6536\u5230\u4E86\uFF01", "waiting": "\u4FE1\u7BB1\u91CC\u6CA1\u6709\u4FE1\uFF0C\u5B83\u4F1A\u4E00\u76F4\u7B49\u3002\u8FD9\u4E0D\u7B97\u51FA\u9519\uFF0C\u5BC4\u4E00\u5C01\u5C31\u597D\u3002", "wrong": "\u53D6\u51FA\u6765\u7684\u662F {value}\uFF0C\u8981\u7684\u662F {goal}\u3002\u6539\u4E00\u6539\u4FE1\u91CC\u7684\u6570\u3002", "silent": "\u4FE1\u53D6\u51FA\u6765\u4E86\uFF0C\u53EF\u662F\u6CA1\u6709\u663E\u793A\u91CC\u9762\u7684\u6570\u3002\u770B\u770B `mail.log()` \u8FD8\u5728\u4E0D\u5728\u3002", "unread": "\u4FE1\u8FD8\u5728\u4FE1\u7BB1\u91CC\uFF0C\u6CA1\u6709\u4EBA\u53D6\u3002\u628A\u7B49\u4FE1\u7684\u90A3\u4E00\u884C\u52A0\u56DE\u6765\u3002", "shortcut": "{goal} \u663E\u793A\u51FA\u6765\u4E86\uFF0C\u53EF\u5B83\u4E0D\u662F\u4ECE\u4FE1\u91CC\u53D6\u7684\u3002\u8BD5\u7740\u628A\u5B83\u5BC4\u8FC7\u53BB\u3002", "nothing": "\u4EC0\u4E48\u4E5F\u6CA1\u6709\u53D1\u751F\u3002\u5148\u653E\u4E00\u4E2A\u4FE1\u7BB1\uFF0C\u518D\u5BC4\u4E00\u5C01\u4FE1\u3002" }, "scene": { "idle": "\u591C\u91CC\uFF0C\u5C0F\u73AF\u5750\u5728\u8FDC\u5904\uFF0C\u5C3E\u5DF4\u63D0\u7740\u4E00\u76CF\u706F\uFF0C\u706F\u91CC\u5199\u7740 {goal}\u3002\u4FE1\u7BB1\u662F\u9ED1\u7684\u3002", "passed": "\u5C0F\u73AF\u5750\u5728\u4FE1\u7BB1\u65C1\uFF0C\u5C3E\u5DF4\u4E0A\u7684\u706F\u4EAE\u7740\uFF0C\u91CC\u9762\u5199\u7740 {goal}\u3002", "waiting": "\u4FE1\u7BB1\u662F\u9ED1\u7684\uFF0C\u5C0F\u73AF\u5750\u5728\u65C1\u8FB9\u7B49\u3002", "wrong": "\u5C0F\u73AF\u628A\u5199\u7740 {value} \u7684\u706F\u653E\u5230\u5730\u4E0A\uFF0C\u8EAB\u5B50\u5F80\u540E\u8BA9\u3002", "silent": "\u5C0F\u73AF\u63D0\u7740\u5199\u7740 {value} \u7684\u706F\u5750\u5728\u4FE1\u7BB1\u65C1\u3002", "unread": "\u4FE1\u7BB1\u7684\u7A97\u53E3\u4EAE\u7740\uFF0C\u91CC\u9762\u662F {value}\u3002\u5C0F\u73AF\u5750\u5728\u65C1\u8FB9\u3002", "shortcut": "\u4FE1\u7BB1\u662F\u9ED1\u7684\uFF0C\u5C0F\u73AF\u5750\u5728\u65C1\u8FB9\uFF0C\u6CA1\u6709\u63D0\u706F\u3002", "nothing": "\u4FE1\u7BB1\u662F\u9ED1\u7684\uFF0C\u5C0F\u73AF\u5750\u5728\u65C1\u8FB9\u3002" }, "steps": { "send": { "title": "\u8BA9\u5C0F\u73AF\u5BC4\u4E00\u5C01\u4FE1", "goal": "\u5C0F\u73AF\u5C3E\u5DF4\u4E0A\u7684\u706F\u5C31\u662F\u4FE1\uFF0C\u91CC\u9762\u5199\u7740\u6570\u3002\u52A0\u4E00\u884C\u4EE3\u7801\uFF0C\u628A {goal} \u5BC4\u8FDB\u4FE1\u7BB1\u3002", "hint": "\u5728\u6700\u540E\u52A0\u4E00\u884C `box ! 7`\u3002\u611F\u53F9\u53F7\u5DE6\u8FB9\u662F\u4FE1\u7BB1\uFF0C\u53F3\u8FB9\u662F\u8981\u5BC4\u7684\u6570\u3002", "predict": "\u5148\u731C\u4E00\u731C\uFF1A\u4E0D\u52A0\u8FD9\u4E00\u884C\u5C31\u8FD0\u884C\uFF0C\u5B83\u4F1A\u600E\u4E48\u6837\uFF1F", "passed": "\u6536\u5230\u4E86\uFF01", "reflect": "`!` \u628A\u4FE1\u653E\u8FDB\u4FE1\u7BB1\uFF0C`?` \u5728\u4FE1\u7BB1\u8FB9\u7B49\uFF0C\u4FE1\u5230\u4E86\u5C31\u53D6\u51FA\u6765\u3002\u5148\u5199\u7B49\u3001\u540E\u5199\u5BC4\u4E5F\u53EF\u4EE5\u3002", "parts": ["\u653E\u4E00\u4E2A\u65B0\u4FE1\u7BB1\uFF0C\u53EB\u5B83 box\u3002", "\u628A 3 \u5BC4\u8FDB\u4FE1\u7BB1\u3002", "\u5728\u4FE1\u7BB1\u8FB9\u7B49\u3002\u4FE1\u6765\u4E86\u5C31\u53D6\u51FA\u6765\uFF0C\u53EB\u5B83 mail\u3002", "\u628A\u4FE1\u91CC\u7684\u6570\u663E\u793A\u51FA\u6765\u3002"] } } }, "arcadeLearning": { "editor": "\u4F60\u7684 Tolang \u4EE3\u7801", "run": "\u8FD0\u884C\u5E76\u68C0\u67E5", "hint": "\u770B\u63D0\u793A", "reset": "\u6062\u590D\u539F\u6765\u7684\u4EE3\u7801", "confirmReset": "\u786E\u5B9A\u6062\u590D", "cancel": "\u4FDD\u7559\u6211\u5199\u7684", "next": "\u4E0B\u4E00\u6B65", "replay": "\u91CD\u770B\u4E00\u904D", "output": "\u8FD0\u884C\u7ED3\u679C", "syntaxAt": "\u7B2C {n} \u4E2A\u5B57\u9644\u8FD1\u5199\u5F97\u4E0D\u5BF9\uFF0C\u7535\u8111\u8BFB\u4E0D\u61C2\u3002\u770B\u4E0B\u9762\u6807\u51FA\u6765\u7684\u5730\u65B9\u3002", "exampleTitle": "\u770B\u4E00\u4E2A\u4F8B\u5B50" }, "ui": { "syntax": "\u68C0\u67E5\u8FD9\u4E2A\u5B57\u7B26\u9644\u8FD1\u7684\u8BED\u6CD5\uFF1A", "nameError": "\u4F7F\u7528\u540D\u5B57\u4E4B\u524D\uFF0C\u5148\u7528 let \u58F0\u660E\u5B83\u3002", "type": "\u6570\u503C\u7C7B\u578B\u4E0D\u9002\u5408\u8FD9\u9879\u64CD\u4F5C\u3002\u6761\u4EF6\u9700\u8981true\u6216false\uFF0C\u7B97\u672F\u9700\u8981\u6574\u6570\u3002", "limit": "\u7A0B\u5E8F\u8D85\u51FA\u4E86\u5165\u95E8\u89E3\u91CA\u5668\u7684\u8FD0\u884C\u9650\u5236\u3002", "subset": "\u8FD9\u79CD\u5199\u6CD5\u5C1A\u672A\u5728\u7EC3\u4E60\u8FD0\u884C\u5668\u4E2D\u5F00\u653E\uFF0C\u8BF7\u4F7F\u7528\u8BFE\u7A0B\u5C55\u793A\u7684\u5199\u6CD5\u3002", "arity": "\u8FD9\u6B21\u8C03\u7528\u4F20\u5165\u7684\u6570\u503C\u591A\u4E8E\u51FD\u6570\u63A5\u53D7\u7684\u53C2\u6570\u3002", "zeroDivision": "\u9664\u6CD5\u548C\u6C42\u4F59\u7684\u9664\u6570\u4E0D\u80FD\u4E3A0\u3002", "replyUsed": "\u8FD9\u4E2A\u51FD\u6570\u5DF2\u7ECF\u53D1\u56DE\u56DE\u590D\uFF0C\u4E0D\u80FD\u518D\u6B21\u4F7F\u7528\u540C\u4E00\u6B21\u8C03\u7528\u7684\u56DE\u590D\u901A\u9053\u3002", "bindingScope": "\u8FD9\u91CC\u4E0D\u80FD\u8FD9\u6837\u91CD\u65B0\u7ED1\u5B9A\u540D\u5B57\uFF0C\u8BF7\u68C0\u67E5\u6761\u4EF6\u5206\u652F\u6216\u5FAA\u73AF\u5143\u7D20\u7684\u4F5C\u7528\u57DF\u3002", "noOutput": "\u6CA1\u6709\u8F93\u51FA" } };
 mountMessageLearning(document.getElementById("guide-studio"), { text: text.messageLearning, common: text.arcadeLearning, errors: text.ui, model: { drafts: {} }, urls: {}, reduced: matchMedia("(prefers-reduced-motion: reduce)") });
