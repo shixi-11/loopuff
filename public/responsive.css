@@ -14,7 +14,6 @@ html{scroll-padding-block-start:112px}
  .handheld-device{position:sticky;top:112px}
 }
 @media(min-width:1101px) and (min-height:760px) and (max-height:900px){
- .handheld-device{max-width:min(100%,calc(133.333svh - 688px));margin-inline:auto}
  .handheld-buttons{gap:10px}
  .handheld-ab{gap:8px}
  .handheld-ab button{width:44px;height:44px}

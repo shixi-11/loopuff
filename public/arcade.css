@@ -7,14 +7,18 @@
 .handheld-station>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
 .learning-page .handheld-station h2{margin:0;font:400 36px/1.4 var(--display);color:var(--ui-ink)}
 .handheld-station h2:focus{outline:0}
-.handheld-workbench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
-.handheld-station .handheld-device{max-width:none;padding:0;border:0;background:none;box-shadow:none;color:var(--ui-muted)}
+.handheld-workbench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 48px;grid-template-rows:auto 1fr;align-items:start}
+.handheld-code{grid-column:2;grid-row:1/3;min-width:0}
+.handheld-facts{grid-column:1;grid-row:2;min-width:0}
+.learning-page .handheld-facts h3:first-child{margin-top:0}
+.handheld-station .handheld-device{position:static;max-width:none;padding:0;border:0;background:none;box-shadow:none;color:var(--ui-muted)}
 .handheld-station .handheld-bezel{padding:16px;border:0;background:#10242d;box-shadow:inset 0 2px #284b53,inset 0 -4px #081319;color:var(--ui-muted)}
 .handheld-station :is(.handheld-screen-top,.handheld-screen-bottom){font-size:14px}
 .handheld-station .handheld-screen{border:0}
+.handheld-station .handheld-screen-bottom{justify-content:flex-end;padding:10px 2px 0}
+.handheld-station .handheld-screen-top{padding:0 2px 10px}
 .handheld-station .handheld-buttons{margin:0;padding:12px 24px 20px;background:#10242d;box-shadow:inset 0 -4px #081319}
 .handheld-station:not([data-mode=hand]) .handheld-buttons,.handheld-station:not([data-mode=strategy]) [data-panel=strategy],.handheld-station:not([data-mode=steps]) [data-panel=steps],.handheld-station:not([data-mode=hand]) [data-panel=hand]{display:none}
-.handheld-code{min-width:0}
 .handheld-modes{display:flex;gap:8px;margin-bottom:24px}
 .handheld-modes .tab{flex:1 1 0;min-width:0;padding:8px 8px 12px;font:15px/1.35 var(--sans);overflow-wrap:anywhere}
 .learning-page .handheld-line{margin:0 0 16px;font-size:15px;line-height:1.75;color:var(--ui-muted)}
@@ -35,6 +39,7 @@
 .learning-page .handheld-workshop:is(:hover,:focus-visible){background:#17323b}
 @media(max-width:760px){
  .handheld-workbench{grid-template-columns:minmax(0,1fr);gap:24px}
+ .handheld-workbench>*{grid-column:1;grid-row:auto}
  .learning-page .handheld-station h2{font-size:28px}
  .handheld-station .handheld-bezel{padding:10px}
  .handheld-modes .tab{flex-direction:column;gap:6px;font-size:14px}
