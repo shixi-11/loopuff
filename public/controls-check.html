@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>按钮</title>
+<style>body{margin:0;background:#0a151d}main{padding:40px 48px;width:1240px;box-sizing:border-box}h1{font:400 32px/1.4 var(--display);color:#e1e8df;margin:0 0 28px}table{border-collapse:collapse}td,th{padding:14px 22px 14px 0;text-align:start;font:400 15px/1.6 var(--sans);color:#9fb5b1;white-space:nowrap}th{color:#e1e8df}
+.hm{--face:#f4c970!important;--lit:#fff0be!important}.hs{--face:#25505b!important;--lit:#688c89!important;--foot:#17343e!important;color:#fff!important}.ht{color:#ffdf9a!important;text-decoration-color:currentColor!important}
+.pr{--drop:2px!important;padding-bottom:0!important}.pr::before{inset-block-start:2px!important}.fo{outline:2px solid #fff0be!important;outline-offset:3px}</style>
+<main class="learning-page"><h1>全站只用这一套按钮</h1><table id="t"></table></main>
+<script type="module">
+const html=await (await fetch('/zh/')).text();const css=html.match(/href="([^"]*style-[^"]+\.css)"/)[1];
+const l=document.createElement('link');l.rel='stylesheet';l.href='/'+css.replace(/^(\.\.?\/)+/,'');document.head.append(l);
+const run='<svg class="pixel-icon" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v1h-2zM1 1h4v1h-4zM1 2h6v1h-6zM1 3h7v1h-7zM1 4h7v1h-7zM1 5h6v1h-6zM1 6h4v1h-4zM1 7h2v1h-2z"/></svg>',next='<svg class="pixel-icon" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M4 1h2v1h-2zM5 2h2v1h-2zM0 3h7v1h-7zM0 4h8v1h-8zM5 5h2v1h-2zM4 6h2v1h-2z"/></svg>';
+const kinds=[['主按钮，每屏一个','btn-main',run+'运行','hm'],['普通按钮','btn-side',run+'开始对战','hs'],['图标按钮','btn-icon',next,'hs'],['文字按钮','btn-text','恢复示例','ht']];
+const b=(k,x='',a='')=>`<td><button class="btn ${k[1]} ${x}" ${a}>${k[2]}</button></td>`;
+t.innerHTML='<tr><td></td>'+['平时','鼠标移上','按下','键盘选中','不能点','运行中'].map(x=>`<td>${x}</td>`).join('')+'</tr>'+kinds.map(k=>`<tr><th>${k[0]}</th>${b(k)}${b(k,k[3])}${b(k,k[1]=='btn-text'?k[3]:'pr')}${b(k,'fo')}${b(k,'','disabled')}${k[1]=='btn-text'||k[1]=='btn-icon'?'<td></td>':b(k,'','aria-busy="true"')}</tr>`).join('')+`<tr><th>选一个</th><td colspan="3"><button class="pick" role="radio" aria-checked="true" style="width:300px"><strong>新手宠物</strong><span>力量 8　敏捷 8　耐力 8</span></button></td><td colspan="3"><button class="pick" role="radio" aria-checked="false" style="width:300px"><strong>教练宠物</strong><span>力量 18　敏捷 16　耐力 18</span></button></td></tr>`;
+</script></html>
