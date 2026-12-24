@@ -14,7 +14,7 @@
     "movePlane": "Faites glisser l’avion pour voler. Les flèches le déplacent ; Début ou Entrée le replace au départ.",
     "firstSignal": "Votre première instruction",
     "welcomeFoot": "Laissez-vous guider par la curiosité. Aucune expérience nécessaire.",
-    "learningLoop": "Lire et recopier, prévoir et expliquer, programmer en autonomie",
+    "learningLoop": "Lire un exemple, écrire son propre code, expliquer pourquoi",
     "save": "Progression enregistrée dans ce navigateur",
     "nosave": "Ce navigateur n’a pas pu enregistrer votre progression",
     "storageBlocked": "Ce navigateur bloque les données du site : la progression n'est pas enregistrée. Autorisez les données de ce site dans les réglages du navigateur, puis rechargez la page.",
@@ -530,7 +530,7 @@
     "newPassword": "Nouveau mot de passe",
     "savePassword": "Enregistrer",
     "resetDone": "Mot de passe mis à jour. Connectez-vous avec le nouveau. Les autres appareils ont été déconnectés.",
-    "tokenInvalid": "Ce lien a expiré ou a déjà servi. Demande-en un nouveau.",
+    "tokenInvalid": "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.",
     "verified": "Adresse vérifiée",
     "unverified": "Adresse pas encore vérifiée",
     "sendVerify": "Envoyer l’e-mail de vérification",
@@ -1311,7 +1311,7 @@
     "invalidSeed": "Saisissez un nombre entier de 0 à 4294967295.",
     "input": "Données à cette position",
     "inputNote": "distance et guard indiquent des distances en mètres par rapport à vous, avec un signe positif ou négatif. facing vaut -1 vers la gauche et 1 vers la droite. cover indique si attendre ici vous dissimule. alarm et energy vont de 0 à 100. phase va de 0 à 3.",
-    "contract": "Définis decide(distance, guard, facing, cover, alarm, energy, phase). Renvoie un seul numéro d’action, de 1 à 6. Le jeu appelle cette fonction et affiche son résultat ; n’ajoute pas d’autre .log(). Ces nombres sont des signaux pour le jeu, pas des commandes intégrées à Tolang.",
+    "contract": "Définissez decide(distance, guard, facing, cover, alarm, energy, phase). Renvoyez un seul numéro d’action, de 1 à 6. Le jeu appelle cette fonction et affiche son résultat ; n’ajoutez pas d’autre .log(). Ces nombres sont des signaux pour le jeu, pas des commandes intégrées à Tolang.",
     "result": "Décision",
     "idle": "Aucune décision vérifiée pour le moment.",
     "error": "Le code a mis la partie en pause",
@@ -1363,7 +1363,7 @@
     "next": "Écrire le tien",
     "hint": "Indice",
     "ready": "Modifiez-le, puis exécutez-le.",
-    "changed": "Le programme a changé, exécute-le encore une fois.",
+    "changed": "Le programme a changé, exécutez-le encore une fois.",
     "success": "C’est réussi. Maintenant, écrivez-en un vous-même, sans regarder l’exemple.",
     "retry": "Le programme s’est exécuté, mais le résultat n’est pas encore bon. Comparez les deux sorties, puis corrigez.",
     "missing": "Le résultat est bon, il reste à utiliser ce que montre cette leçon.",
@@ -1378,7 +1378,7 @@
         "hint": "Ajoutez un autre .log(), chacun affiche le nombre placé avant lui."
       },
       "addition": {
-        "goal": "Avec deux additions, affiche d’abord 10, puis 13.",
+        "goal": "Avec deux additions, affichez d’abord 10, puis 13.",
         "hint": "Écrivez deux calculs et mettez .log() après chacun."
       },
       "names": {
@@ -1390,7 +1390,7 @@
         "hint": "Choisissez deux nombres dont la somme fait 9."
       },
       "comparison": {
-        "goal": "Avec des comparaisons, affiche d’abord false, puis true.",
+        "goal": "Avec des comparaisons, affichez d’abord false, puis true.",
         "hint": "Mettez le plus grand nombre de l’autre côté, et la réponse s’inverse."
       },
       "branch": {
@@ -1458,7 +1458,7 @@
     "protocols": {
       "branch": "Le port spatial fournit cargo et threshold. Utilisez un même programme conditionnel pour les chargements inférieurs, égaux et supérieurs au seuil.",
       "manifest": "Le port spatial fournit docks et offset. Les listes peuvent être vides, contenir des doublons ou changer de longueur et d’ordre ; votre programme doit utiliser la liste de ce lot.",
-      "fuel": "Définis une fonction appelée fuel avec deux paramètres. Le port spatial l’appelle avec des valeurs de cargo et reserve qui changent, puis affiche la valeur renvoyée. N’ajoute pas d’autre appel ni d’affichage en dehors de la fonction.",
+      "fuel": "Définissez une fonction appelée fuel avec deux paramètres. Le port spatial l’appelle avec des valeurs de cargo et reserve qui changent, puis affiche la valeur renvoyée. N’ajoutez pas d’autre appel ni d’affichage en dehors de la fonction.",
       "relay": "Recevez ensemble les rapports de west et east, combinez leurs valeurs dans une fonction, puis utilisez threshold et reserve pour choisir le résultat à afficher. Le port spatial fournit de nouveaux rapports pour chaque lot."
     }
   },
@@ -1481,7 +1481,7 @@
       "Comparez-les à l’objectif, modifiez le code et exécutez-le de nouveau. Pour ouvrir la serrure, il faut les bons nombres dans le bon ordre."
     ],
     "vaultStart": "Essayer la zone de code",
-    "vaultFirst": "Pour cette serrure, ne change qu’une chose : remplace 0 dans le code par {b}. ({a} + {b}) additionne les deux nombres ; .log() transmet le résultat à la serrure.",
+    "vaultFirst": "Pour cette serrure, ne changez qu’une chose : remplacez 0 dans le code par {b}. ({a} + {b}) additionne les deux nombres ; .log() transmet le résultat à la serrure.",
     "vaultNames": "energy est le nom que vous donnez à un nombre, pas la réponse à saisir. let energy = {a} signifie que les utilisations suivantes de energy désignent {a}. Remplacez 0 dans energy + 0 par {b} et exécutez de nouveau.",
     "vaultOrder": "Chaque .log() envoie un nombre. Utilisez-en trois pour afficher {a}, {sum}, puis {total}. Vous pouvez les calculer avec des additions ou trouver une autre solution correcte.",
     "concepts": {
@@ -1532,7 +1532,7 @@
       },
       "reply": {
         "term": "Réponses : renvoyer un résultat",
-        "meaning": "Demande à une autre partie du programme d’effectuer une tâche, attends sa réponse, puis utilise-la.",
+        "meaning": "Demandez à une autre partie du programme d’effectuer une tâche, attendez sa réponse, puis utilisez-la.",
         "read": "fn boost(load) reçoit un nombre. return ! renvoie le résultat calculé sous forme de réponse. À la différence d’un return ordinaire, l’envoi d’une réponse peut laisser les instructions suivantes de la fonction s’exécuter."
       },
       "message": {
@@ -1542,7 +1542,7 @@
       },
       "join": {
         "term": "Coordination : attendre les deux messages",
-        "meaning": "Pour calculer un total à partir de deux lieux, attends les deux rapports avant de les traiter ensemble.",
+        "meaning": "Pour calculer un total à partir de deux lieux, attendez les deux rapports avant de les traiter ensemble.",
         "read": "west ! 4 et east ! 6 envoient 4 et 6. ?(a <- west & b <- east) exige un nombre de chaque côté avant de faire l’addition qui suit. S’il en manque un, le programme attend."
       },
       "coordination": {
@@ -1621,7 +1621,7 @@
     "roundMeaning": "Tronçon actuel",
     "rivalEnergyMeaning": "Énergie du rival (0–100)",
     "gapNote": "gap compare la progression sur chaque parcours. Ce n’est pas la distance physique entre le policier et le voleur.",
-    "signalError": "Pour cet exercice, affiche exactement un nombre parmi 1, 2 ou 3 à chaque exécution.",
+    "signalError": "Pour cet exercice, affichez exactement un nombre parmi 1, 2 ou 3 à chaque exécution.",
     "saving": "Enregistrement du brouillon adopté. Patiente un instant.",
     "saveError": "Le brouillon adopté n’a pas été enregistré. Le jeu n’a pas repris. Vérifiez le message de sauvegarde avant de réessayer.",
     "obstacleNote": "Une valeur de 999 pour obstacle signifie qu’il ne reste aucun obstacle à franchir sur ce tronçon.",
@@ -1667,7 +1667,7 @@
     "needsWork": "Le résultat ne remplit pas encore l’objectif. Comparez les instructions au résultat réel et réessayez.",
     "next": "Passer à l’étape suivante",
     "read": "Que signifie ce code ?",
-    "repairHelp": "Les parenthèses font aussi partie du code. Une erreur peut empêcher le programme de s’exécuter. Repère l’emplacement de l’erreur, corrige le code et exécute-le de nouveau.",
+    "repairHelp": "Les parenthèses font aussi partie du code. Une erreur peut empêcher le programme de s’exécuter. Repérez l’emplacement de l’erreur, corrigez le code et exécutez-le de nouveau.",
     "hint": "Donnez-moi un indice",
     "reset": "Utiliser le code de départ de cette étape",
     "confirmReset": "Confirmer le remplacement de ce brouillon",
@@ -1769,7 +1769,7 @@
     "title": "D’une valeur à un résultat visible",
     "intro": "Essayez les deux programmes. Avant chaque exécution, déterminez s’il demande à l’ordinateur d’afficher quelque chose.",
     "programTitle": "Choisir un programme",
-    "programText": "Un programme est un ensemble d’instructions ; Tolang est le langage utilisé ici pour les écrire. Cette page exécute de courts programmes : change le nombre ou choisis une autre écriture, puis appuie sur Exécuter pour lancer le programme actuel. Modifier le code ne l’exécute pas ; c’est le jeu qui décide comment utiliser ses résultats.",
+    "programText": "Un programme est un ensemble d’instructions ; Tolang est le langage utilisé ici pour les écrire. Cette page exécute de courts programmes : changez le nombre ou choisissez une autre écriture, puis appuyez sur Exécuter pour lancer le programme actuel. Modifier le code ne l’exécute pas ; c’est le jeu qui décide comment utiliser ses résultats.",
     "syntaxTitle": "Ligne par ligne",
     "valueLabel": "Le nombre à utiliser",
     "valueText": "Ce nombre est la valeur avec laquelle nous voulons travailler. Écrire un nombre seul ne demande pas à l’ordinateur de l’afficher.",
@@ -2737,7 +2737,7 @@
       "sad": "Trop mauvaise humeur pour s’entraîner.",
       "max": "Déjà à 99 : l’énergie a été dépensée mais la valeur n’a pas monté.",
       "unknown": "Aucune action n’a ce numéro ; ignoré.",
-      "enough": "Assez d’entraînement pour aujourd’hui ; reviens demain.",
+      "enough": "Assez d’entraînement pour aujourd’hui ; revenez demain.",
       "limit": "4 actions au maximum par tour ; la suite n’a pas été exécutée."
     },
     "lost": {
@@ -2798,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "PV de Loopy",
     "rivalHp": "PV adverses",
-    "saveNote": "L’animal est enregistré dans ce navigateur. Envoyez-le depuis la page de progression pour le retrouver sur un autre appareil. Il ne compte ni pour les pièces d’étoile ni pour le classement.",
+    "saveNote": "L’animal est enregistré dans ce navigateur. Envoyez-le depuis la page de progression pour le retrouver sur un autre appareil. Il ne compte ni pour les Pièces stellaires ni pour le classement.",
     "saveFailed": "Cette modification n’a pas été enregistrée. Une autre page ou une restauration a peut-être modifié votre progression. Rechargez cette page ou ouvrez la page de progression."
   },
   "learningHub": {
@@ -2845,12 +2845,12 @@
         "name": "Attendre seulement",
         "rule": "Pas de lettre ? Il attend",
         "predict": "Ici, on attend une lettre et personne n’en envoie. Devinez si c’est une erreur.",
-        "try": "Ajoutez `box ! 7` à la dernière ligne et le programme continue."
+        "try": "Ajoutez `box ! 7` à la dernière ligne et la ligne qui attend s’exécute."
       },
       "meet": {
         "name": "Envoi et attente",
-        "rule": "La suite s’exécute quand la lettre arrive",
-        "predict": "La ligne 2 attend d’abord, la ligne 3 envoie. Devinez ce qui s’affiche.",
+        "rule": "Cette ligne s’exécute quand la lettre arrive",
+        "predict": "La ligne 2 attend une lettre, la ligne 3 en envoie une. Devinez ce qui s’affiche.",
         "try": "Échangez les deux dernières lignes. Le résultat reste 7."
       },
       "hidden": {
@@ -2867,12 +2867,15 @@
       "wait": "La boîte est vide, alors il attend."
     },
     "ends": {
-      "received": "Le code placé après l’attente s’est exécuté à l’arrivée de la lettre. Il en a sorti {value}.",
-      "waiting": "Pas encore de lettre, alors le programme s’arrête ici et attend. Ce n’est pas une erreur. Il continue dès qu’une lettre arrive.",
+      "received": "La lettre est arrivée, alors la ligne qui attendait s’est exécutée. Elle en a sorti {value}.",
+      "waiting": "Pas encore de lettre, alors cette ligne attend pendant que les autres s’exécutent. Ce n’est pas une erreur. Elle s’exécute dès qu’une lettre arrive.",
       "elsewhere": "La boîte où il attend est vide. {value} est dans une autre boîte, où personne ne le prend.",
       "unread": "{value} est toujours dans la boîte et y reste tant que personne ne le prend.",
       "nothing": "Rien n’a été envoyé et rien n’attend.",
-      "missing": "La ligne {line} utilise `{name}`, mais ce nom n’existe pas à cet endroit. Le programme n’a donc pas démarré."
+      "missing": "La ligne {line} utilise `{name}`, mais ce nom n’existe pas à cet endroit. Le programme n’a donc pas démarré.",
+      "unmatched": "Les lettres attendues ne sont pas toutes là, ou ne correspondent pas. {value} reste pour l’instant dans la boîte.",
+      "left": "{value} est encore dans la boîte et personne ne le prend.",
+      "still": "Une autre ligne attend encore une lettre."
     },
     "scene": {
       "idle": "Loopy est assis au loin, un anneau de lumière au bout de la queue. La boîte est éteinte.",

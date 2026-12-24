@@ -139,7 +139,7 @@
 .message-words{display:grid;gap:6px;align-content:start;min-height:40px}
 .message-caption{font-size:17px;line-height:1.75;text-wrap:pretty}
 .message-editor{position:relative;overflow:hidden;background:var(--ui-space)}
-.message-editor::before{content:"";position:absolute;inset-inline:2px;top:calc(16px + var(--line,0)*1.8*18px);height:calc(1.8*18px);background:var(--ui-panel-raised);border-inline-start:4px solid var(--ui-gold);box-sizing:border-box;visibility:hidden}
+.message-editor::before{content:"";position:absolute;inset-inline:2px;top:calc(16px + var(--line,0)*1.8*18px);height:calc(1.8*18px);background:var(--ui-panel-raised);border-inline-start:4px solid var(--ui-gold);box-sizing:border-box;visibility:hidden;transform:translateY(var(--scroll,0))}
 .message-editor[data-marked]::before{visibility:visible}
 .message-editor textarea{position:relative;background:transparent;font-size:18px;line-height:1.8;padding-inline:18px 14px;resize:none;white-space:pre;overflow-x:auto}
 .message-runner{margin-top:24px!important;color:var(--ui-muted);font-size:14px;line-height:1.7}

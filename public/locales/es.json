@@ -14,7 +14,7 @@
     "movePlane": "Arrastra para volar. Usa las flechas para moverte; Inicio o Intro para volver.",
     "firstSignal": "Tu primera instrucción",
     "welcomeFoot": "Solo necesitas curiosidad, no experiencia.",
-    "learningLoop": "Leer y copiar, predecir y explicar, programar por tu cuenta",
+    "learningLoop": "Lee un ejemplo, escribe tu código y explica por qué funciona",
     "save": "Progreso guardado en este navegador",
     "nosave": "Este navegador no pudo guardar el progreso",
     "storageBlocked": "Este navegador bloquea los datos del sitio, así que el progreso no se guarda. Permite los datos de este sitio en la configuración del navegador y vuelve a cargar la página.",
@@ -2845,12 +2845,12 @@
         "name": "Solo esperar",
         "rule": "Si no hay carta, espera",
         "predict": "Aquí se espera una carta y nadie la envía. Adivina si eso es un error.",
-        "try": "Añade `box ! 7` en la última línea y seguirá adelante."
+        "try": "Añade `box ! 7` en la última línea y se ejecutará la línea que espera."
       },
       "meet": {
         "name": "Envío y espera se encuentran",
-        "rule": "Sigue cuando llega la carta",
-        "predict": "La línea 2 espera primero y la 3 envía. Adivina qué se muestra.",
+        "rule": "Esa línea se ejecuta cuando llega la carta",
+        "predict": "La línea 2 espera una carta y la 3 la envía. Adivina qué se muestra.",
         "try": "Cambia el orden de las dos últimas líneas. Sigue saliendo 7."
       },
       "hidden": {
@@ -2867,12 +2867,15 @@
       "wait": "El buzón está vacío, así que espera."
     },
     "ends": {
-      "received": "El código que va después de la espera se ejecutó al llegar la carta. Sacó {value}.",
-      "waiting": "Todavía no hay carta, así que se queda aquí esperando. No es un error. Cuando llegue una, seguirá.",
+      "received": "Llegó la carta y se ejecutó la línea que esperaba. Sacó {value}.",
+      "waiting": "Todavía no hay carta, así que esta línea espera mientras las demás se ejecutan. No es un error. Se ejecutará en cuanto llegue una.",
       "elsewhere": "El buzón donde espera está vacío. {value} está en otro buzón y nadie lo recoge.",
       "unread": "{value} sigue en el buzón y se queda ahí hasta que alguien lo recoja.",
       "nothing": "No se ha enviado nada y nadie espera.",
-      "missing": "La línea {line} usa `{name}`, pero ahí ese nombre no existe. Por eso el programa no ha empezado."
+      "missing": "La línea {line} usa `{name}`, pero ahí ese nombre no existe. Por eso el programa no ha empezado.",
+      "unmatched": "Aún no han llegado todas las cartas que espera, o no coinciden. {value} se queda de momento en el buzón.",
+      "left": "{value} sigue en el buzón y nadie lo recoge.",
+      "still": "Otra línea sigue esperando una carta."
     },
     "scene": {
       "idle": "Loopy está sentado lejos, con un aro de luz en la cola. El buzón está apagado.",

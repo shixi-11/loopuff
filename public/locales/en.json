@@ -14,7 +14,7 @@
     "movePlane": "Drag to fly. Arrow keys move; Home or Enter resets.",
     "firstSignal": "Your first instruction",
     "welcomeFoot": "From your first instruction to your own program.",
-    "learningLoop": "Read and type along, predict and explain, write your own",
+    "learningLoop": "Read an example, write your own code, explain why it works",
     "save": "Progress saved in this browser",
     "nosave": "This browser could not save progress",
     "storageBlocked": "This browser blocks site data, so progress isn't saved. Allow site data for this site in your browser settings, then reload.",
@@ -2845,12 +2845,12 @@
         "name": "Only wait",
         "rule": "No letter yet? It waits",
         "predict": "This program waits for a letter and nobody sends one. Guess whether that is an error.",
-        "try": "Add `box ! 7` as the last line and it carries on."
+        "try": "Add `box ! 7` as the last line and the waiting line runs."
       },
       "meet": {
         "name": "Send and wait meet",
-        "rule": "The rest runs once the letter arrives",
-        "predict": "Line 2 waits first and line 3 sends. Guess what gets printed.",
+        "rule": "That line runs once the letter arrives",
+        "predict": "Line 2 waits for a letter and line 3 sends one. Guess what gets printed.",
         "try": "Swap the last two lines. The result is still 7."
       },
       "hidden": {
@@ -2867,12 +2867,15 @@
       "wait": "The mailbox is empty, so it waits."
     },
     "ends": {
-      "received": "The code after the wait ran only when the letter arrived. It took out {value}.",
-      "waiting": "No letter yet, so it stops here and waits. That is not an error. It carries on as soon as one arrives.",
+      "received": "The letter arrived, so the waiting line ran. It took out {value}.",
+      "waiting": "No letter yet, so this line waits while the other lines run. That is not an error. It runs as soon as a letter arrives.",
       "elsewhere": "The mailbox it waits at is empty. {value} is in another mailbox, where nobody collects it.",
       "unread": "{value} is still in the mailbox. It stays there until somebody collects it.",
       "nothing": "Nothing was sent and nothing is waiting.",
-      "missing": "Line {line} uses `{name}`, but that name does not exist there, so the program did not start."
+      "missing": "Line {line} uses `{name}`, but that name does not exist there, so the program did not start.",
+      "unmatched": "The letters it waits for are not all here, or they do not match. {value} stays in the mailbox for now.",
+      "left": "{value} is still in the mailbox. Nobody collects it.",
+      "still": "Another line is still waiting for a letter."
     },
     "scene": {
       "idle": "Loopy sits far off with a ring of light on its tail. The mailbox is dark.",

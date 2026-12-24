@@ -14,7 +14,7 @@
     "movePlane": "Ziehen zum Fliegen. Mit Pfeiltasten bewegen; Home oder Enter setzt zurück.",
     "firstSignal": "Deine erste Anweisung",
     "welcomeFoot": "Neugier genügt. Vorkenntnisse brauchst du nicht.",
-    "learningLoop": "Lesen und mitschreiben, vorhersagen und erklären, selbst programmieren",
+    "learningLoop": "Beispiel lesen, eigenen Code schreiben, erklären, warum er läuft",
     "save": "Fortschritt in diesem Browser gespeichert",
     "nosave": "Dieser Browser konnte den Fortschritt nicht speichern",
     "storageBlocked": "Dieser Browser blockiert Website-Daten, daher wird kein Fortschritt gespeichert. Erlaube Website-Daten für diese Seite in den Browsereinstellungen und lade die Seite neu.",
@@ -2766,7 +2766,7 @@
     "dailyLimit": "Jeder Wert steigt durch Training höchstens um 6 pro Tag (Neustart um Mitternacht Pekinger Zeit).",
     "battleTitle": "Kampf",
     "battleIntro": "Gib pro Zug eine Aktion aus. Zwei Siege aus drei Runden, höchstens 30 Züge pro Runde.",
-    "battleRules": "Verteidigen blockt die Hälfte eines normalen und drei Viertel eines aufgeladenen Angriffs, zwei Runden hintereinander blockt es aber nichts. Mehr Geschick zieht zuerst und weicht öfter aus. luck ist jede Runde eine Zufallszahl 0–9, für beide Seiten gleich.",
+    "battleRules": "Verteidigen blockt die Hälfte eines normalen und drei Viertel eines aufgeladenen Angriffs, zwei Züge hintereinander blockt es aber nichts. Wer mehr Geschick hat, ist zuerst dran und weicht öfter aus. luck ist in jedem Zug eine Zufallszahl 0–9, für beide Seiten gleich.",
     "moves": {
       "attack": "Angriff",
       "defend": "Verteidigen",
@@ -2774,7 +2774,7 @@
     },
     "moveHelp": {
       "attack": "macht 4 + Kraft÷3 Schaden",
-      "defend": "verringert den Schaden in dieser Runde",
+      "defend": "verringert den Schaden in diesem Zug",
       "charge": "nächster Angriff macht ×3 Schaden"
     },
     "rival": "Gegner",
@@ -2787,18 +2787,18 @@
     "battleProgram": "Kampfstrategie",
     "fight": "Kämpfen",
     "matchResult": "{result}: {wins} gewonnen, {losses} verloren",
-    "round": "Satz {n}: {result}, {turns} Runden",
+    "round": "Runde {n}: {result}, {turns} Züge",
     "outcome": {
       "win": "Sieg",
       "loss": "Niederlage",
       "draw": "Unentschieden",
       "error": "Programmfehler"
     },
-    "turn": "Runde",
+    "turn": "Zug",
     "you": "Loopy",
     "yourHp": "Loopy LP",
     "rivalHp": "Gegner LP",
-    "saveNote": "Das Tier wird in diesem Browser gespeichert. Lade es auf der Fortschrittsseite hoch, um es auf einem anderen Gerät wiederzubekommen. Es zählt nicht für Sternmünzen oder die Rangliste.",
+    "saveNote": "Das Tier wird in diesem Browser gespeichert. Lade es auf der Fortschrittsseite hoch, um es auf einem anderen Gerät wiederzubekommen. Es zählt nicht für Sternmünzen oder die Bestenliste.",
     "saveFailed": "Diese Änderung wurde nicht gespeichert. Eine andere Seite oder eine Wiederherstellung hat deinen Fortschritt vielleicht geändert. Lade diese Seite neu oder öffne die Fortschrittsseite."
   },
   "learningHub": {
@@ -2845,12 +2845,12 @@
         "name": "Nur warten",
         "rule": "Noch kein Brief? Dann wartet es",
         "predict": "Hier wird auf einen Brief gewartet, aber niemand schickt einen. Rate, ob das ein Fehler ist.",
-        "try": "Schreib `box ! 7` in die letzte Zeile, dann geht es weiter."
+        "try": "Schreib `box ! 7` in die letzte Zeile, dann läuft die wartende Zeile."
       },
       "meet": {
         "name": "Senden trifft Warten",
-        "rule": "Weiter geht es erst mit dem Brief",
-        "predict": "Zeile 2 wartet zuerst, Zeile 3 sendet. Rate, was angezeigt wird.",
+        "rule": "Die Zeile läuft, sobald der Brief da ist",
+        "predict": "Zeile 2 wartet auf einen Brief, Zeile 3 schickt einen. Rate, was angezeigt wird.",
         "try": "Tausch die letzten beiden Zeilen. Es kommt wieder 7 heraus."
       },
       "hidden": {
@@ -2867,12 +2867,15 @@
       "wait": "Der Briefkasten ist leer, also wird gewartet."
     },
     "ends": {
-      "received": "Der Code nach dem Warten lief erst, als der Brief da war. Herausgeholt wurde {value}.",
-      "waiting": "Noch kein Brief, also bleibt das Programm hier stehen und wartet. Das ist kein Fehler. Sobald einer kommt, geht es weiter.",
+      "received": "Der Brief ist da, also lief die wartende Zeile. Herausgeholt wurde {value}.",
+      "waiting": "Noch kein Brief, also wartet diese Zeile, während die anderen laufen. Das ist kein Fehler. Sobald ein Brief kommt, läuft auch sie.",
       "elsewhere": "Der Briefkasten, an dem es wartet, ist leer. {value} liegt in einem anderen, den niemand leert.",
       "unread": "{value} liegt noch im Briefkasten und bleibt dort, bis jemand den Brief holt.",
       "nothing": "Es wurde nichts gesendet und nichts wartet.",
-      "missing": "In Zeile {line} steht `{name}`, aber diesen Namen gibt es dort nicht. Deshalb ist das Programm nicht gestartet."
+      "missing": "In Zeile {line} steht `{name}`, aber diesen Namen gibt es dort nicht. Deshalb ist das Programm nicht gestartet.",
+      "unmatched": "Die erwarteten Briefe sind noch nicht alle da oder passen nicht. {value} bleibt vorerst im Briefkasten.",
+      "left": "{value} liegt noch im Briefkasten, niemand holt es.",
+      "still": "Eine weitere Zeile wartet noch auf einen Brief."
     },
     "scene": {
       "idle": "Loopy sitzt weit weg, am Schwanz leuchtet ein Ring. Der Briefkasten ist dunkel.",
