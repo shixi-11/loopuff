@@ -3,7 +3,7 @@ import { resolve, relative, isAbsolute } from 'node:path';
 import { build, transform } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { course, locales } from '../src/course.js';
-import {startRouteSteps} from '../src/guide-work.js';
+import {startRouteSteps,messageRouteSteps} from '../src/guide-work.js';
 import {pixelIcon} from '../src/pixel-icons.js';
 import {renderLearningNavigation} from '../src/learning-navigation.js';
 import {verifyPursuitExercise} from './verify-pursuit-exercise.mjs';
@@ -40,11 +40,11 @@ const escape=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 for(const [locale] of locales){
   const messages=JSON.parse(await readFile(resolve(root,`public/locales/${locale}.json`),'utf8'));
   const lang=locale==='zh'?'zh-CN':locale==='zh-Hant'?'zh-TW':locale;
-  const entries=['','levels/','guide/','guide/start/',...startRouteSteps.map(id=>`guide/start/${id}/`),'guide/advance/','guide/compare/','guide/map/','guide/build/','guide/arena/','guide/pet/','guide/check/','account/','saves/','leaderboard/','play/','play/vault/','play/chase/','play/dispatch/','play/heist/',...course.flatMap(lesson=>[`learn/${lesson.id}/`,`learn/${lesson.id}/result/`])];
+  const entries=['','levels/','guide/','guide/start/',...startRouteSteps.map(id=>`guide/start/${id}/`),...(messages.messageLearning?messageRouteSteps.map(id=>`guide/messages/${id}/`):[]),'guide/advance/','guide/compare/','guide/map/','guide/build/','guide/arena/','guide/pet/','guide/check/','account/','saves/','leaderboard/','play/','play/vault/','play/chase/','play/dispatch/','play/heist/',...course.flatMap(lesson=>[`learn/${lesson.id}/`,`learn/${lesson.id}/result/`])];
   for(const entry of entries){
   const canonical=`https://shixilin.com/games/loopuff/${locale}/${entry==='levels/'?'play/':entry}`;
   const lessonIndex=course.findIndex(lesson=>entry.startsWith(`learn/${lesson.id}/`));
-  const title=entry==='leaderboard/'?messages.leaderboard.title:entry.startsWith('guide/start/')?messages.arcadeLearning.steps[entry.split('/')[2]]?.title||messages.learningPaths.beginnerTitle:entry==='guide/advance/'?messages.learningPaths.advancedTitle:entry==='play/heist/'?messages.heist.title:entry==='guide/check/'?messages.diagnostic.title:entry==='guide/map/'?messages.academy.map.title:entry==='guide/build/'?messages.academy.title:entry==='guide/pet/'?messages.pet.title:entry==='guide/arena/'?messages.academy.arena.title:entry==='guide/compare/'?messages.guideStudio.compareTitle:entry==='saves/'?messages.saves.title:entry==='play/dispatch/'?messages.dispatch.title:entry==='play/chase/'?messages.chase.title:entry.endsWith('/result/')?messages.assessment.title:entry==='account/'?messages.account.entry:entry==='play/'?messages.vault.arcade:entry==='play/vault/'?messages.vault.title:entry==='levels/'?messages.ui.navCourse:entry==='guide/'?messages.ui.guide:lessonIndex>=0?messages.lessons[lessonIndex].title:messages.ui.tagline;
+  const title=entry==='leaderboard/'?messages.leaderboard.title:entry.startsWith('guide/messages/')?messages.messageLearning.steps[entry.split('/')[2]].title:entry.startsWith('guide/start/')?messages.arcadeLearning.steps[entry.split('/')[2]]?.title||messages.learningPaths.beginnerTitle:entry==='guide/advance/'?messages.learningPaths.advancedTitle:entry==='play/heist/'?messages.heist.title:entry==='guide/check/'?messages.diagnostic.title:entry==='guide/map/'?messages.academy.map.title:entry==='guide/build/'?messages.academy.title:entry==='guide/pet/'?messages.pet.title:entry==='guide/arena/'?messages.academy.arena.title:entry==='guide/compare/'?messages.guideStudio.compareTitle:entry==='saves/'?messages.saves.title:entry==='play/dispatch/'?messages.dispatch.title:entry==='play/chase/'?messages.chase.title:entry.endsWith('/result/')?messages.assessment.title:entry==='account/'?messages.account.entry:entry==='play/'?messages.vault.arcade:entry==='play/vault/'?messages.vault.title:entry==='levels/'?messages.ui.navCourse:entry==='guide/'?messages.ui.guide:lessonIndex>=0?messages.lessons[lessonIndex].title:messages.ui.tagline;
   let page=html.replace('<html lang="zh-CN">',`<html lang="${lang}" dir="${locale==='ar'?'rtl':'ltr'}">`)
     .replace('<base href="./">',`<base href="${'../'.repeat(1+entry.split('/').filter(Boolean).length)}">`)
     .replace('</head>',`<script id="initial-catalog" type="application/json" data-locale="${locale}">${JSON.stringify(messages).replace(/</g,'\\u003c')}</script></head>`)

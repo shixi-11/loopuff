@@ -3112,5 +3112,51 @@
       "arena": "Tune an automatic strategy to the situation and compare two versions by score.",
       "deep": "Write a program whose functions and messages work together."
     }
+  },
+  "messageLearning": {
+    "title": "Mailboxes and messages",
+    "picture": "Mailbox",
+    "runner": "This code runs on Loopuff's own teaching runner, not yet on Tolang's official virtual machine.",
+    "beats": {
+      "send": "{value} is on its way into the mailbox.",
+      "receive": "Mail! The robot takes out {value}.",
+      "log": "It shows the number from the letter on the board.",
+      "wait": "The mailbox is empty, so it waits."
+    },
+    "outcomes": {
+      "passed": "It arrived!",
+      "waiting": "With no letter, it simply keeps waiting. That is not an error. Send it one.",
+      "wrong": "It got {value}, but this time it hopes for {goal}. Change the number in the letter.",
+      "silent": "The letter was taken, but the board is empty. Is `letter.log()` still there?",
+      "unread": "The letter is lying in the mailbox and nobody takes it. Put the waiting line back.",
+      "shortcut": "The board shows {goal}, but it did not come from a letter. Try sending it.",
+      "nothing": "Nothing happened. Put up a mailbox first, then send a letter."
+    },
+    "scene": {
+      "idle": "A small robot stands by an empty mailbox, thinking of a letter with {goal} on it.",
+      "passed": "The robot holds the letter with {goal}, arms up in joy. The board shows {goal}.",
+      "waiting": "The mailbox is empty. The robot has fallen asleep waiting.",
+      "wrong": "The robot holds a letter with {value} and looks puzzled. It hoped for {goal}.",
+      "silent": "The robot holds a letter with {value}. The board is empty.",
+      "unread": "A letter with {value} lies in the mailbox. The robot looks at it.",
+      "shortcut": "The board shows {goal}, but the robot has no such letter.",
+      "nothing": "The mailbox and the board are empty."
+    },
+    "steps": {
+      "send": {
+        "title": "Send the robot a letter",
+        "goal": "The small robot is waiting by its mailbox. Add one line of code that sends it a {goal}.",
+        "hint": "Add `mailbox ! 7` as the last line. The mailbox goes left of the exclamation mark, the number to send goes right.",
+        "predict": "Take a guess: what happens if you run it without sending a letter?",
+        "passed": "It arrived!",
+        "reflect": "`!` puts a letter in the mailbox, `?` waits beside it. You can write the waiting first: the letter is taken as soon as it arrives.",
+        "parts": [
+          "Put up a new mailbox and call it mailbox.",
+          "Send 3 into the mailbox.",
+          "Wait at the mailbox. When a letter comes, take it out and call it letter.",
+          "Show the number from the letter."
+        ]
+      }
+    }
   }
 }

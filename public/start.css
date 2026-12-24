@@ -133,3 +133,25 @@
  .start-words dl{gap:18px}
  .start-actions>.primary,.start-actions>.start-secondary{flex:1 1 100%}
 }
+
+/* Lessons with a moving picture: the picture and the code share one screen. */
+.message-workbench{display:flex;gap:24px;align-items:flex-start}
+.message-picture{order:2;flex:11 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
+.message-workbench>.start-panel{flex:9 1 0;min-width:0;box-sizing:border-box}
+.message-picture canvas{aspect-ratio:2/1;max-height:none}
+.message-caption{min-height:3.5em;font-size:17px;line-height:1.75;text-wrap:pretty}
+.message-editor{position:relative;overflow:hidden;background:var(--ui-space)}
+.message-editor::before{content:"";position:absolute;inset-inline:2px;top:calc(16px + var(--line,0)*1.8*18px);height:calc(1.8*18px);background:var(--ui-panel-raised);border-inline-start:4px solid var(--ui-gold);box-sizing:border-box;visibility:hidden}
+.message-editor[data-marked]::before{visibility:visible}
+.message-editor textarea{position:relative;background:transparent;font-size:18px;line-height:1.8;padding-inline:18px 14px;resize:none;white-space:pre;overflow-x:auto}
+.message-runner{margin-top:24px!important;color:var(--ui-muted);font-size:14px;line-height:1.7}
+.message-lesson .start-actions>[hidden]+*{margin-inline-start:0}
+.message-lesson .start-actions:not(:has(>:not([hidden]))){display:none}
+@media(max-width:850px){
+ .message-workbench{flex-direction:column;gap:14px}
+ .message-workbench>*{flex:none!important;width:100%;order:0!important}
+ .message-picture{gap:10px}
+ .message-caption{min-height:3.4em;font-size:16px;line-height:1.7}
+ .message-editor textarea{font-size:16px}
+ .message-editor::before{top:calc(16px + var(--line,0)*1.8*16px);height:calc(1.8*16px)}
+}
