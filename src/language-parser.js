@@ -4,6 +4,12 @@ const reserved = new Set(['let','log','if','then','else','for','in','while','loo
 const precedence = new Map([['or',1],['and',2],['==',3],['!=',3],['<',4],['<=',4],['>',4],['>=',4],['+',5],['-',5],['*',6],['/',6],['%',6]]);
 const arithmetic = {'+':'add','-':'subtract','*':'multiply','/':'divide','%':'remainder'};
 export function compile(source) {
+  const program=parse(source);
+  validate(program,new Set(),{});
+  return program;
+}
+// Syntax only. compile() also checks names, scopes and call structure.
+export function parse(source) {
   if(typeof source!=='string'||source.length>4096)throw new LessonError('limit');
   const tokens=[];let offset=0;
   while(offset<source.length){
@@ -23,7 +29,17 @@ export function compile(source) {
   const name=()=>{const value=peek();if(!/^[A-Za-z_]\w*$/.test(value||'')||reserved.has(value))fail('syntax');cursor++;return value;};
   const mark=(start,node)=>Object.assign(node,{span:{start,end:tokens[cursor-1]?.end??start}});
   function nested(fn){if(++depth>64)fail('limit');try{return fn();}finally{depth--;}}
+  // As in Tolang, a line break separates statements; an argument list stays on its callee's line.
+  const lineBreak=()=>cursor>0&&cursor<tokens.length&&source.slice(tokens[cursor-1].end,tokens[cursor].position).includes('\n');
   function block(){return nested(()=>{take('{');const body=sequence('}');take('}');return body;});}
+  // An if branch or a receive body: one statement stands alone, several need braces.
+  // Assignments and for/while are statements of a sequence, so they need braces here too.
+  function body(node,key){
+    if(peek()==='{'){node[key]=block();return;}
+    if(peek()==='while'||peek()==='for'||/^[A-Za-z_]\w*$/.test(peek()||'')&&peek(1)==='=')fail('syntax');
+    node[key]=nested(()=>[statement(true)]);
+    node.bare=[...(node.bare||[]),key];
+  }
   function argumentsList(){
     take('(');const values=[];
     if(peek()!==')')do{values.push(expression());}while(optional(','));
@@ -47,7 +63,7 @@ export function compile(source) {
     }else if(peek()==='true'||peek()==='false'){node={type:'boolean',value:peek()==='true'};cursor++;}
     else node={type:'name',name:name()};
     node=mark(start,node);
-    while(peek()==='(')node=mark(start,{type:'call',callee:node,args:argumentsList()});
+    while(peek()==='('&&!lineBreak())node=mark(start,{type:'call',callee:node,args:argumentsList()});
     return node;
   });}
   function expression(min=0){
@@ -59,43 +75,44 @@ export function compile(source) {
     }
     return left;
   }
-  function statement(){
+  function statement(alone=false){
     if(++count>256)fail('limit');
-    const start=position();let node;
+    // The semicolon after a lone branch or body belongs to the statement around it.
+    const start=position(),close=()=>{if(!alone)optional(';');};let node;
     if(optional('let')){
       const id=name();node=optional('=')?{type:'bind',name:id,expr:expression()}:{type:'channel',name:id};
-      if(!optional(';')&&!['}', '|', undefined].includes(peek()))take(';');
+      if(!alone&&!optional(';')&&!['}', '|', undefined].includes(peek())&&!lineBreak())take(';');
     }else if(peek()==='fn'||peek()==='sync'){
       const sync=optional('sync');take('fn');const id=name();take('(');const params=[];
       if(peek()!==')')do{params.push(name());}while(optional(','));
       take(')');if(new Set(params).size!==params.length)fail('syntax');
-      node={type:'function',name:id,params,sync,body:block()};optional(';');
+      node={type:'function',name:id,params,sync,body:block()};close();
     }else if(optional('if')){
-      const condition=expression();take('then');const yes=block();let no=[];
-      if(optional('else'))no=peek()==='if'?[statement()]:block();
-      node={type:'if',condition,yes,no};optional(';');
+      const condition=expression();take('then');node={type:'if',condition,yes:[],no:[]};body(node,'yes');
+      if(optional('else')){if(peek()==='if')node.no=nested(()=>[statement(true)]);else body(node,'no');}
+      close();
     }else if(optional('while')){
-      const condition=expression();node={type:'while',condition,body:block()};optional(';');
+      const condition=expression();node={type:'while',condition,body:block()};close();
     }else if(optional('for')){
       const id=name();take('in');let iterable=expression();
       if(peek()==='..'||peek()==='..='){
         const inclusive=peek()==='..=';cursor++;
         iterable={type:'range',start:iterable,end:expression(),inclusive};
       }
-      node={type:'for',name:id,iterable,body:block()};optional(';');
+      node={type:'for',name:id,iterable,body:block()};close();
     }else if(optional('return')){
-      const reply=optional('!');node={type:'return',reply,expr:expression()};optional(';');
+      const reply=optional('!');node={type:'return',reply,expr:expression()};close();
     }else if(optional('break')){
-      node={type:'break',expr:[';', '}', '|',undefined].includes(peek())?null:expression()};optional(';');
-    }else if(optional('continue')){node={type:'continue',values:argumentsList()};optional(';');}
-    else if(peek()==='{'){node={type:'block',body:block()};optional(';');}
+      node={type:'break',expr:[';', '}', '|', 'else',undefined].includes(peek())||lineBreak()?null:expression()};close();
+    }else if(optional('continue')){node={type:'continue',values:argumentsList()};close();}
+    else if(peek()==='{'){node={type:'block',body:block()};close();}
     else if(optional('?')){
       take('(');const bindings=[];
       do{const id=name();take('<-');bindings.push({name:id,channel:expression()});}while(optional('&'));
       take(')');if(new Set(bindings.map(x=>x.name)).size!==bindings.length)fail('syntax');
-      node={type:'receive',bindings,body:block()};optional(';');
+      node={type:'receive',bindings,body:[]};body(node,'body');close();
     }else if(/^[A-Za-z_]\w*$/.test(peek()||'')&&peek(1)==='='){
-      const id=name();take('=');node={type:'assign',name:id,expr:expression()};optional(';');
+      const id=name();take('=');node={type:'assign',name:id,expr:expression()};close();
     }else{
       const expr=expression();
       if(optional('.')){
@@ -104,7 +121,7 @@ export function compile(source) {
       }
       else if(optional('!'))node={type:'send',channel:expr,expr:expression()};
       else node={type:'expression',expr};
-      optional(';');
+      close();
     }
     return mark(start,node);
   }
@@ -112,7 +129,10 @@ export function compile(source) {
     const branches=[[]];
     while(cursor<tokens.length&&peek()!==end){
       if(optional('|')){if(!branches.at(-1).length)fail('syntax');branches.push([]);}
-      else branches.at(-1).push(statement());
+      else{
+        const node=statement();branches.at(-1).push(node);
+        if(tokens[cursor-1].value!==';'&&cursor<tokens.length&&peek()!==end&&peek()!=='|')node.open=true;
+      }
     }
     if(branches.length>1){if(!branches.at(-1).length)fail('syntax');return [{type:'parallel',branches,span:{start:branches[0][0].span.start,end:branches.at(-1).at(-1).span.end}}];}
     return branches[0];
@@ -121,7 +141,6 @@ export function compile(source) {
   // Also bound left-associated trees before recursive validation or evaluation.
   const stack=[[program,0]];
   while(stack.length){const [item,level]=stack.pop();if(level>100)fail('limit');if(item&&typeof item==='object')for(const child of Object.values(item))if(child&&typeof child==='object')stack.push([child,level+1]);}
-  validate(program,new Set(),{});
   return program;
 }
 

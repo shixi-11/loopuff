@@ -11,6 +11,9 @@ test('new arcade work preserves the original starter and concept drafts without 
  for(const [key,value]of Object.entries(legacy))assert.equal(work[key],value);
  assert.equal(arcadeLearningSource(work,'run'),'7.log()');assert.deepEqual(arcadeLearningProgress(work),['run']);assert.equal(arcadeWorkKey('score'),'arcade-score');
  assert.equal(requestedArcadeLearningStep('https://example.invalid/zh/guide/start/?step=score',work),'score');
+ assert.equal(requestedArcadeLearningStep('https://example.invalid/games/loopuff/ar/guide/start/repeat/?step=score',work),'repeat','the path names the exercise');
+ assert.equal(requestedArcadeLearningStep('https://example.invalid/zh/guide/start/?step=foreign',work),'change','an unknown step opens the first unfinished exercise');
+ assert.equal(requestedArcadeLearningStep('https://example.invalid/zh/guide/build/?game=blocks&step=select',work),'change','a workshop step is not a guide step');
  const save=emptySave();save.data.course={lang:'zh',state:{lesson:0,phase:'guide',guideWork:work}};assert.deepEqual(normalizeSave(save).data.course.state.guideWork,work);
 });
 test('completed learning is based on the checked source and current execution, including the actual strategy',()=>{
