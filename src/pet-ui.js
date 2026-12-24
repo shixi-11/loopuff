@@ -46,7 +46,7 @@ export function mountPet(root, {text: t, uiErrors, now = () => Date.now(), stora
   const card = () => `<div class="pet-portrait">${petArt(save.pet)}</div><h2>${esc(t.name)}</h2>
 <div class="pet-rows">${needKeys.map(key => row(key, t.needs[key], 100)).join('')}</div><div class="pet-rows">${statKeys.map(key => row(key, t.stats[key], 99)).join('')}</div>`;
   // A change such as 心情 +25 stays on one line.
-  const phrases = value => value.split(/(?<=[，,،])\s*/).map(part => `<span>${esc(part)}</span>`).join(' ');
+  const phrases = value => value.split(/(?<=[，,،])\s*/).map(part => `<span>${esc(part)}</span>${/[,،]$/.test(part) ? ' ' : ''}`).join('');
   const moveTable = (entries, names, help) => `<table class="pet-codes"><tbody>${Object.entries(entries).map(([code, id]) => `<tr><td><code dir="ltr">${code}.log()</code></td><th scope="row">${esc(names[id])}</th><td>${phrases(help[id])}</td></tr>`).join('')}</tbody></table>`;
   const editor = (id, label, source) => `<h2><label for="${id}">${esc(label)}</label></h2><textarea id="${id}" maxlength="4096" class="academy-editor" rows="${Math.min(14, Math.max(4, source.split('\n').length + 1))}" spellcheck="false" dir="ltr" autocapitalize="off" autocomplete="off">${esc(source)}</textarea>`;
   const stats = values => statKeys.map(key => `<span>${esc(t.stats[key])} <bdi dir="ltr">${values[key]}</bdi></span>`).join(' ');
