@@ -3021,11 +3021,24 @@
     "away": "Bạn đã vắng khoảng {hours} giờ. Loopy hơi đói và tâm trạng kém đi một chút.",
     "separator": ", ",
     "careTitle": "Chương trình chăm sóc",
-    "careIntro": "Đầu chương trình đã có sẵn sáu giá trị hiện tại của thú cưng. Mỗi số chương trình in ra thực hiện một hành động, tối đa 4 lần mỗi lượt. Mỗi lần chạy là một lượt chăm sóc.",
+    "careIntro": "Gửi thư tới pet. Loopy làm theo rồi trả lời, tối đa 4 thư mỗi lần chạy.",
     "reference": "Tên và số có thể dùng",
     "careProgram": "Chương trình chăm sóc",
     "runCare": "Chạy chương trình chăm sóc",
-    "noOutput": "Chương trình không in số nào, nên lượt này không có gì xảy ra.",
+    "stop": "Dừng",
+    "examples": {
+      "own": "Chương trình của tôi",
+      "send": "Gửi một lá thư",
+      "wait": "Chờ rồi gửi",
+      "decide": "Làm theo hồi âm",
+      "lost": "Gửi nhầm"
+    },
+    "sent": "Đã gửi {letter}",
+    "mailbox": "Hộp thư",
+    "turns": "Còn trả lời được",
+    "empty": "trống",
+    "sceneLabel": "Hộp thư ở bên trái, Loopy ở bên phải",
+    "noOutput": "Không gửi thư nào và không in số nào, nên không có gì xảy ra.",
     "unknownAction": "Đã in {value}, không phải số hành động",
     "actions": {
       "feed": "Cho ăn",
@@ -3052,6 +3065,29 @@
       "unknown": "Không có hành động mang số này; bỏ qua.",
       "enough": "Hôm nay đã luyện đủ mục này, mai quay lại nhé.",
       "limit": "Mỗi lượt tối đa 4 hành động; phần còn lại không chạy."
+    },
+    "lost": {
+      "nobody": "Không ai nhận thư này. Thư ở lại trong hộp.",
+      "limit": "Mỗi lần chạy chỉ trả lời 4 thư; thư này không có hồi âm.",
+      "unknown": "Loopy không luyện được thứ này."
+    },
+    "petCode": "Mã của Loopy",
+    "petCodeNote": "Đã đối chiếu với TVM chính thức trong 200 trường hợp, kết quả đều giống nhau.",
+    "notes": {
+      "box": "hộp thư",
+      "hidden": "chỉ thú cưng chạm được ba thứ này",
+      "turn": "mỗi lần chạy trả lời bốn thư",
+      "feed": "cho ăn",
+      "play": "chơi",
+      "rest": "nghỉ",
+      "train": "luyện",
+      "look": "xem",
+      "away": "vài giờ đã trôi qua"
+    },
+    "problems": {
+      "callName": "Hãy đặt tên cho hồi âm, ví dụ let a = tell(\"feed\").",
+      "callLoop": "Vòng lặp không thể chờ hồi âm. Hãy gửi từng thư một.",
+      "callBranch": "Gửi thư trước, rồi dùng if để đọc hồi âm."
     },
     "dailyLimit": "Mỗi chỉ số tăng tối đa 6 điểm mỗi ngày qua luyện tập (đặt lại lúc nửa đêm giờ Bắc Kinh).",
     "battleTitle": "Đối đấu",

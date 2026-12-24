@@ -1,14 +1,24 @@
 # Pet care (first version)
 
-Page: `guide/pet/` in every locale. Code: `src/pet.js` (rules, pure), `src/pet-ui.js` (page), tests in `tests/pet.test.js`.
+Page: `guide/pet/` in every locale. Code: `src/pet.js` (rules, pure), `src/pet-ui.js` (page), tests in `tests/pet*.test.js`.
 
 ## Care
 
-- Needs `hunger` (fullness), `mood`, `energy` 0–100; stats `power`, `agility`, `stamina` 1–99. A new pet starts at 70/70/70 and 5/5/5.
-- The learner's care program starts with the six values injected as `let` lines. Each printed number is one action, at most 4 per run: 1 feed, 2 play, 3 rest, 4–6 train power/agility/stamina. A refused action changes nothing and names the reason (full, tired, hungry, sad, max, enough, unknown, limit).
-- Each step keeps the source span of the `.log()` that produced it, so the page shows the line that caused every change.
-- Training raises each stat by 2, at most 6 per stat per Beijing calendar day (`dailyGain`), so growth follows days of care rather than clicks.
-- Time away: per full hour, fullness −2 and mood −1, at most 24 hours counted, and never below 10 (or the current value if already lower). Energy does not decay.
+- The pet is a Tolang program, `src/pet-program.js`: it keeps its state in channels named with `let ... in`, waits on `pet` with one persistent receive for each kind of letter, and answers on the channel that came with the letter. Needs, limits and growth are written there and nowhere else. `petCode(pet, now, notes)` is the text as it runs, with today's numbers in it.
+- Letters: `("feed", reply)`, `("play", reply)`, `("rest", reply)`, `("train", what, reply)`, `("look", reply)`, and `("away", hours, reply)` from the clock. Answers: `"ok"`, `"full"`, `"tired"`, `"hungry"`, `"sad"`, `"enough"`, `"max"`, `"unknown"`; `look` answers with the state. `tell(what)` and `train(what)` send and wait.
+- `turn` holds four tokens, and every action takes one, so a fifth letter in a run is never answered. A letter of another shape stays in the box.
+- `src/pet.js` starts the program, passes the learner's program to it and stores the last state. `src/pet-letters.js` turns the recorded run into letters and `beats` (send, take, keep, answer, log), each with the learner's span or the line numbers in the pet's code, for the page to play in order.
+- `src/pet-play.js` plays the beats on the page and holds the example programs; `src/pet-scene.js` draws the mailbox and the pet on one canvas (170 by 104, frames in `public/assets/pet/`). The run is saved before it is played, so stopping, editing or leaving loses nothing. With reduced motion the picture stays still.
+- An untouched example is never saved over a learner's own program. The starter offered before the mailbox is replaced by `careStarter` when it was left unchanged.
+- Programs that print action numbers (1 feed, 2 play, 3 rest, 4 to 6 train) still work: each number becomes one letter.
+- Needs `hunger` (fullness), `mood`, `energy` 0 to 100; stats 1 to 99. A new pet starts at 70/70/70 and 5/5/5. Training adds 2, at most 6 per stat per Beijing calendar day; the day is chosen in JavaScript because the program has no clock.
+- Time away: per full hour, fullness -2 and mood -1, at most 24 hours counted, and never below 10 (or the current value if already lower).
+
+## Language
+
+`run(source, {services: true})` adds what the pet needs: text, `()`, tuples, maps (`get`, `set`, `contains`, `size`, `clone`), `if` as a value, shapes in a receive, `let ... in { }`, `let name: cont;` and `??`. Lessons do not turn it on. As in the compiler, an answer that arrives by message needs a name (`let a = tell("feed")`), and such a call cannot stand in a loop or in a chosen value.
+
+On 2026-12-24, 200 generated care programs with mixed states gave the same output in the official runtime, and so did 527 programs sampled from the 2682 that the lessons, workshop, arena, checks and battles run (four of them fail in both, as intended).
 
 ## Battle
 

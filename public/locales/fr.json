@@ -3021,11 +3021,24 @@
     "away": "Tu es parti environ {hours} heures. Loopy a un peu faim et le moral un peu plus bas.",
     "separator": ", ",
     "careTitle": "Programme de soin",
-    "careIntro": "Le programme commence avec les six valeurs actuelles du compagnon déjà définies. Chaque nombre affiché déclenche une action, 4 au maximum par lancement. Un lancement correspond à un tour de soin.",
+    "careIntro": "Envoie une lettre à pet. Loopy agit, puis répond, 4 fois au plus par lancement.",
     "reference": "Noms et nombres utilisables",
     "careProgram": "Programme de soin",
     "runCare": "Lancer le programme de soin",
-    "noOutput": "Le programme n’a affiché aucun nombre : rien ne s’est passé ce tour-ci.",
+    "stop": "Arrêter",
+    "examples": {
+      "own": "Mon programme",
+      "send": "Envoyer une lettre",
+      "wait": "Attendre puis envoyer",
+      "decide": "Lire la réponse",
+      "lost": "Mauvaise lettre"
+    },
+    "sent": "Envoyée : {letter}",
+    "mailbox": "Boîte aux lettres",
+    "turns": "Réponses restantes",
+    "empty": "vide",
+    "sceneLabel": "Une boîte aux lettres à gauche, Loopy à droite",
+    "noOutput": "Aucune lettre envoyée, aucun nombre affiché : rien ne s’est passé.",
     "unknownAction": "A affiché {value}, qui n’est pas un numéro d’action",
     "actions": {
       "feed": "Nourrir",
@@ -3052,6 +3065,29 @@
       "unknown": "Aucune action n’a ce numéro ; ignoré.",
       "enough": "Assez d’entraînement pour aujourd’hui ; reviens demain.",
       "limit": "4 actions au maximum par tour ; la suite n’a pas été exécutée."
+    },
+    "lost": {
+      "nobody": "Personne ne prend cette lettre. Elle reste dans la boîte.",
+      "limit": "4 réponses par lancement seulement ; celle-ci n’en a pas eu.",
+      "unknown": "Loopy ne peut pas entraîner cela."
+    },
+    "petCode": "Le code de Loopy",
+    "petCodeNote": "Comparé à la TVM officielle sur 200 cas, toujours avec le même résultat.",
+    "notes": {
+      "box": "la boîte aux lettres",
+      "hidden": "seul le compagnon atteint ces trois-là",
+      "turn": "quatre réponses par lancement",
+      "feed": "nourrir",
+      "play": "jouer",
+      "rest": "se reposer",
+      "train": "entraîner",
+      "look": "regarder",
+      "away": "des heures ont passé"
+    },
+    "problems": {
+      "callName": "Donne un nom à la réponse, par exemple let a = tell(\"feed\").",
+      "callLoop": "Une boucle ne peut pas attendre de réponse. Envoie les lettres une par une.",
+      "callBranch": "Envoie d’abord la lettre, puis lis la réponse avec if."
     },
     "dailyLimit": "Chaque caractéristique peut gagner au plus 6 par jour à l’entraînement (remise à zéro à minuit, heure de Pékin).",
     "battleTitle": "Combat",

@@ -3021,11 +3021,24 @@
     "away": "离开约 {hours} 小时，饱食和心情降了一些。",
     "separator": "，",
     "careTitle": "照料程序",
-    "careIntro": "程序每输出一个数字，小环做一个动作，一次最多 4 个。",
+    "careIntro": "寄信给 pet，小环收到就行动，再回信。一次最多回 4 封。",
     "reference": "策略能读的名字",
     "careProgram": "照料程序",
     "runCare": "运行",
-    "noOutput": "程序没有输出数字，这一回合什么也没做。",
+    "stop": "停",
+    "examples": {
+      "own": "我的程序",
+      "send": "寄一封信",
+      "wait": "等回信再寄",
+      "decide": "看回信办事",
+      "lost": "寄错了"
+    },
+    "sent": "寄出 {letter}",
+    "mailbox": "信箱",
+    "turns": "还能回信",
+    "empty": "空",
+    "sceneLabel": "左边是信箱，右边是小环",
+    "noOutput": "没有寄信，也没有输出数字，什么也没做。",
     "unknownAction": "输出了 {value}，不是动作编号",
     "actions": {
       "feed": "喂食",
@@ -3052,6 +3065,29 @@
       "unknown": "没有这个动作编号，跳过。",
       "enough": "今天这项已经练够了，明天再来。",
       "limit": "一回合最多 4 个动作，后面的没有执行。"
+    },
+    "lost": {
+      "nobody": "没有谁收这封信，它留在信箱里。",
+      "limit": "一次只回 4 封，这封没有回。",
+      "unknown": "小环不会练这个。"
+    },
+    "petCode": "小环自己的代码",
+    "petCodeNote": "在官方 TVM 上核对过 200 组，结果一致。",
+    "notes": {
+      "box": "信箱",
+      "hidden": "这三样只有小环自己拿得到",
+      "turn": "一次回四封信",
+      "feed": "喂食",
+      "play": "玩耍",
+      "rest": "休息",
+      "train": "训练",
+      "look": "看看它",
+      "away": "过了几个小时"
+    },
+    "problems": {
+      "callName": "回信要有名字接住，例如 let a = tell(\"feed\")。",
+      "callLoop": "循环里不能等回信，请一封一封寄。",
+      "callBranch": "先寄信，再用 if 看回信。"
     },
     "dailyLimit": "每项能力每天最多练 6 点，北京时间零点重新计算。",
     "battleTitle": "对战",

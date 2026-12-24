@@ -24,7 +24,9 @@ Tracks: `controller` (commands are numbers; wire A/B to 6/7 on the blocks cartri
 
 ## Real Tolang check
 
-The teaching runner implements a subset of Tolang. On 2026-12-11 all 162 workshop programs (every reference on sampled cases, every starter, rookie, coach and strategy starter with the handheld helpers and observations) were run through the official `tolang-lsp` `tolang/run` (TVM) at alux `92ab1f45f81b39c6150da0e15ad844fc36901c86`: logs matched the teaching runner line for line, including the deliberate name error of the controller signal starter. The process-calculus reference runner (`tolang/runRho`) at the same commit does not yet evaluate `sync fn` calls as values, so programs that call helpers or local functions do not run there. The playground binary no longer exists at that commit.
+The teaching runner implements a subset of Tolang. On 2026-12-11 all 162 workshop programs (every reference on sampled cases, every starter, rookie, coach and strategy starter with the handheld helpers and observations) were run through the official `tolang-lsp` `tolang/run` (TVM) at alux `92ab1f45f81b39c6150da0e15ad844fc36901c86`: logs matched the teaching runner line for line, including the deliberate name error of the controller signal starter. The process-calculus reference runner (`tolang/runRho`) at the same commit does not yet evaluate `sync fn` calls as values, so programs that call helpers or local functions do not run there.
+
+On 2026-12-24 a sample of the current programs was run again at alux `ed763de42`, see [pet care](pet.md#language): no differences.
 
 To repeat: generate the suite with the teaching runner, build `tolang-lsp` in an isolated target, send each program as `tolang/run`, and compare logs in order.
 
