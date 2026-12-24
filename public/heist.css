@@ -21,7 +21,7 @@
 .heist-resources label{display:flex;gap:10px;align-items:center}
 .heist-resources bdi{min-width:28px;color:var(--ui-ink);font:15px var(--mono)}
 .heist-resources>span{margin-inline-start:auto;color:#ffdf9a}
-.learning-page meter{appearance:none;display:inline-block;width:96px;height:12px;border:0;background:#1b3a44}
+.learning-page meter{appearance:none;display:inline-block;width:96px;height:12px;border:0;background:none}
 .learning-page meter::-webkit-meter-inner-element{display:block;height:100%}
 .learning-page meter::-webkit-meter-bar{display:block;height:12px;min-height:12px;max-height:none;margin:0;border:0;border-radius:0;background:#1b3a44}
 .learning-page meter::-webkit-meter-optimum-value{height:12px;background:#ffcc68}
