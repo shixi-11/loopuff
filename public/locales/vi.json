@@ -1149,75 +1149,75 @@
     "sameIdea": "Cùng một mục tiêu, mã khác nhau",
     "comparisonScope": "Các ví dụ này cho cùng những kết quả số đơn giản. Ở đây chỉ Tolang chạy được. Kết quả giống nhau không có nghĩa là kiểu dữ liệu, cách lập lịch hay mô hình thực thi giống hệt nhau.",
     "stack": {
-        "title": "Cùng một tính năng, ít lớp hơn hẳn",
-        "intro": "Ứng dụng Web2 kết nối dữ liệu thông qua máy chủ, API và cơ sở dữ liệu. Mỗi lớp đều phải được phát triển và triển khai riêng. Tolang tích hợp trạng thái và thông điệp ngay trong ngôn ngữ. Chương trình chạy trực tiếp trên mạng ALUX, còn mạng đảm nhiệm vai trò của các lớp trung gian.",
-        "web2Title": "Web2 truyền thống",
-        "tolangTitle": "Tolang trên ALUX",
-        "web2Layers": [
-            [
-                "Trang và thành phần giao diện",
-                "Biểu mẫu, quản lý trạng thái, lớp bọc yêu cầu"
-            ],
-            [
-                "Lớp API",
-                "Định tuyến, kiểm tra dữ liệu đầu vào, xác thực đăng nhập"
-            ],
-            [
-                "Máy chủ ứng dụng",
-                "Logic đọc và ghi, xử lý đồng thời, giao dịch"
-            ],
-            [
-                "Cơ sở dữ liệu",
-                "Bảng, di chuyển cấu trúc dữ liệu, sao lưu"
-            ],
-            [
-                "Đồng bộ thời gian thực",
-                "Hàng đợi thông điệp, thông báo đẩy, bộ nhớ đệm"
-            ],
-            [
-                "Phát hành và vận hành",
-                "Chuyển mã, đóng gói, tạo image, triển khai, giám sát"
-            ]
+      "title": "Cùng một tính năng, ít lớp hơn hẳn",
+      "intro": "Ứng dụng Web2 kết nối dữ liệu thông qua máy chủ, API và cơ sở dữ liệu. Mỗi lớp đều phải được phát triển và triển khai riêng. Tolang tích hợp trạng thái và thông điệp ngay trong ngôn ngữ. Chương trình chạy trực tiếp trên mạng ALUX, còn mạng đảm nhiệm vai trò của các lớp trung gian.",
+      "web2Title": "Web2 truyền thống",
+      "tolangTitle": "Tolang trên ALUX",
+      "web2Layers": [
+        [
+          "Trang và thành phần giao diện",
+          "Biểu mẫu, quản lý trạng thái, lớp bọc yêu cầu"
         ],
-        "tolangLayers": [
-            [
-                "Trang",
-                "Chỉ hiển thị và tiếp nhận dữ liệu đầu vào"
-            ],
-            [
-                "Chương trình Tolang",
-                "Kênh lưu giữ trạng thái; gửi thông điệp chính là thực hiện lời gọi"
-            ],
-            [
-                "Mạng ALUX",
-                "Lưu trữ thông qua đồng thuận, đồng bộ các nút, có thể tái hiện và kiểm chứng quá trình thực thi"
-            ]
+        [
+          "Lớp API",
+          "Định tuyến, kiểm tra dữ liệu đầu vào, xác thực đăng nhập"
         ],
-        "exampleTitle": "Ví dụ: điểm cao nhất dùng chung cho nhiều người chơi",
-        "exampleIntro": "Người chơi gửi điểm số mới. Nếu điểm này cao hơn điểm cao nhất hiện tại, kỷ lục sẽ được cập nhật. Cả hai cách triển khai đều thực hiện cùng một công việc và xuất ra điểm cao nhất mới là 120.",
-        "web2Files": [
-            "Bảng cơ sở dữ liệu",
-            "Endpoint của máy chủ",
-            "Lời gọi từ phía máy khách"
+        [
+          "Máy chủ ứng dụng",
+          "Logic đọc và ghi, xử lý đồng thời, giao dịch"
         ],
-        "tolangFile": "Chương trình Tolang",
-        "tolangNote": "best và submit là hai kênh. Gửi điểm số nghĩa là gửi một thông điệp đến submit. Thao tác nhận kết hợp lấy đồng thời điểm vừa gửi và điểm cao nhất hiện tại, so sánh rồi đưa giá trị lớn hơn trở lại best. Hãy thay đổi giá trị 120 và chạy lại.",
-        "run": "Chạy đoạn mã Tolang này",
-        "output": "Đầu ra",
-        "error": "Đoạn mã này chưa chạy được. Hãy kiểm tra các dấu ngoặc và tên kênh.",
-        "buildTitle": "Từ mã nguồn hoàn chỉnh đến khi đưa vào hoạt động",
-        "web2Build": [
-            "Chuyển mã TypeScript sang JavaScript",
-            "Đóng gói tài nguyên frontend",
-            "Tạo image máy chủ",
-            "Triển khai máy chủ và thực hiện migration cơ sở dữ liệu",
-            "Cấu hình tên miền, chứng chỉ và hệ thống giám sát"
+        [
+          "Cơ sở dữ liệu",
+          "Bảng, di chuyển cấu trúc dữ liệu, sao lưu"
         ],
-        "tolangBuild": [
-            "Dùng toc build để biên dịch thành mã byte TVM",
-            "Gửi mã byte trong một giao dịch để mạng ALUX thực thi"
+        [
+          "Đồng bộ thời gian thực",
+          "Hàng đợi thông điệp, thông báo đẩy, bộ nhớ đệm"
         ],
-        "scope": "Phần Web2 là phiên bản rút gọn của cách triển khai phổ biến. Các dự án thực tế còn phải xử lý đăng nhập, xung đột ghi dữ liệu, triển khai và vận hành."
+        [
+          "Phát hành và vận hành",
+          "Chuyển mã, đóng gói, tạo image, triển khai, giám sát"
+        ]
+      ],
+      "tolangLayers": [
+        [
+          "Trang",
+          "Chỉ hiển thị và tiếp nhận dữ liệu đầu vào"
+        ],
+        [
+          "Chương trình Tolang",
+          "Kênh lưu giữ trạng thái; gửi thông điệp chính là thực hiện lời gọi"
+        ],
+        [
+          "Mạng ALUX",
+          "Lưu trữ thông qua đồng thuận, đồng bộ các nút, có thể tái hiện và kiểm chứng quá trình thực thi"
+        ]
+      ],
+      "exampleTitle": "Ví dụ: điểm cao nhất dùng chung cho nhiều người chơi",
+      "exampleIntro": "Người chơi gửi điểm số mới. Nếu điểm này cao hơn điểm cao nhất hiện tại, kỷ lục sẽ được cập nhật. Cả hai cách triển khai đều thực hiện cùng một công việc và xuất ra điểm cao nhất mới là 120.",
+      "web2Files": [
+        "Bảng cơ sở dữ liệu",
+        "Endpoint của máy chủ",
+        "Lời gọi từ phía máy khách"
+      ],
+      "tolangFile": "Chương trình Tolang",
+      "tolangNote": "best và submit là hai kênh. Gửi điểm số nghĩa là gửi một thông điệp đến submit. Thao tác nhận kết hợp lấy đồng thời điểm vừa gửi và điểm cao nhất hiện tại, so sánh rồi đưa giá trị lớn hơn trở lại best. Hãy thay đổi giá trị 120 và chạy lại.",
+      "run": "Chạy đoạn mã Tolang này",
+      "output": "Đầu ra",
+      "error": "Đoạn mã này chưa chạy được. Hãy kiểm tra các dấu ngoặc và tên kênh.",
+      "buildTitle": "Từ mã nguồn hoàn chỉnh đến khi đưa vào hoạt động",
+      "web2Build": [
+        "Chuyển mã TypeScript sang JavaScript",
+        "Đóng gói tài nguyên frontend",
+        "Tạo image máy chủ",
+        "Triển khai máy chủ và thực hiện migration cơ sở dữ liệu",
+        "Cấu hình tên miền, chứng chỉ và hệ thống giám sát"
+      ],
+      "tolangBuild": [
+        "Dùng toc build để biên dịch thành mã byte TVM",
+        "Gửi mã byte trong một giao dịch để mạng ALUX thực thi"
+      ],
+      "scope": "Phần Web2 là phiên bản rút gọn của cách triển khai phổ biến. Các dự án thực tế còn phải xử lý đăng nhập, xung đột ghi dữ liệu, triển khai và vận hành."
     },
     "reference": "Tài liệu chính thức của ngôn ngữ",
     "difference": "Lưu ý khi chuyển ngôn ngữ",
@@ -2291,109 +2291,181 @@
   },
   "arcadeLearning": {
     "title": "Từ lệnh đầu tiên đến điều khiển trò chơi bằng mã",
-    "intro": "Cho máy tính hiển thị một số, rồi dùng mã để chọn và điều khiển trò chơi trên máy cầm tay. Chạy từng bước, xem kết quả và thử cách viết của riêng bạn.",
-    "step": "Bài tập hiện tại",
-    "goal": "Mục tiêu của bước này",
     "editor": "Mã Tolang của bạn",
-    "run": "Chạy và kiểm tra",
-    "hint": "Cho tôi một gợi ý",
-    "meaning": "Đoạn mã này hoạt động thế nào",
-    "reset": "Khôi phục mã ban đầu của bước này",
-    "confirmReset": "Xác nhận khôi phục",
-    "cancel": "Giữ mã của tôi",
-    "output": "Máy tính hiển thị",
     "game": "Trò chơi sau khi chạy",
-    "before": "Trước khi chạy",
-    "after": "Sau khi chạy",
     "actual": "Kết quả thực tế",
     "expected": "Kết quả cần đạt",
-    "replay": "Xem lại quá trình chạy",
     "case": "Thử đầu vào khác",
-    "passed": "Đã hoàn thành bước này. Đối chiếu mã với kết quả rồi tiếp tục.",
     "needsWork": "Chưa đạt mục tiêu. Xem kết quả thực tế, sửa một chỗ rồi thử lại.",
     "next": "Bước tiếp theo",
     "saveError": "Chưa lưu được thay đổi của bạn. Hãy thử lưu lại trước khi tiếp tục.",
-    "saving": "Đang lưu bài làm…",
     "continueCourse": "Học tiếp về hàm và thông điệp",
     "play": "Tự do thử trên máy chơi game",
     "complete": "Bạn đã dùng mã để chạy, đưa ra quyết định, chọn và điều khiển trò chơi. Hãy học tiếp hoặc thử viết chương trình riêng trên máy chơi game.",
-    "practice": "Đây là phần chạy thử để học. Nó không thay đổi ván bạn đang chơi và không gửi điểm lên bảng xếp hạng.",
-    "input": "Đầu vào lần này",
-    "state": "Trạng thái trò chơi",
     "score": "Điểm",
     "placed": "Số khối đã đặt",
     "shots": "Số lần bắn",
-    "position": "Vị trí ngang",
-    "ready": "Sẵn sàng",
-    "running": "Đang chơi",
-    "ended": "Đã kết thúc",
-    "scope": "Máy chơi game cung cấp các hàm chọn trò chơi, di chuyển và bắn. Tolang diễn đạt thứ tự, điều kiện, vòng lặp và phép tính.",
+    "trackLabel": "Các bước luyện tập",
+    "position": "Bước {n} trên {total}",
+    "done": "đã xong",
+    "run": "Chạy và kiểm tra",
+    "hint": "Xem gợi ý",
+    "reset": "Lấy lại mã ban đầu",
+    "confirmReset": "Đúng, lấy lại",
+    "cancel": "Giữ mã của tôi",
+    "output": "Kết quả",
+    "predictTitle": "Thử đoán trước",
+    "replay": "Xem lại",
+    "passed": "Bạn làm được rồi!",
+    "syntaxAt": "Có chỗ chưa đúng gần ký tự thứ {n} nên máy tính không đọc được dòng này. Hãy xem chỗ được đánh dấu bên dưới.",
+    "exampleTitle": "Xem một ví dụ",
+    "wordsTitle": "Ba từ bạn vừa dùng",
+    "runExample": "Chạy ví dụ này",
+    "xPosition": "Vị trí ngang",
+    "stages": [
+      "Làm quen với mã",
+      "Tính toán và quyết định",
+      "Điều khiển trò chơi"
+    ],
+    "words": [
+      [
+        "Mã",
+        "Những lệnh bạn viết cho máy tính. Ngôn ngữ dùng ở đây tên là Tolang."
+      ],
+      [
+        "Chạy",
+        "Cho máy tính làm theo mã. Mỗi lần sửa mã, bạn cần chạy lại."
+      ],
+      [
+        "Kết quả",
+        "Những gì máy tính hiện ra khi làm xong. Mã chạy được chưa chắc đã đúng, nên hãy luôn xem kết quả."
+      ]
+    ],
     "steps": {
       "run": {
-        "title": "Cho máy tính hiển thị một số",
-        "goal": "Nhấn “Chạy và kiểm tra” để máy tính hiển thị 7.",
-        "meaning": "7 là số cần hiển thị. .log() đưa số đó vào vùng kết quả. Mã là tập hợp các lệnh máy tính có thể thực hiện.",
-        "hint": "Chạy lệnh 7.log() có sẵn rồi đối chiếu với kết quả bên phải."
+        "title": "Cho máy tính hiện một số",
+        "goal": "Bên dưới đã có sẵn một dòng mã. Nhấn “{run}” để máy tính hiện số 7.",
+        "hint": "Không cần sửa gì. Chỉ cần nhấn “{run}”.",
+        "parts": [
+          "Số cần hiện ra.",
+          "Hiện số đứng trước nó."
+        ],
+        "predict": "Trong mã có số 7. Khi chạy, ở đây sẽ hiện gì?",
+        "reflect": "Bạn viết gì, máy tính làm đúng như vậy. Trước `.log()` là 7 nên nó hiện 7."
       },
       "change": {
-        "title": "Đổi lệnh, đổi kết quả",
-        "goal": "Đổi 7 thành 9 rồi chạy lại để máy tính hiển thị 9.",
-        "meaning": "Máy tính thực hiện theo giá trị bạn viết. Sau khi sửa mã, bạn cần chạy lại để có kết quả mới.",
-        "hint": "Giữ .log() và chỉ đổi số đứng trước nó thành 9."
+        "title": "Sửa mã",
+        "goal": "Đổi 7 thành 9 rồi chạy lại để máy tính hiện số 9.",
+        "hint": "Chỉ sửa số đứng trước `.log()`, phần còn lại giữ nguyên.",
+        "parts": [
+          "Muốn hiện số nào thì viết số đó.",
+          "Giữ nguyên. Số nào cũng hiện được nhờ nó."
+        ],
+        "predict": "Nếu chỉ sửa mã mà không chạy, kết quả có đổi không?",
+        "reflect": "Không tự đổi. Phải chạy lại thì máy tính mới làm theo mã mới."
       },
       "repair": {
-        "title": "Đọc và sửa một lỗi nhỏ",
-        "goal": "Bổ sung phần còn thiếu để lệnh lại hiển thị 7.",
-        "meaning": "Dấu ngoặc và dấu câu cũng là một phần của mã. Thiếu một dấu ngoặc đóng sẽ khiến lệnh này không chạy được.",
-        "hint": "Kiểm tra cặp ngoặc sau .log và thêm dấu ) còn thiếu."
+        "title": "Sửa một lỗi nhỏ",
+        "goal": "Dòng mã này thiếu một ký hiệu. Hãy thêm vào để máy tính hiện số 7.",
+        "hint": "Nhìn ngay sau `.log(`. Ở đó thiếu dấu `)`.",
+        "parts": [
+          "Dấu ngoặc mở, cho biết chỗ bắt đầu.",
+          "Dấu ngoặc đóng, cho biết chỗ kết thúc. Hai dấu luôn đi thành cặp; thiếu một dấu là máy tính không đọc được."
+        ],
+        "predict": "Ký hiệu nào đang thiếu nửa còn lại?",
+        "reflect": "Đủ cặp ngoặc thì máy tính đọc được. Viết sai là chuyện bình thường, cứ sửa ở chỗ được đánh dấu."
       },
       "calculate": {
-        "title": "Để máy tính làm phép tính",
-        "goal": "Viết một phép cộng để máy tính tính ra và hiển thị 11.",
-        "meaning": "Phép cộng trong ngoặc tạo ra kết quả, rồi .log() hiển thị kết quả đó. Phép tính phải thực sự tạo ra số 11.",
-        "hint": "Bạn có thể đổi 2 + 3 thành 4 + 7 hoặc chọn một cặp số khác có tổng bằng 11."
+        "title": "Cho máy tính làm phép cộng",
+        "goal": "Viết một phép cộng có kết quả là 11 rồi hiện kết quả đó.",
+        "hint": "Thay `2 + 3` bằng hai số khác có tổng là 11.",
+        "parts": [
+          "Phép cộng cần tính, được 5.",
+          "Phần trong ngoặc được tính trước.",
+          "Hiện kết quả vừa tính."
+        ],
+        "predict": "Hai số nào cộng lại bằng 11?",
+        "reflect": "Máy tính tính phần trong ngoặc trước, rồi hiện kết quả."
       },
       "name": {
-        "title": "Đặt tên cho một giá trị",
-        "goal": "Gắn một số với một tên, rồi dùng tên đó trong phép cộng để hiển thị 14.",
-        "meaning": "let gắn một tên với một giá trị. Khi dùng tên đó về sau, bạn đọc được giá trị ấy. Bạn có thể tự chọn tên.",
-        "hint": "Ví dụ, cho energy giữ giá trị 10 rồi hiển thị kết quả của energy + 4."
+        "title": "Đặt tên cho một số",
+        "goal": "Đặt tên `energy` cho một số, rồi cộng thêm để máy tính hiện 14.",
+        "hint": "Cho `energy` bằng 10. Cần thêm bao nhiêu nữa để được 14?",
+        "parts": [
+          "Đặt tên energy cho số 5.",
+          "energy là 5, nên ở đây tính 5 + 2."
+        ],
+        "predict": "Để được 14, energy có thể là mấy và cộng thêm mấy?",
+        "reflect": "Khi một số đã có tên, phần mã bên dưới có thể dùng lại nó. Sửa ở một chỗ thì mọi chỗ dùng đến đều đổi theo."
       },
       "score": {
-        "title": "Đưa ra quyết định theo điểm số",
-        "goal": "score là điểm đầu vào lần này. Hiển thị 1 nếu điểm từ 10 trở lên, nếu không thì hiển thị 0.",
-        "meaning": "if chọn một nhánh dựa trên điều kiện. Cùng một chương trình phải xử lý được 0, 9, 10, 12 và 20. Đúng 10 điểm cũng đạt mục tiêu.",
-        "hint": "Kiểm tra score > 9. Hiển thị 1 trong then khi điều kiện đúng, nếu không thì hiển thị 0 trong else."
+        "title": "Để máy tính quyết định",
+        "goal": "`score` là số điểm. Từ 10 điểm trở lên thì hiện 1, dưới 10 thì hiện 0.",
+        "hint": "Khi điểm lớn hơn 9, máy tính làm phần đứng sau `then`. Ở đó nên hiện số mấy?",
+        "parts": [
+          "Nếu điểm lớn hơn 4,",
+          "thì hiện 5;",
+          "nếu không thì hiện 3."
+        ],
+        "predict": "9 điểm nên hiện số mấy? Còn 10 điểm?",
+        "reflect": "Cùng một dòng mã được thử với năm mức điểm. Mỗi lần, máy tính kiểm tra trước rồi làm một trong hai việc."
       },
       "select": {
-        "title": "Dùng mã chọn trò chơi",
-        "goal": "Dùng mã chọn băng số 3, “Tuần tra vũ trụ”, và giữ trò chơi ở trạng thái sẵn sàng.",
-        "meaning": "choose(3) chọn trò chơi thứ 3 trên máy. Chọn và bắt đầu là hai việc riêng; bạn có thể chọn trước rồi quyết định lúc bắt đầu.",
-        "hint": "Đổi số trong choose(1) thành 3. Chưa viết start() ở bước này."
+        "title": "Chọn trò chơi bằng mã",
+        "goal": "Chọn trò chơi số 3, “{game3}”, nhưng chưa bắt đầu.",
+        "hint": "Đổi số 1 trong ngoặc thành 3.",
+        "parts": [
+          "Chọn trò chơi. Lệnh này do máy chơi game cung cấp.",
+          "Trò chơi số 2, “{game2}”."
+        ],
+        "predict": "Chọn xong, trò chơi có tự bắt đầu không?",
+        "reflect": "Không. `choose` chỉ chọn trò chơi, `start` mới bắt đầu."
       },
       "control": {
-        "title": "Di chuyển rồi bắn theo thứ tự",
-        "goal": "Bắt đầu trò chơi xe tăng, di chuyển sang phải rồi bắn.",
-        "meaning": "Chương trình điều khiển trò chơi thật theo thứ tự lệnh. start() bắt đầu, right() di chuyển sang phải và fire() bắn.",
-        "hint": "Sau start(), lần lượt thêm right() rồi fire(), ngăn cách bằng dấu chấm phẩy hoặc xuống dòng."
+        "title": "Cho xe tăng di chuyển",
+        "goal": "Bắt đầu trò chơi, cho xe tăng sang phải rồi bắn.",
+        "hint": "Thêm hai dòng dưới `start()`: `right()` trước, `fire()` sau.",
+        "parts": [
+          "Bắt đầu trò chơi.",
+          "Đi sang phải một đoạn ngắn."
+        ],
+        "predict": "Nếu bắn trước rồi mới di chuyển, kết quả có giống nhau không?",
+        "reflect": "Máy tính làm từ trên xuống dưới, từng dòng một. Đổi thứ tự thì kết quả cũng khác."
       },
       "repeat": {
-        "title": "Lặp lại việc di chuyển bằng vòng lặp",
-        "goal": "Bắt đầu trò chơi xếp khối và dùng vòng lặp để đưa khối hiện tại sang phải 3 ô.",
-        "meaning": "Vòng lặp thực hiện lại các hành động trong cặp ngoặc nhọn. Vòng lặp phải thực sự tạo ra cả ba lần di chuyển; viết một vòng lặp không liên quan sẽ không đạt yêu cầu.",
-        "hint": "Bắt đầu trò chơi bằng start(), rồi thử for n in [1, 2, 3] { right() }."
+        "title": "Lặp lại một hành động",
+        "goal": "Dùng vòng lặp để đưa khối sang phải 3 cột.",
+        "hint": "Thay dòng `right()` bằng `for n in [1, 2, 3] { right() }`.",
+        "parts": [
+          "Một nhóm số. Có bao nhiêu số thì lặp bấy nhiêu lần.",
+          "Mỗi lần lấy ra một số và gọi nó là n.",
+          "Hành động cần lặp đặt trong dấu ngoặc nhọn, để máy tính biết những dòng nào thuộc vòng lặp."
+        ],
+        "predict": "Muốn di chuyển 3 lần, cần mấy số trong ngoặc vuông?",
+        "reflect": "Có ba số nên lặp ba lần. Muốn đi xa hơn, chỉ cần thêm số."
       },
       "finish": {
-        "title": "Dùng mã kết thúc ván chơi",
-        "goal": "Trò chơi đang chạy. Dùng mã kết thúc ván này sớm.",
-        "meaning": "pause() chỉ tạm dừng để bạn có thể chơi tiếp. finish() kết thúc ván hiện tại.",
-        "hint": "Đổi pause() thành finish() và quan sát trạng thái trò chơi."
+        "title": "Kết thúc ván chơi",
+        "goal": "Trò chơi đang diễn ra. Hãy dùng mã để kết thúc ván này.",
+        "hint": "Thay `pause()` bằng `finish()`.",
+        "parts": [
+          "Tạm dừng. Sau đó vẫn chơi tiếp được."
+        ],
+        "predict": "Tạm dừng và kết thúc khác nhau thế nào?",
+        "reflect": "`pause()` chỉ dừng một lúc, `finish()` mới kết thúc ván. Dòng chữ dưới hình cho biết trò chơi đang ở trạng thái nào."
       },
       "strategy": {
-        "title": "Viết chiến lược tự động thả khối",
-        "goal": "Đưa khối về phía targetX rồi thả khi đã thẳng hàng. Cùng một chiến lược phải xử lý được mục tiêu ở cả bên trái lẫn bên phải.",
-        "meaning": "x là vị trí hiện tại của khối; targetX là vị trí được đề xuất lúc này. Máy chơi game liên tục đọc trạng thái mới và chạy chiến lược; điều kiện quyết định hành động tiếp theo.",
-        "hint": "Dùng right() khi x nhỏ hơn targetX, left() khi lớn hơn và drop() khi bằng nhau. Viết cả ba trường hợp bằng các nhánh điều kiện."
+        "title": "Để khối tự tìm chỗ",
+        "goal": "Đưa khối đến vị trí đích, thẳng hàng rồi mới thả. Đích có thể ở bên trái hoặc bên phải.",
+        "hint": "Hiện trái và phải đang bị ngược. Đích ở bên phải thì dùng `right()`, ở bên trái thì dùng `left()`.",
+        "parts": [
+          "Vị trí hiện tại của khối.",
+          "Vị trí cần đến.",
+          "Đích ở bên phải thì đi sang phải.",
+          "Mọi trường hợp khác đều thả, nên sẽ sai khi đích ở bên trái."
+        ],
+        "predict": "Đích ở bên phải, ở bên trái, hoặc đã thẳng hàng: mỗi trường hợp nên làm gì?",
+        "reflect": "Máy chơi game chạy đoạn mã này liên tục. Mỗi lần, nó xem vị trí rồi chọn bước tiếp theo. Chương trình nhỏ của bạn đã tự chơi được rồi."
       }
     },
     "strategyTitle": "Biến hiểu biết thành chiến lược chơi",
@@ -2406,96 +2478,7 @@
       "Kết hợp vị trí thức ăn với cảnh báo nguy hiểm ở bốn hướng. Đổi hướng an toàn trước, rồi tìm cách làm rắn dài hơn.",
       "Dựa vào vị trí và vận tốc của bóng để di chuyển thanh đỡ. Đỡ bóng ổn định trước, rồi thử dự đoán điểm bóng rơi.",
       "Đọc địa hình các ô bên cạnh và sắp xếp thứ tự đẩy thùng. Dùng undo() để xem lại sai sót rồi cải thiện chiến lược."
-    ],
-    "scaffold": {
-      "foundationTitle": "Trước khi viết dòng mã đầu tiên",
-      "foundationIntro": "Lập trình là biến một mục tiêu thành những chỉ dẫn chính xác mà máy tính có thể thực hiện. Mục tiêu đầu tiên ở đây rất đơn giản: hiển thị một con số. Bạn có thể bắt đầu ngay trên trang này, không cần cài đặt gì.",
-      "terms": [
-        {
-          "title": "Mã: những chỉ dẫn bạn viết",
-          "text": "Ngôn ngữ lập trình cung cấp một dạng viết cho những chỉ dẫn đó. Ngôn ngữ bạn sẽ dùng ở đây là Tolang. Trình soạn thảo bên dưới là nơi bạn viết mã."
-        },
-        {
-          "title": "Chạy: yêu cầu máy tính thực hiện",
-          "text": "Viết hoặc sửa mã chưa có nghĩa là chạy mã. Nhấn “{run}” để thực thi phiên bản trong trình soạn thảo. Thông báo sẽ chỉ ra đoạn mã mà máy tính không hiểu."
-        },
-        {
-          "title": "Kết quả: thứ chương trình tạo ra",
-          "text": "Kết quả xuất hiện bên cạnh mã, hoặc bên dưới trên màn hình nhỏ. Chương trình có thể hiển thị một con số hoặc thay đổi trò chơi. Chương trình chạy thành công vẫn có thể cho kết quả sai."
-        }
-      ],
-      "stages": [
-        "Đọc, chạy và sửa",
-        "Tính toán và đưa ra quyết định",
-        "Điều khiển trò chơi bằng Tolang"
-      ],
-      "workedTitle": "Đọc một ví dụ nhỏ",
-      "runExample": "Chạy ví dụ này",
-      "exampleOutput": "Kết quả thực tế của ví dụ",
-      "exampleNote": "Ví dụ có kết quả riêng. Mã và tiến độ bài tập của bạn không thay đổi.",
-      "practiceTitle": "Bây giờ thử một mục tiêu khác",
-      "prediction": "Trước khi chạy: dự đoán điều sẽ xảy ra",
-      "predictionLabel": "Dự đoán của bạn (không bắt buộc; không chấm điểm)",
-      "compare": "So sánh dự đoán với kết quả thực tế",
-      "reflectionTitle": "Điều cần quan sát trong kết quả",
-      "steps": {
-        "run": {
-          "read": "Trong 3.log(), 3 là giá trị cần hiển thị. Dấu chấm gắn thao tác log vào giá trị đó; () gọi thao tác ấy. Ở đây log có nghĩa là hiển thị một giá trị trong vùng kết quả. Chạy ví dụ này sẽ hiển thị 3.",
-          "predict": "Ví dụ dùng 3, nhưng trình soạn thảo của bạn có 7. Mã của bạn sẽ hiển thị con số nào?",
-          "reflect": "Đối chiếu giá trị trước .log() với kết quả thực tế. Bạn đã nối một chỉ dẫn được viết ra với hành động máy tính thực hiện."
-        },
-        "change": {
-          "read": "4.log() hiển thị 4. Đổi con số là đổi dữ liệu; giữ .log() là giữ nguyên thao tác hiển thị. Bạn không cần một lệnh mới cho từng con số.",
-          "predict": "Muốn hiển thị 9 thì cần đổi phần nào? Nếu sửa mã mà không chạy lại thì điều gì xảy ra?",
-          "reflect": "Sau khi sửa, hãy chạy lại. Kiểm tra kết quả thực tế có phải 9 không; kết quả trước đó chỉ thay đổi khi mã mới được chạy."
-        },
-        "repair": {
-          "read": "2.log() có một dấu ngoặc mở và một dấu ngoặc đóng. Dù bên trong không có gì, chúng vẫn phải đi thành cặp. Bài tập cố ý bỏ thiếu một dấu. Đây là lỗi cú pháp: dạng viết chưa hoàn chỉnh.",
-          "predict": "Hãy tìm ký hiệu còn thiếu trong trình soạn thảo. Thêm một con số khác có sửa được lỗi thiếu dấu ngoặc không?",
-          "reflect": "Trước hết sửa dấu ngoặc, sau đó kiểm tra giá trị. Mã máy tính đọc được và kết quả đáp ứng mục tiêu là hai điều cần kiểm tra riêng."
-        },
-        "calculate": {
-          "read": "Trong (2 + 3).log(), máy tính tính 2 + 3 trước. Dấu ngoặc nhóm phép tính đó, rồi .log() hiển thị kết quả 5. Đây là một biểu thức: đoạn mã tính ra một giá trị.",
-          "predict": "Chọn hai con số có tổng bằng 11. Khi .log() hiển thị tổng của chúng, kết quả phải là gì?",
-          "reflect": "Kiểm tra cả phép cộng lẫn kết quả. Hiển thị trực tiếp 11 cho ra đúng con số, nhưng bài này yêu cầu chương trình tự tính ra nó."
-        },
-        "name": {
-          "read": "let energy = 5; đặt tên energy cho giá trị 5. Dấu chấm phẩy ; tách chỉ dẫn này khỏi chỉ dẫn tiếp theo. Trong (energy + 2).log(), energy chỉ giá trị 5, nên chương trình tính và hiển thị 7. Một cái tên cho phép mã phía sau dùng giá trị đã tạo trước đó.",
-          "predict": "Chọn giá trị của energy và lượng cần cộng để kết quả là 14. Hai vị trí nào quyết định kết quả đó?",
-          "reflect": "Lần theo giá trị mà cái tên đại diện, rồi xem nó tham gia phép cộng thế nào. In một con số ở nơi khác không chứng minh phép tính thực sự dùng energy."
-        },
-        "score": {
-          "read": "score là đầu vào do bài tập cung cấp. > dùng để so sánh hai giá trị. if kiểm tra score > 9 có đúng không; nếu đúng thì chọn khối đầu trong dấu ngoặc nhọn sau then, nếu không thì else chọn khối còn lại. Chỉ khối được chọn mới hiển thị một giá trị.",
-          "predict": "Chương trình nên hiển thị gì khi điểm là 9 và 10? Cùng một đoạn mã phải xử lý được hai phía của ranh giới.",
-          "reflect": "Dùng bộ chọn đầu vào để kiểm tra từng kết quả thực tế. Ở 9 kết quả là 0; ở 10 là 1. Qua một đầu vào chưa đủ để chứng minh quy tắc đúng."
-        },
-        "select": {
-          "read": "choose(2) gọi hàm chọn trò chơi của máy chơi game cầm tay. Số 2 trong ngoặc là một đối số: thông tin truyền cho hàm. Nó chọn băng thứ hai, Tank Defense, nhưng chưa bắt đầu trò chơi.",
-          "predict": "Muốn chọn băng thứ ba thì cần đổi đối số nào? Trạng thái của nó nên là ready hay running?",
-          "reflect": "Kiểm tra cả trò chơi được chọn lẫn trạng thái. choose chọn băng; start bắt đầu một lượt chơi. Đây là các hàm của máy chơi game này, không phải thư viện chuẩn của Tolang."
-        },
-        "control": {
-          "read": "start() khởi động trò chơi xe tăng đã chuẩn bị, rồi right() di chuyển xe tăng sang phải. Các lệnh gọi này thực hiện hành động thay vì hiển thị con số. Thứ tự rất quan trọng: lệnh di chuyển trước khi trò chơi bắt đầu sẽ không có tác dụng.",
-          "predict": "Bạn sẽ thêm fire() ở đâu để xe tăng di chuyển trước phát bắn đầu tiên?",
-          "reflect": "So sánh vị trí xe tăng trước và sau khi chạy, rồi kiểm tra số lần bắn. Bài tập kiểm tra một chuyển động thực sự có xảy ra trước phát bắn thực sự đầu tiên hay không."
-        },
-        "repeat": {
-          "read": "[1, 2] là danh sách gồm hai giá trị. for n in [1, 2] chạy khối lệnh trong dấu ngoặc nhọn một lần cho mỗi giá trị; n là tên của giá trị hiện tại. Ở đây khối lệnh gọi right(), nên ví dụ di chuyển khối sang phải hai lần sau khi bắt đầu.",
-          "predict": "Cần bao nhiêu phần tử trong danh sách để tạo ra ba lần di chuyển? Chỉ dẫn nào nên chạy một lần trước vòng lặp?",
-          "reflect": "Kiểm tra cột bắt đầu và cột kết thúc. Vòng lặp phải tạo ra ba lần di chuyển; sao chép ba lệnh gọi không chứng minh bạn đã lặp bằng vòng lặp."
-        },
-        "finish": {
-          "read": "Bản xem trước này đã có một trò chơi đang chạy. pause() tạm dừng để có thể tiếp tục sau đó. finish() kết thúc lượt hiện tại. Tên hàm cho biết thao tác; trạng thái trò chơi cho thấy thao tác đó đã làm gì.",
-          "predict": "Sau pause(), trò chơi có thể tiếp tục không? Lệnh gọi nào sẽ đổi lượt đang chạy này thành ended?",
-          "reflect": "Đọc trạng thái bên cạnh trò chơi. Chỉ nhìn một hình ảnh đứng yên không đủ để phân biệt trò chơi đang tạm dừng hay đã kết thúc."
-        },
-        "strategy": {
-          "read": "x và targetX là các đầu vào từ trạng thái trò chơi hiện tại. Ví dụ nhỏ di chuyển sang phải khi x < targetX, nhưng gọi drop() để rơi trong mọi trường hợp khác, nên xử lý sai khi mục tiêu ở bên trái. Máy chơi game liên tục chạy chiến lược của bạn với đầu vào mới; mỗi lần chạy chọn một hành động tiếp theo.",
-          "predict": "Hãy liệt kê ba trường hợp: mục tiêu ở bên phải, mục tiêu ở bên trái và đã thẳng hàng. Mỗi trường hợp nên thực hiện hành động nào?",
-          "reflect": "Kiểm tra các tình huống bắt đầu khác nhau. Cùng một chiến lược phải di chuyển được theo cả hai hướng và chỉ rơi khi đã thẳng hàng. Bạn đã nối đầu vào, phán đoán và hành động thành một chương trình."
-        }
-      }
-    }
+    ]
   },
   "academy": {
     "eyebrow": "Vừa chơi vừa học",

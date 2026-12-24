@@ -29,9 +29,9 @@ test('every published example passes against real interpreter and game engines',
 test('new starters expose complete syntax without already satisfying their learning goals', () => {
   const score = arcadeLearningSteps.find(step => step.id === 'score');
   const strategy = arcadeLearningSteps.find(step => step.id === 'strategy');
-  assert.equal(score.starter, 'if score > 9 then { 0.log() } else { 0.log() }');
-  assert.match(strategy.starter, /if x < targetX then \{ left\(\) \}/);
-  assert.match(strategy.starter, /if x > targetX then \{ right\(\) \} else \{ drop\(\) \}/);
+  assert.equal(score.starter, 'if score > 9 then 0.log() else 0.log()');
+  assert.equal(strategy.starter, 'if x < targetX then left()\nelse if x > targetX then right()\nelse drop()');
+  for (const step of arcadeLearningSteps) for (const source of [step.starter, step.example]) assert.equal(/[{;]/.test(source), step.id === 'repeat' && source === step.example, `${step.id}: braces only where a loop needs them`);
   for (const step of arcadeLearningSteps.slice(5)) assert.equal(inspectArcadeLearning(step.id, step.starter).ok, false, step.id);
 });
 

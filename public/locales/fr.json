@@ -1149,75 +1149,75 @@
     "sameIdea": "Un objectif, des codes différents",
     "comparisonScope": "Ces exemples produisent les mêmes résultats numériques simples. Seul Tolang s'exécute ici. Des résultats identiques ne signifient pas que les types, l'ordonnancement ou les modèles d'exécution sont identiques.",
     "stack": {
-        "title": "Même fonctionnalité, bien moins de couches",
-        "intro": "Une application Web2 relie ses données au moyen de serveurs, d’API et de bases de données. Chaque couche est développée et déployée séparément. Tolang intègre la gestion des états et des messages directement dans le langage. Les programmes s’exécutent sur le réseau ALUX, qui prend en charge ces couches intermédiaires.",
-        "web2Title": "Web2 traditionnel",
-        "tolangTitle": "Tolang sur ALUX",
-        "web2Layers": [
-            [
-                "Pages et composants",
-                "Formulaires, gestion de l’état, encapsulation des requêtes"
-            ],
-            [
-                "Couche API",
-                "Routage, validation des entrées, authentification"
-            ],
-            [
-                "Serveur d’applications",
-                "Logique de lecture et d’écriture, concurrence, transactions"
-            ],
-            [
-                "Base de données",
-                "Tables, migrations, sauvegardes"
-            ],
-            [
-                "Synchronisation en temps réel",
-                "Files de messages, push, mise en cache"
-            ],
-            [
-                "Mise en production et exploitation",
-                "Transpilation, regroupement des ressources, images, déploiement, supervision"
-            ]
+      "title": "Même fonctionnalité, bien moins de couches",
+      "intro": "Une application Web2 relie ses données au moyen de serveurs, d’API et de bases de données. Chaque couche est développée et déployée séparément. Tolang intègre la gestion des états et des messages directement dans le langage. Les programmes s’exécutent sur le réseau ALUX, qui prend en charge ces couches intermédiaires.",
+      "web2Title": "Web2 traditionnel",
+      "tolangTitle": "Tolang sur ALUX",
+      "web2Layers": [
+        [
+          "Pages et composants",
+          "Formulaires, gestion de l’état, encapsulation des requêtes"
         ],
-        "tolangLayers": [
-            [
-                "Page",
-                "Affichage et saisie uniquement"
-            ],
-            [
-                "Programme Tolang",
-                "Les canaux conservent l’état ; envoyer un message revient à effectuer un appel"
-            ],
-            [
-                "Réseau ALUX",
-                "Stockage par consensus, synchronisation des nœuds, possibilité de rejouer et de vérifier les exécutions"
-            ]
+        [
+          "Couche API",
+          "Routage, validation des entrées, authentification"
         ],
-        "exampleTitle": "Exemple : un meilleur score partagé",
-        "exampleIntro": "Un joueur soumet un score. S’il dépasse le meilleur score actuel, il le remplace. Les deux implémentations réalisent la même opération et affichent le nouveau meilleur score, 120.",
-        "web2Files": [
-            "Table de base de données",
-            "Point de terminaison du serveur",
-            "Appel côté client"
+        [
+          "Serveur d’applications",
+          "Logique de lecture et d’écriture, concurrence, transactions"
         ],
-        "tolangFile": "Programme Tolang",
-        "tolangNote": "best et submit sont deux canaux. Soumettre un score consiste à envoyer un message à submit. La réception conjointe récupère simultanément le score soumis et le meilleur score actuel, les compare et replace la valeur la plus élevée dans best. Modifiez la valeur 120, puis relancez le code.",
-        "run": "Exécuter ce code Tolang",
-        "output": "Sortie",
-        "error": "Ce code ne peut pas encore être exécuté. Vérifiez les parenthèses, les accolades et les noms des canaux.",
-        "buildTitle": "Du code terminé à la mise en ligne",
-        "web2Build": [
-            "Transpiler TypeScript en JavaScript",
-            "Regrouper les ressources du front-end",
-            "Construire une image du serveur",
-            "Déployer le serveur et migrer la base de données",
-            "Configurer le domaine, les certificats et la supervision"
+        [
+          "Base de données",
+          "Tables, migrations, sauvegardes"
         ],
-        "tolangBuild": [
-            "Compiler en bytecode TVM avec toc build",
-            "Soumettre le bytecode dans une transaction pour l’exécuter sur le réseau ALUX"
+        [
+          "Synchronisation en temps réel",
+          "Files de messages, push, mise en cache"
         ],
-        "scope": "La partie Web2 présente une version simplifiée de l’approche habituelle. Les projets réels doivent également gérer l’authentification, les conflits d’écriture, le déploiement et l’exploitation."
+        [
+          "Mise en production et exploitation",
+          "Transpilation, regroupement des ressources, images, déploiement, supervision"
+        ]
+      ],
+      "tolangLayers": [
+        [
+          "Page",
+          "Affichage et saisie uniquement"
+        ],
+        [
+          "Programme Tolang",
+          "Les canaux conservent l’état ; envoyer un message revient à effectuer un appel"
+        ],
+        [
+          "Réseau ALUX",
+          "Stockage par consensus, synchronisation des nœuds, possibilité de rejouer et de vérifier les exécutions"
+        ]
+      ],
+      "exampleTitle": "Exemple : un meilleur score partagé",
+      "exampleIntro": "Un joueur soumet un score. S’il dépasse le meilleur score actuel, il le remplace. Les deux implémentations réalisent la même opération et affichent le nouveau meilleur score, 120.",
+      "web2Files": [
+        "Table de base de données",
+        "Point de terminaison du serveur",
+        "Appel côté client"
+      ],
+      "tolangFile": "Programme Tolang",
+      "tolangNote": "best et submit sont deux canaux. Soumettre un score consiste à envoyer un message à submit. La réception conjointe récupère simultanément le score soumis et le meilleur score actuel, les compare et replace la valeur la plus élevée dans best. Modifiez la valeur 120, puis relancez le code.",
+      "run": "Exécuter ce code Tolang",
+      "output": "Sortie",
+      "error": "Ce code ne peut pas encore être exécuté. Vérifiez les parenthèses, les accolades et les noms des canaux.",
+      "buildTitle": "Du code terminé à la mise en ligne",
+      "web2Build": [
+        "Transpiler TypeScript en JavaScript",
+        "Regrouper les ressources du front-end",
+        "Construire une image du serveur",
+        "Déployer le serveur et migrer la base de données",
+        "Configurer le domaine, les certificats et la supervision"
+      ],
+      "tolangBuild": [
+        "Compiler en bytecode TVM avec toc build",
+        "Soumettre le bytecode dans une transaction pour l’exécuter sur le réseau ALUX"
+      ],
+      "scope": "La partie Web2 présente une version simplifiée de l’approche habituelle. Les projets réels doivent également gérer l’authentification, les conflits d’écriture, le déploiement et l’exploitation."
     },
     "reference": "Documentation officielle du langage",
     "difference": "À surveiller en changeant de langage",
@@ -2291,109 +2291,181 @@
   },
   "arcadeLearning": {
     "title": "De votre première instruction au contrôle d’un jeu",
-    "intro": "Faites d’abord afficher un nombre à l’ordinateur. Utilisez ensuite du code pour choisir et piloter un jeu sur la console portable. Exécutez chaque étape, observez le résultat et essayez vos propres modifications.",
-    "step": "Exercice actuel",
-    "goal": "Votre objectif",
     "editor": "Votre code Tolang",
-    "run": "Exécuter et vérifier",
-    "hint": "Donnez-moi un indice",
-    "meaning": "Comment ce code fonctionne",
-    "reset": "Rétablir le code de départ de cette étape",
-    "confirmReset": "Confirmer le rétablissement",
-    "cancel": "Conserver mon code",
-    "output": "L’ordinateur affiche",
     "game": "Jeu après l’exécution",
-    "before": "Avant l’exécution",
-    "after": "Après l’exécution",
     "actual": "Résultat réel",
     "expected": "Résultat attendu",
-    "replay": "Revoir l’exécution",
     "case": "Essayer une autre entrée",
-    "passed": "Étape terminée. Comparez votre code au résultat, puis continuez.",
     "needsWork": "L’objectif n’est pas encore atteint. Observez le résultat réel, modifiez un élément et réessayez.",
     "next": "Étape suivante",
     "saveError": "Vos modifications n’ont pas pu être enregistrées. Réessayez avant de continuer.",
-    "saving": "Enregistrement de votre travail…",
     "continueCourse": "Continuer avec les fonctions et les messages",
     "play": "Essayer librement la console portable",
     "complete": "Vous avez utilisé du code pour exécuter, décider, choisir et piloter un jeu. Continuez à apprendre ou essayez votre propre programme sur la console portable.",
-    "practice": "Il s’agit d’un aperçu pour apprendre. Il ne modifie pas votre partie actuelle et n’envoie aucun score au classement.",
-    "input": "Entrée de cette exécution",
-    "state": "État du jeu",
     "score": "Score",
     "placed": "Pièces posées",
     "shots": "Tirs effectués",
-    "position": "Position horizontale",
-    "ready": "Prêt",
-    "running": "En cours",
-    "ended": "Terminé",
-    "scope": "La console portable fournit les fonctions de sélection, de déplacement et de tir. Tolang exprime leur ordre, les conditions, les boucles et les calculs.",
+    "trackLabel": "Étapes de l’exercice",
+    "position": "Étape {n} sur {total}",
+    "done": "terminée",
+    "run": "Exécuter et vérifier",
+    "hint": "Voir un indice",
+    "reset": "Reprendre le code de départ",
+    "confirmReset": "Oui, le reprendre",
+    "cancel": "Garder le mien",
+    "output": "Résultat",
+    "predictTitle": "Devinez d’abord",
+    "replay": "Revoir",
+    "passed": "C’est réussi !",
+    "syntaxAt": "Quelque chose ne va pas vers le caractère {n}, et l’ordinateur ne peut pas lire cette ligne. Regardez l’endroit marqué ci-dessous.",
+    "exampleTitle": "Voir un exemple",
+    "wordsTitle": "Trois mots que vous venez d’utiliser",
+    "runExample": "Exécuter cet exemple",
+    "xPosition": "Position horizontale",
+    "stages": [
+      "Découvrir le code",
+      "Calculer et décider",
+      "Contrôler un jeu"
+    ],
+    "words": [
+      [
+        "Code",
+        "Les instructions que vous écrivez pour l’ordinateur. Ici, le langage s’appelle Tolang."
+      ],
+      [
+        "Exécuter",
+        "Faire suivre le code à l’ordinateur. Exécutez-le de nouveau après chaque changement."
+      ],
+      [
+        "Résultat",
+        "Ce que l’ordinateur affiche à la fin. Un code peut fonctionner et donner un mauvais résultat : regardez-le toujours."
+      ]
+    ],
     "steps": {
       "run": {
-        "title": "Faites afficher un nombre à l’ordinateur",
-        "goal": "Cliquez sur « Exécuter et vérifier » pour faire afficher 7 à l’ordinateur.",
-        "meaning": "7 est la valeur à afficher. .log() l’affiche dans la zone de sortie. Le code est un ensemble d’instructions exécutables.",
-        "hint": "Exécutez le 7.log() déjà présent et comparez-le au résultat."
+        "title": "Faire afficher un nombre à l’ordinateur",
+        "goal": "Une ligne de code est déjà prête ci-dessous. Cliquez sur « {run} » pour que l’ordinateur affiche 7.",
+        "hint": "Il n’y a rien à changer. Cliquez simplement sur « {run} ».",
+        "parts": [
+          "Le nombre à afficher.",
+          "Affiche le nombre placé devant."
+        ],
+        "predict": "Le code contient 7. Qu’est-ce qui apparaîtra ici quand vous l’exécuterez ?",
+        "reflect": "L’ordinateur fait ce que vous écrivez. Il y a 7 devant `.log()`, donc il affiche 7."
       },
       "change": {
-        "title": "Changez le code, changez le résultat",
-        "goal": "Remplacez 7 par 9, puis exécutez le programme pour afficher 9.",
-        "meaning": "L’ordinateur utilise la valeur que vous écrivez. Après une modification, exécutez de nouveau le code pour obtenir le nouveau résultat.",
-        "hint": "Conservez .log() et remplacez seulement le nombre qui le précède par 9."
+        "title": "Modifier le code",
+        "goal": "Remplacez 7 par 9, puis exécutez de nouveau le code pour que l’ordinateur affiche 9.",
+        "hint": "Changez seulement le nombre devant `.log()`. Ne touchez pas au reste.",
+        "parts": [
+          "Écrivez le nombre que vous voulez voir.",
+          "Ne change pas. Il sert à afficher n’importe quel nombre."
+        ],
+        "predict": "Si vous changez le code sans l’exécuter, le résultat changera-t-il ?",
+        "reflect": "Pas tout seul. L’ordinateur suit le nouveau code seulement quand vous l’exécutez de nouveau."
       },
       "repair": {
-        "title": "Comprenez et corrigez une petite erreur",
-        "goal": "Complétez l’instruction pour qu’elle affiche de nouveau 7.",
-        "meaning": "Les parenthèses et la ponctuation font partie du code. Sans parenthèse fermante, l’ordinateur ne peut pas exécuter cette instruction.",
-        "hint": "Vérifiez les deux parenthèses après .log et ajoutez la parenthèse fermante ) manquante."
+        "title": "Corriger une petite erreur",
+        "goal": "Il manque un symbole dans cette ligne. Ajoutez-le pour que l’ordinateur affiche 7.",
+        "hint": "Regardez juste après `.log(`. Il manque une `)`.",
+        "parts": [
+          "La parenthèse ouvrante marque le début.",
+          "La parenthèse fermante marque la fin. Elles vont par deux : s’il en manque une, l’ordinateur ne peut pas lire la ligne."
+        ],
+        "predict": "Quel symbole a perdu son autre moitié ?",
+        "reflect": "Avec les deux parenthèses, l’ordinateur peut lire la ligne. Tout le monde fait ce genre d’erreur : allez à l’endroit marqué et corrigez."
       },
       "calculate": {
-        "title": "Laissez l’ordinateur calculer",
-        "goal": "Écrivez une addition qui calcule et affiche 11.",
-        "meaning": "L’addition entre parenthèses produit d’abord un résultat, puis .log() l’affiche. Le calcul doit réellement contribuer à produire 11.",
-        "hint": "Vous pouvez remplacer 2 + 3 par 4 + 7, ou choisir d’autres nombres dont la somme vaut 11."
+        "title": "Faire calculer l’ordinateur",
+        "goal": "Écrivez une addition qui donne 11 et affichez le résultat.",
+        "hint": "Remplacez `2 + 3` par deux autres nombres dont la somme est 11.",
+        "parts": [
+          "L’addition. Elle donne 5.",
+          "Ce qui est entre parenthèses est calculé en premier.",
+          "Affiche le résultat."
+        ],
+        "predict": "Quels sont les deux nombres dont la somme est 11 ?",
+        "reflect": "L’ordinateur calcule d’abord ce qui est entre parenthèses, puis affiche le résultat."
       },
       "name": {
-        "title": "Donnez un nom à une valeur",
-        "goal": "Associez un nombre à un nom, puis utilisez ce nom dans une addition pour afficher 14.",
-        "meaning": "let associe un nom à une valeur. Utiliser ce nom ensuite permet de lire la valeur. Vous pouvez choisir le nom.",
-        "hint": "Par exemple, associez energy à 10, puis affichez le résultat de energy + 4."
+        "title": "Donner un nom à un nombre",
+        "goal": "Appelez un nombre `energy`, puis ajoutez-lui un autre nombre pour que l’ordinateur affiche 14.",
+        "hint": "Donnez à `energy` la valeur 10. Combien manque-t-il pour arriver à 14 ?",
+        "parts": [
+          "Donne au nombre 5 le nom energy.",
+          "energy vaut 5, donc on calcule ici 5 + 2."
+        ],
+        "predict": "Pour obtenir 14, combien pourrait valoir energy, et qu’ajouteriez-vous ?",
+        "reflect": "Une fois qu’un nombre a un nom, la suite du code peut le réutiliser. Changez-le à un endroit, et il change partout où il est utilisé."
       },
       "score": {
-        "title": "Prenez une décision selon le score",
-        "goal": "score est le score reçu en entrée. Affichez 1 à partir de 10 points, sinon 0.",
-        "meaning": "if choisit une branche selon une condition. Le même programme doit traiter 0, 9, 10, 12 et 20. Un score de 10 exactement atteint aussi l’objectif.",
-        "hint": "Testez score > 9. Affichez 1 dans then et, dans le cas contraire, 0 dans else."
+        "title": "Laisser l’ordinateur décider",
+        "goal": "`score` est le nombre de points. Affichez 1 à partir de 10 points, et 0 en dessous.",
+        "hint": "Quand le score dépasse 9, l’ordinateur fait ce qui suit `then`. Quel nombre faut-il y mettre ?",
+        "parts": [
+          "Si le score dépasse 4,",
+          "afficher 5 ;",
+          "sinon, afficher 3."
+        ],
+        "predict": "Que faut-il afficher pour 9 points ? Et pour 10 ?",
+        "reflect": "La même ligne a été essayée avec cinq scores. À chaque fois, l’ordinateur vérifie d’abord, puis fait l’une des deux choses."
       },
       "select": {
-        "title": "Choisissez un jeu avec du code",
-        "goal": "Sélectionnez avec du code la cartouche 3, « Patrouille stellaire », et laissez-la prête sans la démarrer.",
-        "meaning": "choose(3) sélectionne le troisième jeu de la console portable. Choisir un jeu et le démarrer sont deux actions distinctes. Vous décidez quand commencer.",
-        "hint": "Remplacez le nombre de choose(1) par 3. N’écrivez pas encore start()."
+        "title": "Choisir un jeu avec du code",
+        "goal": "Choisissez le jeu 3, « {game3} », sans le démarrer pour l’instant.",
+        "hint": "Remplacez le 1 entre parenthèses par 3.",
+        "parts": [
+          "Choisit un jeu. Cette instruction est fournie par la console portable.",
+          "Le jeu numéro 2, « {game2} »."
+        ],
+        "predict": "Le jeu démarre-t-il tout seul une fois choisi ?",
+        "reflect": "Non. `choose` sert seulement à choisir le jeu. C’est `start` qui le démarre."
       },
       "control": {
-        "title": "Déplacez-vous, puis tirez",
-        "goal": "Démarrez le jeu de chars, déplacez-vous vers la droite, puis tirez.",
-        "meaning": "Le programme pilote le vrai jeu dans l’ordre de vos instructions. start() le démarre, right() déplace vers la droite et fire() tire.",
-        "hint": "Après start(), ajoutez d’abord right(), puis fire(). Séparez les instructions par des points-virgules ou des sauts de ligne."
+        "title": "Faire avancer le char",
+        "goal": "Démarrez le jeu, déplacez le char vers la droite, puis tirez.",
+        "hint": "Ajoutez deux lignes sous `start()` : d’abord `right()`, puis `fire()`.",
+        "parts": [
+          "Démarre le jeu.",
+          "Avance un peu vers la droite."
+        ],
+        "predict": "Si vous tirez d’abord et bougez ensuite, le résultat sera-t-il le même ?",
+        "reflect": "L’ordinateur va de haut en bas, une ligne après l’autre. Un autre ordre donne un autre résultat."
       },
       "repeat": {
-        "title": "Répétez un déplacement avec une boucle",
-        "goal": "Démarrez le jeu de blocs et utilisez une boucle pour déplacer la pièce actuelle de trois cases vers la droite.",
-        "meaning": "Une boucle répète les actions entre ses accolades. Elle doit réellement provoquer les trois déplacements ; une boucle sans rapport ne compte pas.",
-        "hint": "Commencez par start(), puis essayez for n in [1, 2, 3] { right() }."
+        "title": "Répéter une action",
+        "goal": "Utilisez une boucle pour déplacer le bloc de 3 colonnes vers la droite.",
+        "hint": "Remplacez la ligne `right()` par `for n in [1, 2, 3] { right() }`.",
+        "parts": [
+          "Un groupe de nombres. On répète une fois pour chaque nombre.",
+          "Prend un nombre à la fois et l’appelle n.",
+          "L’action à répéter s’écrit entre accolades : l’ordinateur sait ainsi quelles lignes font partie de la boucle."
+        ],
+        "predict": "Pour bouger 3 fois, combien de nombres faut-il entre les crochets ?",
+        "reflect": "Trois nombres, donc trois répétitions. Pour aller plus loin, il suffit d’ajouter des nombres."
       },
       "finish": {
-        "title": "Terminez une partie avec du code",
-        "goal": "Le jeu est déjà en cours. Terminez cette partie avant sa fin avec du code.",
-        "meaning": "pause() met la partie en pause pour pouvoir la reprendre plus tard. finish() termine la partie actuelle.",
-        "hint": "Remplacez pause() par finish() et observez l’état du jeu."
+        "title": "Terminer la partie",
+        "goal": "Une partie est en cours. Terminez-la avec du code.",
+        "hint": "Remplacez `pause()` par `finish()`.",
+        "parts": [
+          "Met le jeu en pause. Vous pourrez continuer plus tard."
+        ],
+        "predict": "Quelle est la différence entre mettre en pause et terminer ?",
+        "reflect": "`pause()` arrête seulement le jeu un moment. `finish()` termine la partie. Le texte sous l’image vous dit ce qui s’est passé."
       },
       "strategy": {
-        "title": "Écrivez une stratégie automatique pour les blocs",
-        "goal": "Déplacez la pièce vers targetX et faites-la tomber une fois alignée. La même stratégie doit gérer des cibles à gauche comme à droite.",
-        "meaning": "x est la position actuelle de la pièce et targetX la position conseillée. La console portable lit continuellement le nouvel état et exécute votre stratégie. Les conditions déterminent l’action suivante.",
-        "hint": "Utilisez right() si x est inférieur à targetX, left() s’il est supérieur et drop() s’ils sont égaux. Écrivez des conditions pour les trois cas."
+        "title": "Laisser le bloc trouver sa place",
+        "goal": "Amenez le bloc jusqu’à sa cible et lâchez-le seulement quand il est aligné. La cible peut être à gauche ou à droite.",
+        "hint": "Pour l’instant, la gauche et la droite sont inversées. Utilisez `right()` si la cible est à droite et `left()` si elle est à gauche.",
+        "parts": [
+          "Où se trouve le bloc.",
+          "Où il doit aller.",
+          "Si la cible est à droite, aller à droite.",
+          "Dans tous les autres cas, lâcher le bloc. C’est une erreur quand la cible est à gauche."
+        ],
+        "predict": "La cible peut être à droite, à gauche ou déjà alignée. Que faut-il faire dans chaque cas ?",
+        "reflect": "La console exécute ce code encore et encore. À chaque fois, il regarde la position et choisit le mouvement suivant. Votre petit programme joue maintenant tout seul."
       }
     },
     "strategyTitle": "Transformez vos acquis en stratégie de jeu",
@@ -2406,39 +2478,7 @@
       "Combinez la position de la nourriture avec les quatre indicateurs de danger. Assurez d’abord des changements de direction sans collision, puis cherchez à allonger le serpent.",
       "Déplacez la raquette selon la position et la vitesse de la balle. Renvoyez-la d’abord de façon fiable, puis essayez de prévoir son point de chute.",
       "Lisez le type des cases voisines et planifiez vos poussées. Utilisez undo() pour revoir les erreurs et améliorer la stratégie."
-    ],
-    "scaffold": {
-      "foundationTitle": "Avant votre première ligne de code",
-      "foundationIntro": "Programmer consiste à transformer un objectif en instructions précises qu’un ordinateur peut exécuter. Ici, votre premier objectif est simplement de faire apparaître un nombre. Vous pouvez commencer sur cette page, sans rien installer.",
-      "terms": [
-        {"title": "Code : les instructions que vous écrivez", "text": "Un langage de programmation donne une forme écrite à ces instructions. Tolang est le langage que vous utiliserez ici. L’éditeur ci-dessous vous permet d’écrire son code."},
-        {"title": "Exécuter : demander à l’ordinateur de les réaliser", "text": "Écrire ou modifier du code ne le lance pas. Appuie sur « {run} » pour exécuter la version présente dans ton éditeur. Un message signalera le code que l’ordinateur ne comprend pas."},
-        {"title": "Sortie : ce que produit le programme", "text": "Le résultat apparaît à côté de votre code ou sous celui-ci, sur un petit écran. Un programme peut afficher un nombre ou modifier un jeu. Un programme peut s’exécuter correctement tout en produisant un résultat incorrect."}
-      ],
-      "stages": ["Lire, exécuter et corriger", "Calculer et prendre des décisions", "Piloter un jeu avec Tolang"],
-      "workedTitle": "Lire un petit exemple",
-      "runExample": "Exécuter cet exemple",
-      "exampleOutput": "Cet exemple a effectivement produit",
-      "exampleNote": "L’exemple a son propre résultat. Votre code et votre progression dans l’exercice restent inchangés.",
-      "practiceTitle": "Essayez maintenant un autre objectif",
-      "prediction": "Avant d’exécuter : prévoyez ce qui va se passer",
-      "predictionLabel": "Votre prédiction (facultatif ; non notée)",
-      "compare": "Comparez votre prédiction au résultat réel",
-      "reflectionTitle": "Ce qu’il faut observer dans votre résultat",
-      "steps": {
-        "run": {"read": "Dans 3.log(), 3 est la valeur à afficher. Le point attache l’opération log à cette valeur ; () l’appelle. Ici, log signifie afficher une valeur dans la zone de sortie. L’exécution de cet exemple affiche 3.", "predict": "L’exemple utilise 3, mais votre éditeur contient 7. Quel nombre votre propre code affichera-t-il ?", "reflect": "Comparez la valeur avant .log() à la sortie réelle. Vous avez relié une instruction écrite à une action de l’ordinateur."},
-        "change": {"read": "4.log() affiche 4. Modifier le nombre modifie les données ; conserver .log() conserve la même opération d’affichage. Vous n’avez pas besoin d’une nouvelle commande pour chaque nombre.", "predict": "Quelle partie faut-il modifier pour afficher 9 ? Que se passe-t-il si vous modifiez le code sans l’exécuter de nouveau ?", "reflect": "Après la modification, exécutez de nouveau. Vérifiez que la sortie réelle est 9 ; le résultat précédent ne change qu’après l’exécution du nouveau code."},
-        "repair": {"read": "2.log() possède une parenthèse ouvrante et une parenthèse fermante. Elles vont ensemble, même si rien ne se trouve entre les deux. L’exercice en retire volontairement une. C’est une erreur de syntaxe : la forme écrite est incomplète.", "predict": "Trouvez le symbole manquant dans votre éditeur. Ajouter un autre nombre corrigera-t-il une parenthèse manquante ?", "reflect": "Corrigez d’abord les parenthèses, puis vérifiez la valeur. Un code que l’ordinateur peut lire et une sortie qui atteint un objectif sont deux vérifications distinctes."},
-        "calculate": {"read": "Dans (2 + 3).log(), l’ordinateur calcule d’abord 2 + 3. Les parenthèses regroupent ce calcul, puis .log() affiche son résultat, 5. C’est une expression : du code qui calcule une valeur.", "predict": "Choisissez deux nombres dont la somme vaut 11. Qu’est-ce qui devrait apparaître lorsque .log() affiche leur somme ?", "reflect": "Vérifiez à la fois l’addition et sa sortie. Afficher directement 11 donne le bon nombre, mais cet exercice demande à votre programme de le calculer."},
-        "name": {"read": "let energy = 5 donne le nom energy à la valeur 5. Le point-virgule sépare cette instruction de la suivante. Dans (energy + 2).log(), energy désigne 5 ; le programme calcule et affiche donc 7. Un nom permet au code suivant d’utiliser une valeur précédente.", "predict": "Choisissez la valeur nommée energy et la quantité à ajouter pour obtenir 14. Quels sont les deux endroits qui contrôlent ce résultat ?", "reflect": "Suivez la valeur nommée jusque dans l’addition. Afficher un nombre ailleurs ne montrerait pas que votre calcul a réellement utilisé energy."},
-        "score": {"read": "score est une entrée fournie par cet exercice. > compare deux valeurs. if vérifie si score > 9 est vrai ; il sélectionne alors le premier bloc entre accolades, sinon else sélectionne l’autre bloc. Seul le bloc sélectionné affiche une valeur.", "predict": "Que devrait afficher le programme avec les scores 9 et 10 ? Le même code doit gérer les deux côtés de la limite.", "reflect": "Utilisez le sélecteur d’entrée pour examiner chaque résultat réel. À 9, le résultat est 0 ; à 10, il est 1. Une seule entrée ne suffit pas à montrer que la règle fonctionne."},
-        "select": {"read": "choose(2) appelle la fonction de sélection de jeux de la console portable. Le 2 entre parenthèses est un argument : une information transmise à cette fonction. Il sélectionne la deuxième cartouche, Tank Defense, sans démarrer de jeu.", "predict": "Pour sélectionner la troisième cartouche, quel argument faut-il modifier ? Son état doit-il être prêt ou en cours ?", "reflect": "Vérifiez à la fois le jeu sélectionné et son état. choose sélectionne une cartouche ; start lance une partie. Ces fonctions appartiennent à cette console portable, et non à la bibliothèque standard de Tolang."},
-        "control": {"read": "start() démarre le jeu de chars préparé, puis right() déplace le char vers la droite. Ces appels effectuent des actions au lieu d’afficher des nombres. Leur ordre compte : une commande de déplacement avant le démarrage du jeu n’a aucun effet.", "predict": "Où ajouterez-vous fire() pour que le char se déplace avant son premier tir ?", "reflect": "Comparez la position du char avant et après l’exécution, puis vérifiez ses tirs. L’exercice vérifie qu’un déplacement réel a eu lieu avant un tir réel."},
-        "repeat": {"read": "[1, 2] est une liste de deux valeurs. for n in [1, 2] exécute le bloc entre accolades une fois pour chaque valeur ; n désigne la valeur courante. Ici, le bloc appelle right(), donc cet exemple déplace le bloc deux fois vers la droite après le démarrage.", "predict": "Combien d’entrées dans la liste produiraient trois déplacements ? Quelle instruction devrait s’exécuter une fois avant la boucle ?", "reflect": "Vérifiez les colonnes de départ et d’arrivée. La boucle doit produire les trois déplacements ; trois appels copiés ne démontreraient pas la répétition par une boucle."},
-        "finish": {"read": "Cet aperçu contient déjà un jeu en cours. pause() le suspend pour pouvoir le reprendre plus tard. finish() termine la manche actuelle. Le nom d’une fonction identifie une opération ; l’état de jeu obtenu montre ce que cette opération a fait.", "predict": "Après pause(), la partie pourrait-elle continuer ? Quel appel transformera cette manche en cours en manche terminée ?", "reflect": "Lisez l’état à côté du jeu. Une image figée ne suffit pas à distinguer un jeu en pause d’un jeu terminé."},
-        "strategy": {"read": "x et targetX sont des entrées de l’état actuel du jeu. Le petit exemple utilise right lorsque x < targetX, mais fait tomber la pièce dans tous les autres cas ; il n’utilise donc pas left pour une cible à gauche. La console portable exécute votre stratégie à plusieurs reprises avec de nouvelles entrées ; une seule exécution choisit l’action suivante.", "predict": "Énumérez trois cas : cible à droite, cible à gauche et déjà alignée. Quelle action correspond à chacun : right, left ou drop ?", "reflect": "Examinez les différents cas de départ. La même stratégie doit utiliser right et left pour se déplacer dans les deux directions et n’exécuter drop que lorsqu’elle est alignée. Vous avez relié une entrée, une décision et une action dans un même programme."}
-      }
-    }
+    ]
   },
   "academy": {
     "eyebrow": "Apprendre en jouant",

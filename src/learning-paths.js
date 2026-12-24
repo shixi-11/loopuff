@@ -8,8 +8,8 @@ export const startSteps=[
  {id:'change',starter:'7.log()',example:'9.log()',logs:['9'],require:[]},
  {id:'repair',starter:'7.log(',example:'7.log()',logs:['7'],require:[]},
  {id:'calculate',starter:'(2 + 3).log()',example:'(4 + 7).log()',logs:['11'],require:['add'],dataRequire:['add']},
- {id:'name',starter:'let energy = 5;\n(energy + 2).log()',example:'let energy = 10;\n(energy + 4).log()',logs:['14'],require:['name','add'],dataRequire:['name','add']},
- {id:'decide',starter:'1.log()',example:'if obstacle < 4 then { 3.log() } else { 1.log() }',require:['if','compare','name'],inputs:[3,4,8,1,0,2]}
+ {id:'name',starter:'let energy = 5\n(energy + 2).log()',example:'let energy = 10\n(energy + 4).log()',logs:['14'],require:['name','add'],dataRequire:['name','add']},
+ {id:'decide',starter:'1.log()',example:'if obstacle < 4 then 3.log() else 1.log()',require:['if','compare','name'],inputs:[3,4,8,1,0,2]}
 ];
 const step=id=>{const value=startSteps.find(item=>item.id===id);if(!value)throw Error('Unknown start step');return value;};
 export function startSource(work,id){return work[startWorkKey(id)]??step(id).starter;}
