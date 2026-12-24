@@ -2766,7 +2766,7 @@
     "dailyLimit": "Cada atributo puede subir como máximo 6 al día entrenando (se reinicia a medianoche, hora de Pekín).",
     "battleTitle": "Combate",
     "battleIntro": "Imprime un movimiento por turno. Al mejor de tres, hasta 30 turnos por ronda.",
-    "battleRules": "Tras cargar, el siguiente ataque hace ×3 de daño. Defender bloquea la mitad de un ataque normal y tres cuartos de uno cargado, pero defender dos turnos seguidos no bloquea nada. Más agilidad actúa primero y esquiva más. luck es un número aleatorio 0–9 cada turno, igual para ambos.",
+    "battleRules": "Defender bloquea la mitad de un ataque normal y tres cuartos de uno cargado, pero defender dos turnos seguidos no bloquea nada. Más agilidad actúa primero y esquiva más. luck es un número aleatorio 0–9 cada turno, igual para ambos.",
     "moves": {
       "attack": "Atacar",
       "defend": "Defender",
@@ -2785,7 +2785,7 @@
     "beaten": "Vencida",
     "yourHpNote": "Vida actual de Loopy: {hp} (depende del aguante)",
     "battleProgram": "Estrategia de combate",
-    "fight": "Empezar al mejor de tres",
+    "fight": "Combatir",
     "matchResult": "{result}: {wins} ganadas, {losses} perdidas",
     "round": "Ronda {n}: {result}, {turns} turnos",
     "outcome": {

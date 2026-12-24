@@ -2766,7 +2766,7 @@
     "dailyLimit": "Jeder Wert steigt durch Training höchstens um 6 pro Tag (Neustart um Mitternacht Pekinger Zeit).",
     "battleTitle": "Kampf",
     "battleIntro": "Gib pro Zug eine Aktion aus. Zwei Siege aus drei Runden, höchstens 30 Züge pro Runde.",
-    "battleRules": "Nach dem Aufladen macht der nächste Angriff ×3 Schaden. Verteidigen blockt die Hälfte eines normalen und drei Viertel eines aufgeladenen Angriffs, zwei Runden hintereinander blockt es aber nichts. Mehr Geschick zieht zuerst und weicht öfter aus. luck ist jede Runde eine Zufallszahl 0–9, für beide Seiten gleich.",
+    "battleRules": "Verteidigen blockt die Hälfte eines normalen und drei Viertel eines aufgeladenen Angriffs, zwei Runden hintereinander blockt es aber nichts. Mehr Geschick zieht zuerst und weicht öfter aus. luck ist jede Runde eine Zufallszahl 0–9, für beide Seiten gleich.",
     "moves": {
       "attack": "Angriff",
       "defend": "Verteidigen",
@@ -2785,7 +2785,7 @@
     "beaten": "Besiegt",
     "yourHpNote": "Loopys Lebenspunkte jetzt: {hp} (hängen von Ausdauer ab)",
     "battleProgram": "Kampfstrategie",
-    "fight": "Zwei aus drei starten",
+    "fight": "Kämpfen",
     "matchResult": "{result}: {wins} gewonnen, {losses} verloren",
     "round": "Satz {n}: {result}, {turns} Runden",
     "outcome": {
