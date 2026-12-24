@@ -33,7 +33,7 @@ body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 .learning-page .page-trail a{color:var(--ui-muted)}
 .learning-page .editor-label{color:var(--ui-muted)}
 .learning-page .practice-editor{border-color:var(--ui-line);background:var(--ui-panel);color:#f2e9d9}
-.learning-page .exercise-code{max-height:none;background:var(--ui-deep);border-color:var(--ui-line);color:var(--ui-muted)}
+.learning-page .exercise-code{max-height:none;padding:16px 18px;border:0;background:#071722;box-shadow:inset 0 2px #050f15;color:var(--ui-ink)}
 .learning-page .signal{color:var(--ui-muted)}
 .learning-page .choice{background:var(--ui-deep);border-color:var(--ui-line);color:var(--ui-muted)}
 .learning-page .choice:hover{background:var(--ui-deep);border-color:var(--ui-line)}
@@ -284,7 +284,7 @@ body[data-phase=play] .arcade-vault-art,body[data-phase=play] .arcade-jump-art{m
 [dir=rtl] .learning-application a>span{display:inline-block;transform:scaleX(-1)}
 
 .lesson-page-body.has-application{max-width:1080px}.completion-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-block:24px}
-.completion-grid>.learning-application{margin:0}.completion-summary{min-width:0}.learning-page[data-stage=complete] .completion-summary .signal{margin-top:0}.completion-summary .dialog-actions{gap:14px 20px}
+.completion-grid>.learning-application{margin:0}.completion-summary{min-width:0}.completion-summary .dialog-actions{gap:14px 20px}
 .learning-application h2{font-size:20px;line-height:1.5;margin:7px 0 10px}
 @media(max-width:850px){.completion-grid{grid-template-columns:1fr;gap:24px}.completion-grid>.learning-application{margin-top:8px}}
 
