@@ -150,7 +150,7 @@ test('all six cartridges can be selected and physical buttons match each actual 
    f.view.select(index);
    assert.equal(f.session.selected,index);
    assert.equal(f.session.status,'ready');
-   assert.equal(f.root.querySelector('[data-game-name]').textContent,['Blocks','Tanks','Flight','Snake','Breakout','Sokoban'][index]);
+   assert.equal(f.root.querySelector('#handheld-title').textContent,['Blocks','Tanks','Flight','Snake','Breakout','Sokoban'][index]);
    assert.equal(f.root.querySelector('[data-motion-commands]').textContent,cartridges[index].commands);
    const disabled=f.pads.filter(button=>button.disabled).map(button=>button.dataset.pad);
    assert.deepEqual(disabled,index===3?['a','b']:index===4?['up','down','b']:[]);
