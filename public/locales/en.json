@@ -2298,6 +2298,7 @@
     "case": "Try another input",
     "needsWork": "The goal is not met yet. Read the actual result, change one thing and try again.",
     "next": "Next step",
+    "previous": "Previous step",
     "saveError": "Your changes could not be saved. Please retry before continuing.",
     "continueCourse": "Continue with functions and messages",
     "play": "Try the handheld freely",

@@ -2298,6 +2298,7 @@
     "case": "Andere Eingabe ausprobieren",
     "needsWork": "Das Ziel ist noch nicht erreicht. Sieh dir das tatsächliche Ergebnis an, ändere eine Sache und versuche es erneut.",
     "next": "Nächster Schritt",
+    "previous": "Vorheriger Schritt",
     "saveError": "Deine Änderungen konnten nicht gespeichert werden. Versuche es vor dem Fortfahren erneut.",
     "continueCourse": "Weiter mit Funktionen und Nachrichten",
     "play": "Auf der Handheld-Konsole frei ausprobieren",
