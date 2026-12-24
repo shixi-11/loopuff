@@ -15,8 +15,8 @@ export function mountTvm(root, {text: t, common: c, errors, lesson, links = [], 
   const images = loadScene(() => { loaded = true; drawn = -1; frame(performance.now()); });
 
   // One sentence for how it ended, and one more when letters or waits are left over.
-  const after = () => told.outcome !== 'received' ? '' : (told.left ? ' ' + prose(t.ends.left, {value: told.left}) : '') + (told.waiting ? ' ' + prose(t.ends.still) : '');
-  const ending = () => told.outcome !== 'error' ? prose(t.ends[told.outcome], {value: told.value}) + after()
+  const after = () => told.outcome !== 'received' ? [] : [...(told.left ? [prose(t.ends.left, {value: told.left})] : []), ...(told.waiting ? [prose(t.ends.still)] : [])];
+  const ending = () => told.outcome !== 'error' ? prose(t.ends[told.outcome], {value: told.value}) + after().map(line => (/[。]$/.test(line) ? '' : ' ') + line).join('')
     : told.code === 'name' ? prose(t.ends.missing, {line: told.line, name: told.name})
     : told.code === 'syntax' ? `${esc(errors.syntax)} ${told.position + 1}` : esc(errors[told.code] || errors.limit);
   function mark(line, wrong = false) {
@@ -29,7 +29,7 @@ export function mountTvm(root, {text: t, common: c, errors, lesson, links = [], 
     const failed = told.outcome === 'error';
     mark(failed ? told.line - 1 : -1, failed); if (failed) reveal(told.line - 1);
     say(ending());
-    el('[data-tvm-try]').hidden = false;
+    el('[data-tvm-try]').hidden = told.source !== tvmPrograms[id];
     el('[data-tvm=replay]').hidden = reduced.matches || !told.beats.length;
     const seen = {home: 'error', taken: 'received', waiting: 'unread', nothing: 'nothing'}[told.scene?.last.state] || 'nothing';
     el('canvas').setAttribute('aria-label', fill(t.scene[seen], {value: told.scene?.last.value ?? ''}));
