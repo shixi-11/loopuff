@@ -87,3 +87,18 @@
  .arcade-leaderboard th,.arcade-leaderboard td{padding-inline:8px}
  .arcade-ranking .btn-main{width:100%}
 }
+
+/* Under the street: where to go on, and every lesson as one short list. */
+.street-next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:24px 0 0}
+.street-next strong{font-weight:600;color:#fff0be;margin-inline-start:6px}
+.street-lessons{margin-top:64px;scroll-margin-top:140px}
+.learning-page .street-lessons h2{margin:0 0 20px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+.street-lessons>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.street-lessons header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.learning-page .street-lessons h3{margin:0;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
+.street-lessons bdi{font:14px/1 var(--mono);color:#688c89}
+.street-lessons .route-nodes{grid-template-columns:minmax(0,1fr);margin:0 0 12px;padding:0}
+.street-lessons .route-nodes a[data-next]{background:#1b3a44;color:#fff0be}
+.street-lessons .route-nodes span:first-child{flex:1}
+.street-lessons small{font-size:14px;color:#ffcc68}
+@media(max-width:850px){.street-lessons>div{grid-template-columns:minmax(0,1fr)}}
