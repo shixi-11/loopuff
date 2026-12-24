@@ -2679,7 +2679,7 @@
   "pet": {
     "title": "Nuôi thú",
     "eyebrow": "Cơ bản · Thú cưng",
-    "intro": "Thú cưng của bạn chỉ nghe theo chương trình: viết Tolang để chăm sóc nó, rồi viết chiến lược đấu để đưa nó đi thi đấu. Mỗi thay đổi đều cho thấy dòng mã nào đã gây ra.",
+    "intro": "Viết Tolang để chăm sóc Loopy, rồi viết chiến thuật cho nó thi đấu.",
     "name": "Loopy",
     "needs": {
       "hunger": "No bụng",
@@ -2698,7 +2698,7 @@
     "careIntro": "Gửi thư tới pet. Loopy làm theo rồi trả lời, tối đa 4 thư mỗi lần chạy.",
     "reference": "Tên và số có thể dùng",
     "careProgram": "Chương trình chăm sóc",
-    "runCare": "Chạy chương trình chăm sóc",
+    "runCare": "Chạy",
     "stop": "Dừng",
     "examples": {
       "own": "Chương trình của tôi",
@@ -2765,7 +2765,7 @@
     },
     "dailyLimit": "Mỗi chỉ số tăng tối đa 6 điểm mỗi ngày qua luyện tập (đặt lại lúc nửa đêm giờ Bắc Kinh).",
     "battleTitle": "Đối đấu",
-    "battleIntro": "Mỗi hiệp, chiến lược của bạn đọc trạng thái hai bên và in ra một chiêu. Thắng hai trong ba ván, mỗi ván tối đa 30 hiệp; cùng chương trình và cùng chỉ số thì kết quả luôn giống nhau.",
+    "battleIntro": "Mỗi lượt in ra một chiêu. Ba ván thắng hai, mỗi ván tối đa 30 lượt.",
     "battleRules": "Sau khi tích lực, đòn đánh tiếp theo gây ×3 sát thương. Phòng thủ chặn một nửa đòn thường và ba phần tư đòn tích lực, nhưng phòng thủ hai hiệp liên tiếp thì không chặn được gì. Bên nhanh nhẹn hơn ra đòn trước và né nhiều hơn. luck là số ngẫu nhiên 0–9 mỗi hiệp, hai bên thấy như nhau.",
     "moves": {
       "attack": "Tấn công",
@@ -2798,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Máu Loopy",
     "rivalHp": "Máu đối thủ",
-    "saveNote": "Thú cưng được lưu trong trình duyệt này và có trong bản sao lưu. Tải lên từ trang tiến độ để giữ trong tài khoản và lấy lại trên thiết bị khác. Thú cưng không tính vào xu sao hay bảng xếp hạng.",
+    "saveNote": "Thú cưng được lưu trong trình duyệt này. Tải lên từ trang tiến độ để lấy lại trên thiết bị khác. Thú cưng không tính vào xu sao hay bảng xếp hạng.",
     "saveFailed": "Thay đổi này chưa được lưu. Có thể một trang khác hoặc một lần khôi phục đã thay đổi tiến độ của bạn. Hãy tải lại trang này hoặc mở trang tiến độ."
   },
   "learningHub": {

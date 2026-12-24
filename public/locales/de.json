@@ -2679,7 +2679,7 @@
   "pet": {
     "title": "Haustier",
     "eyebrow": "Grundlagen · Haustier",
-    "intro": "Dein Haustier hört nur auf Programme: Schreib Tolang, um es zu versorgen, und dann eine Kampfstrategie für Wettkämpfe. Jede Änderung zeigt, welche Codezeile sie ausgelöst hat.",
+    "intro": "Schreib Tolang, um Loopy zu versorgen, und dann eine Strategie für seine Kämpfe.",
     "name": "Loopy",
     "needs": {
       "hunger": "Sättigung",
@@ -2698,7 +2698,7 @@
     "careIntro": "Schick einen Brief an pet. Loopy handelt danach und antwortet, höchstens 4-mal pro Lauf.",
     "reference": "Verfügbare Namen und Zahlen",
     "careProgram": "Pflegeprogramm",
-    "runCare": "Pflegeprogramm ausführen",
+    "runCare": "Ausführen",
     "stop": "Stopp",
     "examples": {
       "own": "Mein Programm",
@@ -2765,7 +2765,7 @@
     },
     "dailyLimit": "Jeder Wert steigt durch Training höchstens um 6 pro Tag (Neustart um Mitternacht Pekinger Zeit).",
     "battleTitle": "Kampf",
-    "battleIntro": "In jeder Runde liest deine Strategie beide Seiten und gibt einen Zug aus. Zwei Gewinnsätze aus drei, höchstens 30 Runden pro Satz; gleiches Programm und gleiche Werte ergeben immer dasselbe Ergebnis.",
+    "battleIntro": "Gib pro Zug eine Aktion aus. Zwei Siege aus drei Runden, höchstens 30 Züge pro Runde.",
     "battleRules": "Nach dem Aufladen macht der nächste Angriff ×3 Schaden. Verteidigen blockt die Hälfte eines normalen und drei Viertel eines aufgeladenen Angriffs, zwei Runden hintereinander blockt es aber nichts. Mehr Geschick zieht zuerst und weicht öfter aus. luck ist jede Runde eine Zufallszahl 0–9, für beide Seiten gleich.",
     "moves": {
       "attack": "Angriff",
@@ -2798,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Loopy LP",
     "rivalHp": "Gegner LP",
-    "saveNote": "Das Haustier wird in diesem Browser gespeichert und ist Teil der Sicherungen. Lade es auf der Fortschrittsseite hoch, um es im Konto zu behalten und auf einem anderen Gerät zurückzuholen. Es zählt nicht für Sternmünzen oder die Bestenliste.",
+    "saveNote": "Das Tier wird in diesem Browser gespeichert. Lade es auf der Fortschrittsseite hoch, um es auf einem anderen Gerät wiederzubekommen. Es zählt nicht für Sternmünzen oder die Rangliste.",
     "saveFailed": "Diese Änderung wurde nicht gespeichert. Eine andere Seite oder eine Wiederherstellung hat deinen Fortschritt vielleicht geändert. Lade diese Seite neu oder öffne die Fortschrittsseite."
   },
   "learningHub": {

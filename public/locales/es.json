@@ -2679,7 +2679,7 @@
   "pet": {
     "title": "Mascota",
     "eyebrow": "Fundamentos · Mascota",
-    "intro": "Tu mascota solo obedece a programas: escribe Tolang para cuidarla y luego una estrategia de combate para llevarla a competir. Cada cambio muestra qué línea de código lo causó.",
+    "intro": "Escribe Tolang para cuidar a Loopy y luego una estrategia para sus combates.",
     "name": "Loopy",
     "needs": {
       "hunger": "Saciedad",
@@ -2698,7 +2698,7 @@
     "careIntro": "Envía una carta a pet. Loopy actúa y responde, hasta 4 veces por ejecución.",
     "reference": "Nombres y números disponibles",
     "careProgram": "Programa de cuidado",
-    "runCare": "Ejecutar programa de cuidado",
+    "runCare": "Ejecutar",
     "stop": "Parar",
     "examples": {
       "own": "Mi programa",
@@ -2765,7 +2765,7 @@
     },
     "dailyLimit": "Cada atributo puede subir como máximo 6 al día entrenando (se reinicia a medianoche, hora de Pekín).",
     "battleTitle": "Combate",
-    "battleIntro": "En cada turno tu estrategia lee a ambos lados e imprime un movimiento. Al mejor de tres, hasta 30 turnos por ronda; el mismo programa y los mismos valores dan siempre el mismo resultado.",
+    "battleIntro": "Imprime un movimiento por turno. Al mejor de tres, hasta 30 turnos por ronda.",
     "battleRules": "Tras cargar, el siguiente ataque hace ×3 de daño. Defender bloquea la mitad de un ataque normal y tres cuartos de uno cargado, pero defender dos turnos seguidos no bloquea nada. Más agilidad actúa primero y esquiva más. luck es un número aleatorio 0–9 cada turno, igual para ambos.",
     "moves": {
       "attack": "Atacar",
@@ -2798,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Vida de Loopy",
     "rivalHp": "Vida del rival",
-    "saveNote": "La mascota se guarda en este navegador y se incluye en las copias de seguridad. Súbela desde la página de progreso para conservarla en tu cuenta y recuperarla en otro dispositivo. No cuenta para monedas estelares ni para la clasificación.",
+    "saveNote": "La mascota se guarda en este navegador. Súbela desde la página de progreso para recuperarla en otro dispositivo. No cuenta para las monedas estelares ni la clasificación.",
     "saveFailed": "Este cambio no se guardó. Puede que otra página o una restauración haya cambiado tu progreso. Recarga esta página o abre la página de progreso."
   },
   "learningHub": {

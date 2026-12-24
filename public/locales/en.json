@@ -2679,7 +2679,7 @@
   "pet": {
     "title": "Pet care",
     "eyebrow": "Basics · Pet",
-    "intro": "Your pet only listens to programs: write Tolang to look after it, then a battle strategy to take it into matches. Every change shows which line of code caused it.",
+    "intro": "Write Tolang to look after Loopy, then a strategy for its battles.",
     "name": "Loopy",
     "needs": {
       "hunger": "Fullness",
@@ -2698,7 +2698,7 @@
     "careIntro": "Send a letter to pet. Loopy acts on it, then answers. It answers up to 4 letters a run.",
     "reference": "Names and numbers you can use",
     "careProgram": "Care program",
-    "runCare": "Run care program",
+    "runCare": "Run",
     "stop": "Stop",
     "examples": {
       "own": "My program",
@@ -2765,7 +2765,7 @@
     },
     "dailyLimit": "Each stat can rise by at most 6 a day through training (resets at midnight Beijing time).",
     "battleTitle": "Battle",
-    "battleIntro": "Each turn your strategy reads both sides and prints one move. Best of three, up to 30 turns a round; the same program and values always give the same result.",
+    "battleIntro": "Print one move each turn. Best of three, up to 30 turns a round.",
     "battleRules": "After a charge, the next attack deals ×3 damage. Defending blocks half of a plain attack and three quarters of a charged one, but defending two turns in a row blocks nothing. Higher agility moves first and dodges more often. luck is a random number 0–9 each turn, the same for both sides.",
     "moves": {
       "attack": "Attack",
@@ -2798,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Loopy HP",
     "rivalHp": "Rival HP",
-    "saveNote": "The pet is saved in this browser and included in backups. Upload from the progress page to keep it in your account and get it back on another device. It does not count toward star coins or the leaderboard.",
+    "saveNote": "The pet is saved in this browser. Upload it from the progress page to get it back on another device. It does not count toward star coins or the leaderboard.",
     "saveFailed": "This change was not saved. Another page or a restore may have changed your progress. Reload this page or open the progress page."
   },
   "learningHub": {

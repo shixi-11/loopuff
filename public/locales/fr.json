@@ -522,21 +522,21 @@
     "emailTaken": "Cette adresse e-mail est déjà inscrite. Essayez de vous connecter.",
     "forgot": "Mot de passe oublié ?",
     "forgotTitle": "Réinitialiser le mot de passe",
-    "forgotIntro": "Saisis l’adresse utilisée à l’inscription : nous t’enverrons un lien de réinitialisation.",
+    "forgotIntro": "Saisissez l’adresse utilisée à l’inscription : nous vous enverrons un lien de réinitialisation.",
     "sendReset": "Envoyer le lien",
-    "resetSent": "Si cette adresse a un compte Loopuff, l’e-mail est en route. Le lien est valable 1 heure. Pense à regarder les spams.",
+    "resetSent": "Si cette adresse a un compte Loopuff, l’e-mail est en route. Le lien est valable 1 heure. Pensez à regarder les spams.",
     "backToLogin": "Retour à la connexion",
     "resetTitle": "Choisir un nouveau mot de passe",
     "newPassword": "Nouveau mot de passe",
     "savePassword": "Enregistrer",
-    "resetDone": "Mot de passe mis à jour. Connecte-toi avec le nouveau. Les autres appareils ont été déconnectés.",
+    "resetDone": "Mot de passe mis à jour. Connectez-vous avec le nouveau. Les autres appareils ont été déconnectés.",
     "tokenInvalid": "Ce lien a expiré ou a déjà servi. Demande-en un nouveau.",
     "verified": "Adresse vérifiée",
     "unverified": "Adresse pas encore vérifiée",
     "sendVerify": "Envoyer l’e-mail de vérification",
-    "verifySent": "E-mail de vérification envoyé. Ouvre le lien dans les 24 heures.",
-    "verifyDone": "Ton adresse est vérifiée.",
-    "mailUnavailable": "L’envoi d’e-mails est indisponible pour le moment. Réessaie plus tard."
+    "verifySent": "E-mail de vérification envoyé. Ouvrez le lien dans les 24 heures.",
+    "verifyDone": "Votre adresse est vérifiée.",
+    "mailUnavailable": "L’envoi d’e-mails est indisponible pour le moment. Réessayez plus tard."
   },
   "chase": {
     "title": "Poursuite en ville",
@@ -1264,7 +1264,7 @@
     "finished": "Partie terminée",
     "title": "Infiltration de la banque",
     "tag": "Un programme sur le terrain",
-    "intro": "Écris une stratégie qui observe la patrouille et permet de ressortir avec la mallette. Chaque décision modifie le déroulement de la partie.",
+    "intro": "Écrivez une stratégie qui observe la patrouille et permet de ressortir avec la mallette. Chaque décision modifie le déroulement de la partie.",
     "enter": "Entrer dans la banque",
     "elapsed": "Temps de jeu",
     "budget": "Temps restant",
@@ -1291,13 +1291,13 @@
     "start": "Activer et démarrer",
     "resume": "Continuer",
     "pause": "Pause",
-    "running": "Ta stratégie observe la scène toutes les 0,8 seconde.",
+    "running": "Votre stratégie observe la scène toutes les 0,8 seconde.",
     "paused": "En pause. Les positions et le temps de jeu sont figés.",
     "background": "En pause tant que cette page est en arrière-plan.",
     "slow": "En pause après un ralentissement. Le temps écoulé pendant ce ralentissement n’a pas été ajouté.",
-    "ready": "Observe la scène, examine les données d’entrée, puis active ta stratégie.",
+    "ready": "Observez la scène, examinez les données d’entrée, puis activez votre stratégie.",
     "restored": "La partie sauvegardée a été restaurée et mise en pause.",
-    "editor": "Ta stratégie en Tolang",
+    "editor": "Votre stratégie en Tolang",
     "inspect": "Vérifier cette décision",
     "deploy": "Activer et continuer",
     "example": "Charger un exemple qui s’adapte",
@@ -1308,9 +1308,9 @@
     "mode": "Mode",
     "seed": "Graine de la scène",
     "seedNote": "La même graine reproduit la même scène ; chaque nouvelle partie possède son propre historique.",
-    "invalidSeed": "Saisis un nombre entier de 0 à 4294967295.",
+    "invalidSeed": "Saisissez un nombre entier de 0 à 4294967295.",
     "input": "Données à cette position",
-    "inputNote": "distance et guard indiquent des distances en mètres par rapport à toi, avec un signe positif ou négatif. facing vaut -1 vers la gauche et 1 vers la droite. cover indique si attendre ici te dissimule. alarm et energy vont de 0 à 100. phase va de 0 à 3.",
+    "inputNote": "distance et guard indiquent des distances en mètres par rapport à vous, avec un signe positif ou négatif. facing vaut -1 vers la gauche et 1 vers la droite. cover indique si attendre ici vous dissimule. alarm et energy vont de 0 à 100. phase va de 0 à 3.",
     "contract": "Définis decide(distance, guard, facing, cover, alarm, energy, phase). Renvoie un seul numéro d’action, de 1 à 6. Le jeu appelle cette fonction et affiche son résultat ; n’ajoute pas d’autre .log(). Ces nombres sont des signaux pour le jeu, pas des commandes intégrées à Tolang.",
     "result": "Décision",
     "idle": "Aucune décision vérifiée pour le moment.",
@@ -1318,9 +1318,9 @@
     "signals": "L’appel doit produire exactement un nombre de 1 à 6.",
     "waiting": "Le programme attend un message. Il n’a pas choisi d’action.",
     "position": "Emplacement dans le code",
-    "hostError": "Vérifie la fonction decide, ses sept paramètres et la valeur qu’elle renvoie.",
+    "hostError": "Vérifiez la fonction decide, ses sept paramètres et la valeur qu’elle renvoie.",
     "map": "Tout le couloir",
-    "player": "Toi",
+    "player": "Vous",
     "guard": "Patrouille",
     "cover": "Abri",
     "hidden": "À couvert",
@@ -1332,21 +1332,21 @@
     "safe": "Coffre",
     "exit": "Sortie",
     "loading": "Chargement de la scène…",
-    "artError": "Les personnages n’ont pas pu être chargés. Recharge la page pour réessayer.",
-    "escaped": "Mallette récupérée. Tu as atteint la sortie.",
+    "artError": "Les personnages n’ont pas pu être chargés. Rechargez la page pour réessayer.",
+    "escaped": "Mallette récupérée. Vous avez atteint la sortie.",
     "caught": "La patrouille t’a attrapé.",
     "lockdown": "L’alerte a atteint 100. La banque est verrouillée.",
     "timeout": "Le temps du défi est écoulé.",
-    "history": "Tes parties",
+    "history": "Vos parties",
     "noHistory": "Aucune partie terminée pour le moment.",
     "recordNote": "Cet historique est personnel. Il ne certifie ni la maîtrise du langage ni un résultat classé.",
     "help": "Comment la scène réagit",
-    "rules": "Reste à moins de 4 mètres d’un objectif et poursuis l’interaction pour la terminer. Attendre à couvert te dissimule. Bouger interrompt une action inachevée. Une porte fermée bloque les déplacements et la vue. À moins de 28 mètres, une patrouille voit devant elle ; un contact physique te fait attraper, sauf si tu es dissimulé. Sprinter consomme davantage d’endurance et augmente l’alerte.",
+    "rules": "Restez à moins de 4 mètres d’un objectif et poursuivez l’interaction pour la terminer. Attendre à couvert vous dissimule. Bouger interrompt une action inachevée. Une porte fermée bloque les déplacements et la vue. À moins de 28 mètres, une patrouille voit devant elle ; un contact physique vous fait attraper, sauf si vous êtes dissimulé. Sprinter consomme davantage d’endurance et augmente l’alerte.",
     "hint": "Conseil de stratégie",
-    "hintText": "Observe la distance et la direction. Une patrouille qui s’approche d’une alcôve sombre ne présente pas la même situation qu’une patrouille qui s’éloigne. Laisse-la passer avant de quitter ton abri et garde assez d’endurance pour t’échapper.",
-    "saveFailed": "La partie n’a pas pu être sauvegardée et a été mise en pause. Ouvre les sauvegardes avant de continuer.",
-    "badSave": "Cette partie sauvegardée ne peut pas être lue. Ouvre les sauvegardes pour la conserver avant de commencer une nouvelle partie.",
-    "saveChoice": "Choisis la partie d’infiltration entière, avec sa stratégie, sa scène et son historique personnel. Des parties différentes ne peuvent pas être fusionnées.",
+    "hintText": "Observez la distance et la direction. Une patrouille qui s’approche d’une alcôve sombre ne présente pas la même situation qu’une patrouille qui s’éloigne. Laissez-la passer avant de quitter votre abri et gardez assez d’endurance pour vous échapper.",
+    "saveFailed": "La partie n’a pas pu être sauvegardée et a été mise en pause. Ouvrez les sauvegardes avant de continuer.",
+    "badSave": "Cette partie sauvegardée ne peut pas être lue. Ouvrez les sauvegardes pour la conserver avant de commencer une nouvelle partie.",
+    "saveChoice": "Choisissez la partie d’infiltration entière, avec sa stratégie, sa scène et son historique personnel. Des parties différentes ne peuvent pas être fusionnées.",
     "notDeployed": "Ce brouillon n’a pas encore été activé.",
     "positionNow": "Position",
     "decisionCount": "Décisions",
@@ -1354,136 +1354,136 @@
     "closeFocus": "Fermer la scène agrandie"
   },
   "rewrite": {
-    "title": "Approprie-toi le programme",
-    "intro": "Prends ce programme comme point de départ. Modifie les parties nécessaires, exécute-le et cherche à expliquer pourquoi les signaux ont changé.",
+    "title": "Appropriez-vous le programme",
+    "intro": "Prenez ce programme comme point de départ. Modifiez les parties nécessaires, exécutez-le et cherchez à expliquer pourquoi les signaux ont changé.",
     "guide": "Continuer en modifiant un programme entier",
     "direct": "Passer cette étape",
     "back": "Modifier d’abord un programme tout prêt",
     "run": "Exécuter et vérifier",
     "next": "Écrire le tien",
     "hint": "Indice",
-    "ready": "Modifie-le, puis exécute-le.",
+    "ready": "Modifiez-le, puis exécutez-le.",
     "changed": "Le programme a changé, exécute-le encore une fois.",
-    "success": "C’est réussi. Maintenant, écris-en un toi-même, sans regarder l’exemple.",
-    "retry": "Le programme s’est exécuté, mais le résultat n’est pas encore bon. Compare les deux sorties, puis corrige.",
+    "success": "C’est réussi. Maintenant, écrivez-en un vous-même, sans regarder l’exemple.",
+    "retry": "Le programme s’est exécuté, mais le résultat n’est pas encore bon. Comparez les deux sorties, puis corrigez.",
     "missing": "Le résultat est bon, il reste à utiliser ce que montre cette leçon.",
-    "scope": "Cet exercice ne modifie pas ton score de tâche et ne marque pas la leçon comme terminée.",
-    "savedError": "Cette modification n’a pas été enregistrée, copie ton code avant de partir.",
+    "scope": "Cet exercice ne modifie pas votre score de tâche et ne marque pas la leçon comme terminée.",
+    "savedError": "Cette modification n’a pas été enregistrée, copiez votre code avant de partir.",
     "transfer": "Vérifier avec d’autres données",
     "independentDraft": "Programme en autonomie",
     "rewriteDraft": "Réécriture du programme",
     "tasks": {
       "signal": {
         "goal": "Affiche d’abord 3, puis 8.",
-        "hint": "Ajoute un autre .log(), chacun affiche le nombre placé avant lui."
+        "hint": "Ajoutez un autre .log(), chacun affiche le nombre placé avant lui."
       },
       "addition": {
         "goal": "Avec deux additions, affiche d’abord 10, puis 13.",
-        "hint": "Écris deux calculs et mets .log() après chacun."
+        "hint": "Écrivez deux calculs et mettez .log() après chacun."
       },
       "names": {
-        "goal": "Donne un nom à un nombre, utilise-le dans deux additions et affiche d’abord 13, puis 17.",
+        "goal": "Donnez un nom à un nombre, utilisez-le dans deux additions et affichez d’abord 13, puis 17.",
         "hint": "Le même nom peut servir deux fois, avec un nombre différent à ajouter chaque fois."
       },
       "leap": {
         "goal": "Obtiens 9 avec une addition et vole de neuf cases.",
-        "hint": "Choisis deux nombres dont la somme fait 9."
+        "hint": "Choisissez deux nombres dont la somme fait 9."
       },
       "comparison": {
         "goal": "Avec des comparaisons, affiche d’abord false, puis true.",
-        "hint": "Mets le plus grand nombre de l’autre côté, et la réponse s’inverse."
+        "hint": "Mettez le plus grand nombre de l’autre côté, et la réponse s’inverse."
       },
       "branch": {
-        "goal": "Modifie le programme pour qu’il affiche seulement 3.",
-        "hint": "Regarde d’abord de quel côté va fuel, puis change le nombre affiché de ce côté."
+        "goal": "Modifiez le programme pour qu’il affiche seulement 3.",
+        "hint": "Regardez d’abord de quel côté va fuel, puis changez le nombre affiché de ce côté."
       },
       "repeat": {
-        "goal": "Prends des nombres avec for, fais une addition avec chacun et affiche 4, 6 et 10 dans l’ordre.",
-        "hint": "Essaie avec la liste [3, 5, 9] et ajoute 1 à chaque nombre."
+        "goal": "Prenez des nombres avec for, faites une addition avec chacun et affichez 4, 6 et 10 dans l’ordre.",
+        "hint": "Essayez avec la liste [3, 5, 9] et ajoutez 1 à chaque nombre."
       },
       "counter": {
-        "goal": "Utilise while pour afficher 3, 4 et 5 dans l’ordre, puis arrête-toi.",
+        "goal": "Utilisez while pour afficher 3, 4 et 5 dans l’ordre, puis arrêtez-vous.",
         "hint": "Réfléchis au nombre de départ, au nombre d’arrêt et à ce qu’on ajoute à chaque tour."
       },
       "function": {
-        "goal": "Appelle deux fois la même fonction pour afficher d’abord 9, puis 13.",
+        "goal": "Appelez deux fois la même fonction pour afficher d’abord 9, puis 13.",
         "hint": "Il suffit d’écrire la fonction une fois, appelle-la deux fois avec des nombres différents."
       },
       "reply": {
-        "goal": "Fais répondre la fonction deux fois, pour afficher d’abord 11, puis 15.",
-        "hint": "Essaie de lui donner 8 et 12, et d’ajouter 3 à chacun dans la fonction."
+        "goal": "Faites répondre la fonction deux fois, pour afficher d’abord 11, puis 15.",
+        "hint": "Essayez de lui donner 8 et 12, et d’ajouter 3 à chacun dans la fonction."
       },
       "message": {
-        "goal": "Envoie un nombre dans une boîte aux lettres, fais une addition à l’arrivée et affiche 14.",
-        "hint": "Essaie d’envoyer 10, puis d’ajouter 4 à l’arrivée."
+        "goal": "Envoyez un nombre dans une boîte aux lettres, faites une addition à l’arrivée et affichez 14.",
+        "hint": "Essayez d’envoyer 10, puis d’ajouter 4 à l’arrivée."
       },
       "join": {
-        "goal": "Attends les deux lettres, additionne les deux nombres et affiche 17.",
-        "hint": "Envoie un nombre dans chaque boîte aux lettres, par exemple 8 et 9."
+        "goal": "Attendez les deux lettres, additionnez les deux nombres et affichez 17.",
+        "hint": "Envoyez un nombre dans chaque boîte aux lettres, par exemple 8 et 9."
       },
       "coordination": {
-        "goal": "Reçois les deux nombres, calcule le total avec une fonction, laisse if décider combien ajouter et affiche 20 à la fin.",
-        "hint": "Envoie 6 et 9, et si le total est supérieur à 12, ajoute encore 5."
+        "goal": "Recevez les deux nombres, calculez le total avec une fonction, laissez if décider combien ajouter et affichez 20 à la fin.",
+        "hint": "Envoyez 6 et 9, et si le total est supérieur à 12, ajoutez encore 5."
       }
     }
   },
   "diagnosticFeedback": {
     "title": "Ensuite",
-    "case": "Regarde le groupe d’entrées {number}.",
+    "case": "Regardez le groupe d’entrées {number}.",
     "seeCase": "Afficher ces entrées",
-    "returnToDiagnostic": "Revenir à ton programme de diagnostic",
+    "returnToDiagnostic": "Revenir à votre programme de diagnostic",
     "showHints": "Afficher les indices déjà consultés",
     "hideHints": "Masquer les indices",
     "reasons": {
-      "untried": "Si tu connais mal ce thème, apprends d’abord la leçon, puis reviens écrire.",
-      "empty": "Écris d’abord un petit programme qui affiche un résultat.",
-      "execution": "Corrige d’abord l’erreur d’exécution indiquée à côté de ces entrées, puis vérifie de nouveau le même programme.",
-      "name": "Vérifie les noms fournis par la tâche et ceux que tu as déclarés. Un nom mal orthographié désigne une autre valeur.",
-      "entry": "Vérifie le nom de fonction et les paramètres demandés. La tâche doit pouvoir appeler ta fonction.",
-      "waiting": "Une partie du programme attend encore un message. Suis les canaux et vérifie ce que chaque partie peut réellement recevoir.",
-      "mechanism": "Cette tâche vérifie comment la fonction transmet son résultat. Compare le retour synchrone et la réponse de fonction, puis réessaie.",
+      "untried": "Si vous connaissez mal ce thème, apprenez d’abord la leçon, puis revenez écrire.",
+      "empty": "Écrivez d’abord un petit programme qui affiche un résultat.",
+      "execution": "Corrigez d’abord l’erreur d’exécution indiquée à côté de ces entrées, puis vérifiez de nouveau le même programme.",
+      "name": "Vérifiez les noms fournis par la tâche et ceux que vous avez déclarés. Un nom mal orthographié désigne une autre valeur.",
+      "entry": "Vérifiez le nom de fonction et les paramètres demandés. La tâche doit pouvoir appeler votre fonction.",
+      "waiting": "Une partie du programme attend encore un message. Suivez les canaux et vérifiez ce que chaque partie peut réellement recevoir.",
+      "mechanism": "Cette tâche vérifie comment la fonction transmet son résultat. Comparez le retour synchrone et la réponse de fonction, puis réessayez.",
       "concept": "Dans ce groupe, {concept} doit encore contribuer au résultat. Une déclaration inutilisée ou un autre signal correct ne peut pas remplir ce rôle à sa place.",
-      "boundary": "Ici, la valeur est égale au seuil. Suis la branche choisie par ta comparaison lorsque les deux côtés sont égaux.",
-      "zero": "Ce groupe demande zéro répétition. Vérifie si ton programme peut se terminer sans envoyer de signal.",
-      "emptyList": "Cette liste d’entrée est vide. Vérifie si le programme peut se terminer sans inventer un élément à traiter.",
-      "output": "Le programme s’est exécuté, mais ces entrées ont produit un résultat différent. Suis les valeurs dans le code avant de le modifier.",
+      "boundary": "Ici, la valeur est égale au seuil. Suivez la branche choisie par votre comparaison lorsque les deux côtés sont égaux.",
+      "zero": "Ce groupe demande zéro répétition. Vérifiez si votre programme peut se terminer sans envoyer de signal.",
+      "emptyList": "Cette liste d’entrée est vide. Vérifiez si le programme peut se terminer sans inventer un élément à traiter.",
+      "output": "Le programme s’est exécuté, mais ces entrées ont produit un résultat différent. Suivez les valeurs dans le code avant de le modifier.",
       "passed": "Ce thème est acquis."
     }
   },
   "learningTransfer": {
-    "title": "Mets-le en pratique",
-    "lesson": "La Gare de fret a de nouvelles données, essaie ce que tu viens d’apprendre.",
-    "diagnostic": "La Gare de fret a de nouvelles données, essaie ce que tu viens d’apprendre.",
+    "title": "Mettez-le en pratique",
+    "lesson": "La Gare de fret a de nouvelles données, essayez ce que vous venez d’apprendre.",
+    "diagnostic": "La Gare de fret a de nouvelles données, essayez ce que vous venez d’apprendre.",
     "apply": "Essayer {mission}",
     "protocols": {
-      "branch": "Le port spatial fournit cargo et threshold. Utilise un même programme conditionnel pour les chargements inférieurs, égaux et supérieurs au seuil.",
-      "manifest": "Le port spatial fournit docks et offset. Les listes peuvent être vides, contenir des doublons ou changer de longueur et d’ordre ; ton programme doit utiliser la liste de ce lot.",
+      "branch": "Le port spatial fournit cargo et threshold. Utilisez un même programme conditionnel pour les chargements inférieurs, égaux et supérieurs au seuil.",
+      "manifest": "Le port spatial fournit docks et offset. Les listes peuvent être vides, contenir des doublons ou changer de longueur et d’ordre ; votre programme doit utiliser la liste de ce lot.",
       "fuel": "Définis une fonction appelée fuel avec deux paramètres. Le port spatial l’appelle avec des valeurs de cargo et reserve qui changent, puis affiche la valeur renvoyée. N’ajoute pas d’autre appel ni d’affichage en dehors de la fonction.",
-      "relay": "Reçois ensemble les rapports de west et east, combine leurs valeurs dans une fonction, puis utilise threshold et reserve pour choisir le résultat à afficher. Le port spatial fournit de nouveaux rapports pour chaque lot."
+      "relay": "Recevez ensemble les rapports de west et east, combinez leurs valeurs dans une fonction, puis utilisez threshold et reserve pour choisir le résultat à afficher. Le port spatial fournit de nouveaux rapports pour chaque lot."
     }
   },
   "beginner": {
     "foundation": "Programmer, c’est dire à un ordinateur quoi faire.",
     "intro": "Les programmes s’écrivent en Tolang et s’exécutent directement dans la page.",
-    "more": "Choisis une notion et essaie",
+    "more": "Choisissez une notion et essayez",
     "reading": "Comment lire cet exemple",
-    "first": "Commence par choisir Exécuter le code et regarde ce que l’ordinateur affiche.",
-    "change": "Change maintenant un nombre dans le code et exécute-le de nouveau. Le résultat change-t-il ?",
-    "result": "Ton code actuel a affiché : {value}.",
-    "mapStart": "Jamais programmé ? Commence par une petite expérience",
-    "mapIntro": "Passe d’abord par l’introduction et fais afficher un nombre à l’ordinateur. Explore ensuite ces notions. Les lignes proposent un ordre d’apprentissage, mais tu restes libre de choisir.",
+    "first": "Commencez par choisir Exécuter le code et regardez ce que l’ordinateur affiche.",
+    "change": "Changez maintenant un nombre dans le code et exécutez-le de nouveau. Le résultat change-t-il ?",
+    "result": "Votre code actuel a affiché : {value}.",
+    "mapStart": "Jamais programmé ? Commencez par une petite expérience",
+    "mapIntro": "Passez d’abord par l’introduction et faites afficher un nombre à l’ordinateur. Explorez ensuite ces notions. Les lignes proposent un ordre d’apprentissage, mais vous restez libre de choisir.",
     "mapGo": "Commencer par afficher un nombre",
     "mapMeaning": "Qu’est-ce que cela veut dire ?",
-    "vaultGoal": "Ton objectif : envoyer ces nombres à la serrure dans cet ordre.",
+    "vaultGoal": "Votre objectif : envoyer ces nombres à la serrure dans cet ordre.",
     "vaultSteps": [
-      "Regarde les nombres à obtenir, puis la zone de code. Le code donne ses instructions à cette serrure.",
-      "Exécute d’abord le code existant. Les récepteurs sous la serrure montrent les nombres qu’elle reçoit réellement.",
-      "Compare-les à l’objectif, modifie le code et exécute-le de nouveau. Pour ouvrir la serrure, il faut les bons nombres dans le bon ordre."
+      "Regardez les nombres à obtenir, puis la zone de code. Le code donne ses instructions à cette serrure.",
+      "Exécutez d’abord le code existant. Les récepteurs sous la serrure montrent les nombres qu’elle reçoit réellement.",
+      "Comparez-les à l’objectif, modifiez le code et exécutez-le de nouveau. Pour ouvrir la serrure, il faut les bons nombres dans le bon ordre."
     ],
     "vaultStart": "Essayer la zone de code",
     "vaultFirst": "Pour cette serrure, ne change qu’une chose : remplace 0 dans le code par {b}. ({a} + {b}) additionne les deux nombres ; .log() transmet le résultat à la serrure.",
-    "vaultNames": "energy est le nom que tu donnes à un nombre, pas la réponse à saisir. let energy = {a} signifie que les utilisations suivantes de energy désignent {a}. Remplace 0 dans energy + 0 par {b} et exécute de nouveau.",
-    "vaultOrder": "Chaque .log() envoie un nombre. Utilise-en trois pour afficher {a}, {sum}, puis {total}. Tu peux les calculer avec des additions ou trouver une autre solution correcte.",
+    "vaultNames": "energy est le nom que vous donnez à un nombre, pas la réponse à saisir. let energy = {a} signifie que les utilisations suivantes de energy désignent {a}. Remplacez 0 dans energy + 0 par {b} et exécutez de nouveau.",
+    "vaultOrder": "Chaque .log() envoie un nombre. Utilisez-en trois pour afficher {a}, {sum}, puis {total}. Vous pouvez les calculer avec des additions ou trouver une autre solution correcte.",
     "concepts": {
       "signal": {
         "term": "Sortie : afficher un résultat",
@@ -1492,18 +1492,18 @@
       },
       "addition": {
         "term": "Calcul : laisser l’ordinateur faire l’opération",
-        "meaning": "Si tu as deux provisions et que tu en récupères trois autres, laisse l’ordinateur calculer le total.",
+        "meaning": "Si vous avez deux provisions et que vous en récupérez trois autres, laissez l’ordinateur calculer le total.",
         "read": "+ additionne des nombres. (2 + 3) calcule d’abord 5, puis .log() affiche 5. Les parenthèses regroupent ce calcul."
       },
       "names": {
         "term": "Noms : nommer une valeur",
-        "meaning": "Donne un nom à un nombre pour pouvoir le réutiliser sans répéter ce nombre partout.",
-        "read": "let n = 5 donne au nombre 5 le nom n. Ensuite, n + 2 signifie 5 + 2. Tu peux choisir un autre nom, mais utilise-le de façon cohérente."
+        "meaning": "Donnez un nom à un nombre pour pouvoir le réutiliser sans répéter ce nombre partout.",
+        "read": "let n = 5 donne au nombre 5 le nom n. Ensuite, n + 2 signifie 5 + 2. Vous pouvez choisir un autre nom, mais utilisez-le de façon cohérente."
       },
       "leap": {
         "term": "Distance : piloter un vol avec un calcul",
-        "meaning": "Un jeu peut lire un nombre produit par ton programme et l’utiliser comme distance de vol.",
-        "read": "Calcule la distance, puis affiche-la avec .log(). C’est le jeu qui fait voler l’avion à partir du nombre ; .log() se contente de l’enregistrer."
+        "meaning": "Un jeu peut lire un nombre produit par votre programme et l’utiliser comme distance de vol.",
+        "read": "Calculez la distance, puis affichez-la avec .log(). C’est le jeu qui fait voler l’avion à partir du nombre ; .log() se contente de l’enregistrer."
       },
       "comparison": {
         "term": "Comparaison : vérifier s’il y en a assez",
@@ -1517,17 +1517,17 @@
       },
       "repeat": {
         "term": "Répétition : refaire la même chose plusieurs fois",
-        "meaning": "Envoie des rapports à plusieurs endroits sans réécrire les mêmes instructions à chaque fois.",
+        "meaning": "Envoyez des rapports à plusieurs endroits sans réécrire les mêmes instructions à chaque fois.",
         "read": "[2, 4, 6] est une liste de trois nombres. for en prend un à la fois, lui donne temporairement le nom dock et exécute dock.log() entre les accolades. Il affiche 2, 4, puis 6."
       },
       "counter": {
         "term": "Compteur : répéter en vérifiant une condition",
-        "meaning": "Comme pour parcourir une liste de vérifications avant le décollage, compte au fur et à mesure et arrête-toi quand tu en as fait assez.",
+        "meaning": "Comme pour parcourir une liste de vérifications avant le décollage, comptez au fur et à mesure et arrêtez-vous quand vous en avez fait assez.",
         "read": "while vérifie sa condition avant chaque répétition et ne recommence que si elle est vraie. Le compteur doit évoluer, sinon la répétition risque de ne jamais s’arrêter."
       },
       "function": {
         "term": "Fonctions : nommer des instructions réutilisables",
-        "meaning": "Fais d’un calcul, comme l’addition de deux nombres, un outil nommé que tu peux réutiliser avec d’autres nombres.",
+        "meaning": "Faites d’un calcul, comme l’addition de deux nombres, un outil nommé que vous pouvez réutiliser avec d’autres nombres.",
         "read": "sync fn combine(a, b) définit une fonction synchrone qui reçoit deux nombres, appelés temporairement a et b. combine(3, 4) lui transmet 3 et 4. return a + b renvoie 7 à l’endroit de l’appel, puis load.log() l’affiche."
       },
       "reply": {
@@ -1547,25 +1547,25 @@
       },
       "coordination": {
         "term": "Composition : relier les notions apprises",
-        "meaning": "Attends les rapports, calcule leur total avec une fonction, puis utilise ce total pour choisir une action. Assemble de petites étapes pour former un programme.",
-        "read": "Repère d’abord d’où viennent les données, puis comment elles sont utilisées dans le calcul et enfin comment une condition choisit le résultat à afficher. Suis ce chemin étape par étape."
+        "meaning": "Attendez les rapports, calculez leur total avec une fonction, puis utilisez ce total pour choisir une action. Assemblez de petites étapes pour former un programme.",
+        "read": "Repérez d’abord d’où viennent les données, puis comment elles sont utilisées dans le calcul et enfin comment une condition choisit le résultat à afficher. Suivez ce chemin étape par étape."
       }
     }
   },
   "causalExperiments": {
-    "functionTitle": "À toi d’essayer : donner deux nombres aux mêmes instructions",
-    "functionIntro": "Transmets deux quantités de provisions à un outil de calcul du total nommé combine. Exécute-le, puis essaie avec deux autres nombres. Les instructions restent les mêmes ; quel résultat revient ?",
-    "joinTitle": "À toi d’essayer : attendre les deux rapports",
-    "joinIntro": "L’ouest et l’est envoient chacun une quantité. Sélectionne seulement l’ouest et exécute, puis sélectionne aussi l’est et recommence. Quand le programme peut-il calculer le total ?",
-    "separate": "Cet essai exécute l’exemple ci-dessous sans modifier ton code. Chaque expérience repart de zéro.",
+    "functionTitle": "À vous d’essayer : donner deux nombres aux mêmes instructions",
+    "functionIntro": "Transmettez deux quantités de provisions à un outil de calcul du total nommé combine. Exécutez-le, puis essayez avec deux autres nombres. Les instructions restent les mêmes ; quel résultat revient ?",
+    "joinTitle": "À vous d’essayer : attendre les deux rapports",
+    "joinIntro": "L’ouest et l’est envoient chacun une quantité. Sélectionnez seulement l’ouest et exécutez, puis sélectionnez aussi l’est et recommencez. Quand le programme peut-il calculer le total ?",
+    "separate": "Cet essai exécute l’exemple ci-dessous sans modifier votre code. Chaque expérience repart de zéro.",
     "first": "Première quantité de provisions",
     "second": "Seconde quantité de provisions",
     "west": "Rapport de l’ouest",
     "east": "Rapport de l’est",
     "send": "Envoyer ce rapport",
     "run": "Essayer",
-    "ready": "Choisis les quantités ou les rapports, puis sélectionne Essayer.",
-    "invalid": "Saisis des nombres entiers de 0 à 99.",
+    "ready": "Choisissez les quantités ou les rapports, puis sélectionnez Essayer.",
+    "invalid": "Saisissez des nombres entiers de 0 à 99.",
     "arguments": "Nombres transmis",
     "calculation": "Calcul dans la fonction",
     "returned": "Résultat renvoyé",
@@ -1579,27 +1579,27 @@
     "done": "Les deux rapports ont été reçus ensemble et le total a été affiché.",
     "noOutput": "Aucun affichage",
     "source": "Voir le code de cette expérience",
-    "changed": "Les réglages ont changé et l’ancien résultat a été effacé. Réessaie pour voir le nouveau résultat."
+    "changed": "Les réglages ont changé et l’ancien résultat a été effacé. Réessayez pour voir le nouveau résultat."
   },
   "pursuitPractice": {
-    "title": "Essaie une règle : sauter quand un obstacle est proche",
-    "intro": "Exécute d’abord 1.log() pour voir ton personnage avancer à allure régulière. Modifie ensuite le programme pour choisir les actions selon la règle ci-dessous. Si tu as besoin d’aide, ouvre les indices un par un.",
-    "rule": "Essaie cette règle : saute si le prochain obstacle est à moins de 4 mètres. Sinon, sprinte si ton énergie dépasse 35, ou avance à allure régulière. Modifie le code et compare les résultats.",
+    "title": "Essayez une règle : sauter quand un obstacle est proche",
+    "intro": "Exécutez d’abord 1.log() pour voir votre personnage avancer à allure régulière. Modifiez ensuite le programme pour choisir les actions selon la règle ci-dessous. Si vous avez besoin d’aide, ouvrez les indices un par un.",
+    "rule": "Essayez cette règle : sautez si le prochain obstacle est à moins de 4 mètres. Sinon, sprintez si votre énergie dépasse 35, ou avancez à allure régulière. Modifiez le code et comparez les résultats.",
     "editor": "Programme d’essai, distinct de la stratégie du jeu",
     "check": "Exécuter et comparer",
     "stage": "Placer dans l’éditeur de stratégie",
     "cancel": "Garder le brouillon actuel",
     "confirm": "Remplacer le brouillon actuel",
-    "ready": "Exécute cette commande, choisis une situation et observe l’action étape par étape. Essaie de faire fonctionner le même code avec des entrées différentes.",
-    "changed": "Le code ou l’état du jeu a changé. Exécute de nouveau avant de comparer ou d’adopter ce programme.",
-    "checked": "Toutes ces entrées respectent la règle ci-dessus. Tu peux placer le programme dans l’éditeur de stratégie, puis décider de l’activer ou non.",
-    "mismatch": "Certains résultats ne respectent pas la règle ci-dessus. Compare les entrées, les actions attendues et les actions produites, puis modifie le code.",
+    "ready": "Exécutez cette commande, choisissez une situation et observez l’action étape par étape. Essayez de faire fonctionner le même code avec des entrées différentes.",
+    "changed": "Le code ou l’état du jeu a changé. Exécutez de nouveau avant de comparer ou d’adopter ce programme.",
+    "checked": "Toutes ces entrées respectent la règle ci-dessus. Vous pouvez placer le programme dans l’éditeur de stratégie, puis décider de l’activer ou non.",
+    "mismatch": "Certains résultats ne respectent pas la règle ci-dessus. Comparez les entrées, les actions attendues et les actions produites, puis modifiez le code.",
     "replace": "L’éditeur de stratégie contient un autre brouillon. Confirmer le remplacera ; la stratégie active et la progression de cette partie seront conservées.",
-    "staged": "Le programme a été ajouté à l’éditeur de stratégie. Utilise le bouton d’activation habituel quand tu veux que le personnage le suive.",
-    "stale": "L’observation précédente n’est plus à jour. Exécute de nouveau avec l’état actuel du jeu.",
+    "staged": "Le programme a été ajouté à l’éditeur de stratégie. Utilisez le bouton d’activation habituel quand vous voulez que le personnage le suive.",
+    "stale": "L’observation précédente n’est plus à jour. Exécutez de nouveau avec l’état actuel du jeu.",
     "unavailable": "Impossible d’adopter ce programme maintenant. Résous le problème de sauvegarde ou reviens à une poursuite qui peut continuer.",
-    "boundary": "L’aperçu effectue une seule action dans une petite rue séparée. Il ne modifie pas ta poursuite, n’ajoute pas de temps de jeu et n’attribue pas de score. Réussir ces vérifications ne garantit pas de gagner la partie. Ton code d’essai est réinitialisé au rechargement.",
-    "samples": "Choisis une situation et compare les entrées, l’action demandée et le résultat réel. L’instantané actuel vient de cette partie ; les autres situations ne modifient que l’énergie et la distance de l’obstacle. Chacune exécute le même code depuis le début.",
+    "boundary": "L’aperçu effectue une seule action dans une petite rue séparée. Il ne modifie pas votre poursuite, n’ajoute pas de temps de jeu et n’attribue pas de score. Réussir ces vérifications ne garantit pas de gagner la partie. Votre code d’essai est réinitialisé au rechargement.",
+    "samples": "Choisissez une situation et comparez les entrées, l’action demandée et le résultat réel. L’instantané actuel vient de cette partie ; les autres situations ne modifient que l’énergie et la distance de l’obstacle. Chacune exécute le même code depuis le début.",
     "situation": "Situation",
     "input": "Entrées",
     "expected": "Action demandée par la règle",
@@ -1615,7 +1615,7 @@
     "action3": "Demande de saut",
     "match": "Respecte cette règle",
     "different": "Ne respecte pas cette règle",
-    "energyMeaning": "Ton énergie (0–100)",
+    "energyMeaning": "Votre énergie (0–100)",
     "obstacleMeaning": "Distance du prochain obstacle (m)",
     "gapMeaning": "Avance du rival sur son parcours (m)",
     "roundMeaning": "Tronçon actuel",
@@ -1623,20 +1623,20 @@
     "gapNote": "gap compare la progression sur chaque parcours. Ce n’est pas la distance physique entre le policier et le voleur.",
     "signalError": "Pour cet exercice, affiche exactement un nombre parmi 1, 2 ou 3 à chaque exécution.",
     "saving": "Enregistrement du brouillon adopté. Patiente un instant.",
-    "saveError": "Le brouillon adopté n’a pas été enregistré. Le jeu n’a pas repris. Vérifie le message de sauvegarde avant de réessayer.",
+    "saveError": "Le brouillon adopté n’a pas été enregistré. Le jeu n’a pas repris. Vérifiez le message de sauvegarde avant de réessayer.",
     "obstacleNote": "Une valeur de 999 pour obstacle signifie qu’il ne reste aucun obstacle à franchir sur ce tronçon.",
     "atBoundary": "Exactement 4 m, énergie à 35",
     "aboveEnergy": "Exactement 4 m, énergie à 36",
     "closer": "À seulement 1 m",
     "priority": "L’obstacle est prioritaire",
-    "hint": "Donne-moi un indice",
+    "hint": "Donnez-moi un indice",
     "nextHint": "Afficher un autre indice",
     "hideHints": "Masquer les indices",
-    "hint1": "obstacle est la distance du prochain obstacle ; energy représente ton endurance. Vérifie d’abord l’obstacle : saute s’il est à moins de 4 mètres. 1.log() fait avancer à allure régulière, 2.log() fait sprinter et 3.log() demande un saut.",
-    "hint2": "Choisis avec if condition then action else other action. Rappelle-toi que obstacle < 4 exclut 4 et que energy > 35 exclut 35.",
-    "hint3": "Commence par if obstacle < 4 then 3.log(). Dans else, vérifie energy pour choisir entre les sorties 2 et 1. La réussite d’une demande de saut dépend encore de l’endurance réelle et du moment du décollage.",
+    "hint1": "obstacle est la distance du prochain obstacle ; energy représente votre endurance. Vérifiez d’abord l’obstacle : sautez s’il est à moins de 4 mètres. 1.log() fait avancer à allure régulière, 2.log() fait sprinter et 3.log() demande un saut.",
+    "hint2": "Choisissez avec if condition then action else other action. Rappelez-vous que obstacle < 4 exclut 4 et que energy > 35 exclut 35.",
+    "hint3": "Commencez par if obstacle < 4 then 3.log(). Dans else, vérifiez energy pour choisir entre les sorties 2 et 1. La réussite d’une demande de saut dépend encore de l’endurance réelle et du moment du décollage.",
     "executed": "Le code surligné a produit cette action",
-    "previewNote": "Aperçu d’une seule action : ton personnage rejoue cette énergie et cette distance d’obstacle dans une petite rue séparée, par pas de 0,2 seconde. Observe s’il franchit réellement l’obstacle. L’aperçu n’exécute pas toute ta stratégie en continu.",
+    "previewNote": "Aperçu d’une seule action : votre personnage rejoue cette énergie et cette distance d’obstacle dans une petite rue séparée, par pas de 0,2 seconde. Observez s’il franchit réellement l’obstacle. L’aperçu n’exécute pas toute votre stratégie en continu.",
     "previousFrame": "Étape précédente",
     "nextFrame": "Étape suivante",
     "previewBlocked": "Obstacle heurté ; récupération en cours",
@@ -1645,49 +1645,49 @@
     "tiredNear": "Obstacle proche, énergie faible"
   },
   "learningPaths": {
-    "choose": "Commence au bon endroit pour toi",
+    "choose": "Commencez au bon endroit pour vous",
     "beginnerTitle": "Mes premiers pas en programmation",
-    "beginnerIntro": "Commence par une instruction. Exécute-la, modifie-la, corrige une erreur, puis écris toi-même un programme qui fonctionne.",
-    "advancedTitle": "Aller plus loin avec tes acquis",
-    "advancedIntro": "Vérifie ta compréhension avec des entrées variées, comble les lacunes, puis combine fonctions, messages et coordination.",
+    "beginnerIntro": "Commencez par une instruction. Exécutez-la, modifiez-la, corrigez une erreur, puis écrivez vous-même un programme qui fonctionne.",
+    "advancedTitle": "Aller plus loin avec vos acquis",
+    "advancedIntro": "Vérifiez votre compréhension avec des entrées variées, comblez les lacunes, puis combinez fonctions, messages et coordination.",
     "enterStart": "Commencer par la première ligne de code",
     "enterAdvance": "J’ai des bases, passer au niveau avancé",
     "backGuide": "Apprendre à programmer",
     "backPath": "Revenir au parcours d’apprentissage",
-    "startIntro": "Le code donne des instructions à un ordinateur. Observe d’abord un résultat, puis apprends à le modifier. Essaie chaque étape toi-même et reviens quand tu as besoin de revoir une notion.",
+    "startIntro": "Le code donne des instructions à un ordinateur. Observez d’abord un résultat, puis apprenez à le modifier. Essayez chaque étape vous-même et revenez quand vous avez besoin de revoir une notion.",
     "step": "Étape actuelle",
     "verified": "Exécuté et vérifié",
     "notVerified": "À essayer",
     "run": "Exécuter et observer",
-    "editor": "Ton programme",
+    "editor": "Votre programme",
     "expected": "L’objectif de cette étape",
     "actual": "Résultat réel de l’exécution",
-    "notRun": "Pas encore exécuté. Choisis Exécuter et observer pour obtenir un résultat ici.",
-    "passed": "Tu as réussi. Compare le code et le résultat, puis continue.",
-    "needsWork": "Le résultat ne remplit pas encore l’objectif. Compare les instructions au résultat réel et réessaie.",
+    "notRun": "Pas encore exécuté. Choisissez Exécuter et observer pour obtenir un résultat ici.",
+    "passed": "Vous avez réussi. Comparez le code et le résultat, puis continuez.",
+    "needsWork": "Le résultat ne remplit pas encore l’objectif. Comparez les instructions au résultat réel et réessayez.",
     "next": "Passer à l’étape suivante",
     "read": "Que signifie ce code ?",
     "repairHelp": "Les parenthèses font aussi partie du code. Une erreur peut empêcher le programme de s’exécuter. Repère l’emplacement de l’erreur, corrige le code et exécute-le de nouveau.",
-    "hint": "Donne-moi un indice",
+    "hint": "Donnez-moi un indice",
     "reset": "Utiliser le code de départ de cette étape",
     "confirmReset": "Confirmer le remplacement de ce brouillon",
     "cancelReset": "Garder mon brouillon",
-    "resetNote": "Tu as modifié cette étape. Confirme une seconde fois pour la remplacer. Les brouillons des autres étapes resteront inchangés.",
+    "resetNote": "Vous avez modifié cette étape. Confirmez une seconde fois pour la remplacer. Les brouillons des autres étapes resteront inchangés.",
     "case": "Situation d’entrée",
     "executed": "Le code qui a produit ce résultat",
-    "allStartDone": "Tu as essayé d’exécuter et de modifier du code, de corriger une erreur, de calculer, de nommer une valeur et de prendre une décision. Poursuis avec des tâches complètes pour mettre tout cela en pratique.",
-    "courseRoad": "Poursuis ton apprentissage",
-    "courseIntro": "Comprends une utilité, réécris un programme, puis réalise une tâche en autonomie. Tes brouillons et tes tâches terminées sont toujours là ; reprends là où tu en as besoin.",
+    "allStartDone": "Vous avez essayé d’exécuter et de modifier du code, de corriger une erreur, de calculer, de nommer une valeur et de prendre une décision. Poursuivez avec des tâches complètes pour mettre tout cela en pratique.",
+    "courseRoad": "Poursuivez votre apprentissage",
+    "courseIntro": "Comprenez une utilité, réécrivez un programme, puis réalisez une tâche en autonomie. Vos brouillons et vos tâches terminées sont toujours là ; reprenez là où vous en avez besoin.",
     "continueCourse": "Ouvrir cette tâche",
-    "advanceGoal": "Choisis un thème et essaie d’écrire, tu apprendras ensuite ce que tu ne sais pas.",
+    "advanceGoal": "Choisissez un thème et essayez d’écrire, vous apprendrez ensuite ce que vous ne savez pas.",
     "diagnosticRoad": "Neuf thèmes de base",
-    "diagnosticIntro": "Pour chaque thème, tu écris un programme et tu le vérifies avec plusieurs jeux de données.",
+    "diagnosticIntro": "Pour chaque thème, vous écrivez un programme et vous le vérifiez avec plusieurs jeux de données.",
     "projectRoad": "Tout ensemble",
     "projectIntro": "Quatre tâches à la Gare de fret, où conditions, boucles, fonctions et messages servent ensemble.",
     "recommend": "À faire d’abord : {topic}",
     "checkTask": "Vérifier cette compétence",
     "applyTask": "Commencer cette tâche combinée",
-    "badSave": "Ce résultat de diagnostic ne peut pas être lu pour le moment. Ouvre la gestion des sauvegardes pour résoudre le problème. L’enregistrement d’origine n’a pas été remplacé.",
+    "badSave": "Ce résultat de diagnostic ne peut pas être lu pour le moment. Ouvrez la gestion des sauvegardes pour résoudre le problème. L’enregistrement d’origine n’a pas été remplacé.",
     "lanes": [
       "Instructions, calculs et noms",
       "Décisions et répétitions",
@@ -1697,77 +1697,77 @@
     "steps": {
       "run": {
         "title": "Faire afficher un nombre à l’ordinateur",
-        "goal": "Exécute le programme de départ pour que la zone de résultats affiche 7. Distingue les instructions que tu écris de la valeur produite lorsque l’ordinateur les exécute.",
-        "hint": "Laisse le code tel quel et choisis Exécuter et observer. 7 est la valeur à afficher ; .log() l’affiche."
+        "goal": "Exécutez le programme de départ pour que la zone de résultats affiche 7. Distinguez les instructions que vous écrivez de la valeur produite lorsque l’ordinateur les exécute.",
+        "hint": "Laissez le code tel quel et choisissez Exécuter et observer. 7 est la valeur à afficher ; .log() l’affiche."
       },
       "change": {
         "title": "Changer un nombre et exécuter de nouveau",
-        "goal": "Fais passer le résultat de 7 à 9. Modifier le code ne l’exécute pas. Exécute-le de nouveau après ta modification pour voir un nouveau résultat.",
-        "hint": "Essaie de changer seulement 7 et garde .log(). La modification retire l’ancien résultat ; une nouvelle exécution en produit un nouveau."
+        "goal": "Faites passer le résultat de 7 à 9. Modifier le code ne l’exécute pas. Exécutez-le de nouveau après votre modification pour voir un nouveau résultat.",
+        "hint": "Essayez de changer seulement 7 et gardez .log(). La modification retire l’ancien résultat ; une nouvelle exécution en produit un nouveau."
       },
       "repair": {
         "title": "Corriger une petite erreur",
-        "goal": "Il manque un symbole dans ce code. Exécute-le pour voir l’erreur, puis corrige-le pour que le programme affiche 7.",
-        "hint": "Compare la fin du code aux parenthèses de .log(). Ajoute la partie manquante et exécute de nouveau."
+        "goal": "Il manque un symbole dans ce code. Exécutez-le pour voir l’erreur, puis corrigez-le pour que le programme affiche 7.",
+        "hint": "Comparez la fin du code aux parenthèses de .log(). Ajoutez la partie manquante et exécutez de nouveau."
       },
       "calculate": {
         "title": "Laisser l’ordinateur calculer",
-        "goal": "Utilise une addition pour calculer et afficher 11. Tu peux choisir différents nombres, tant que leur somme vaut 11.",
+        "goal": "Utilisez une addition pour calculer et afficher 11. Vous pouvez choisir différents nombres, tant que leur somme vaut 11.",
         "hint": "L’addition entre parenthèses produit une valeur, puis .log() l’affiche. Afficher simplement la valeur fixe 11 ne suffit pas pour cette étape."
       },
       "name": {
         "title": "Donner un nom à une valeur",
-        "goal": "Donne un nom à une valeur d’énergie, puis utilise ce nom dans une addition qui produit 14. Le nom doit contribuer au calcul.",
-        "hint": "let energy = 10 donne à la valeur 10 le nom energy. Réutiliser energy permet de lire cette valeur. Que pourrais-tu lui ajouter ?"
+        "goal": "Donnez un nom à une valeur d’énergie, puis utilisez ce nom dans une addition qui produit 14. Le nom doit contribuer au calcul.",
+        "hint": "let energy = 10 donne à la valeur 10 le nom energy. Réutiliser energy permet de lire cette valeur. Que pourriez-vous lui ajouter ?"
       },
       "decide": {
         "title": "Choisir une action face à un obstacle",
-        "goal": "obstacle est la distance du prochain obstacle. Affiche 3 en dessous de 4 ; sinon, affiche 1. Le même code doit gérer toutes les entrées. Tu vérifies ici des signaux d’action ; le personnage les utilise lorsque tu entres dans la poursuite.",
-        "hint": "Utilise if obstacle < 4 then ... else ... pour les deux situations. Exactement 4 n’est pas inférieur à 4. Afficher toujours 3 ne permet pas de gérer toutes les situations."
+        "goal": "obstacle est la distance du prochain obstacle. Affichez 3 en dessous de 4 ; sinon, affichez 1. Le même code doit gérer toutes les entrées. Vous vérifiez ici des signaux d’action ; le personnage les utilise lorsque vous entrez dans la poursuite.",
+        "hint": "Utilisez if obstacle < 4 then ... else ... pour les deux situations. Exactement 4 n’est pas inférieur à 4. Afficher toujours 3 ne permet pas de gérer toutes les situations."
       }
     }
   },
   "homeExperience": {
-    "demoTitle": "Fais afficher un nombre à l’ordinateur",
-    "demoIntro": "Remplace 7 par un nombre de ton choix, puis exécute.",
-    "number": "Choisis un nombre (0–99)",
+    "demoTitle": "Faites afficher un nombre à l’ordinateur",
+    "demoIntro": "Remplacez 7 par un nombre de votre choix, puis exécutez.",
+    "number": "Choisissez un nombre (0–99)",
     "run": "Exécuter cette instruction",
     "result": "L’ordinateur affiche",
-    "ready": "Exécute l’instruction pour voir ce qu’elle affiche.",
+    "ready": "Exécutez l’instruction pour voir ce qu’elle affiche.",
     "meaning": "Le nombre est la valeur à afficher. .log() demande à l’ordinateur de l’afficher.",
-    "invalid": "Saisis un nombre entier de 0 à 99.",
-    "changed": "Tu as changé le nombre. Exécute de nouveau.",
-    "routeTitle": "De ta première exécution à un problème résolu en autonomie.",
-    "routeIntro": "Tu découvres la programmation ? Commence par de petites étapes concrètes. Tu sais déjà coder ? Vérifie ta compréhension, puis combine tes compétences dans une tâche.",
-    "practiceTitle": "Que peut faire le code ? Essaie dans un jeu.",
-    "practiceIntro": "Observe la scène, écris une solution et fais de son résultat la prochaine action. Tu peux revenir dans chaque jeu pour continuer.",
+    "invalid": "Saisissez un nombre entier de 0 à 99.",
+    "changed": "Vous avez changé le nombre. Exécutez de nouveau.",
+    "routeTitle": "De votre première exécution à un problème résolu en autonomie.",
+    "routeIntro": "Vous découvrez la programmation ? Commencez par de petites étapes concrètes. Vous savez déjà coder ? Vérifiez votre compréhension, puis combinez vos compétences dans une tâche.",
+    "practiceTitle": "Que peut faire le code ? Essayez dans un jeu.",
+    "practiceIntro": "Observez la scène, écrivez une solution et faites de son résultat la prochaine action. Vous pouvez revenir dans chaque jeu pour continuer.",
     "gameNotes": [
-      "Calcule et envoie les signaux dans l’ordre pour ouvrir trois mécanismes.",
-      "Cours dans les rues, choisis ton itinéraire et saute les obstacles. Utilise une stratégie pour modifier la poursuite.",
+      "Calculez et envoyez les signaux dans l’ordre pour ouvrir trois mécanismes.",
+      "Courez dans les rues, choisissez votre itinéraire et sautez les obstacles. Utilisez une stratégie pour modifier la poursuite.",
       "Gère des chargements variables avec des conditions, des boucles et des fonctions, puis coordonne deux dépôts."
     ],
     "allGames": "Explorer tous les jeux",
-    "roadTitle": "Comprends ce que tu fais à chaque étape.",
+    "roadTitle": "Comprenez ce que vous faites à chaque étape.",
     "roadSteps": [
       [
         "Comprendre",
-        "Observe le code, les entrées et les résultats ensemble pour comprendre ce qui se passe."
+        "Observez le code, les entrées et les résultats ensemble pour comprendre ce qui se passe."
       ],
       [
         "Expérimenter",
-        "Change une chose et exécute de nouveau. Utilise le résultat pour trouver et corriger les erreurs."
+        "Changez une chose et exécutez de nouveau. Utilisez le résultat pour trouver et corriger les erreurs."
       ],
       [
         "Résoudre en autonomie",
-        "Écris ton propre programme pour de nouvelles entrées et vérifie si ton approche fonctionne toujours."
+        "Écrivez votre propre programme pour de nouvelles entrées et vérifiez si votre approche fonctionne toujours."
       ]
     ],
     "helpTitle": "Une notion inconnue ?",
-    "help": "Explore les liens entre les idées sur la carte des notions, ou compare Tolang à un langage que tu connais déjà."
+    "help": "Explorez les liens entre les idées sur la carte des notions, ou comparez Tolang à un langage que vous connaissez déjà."
   },
   "teaching": {
     "title": "D’une valeur à un résultat visible",
-    "intro": "Essaie les deux programmes. Avant chaque exécution, détermine s’il demande à l’ordinateur d’afficher quelque chose.",
+    "intro": "Essayez les deux programmes. Avant chaque exécution, déterminez s’il demande à l’ordinateur d’afficher quelque chose.",
     "programTitle": "Choisir un programme",
     "programText": "Un programme est un ensemble d’instructions ; Tolang est le langage utilisé ici pour les écrire. Cette page exécute de courts programmes : change le nombre ou choisis une autre écriture, puis appuie sur Exécuter pour lancer le programme actuel. Modifier le code ne l’exécute pas ; c’est le jeu qui décide comment utiliser ses résultats.",
     "syntaxTitle": "Ligne par ligne",
@@ -1783,17 +1783,17 @@
     "bareLabel": "Écrire seulement le nombre",
     "outputLabel": "Zone de résultats",
     "noOutput": "Aucune sortie : ce programme n’a pas demandé à l’ordinateur d’enregistrer une valeur.",
-    "ready": "Choisis un programme, prévois son résultat, puis exécute-le.",
-    "changed": "Le code a changé. Exécute-le de nouveau pour voir son nouveau résultat.",
-    "ran": "L’ordinateur a exécuté ce programme. Compare le résultat à ta prévision.",
+    "ready": "Choisissez un programme, prévoyez son résultat, puis exécutez-le.",
+    "changed": "Le code a changé. Exécutez-le de nouveau pour voir son nouveau résultat.",
+    "ran": "L’ordinateur a exécuté ce programme. Comparez le résultat à votre prévision.",
     "nextLabel": "Ensuite : écrire un autre nombre",
     "steps": {
-      "run": "Dans 7.log(), 7 est la valeur et .log() demande à l’ordinateur de l’enregistrer. Exécute le programme pour afficher 7, puis réfléchis à la partie à modifier pour afficher 9.",
-      "change": "Remplace seulement 7 par le nombre demandé et garde .log(). Exécute de nouveau : le résultat vient de ta nouvelle instruction. Pour le prochain objectif, détermine d’abord quel nombre écrire.",
-      "repair": "Il manque la parenthèse fermante dans 7.log(, donc l’ordinateur ne peut pas lire l’instruction complète. Ajoute ) pour obtenir 7.log(), exécute de nouveau et vérifie que 7 apparaît.",
-      "calculate": "(2 + 3).log() additionne 2 et 3 avant d’enregistrer 5. Ton objectif est 11 : choisis deux nombres dont la somme vaut 11, écris le calcul et exécute-le pour vérifier ton choix.",
-      "name": "let energy = 5 donne à la valeur 5 le nom energy ; (energy + 2).log() l’utilise pour afficher 7. Ton objectif est 14 : choisis une valeur pour energy et un nombre à lui ajouter, puis vérifie que le calcul utilise réellement ce nom.",
-      "decide": "1.log() enregistre toujours 1 et ne peut donc pas choisir une action selon l’obstacle. Vérifie obstacle < 4 : enregistre 3 dans le bloc then si c’est vrai, et 1 dans le bloc else sinon. Réfléchis à la branche qui inclut 4 avant d’exécuter les différents cas."
+      "run": "Dans 7.log(), 7 est la valeur et .log() demande à l’ordinateur de l’enregistrer. Exécutez le programme pour afficher 7, puis réfléchissez à la partie à modifier pour afficher 9.",
+      "change": "Remplacez seulement 7 par le nombre demandé et gardez .log(). Exécutez de nouveau : le résultat vient de votre nouvelle instruction. Pour le prochain objectif, déterminez d’abord quel nombre écrire.",
+      "repair": "Il manque la parenthèse fermante dans 7.log(, donc l’ordinateur ne peut pas lire l’instruction complète. Ajoutez ) pour obtenir 7.log(), exécutez de nouveau et vérifiez que 7 apparaît.",
+      "calculate": "(2 + 3).log() additionne 2 et 3 avant d’enregistrer 5. Votre objectif est 11 : choisissez deux nombres dont la somme vaut 11, écrivez le calcul et exécutez-le pour vérifier votre choix.",
+      "name": "let energy = 5 donne à la valeur 5 le nom energy ; (energy + 2).log() l’utilise pour afficher 7. Votre objectif est 14 : choisissez une valeur pour energy et un nombre à lui ajouter, puis vérifiez que le calcul utilise réellement ce nom.",
+      "decide": "1.log() enregistre toujours 1 et ne peut donc pas choisir une action selon l’obstacle. Vérifiez obstacle < 4 : enregistrez 3 dans le bloc then si c’est vrai, et 1 dans le bloc else sinon. Réfléchissez à la branche qui inclut 4 avant d’exécuter les différents cas."
     },
     "lessons": {
       "signal": ".log() affiche le nombre placé avant le point.",
@@ -1811,7 +1811,7 @@
       "coordination": "total additionne les deux nombres.\nOn envoie un nombre dans west et un dans east.\n?( ) attend que les deux nombres soient arrivés avant de continuer.\nif regarde si le total est assez grand et décide quel nombre afficher."
     },
     "workedTitle": "Exemples complets",
-    "workedIntro": "Commence par des programmes complets montrant une fonction qui renvoie une valeur, une fonction qui envoie une réponse, la réception d’un message et l’attente de deux messages. Lis comment chaque partie mène au résultat affiché, puis essaie les diagnostics avec des entrées variables et les projets qui combinent ces notions."
+    "workedIntro": "Commencez par des programmes complets montrant une fonction qui renvoie une valeur, une fonction qui envoie une réponse, la réception d’un message et l’attente de deux messages. Lisez comment chaque partie mène au résultat affiché, puis essayez les diagnostics avec des entrées variables et les projets qui combinent ces notions."
   },
   "handheld": {
     "title": "Une console portable pilotée par votre code",
@@ -2052,7 +2052,7 @@
         "goal": "Appelez un nombre `energy`, puis ajoutez-lui un autre nombre pour que l’ordinateur affiche 14.",
         "hint": "Donnez à `energy` la valeur 10. Combien manque-t-il pour arriver à 14 ?",
         "parts": [
-          "Donne au nombre 5 le nom energy.",
+          "Donnez au nombre 5 le nom energy.",
           "energy vaut 5, donc on calcule ici 5 + 2."
         ],
         "predict": "Pour obtenir 14, combien pourrait valoir energy, et qu’ajouteriez-vous ?",
@@ -2679,7 +2679,7 @@
   "pet": {
     "title": "Compagnon",
     "eyebrow": "Bases · Compagnon",
-    "intro": "Ton compagnon n’obéit qu’aux programmes : écris du Tolang pour t’en occuper, puis une stratégie de combat pour l’emmener en match. Chaque changement montre quelle ligne de code l’a provoqué.",
+    "intro": "Écrivez du Tolang pour vous occuper de Loopy, puis une stratégie pour ses combats.",
     "name": "Loopy",
     "needs": {
       "hunger": "Satiété",
@@ -2692,13 +2692,13 @@
       "stamina": "Endurance"
     },
     "cares": "Programme de soin lancé {count} fois",
-    "away": "Tu es parti environ {hours} heures. Loopy a un peu faim et le moral un peu plus bas.",
+    "away": "Votre absence a duré environ {hours} heures. Loopy a un peu faim et le moral un peu plus bas.",
     "separator": ", ",
     "careTitle": "Programme de soin",
-    "careIntro": "Envoie une lettre à pet. Loopy agit, puis répond, 4 fois au plus par lancement.",
+    "careIntro": "Envoyez une lettre à pet. Loopy agit, puis répond, 4 fois au plus par lancement.",
     "reference": "Noms et nombres utilisables",
     "careProgram": "Programme de soin",
-    "runCare": "Lancer le programme de soin",
+    "runCare": "Exécuter",
     "stop": "Arrêter",
     "examples": {
       "own": "Mon programme",
@@ -2759,13 +2759,13 @@
       "away": "des heures ont passé"
     },
     "problems": {
-      "callName": "Donne un nom à la réponse, par exemple let a = tell(\"feed\").",
-      "callLoop": "Une boucle ne peut pas attendre de réponse. Envoie les lettres une par une.",
-      "callBranch": "Envoie d’abord la lettre, puis lis la réponse avec if."
+      "callName": "Donnez un nom à la réponse, par exemple let a = tell(\"feed\").",
+      "callLoop": "Une boucle ne peut pas attendre de réponse. Envoyez les lettres une par une.",
+      "callBranch": "Envoyez d’abord la lettre, puis lisez la réponse avec if."
     },
     "dailyLimit": "Chaque caractéristique peut gagner au plus 6 par jour à l’entraînement (remise à zéro à minuit, heure de Pékin).",
     "battleTitle": "Combat",
-    "battleIntro": "À chaque tour, ta stratégie lit les deux camps et affiche un coup. En deux manches gagnantes, 30 tours au maximum par manche ; le même programme avec les mêmes valeurs donne toujours le même résultat.",
+    "battleIntro": "Affichez un coup par tour. Au meilleur des trois manches, 30 tours maximum par manche.",
     "battleRules": "Après une charge, l’attaque suivante inflige ×3 dégâts. Se défendre bloque la moitié d’une attaque normale et les trois quarts d’une attaque chargée, mais se défendre deux tours de suite ne bloque rien. Le plus agile agit en premier et esquive plus souvent. luck est un nombre aléatoire de 0 à 9 à chaque tour, le même pour les deux camps.",
     "moves": {
       "attack": "Attaquer",
@@ -2798,8 +2798,8 @@
     "you": "Loopy",
     "yourHp": "PV de Loopy",
     "rivalHp": "PV adverses",
-    "saveNote": "L’animal est enregistré dans ce navigateur et inclus dans les sauvegardes. Envoie-le depuis la page de progression pour le garder dans ton compte et le retrouver sur un autre appareil. Il ne compte ni pour les pièces étoiles ni pour le classement.",
-    "saveFailed": "Cette modification n’a pas été enregistrée. Une autre page ou une restauration a peut-être modifié ta progression. Recharge cette page ou ouvre la page de progression."
+    "saveNote": "L’animal est enregistré dans ce navigateur. Envoyez-le depuis la page de progression pour le retrouver sur un autre appareil. Il ne compte ni pour les pièces d’étoile ni pour le classement.",
+    "saveFailed": "Cette modification n’a pas été enregistrée. Une autre page ou une restauration a peut-être modifié votre progression. Rechargez cette page ou ouvrez la page de progression."
   },
   "learningHub": {
     "title": "Écrivez quelques lignes. Regardez l'ordinateur les suivre.",
