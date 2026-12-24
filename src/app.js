@@ -50,6 +50,8 @@ import { selectedLocale, languageUrl, parseRoute, routeUrl, learningRouteUrl } f
 
 const $ = id => document.getElementById(id);
 const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// The phases of one lesson; in the header they all belong to the guide.
+const lessonPhases=['brief','typing','pause','predict','output','explain','remix','rewrite','independent','result','complete'];
 function prose(text){
   const pattern=/let [A-Za-z_]\w* = \d+;|\b[A-Za-z_]\w*\([^()\n]*\)|\([^\)\n]+\)(?:\.log\(\))?|\.log\(\)|\b(?:[A-Za-z_]\w*|\d+) \+ \d+\b|return\s*!|\bsync fn\b|\b(?:let|log|n|TVM|Tolang|ALUX|gas|return|fn|if|then|else|for|while|in|true|false|and|or|cargo|reserve|threshold|docks|offset|west|east|fuel)\b|\+/g;
   let cursor=0,result='';for(const match of String(text).matchAll(pattern)){result+=escape(text.slice(cursor,match.index))+`<bdi dir="ltr">${escape(match[0])}</bdi>`;cursor=match.index+match[0].length;}return result+escape(text.slice(cursor));
@@ -168,7 +170,7 @@ function applyStatic(){
   const navigation=$('page-navigation');
   navigation.hidden=false;navigation.setAttribute('aria-label',ui('navigation'));
   learningNavigation?.dispose();
-  navigation.innerHTML=`<a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}" ${state.phase==='welcome'?'aria-current="page"':''}>${escape(ui('navHome'))}</a><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}" ${!['welcome','guide','account','saves','leaderboard'].includes(state.phase)?'aria-current="page"':''}>${escape(messages.vault.arcade)}</a>${renderLearningNavigation({label:ui('navGuide'),shortLabel:ui('navGuideShort'),href:routeUrl(location.href,lang,'guide').pathname,active:state.phase==='guide',items:[['map',messages.academy.map.title,['map','start','advance','check','compare']],['build',messages.academy.title,['build','arena']],['pet',messages.pet.title,['pet']]].map(([view,label,views])=>({label,href:routeUrl(location.href,lang,view).pathname,action:'open-'+view,active:state.phase==='guide'&&views.includes(guideView)}))})}<a data-action="open-leaderboard" href="${routeUrl(location.href,lang,'leaderboard').pathname}" ${state.phase==='leaderboard'?'aria-current="page"':''}>${escape(messages.leaderboard.nav)}</a>`;
+  navigation.innerHTML=`<a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}" ${state.phase==='welcome'?'aria-current="page"':''}>${escape(ui('navHome'))}</a><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}" ${!['welcome','guide','account','saves','leaderboard',...lessonPhases].includes(state.phase)?'aria-current="page"':''}>${escape(messages.vault.arcade)}</a>${renderLearningNavigation({label:ui('navGuide'),shortLabel:ui('navGuideShort'),href:routeUrl(location.href,lang,'guide').pathname,active:['guide',...lessonPhases].includes(state.phase),items:[['map',messages.academy.map.title,['map','start','advance','check','compare']],['build',messages.academy.title,['build','arena']],['pet',messages.pet.title,['pet']]].map(([view,label,views])=>({label,href:routeUrl(location.href,lang,view).pathname,action:'open-'+view,active:state.phase==='guide'&&views.includes(guideView)}))})}<a data-action="open-leaderboard" href="${routeUrl(location.href,lang,'leaderboard').pathname}" ${state.phase==='leaderboard'?'aria-current="page"':''}>${escape(messages.leaderboard.nav)}</a>`;
   learningNavigation=mountLearningNavigation(navigation);
   $('universe').setAttribute('aria-label',ui('map'));document.querySelector('.coordinate').textContent='LOOPUFF / 01';
   document.querySelector('.welcome .eyebrow').textContent=ui('pilot');
@@ -216,7 +218,7 @@ function selectDiagnostic(area){
   try{const value=state.diagnostic===undefined?newDiagnostic(crypto.getRandomValues(new Uint32Array(1))[0]):normalizeDiagnostic(state.diagnostic);state.diagnostic={...value,selected:area};}catch{}
 }
 function move(phase){rememberLesson(state,lesson().id);if(phase==='welcome'&&['brief','typing','predict','output','explain','remix','rewrite','independent','result','complete'].includes(state.phase))state.resumePhase=state.phase;state.phase=phase;notice='';feedbackState=null;lastResult=null;syncRoute();render();save();window.scrollTo(0,0);if(!$('learning-page').hidden)$('learning-page').focus({preventScroll:true});}
-function actions(buttons){return `<div class="dialog-actions">${buttons.map(([action,label,secondary])=>`<button class="${secondary?'text-button':'primary'}" data-action="${action}">${escape(label)}</button>`).join('')}</div>`;}
+function actions(buttons){return `<div class="dialog-actions">${buttons.map(([action,label,secondary])=>`<button type="button" class="btn ${secondary?'btn-text':'btn-main'}" data-action="${action}">${escape(label.replace(/\s*[↗→]\s*$/,''))}</button>`).join('')}</div>`;}
 function codeBlock(source){return `<pre class="exercise-code" dir="ltr">${escape(source)}</pre>`;}
 function arcadeMissions(){
  const next=course.findIndex(l=>!state.completed.includes(l.id)),active=course[next]?.track||'beginner';
@@ -226,7 +228,7 @@ function arcadeMissions(){
   return `<details class="arcade-track"${track===active?' open':''}><summary><span><small>${escape(station)}</small><strong>${escape(ui(label))}</strong></span><bdi dir="ltr">${completed} / ${items.length}</bdi></summary><ol>${items.map(({l,i})=>`<li data-state="${state.completed.includes(l.id)?'done':i===next?'next':'available'}"><a href="${routeUrl(location.href,lang,'lesson',l.id).pathname}" data-lesson="${i}"><span class="mission-number" aria-hidden="true">${state.completed.includes(l.id)?'✓':String(i+1).padStart(2,'0')}</span><span><strong>${escape(messages.lessons[i].title)}</strong><span>${escape(messages.lessons[i].goal)}</span></span><small>${escape(ui(state.completed.includes(l.id)?'done':lessonWork(state,l.id)?'resume':i===next?'next':'open'))}</small></a></li>`).join('')}</ol><a class="mission-destination" data-action="open-${view}" href="${routeUrl(location.href,lang,view).pathname}">${escape(station)} <span aria-hidden="true">↗</span></a></details>`;
  }).join('')}</section>`;
 }
-function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button class="choice" data-${action}="${index}"><span>${String(index+1).padStart(2,'0')}</span>${prose(text||ui('noOutput'))}</button>`).join('')}</div>`;}
+function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button type="button" class="choice pick" data-${action}="${index}">${prose(text||ui('noOutput'))}</button>`).join('')}</div>`;}
 /** Title, canonical address and indexing of the address now showing. */
 function pageMeta(){
   const view=parseRoute(location.pathname)?.view||'home';
@@ -346,7 +348,7 @@ function renderDialog(){
     if(guideView==='guide'){
      const link=(view,query={})=>{const url=routeUrl(location.href,lang,view);for(const [key,value] of Object.entries(query))if(value)url.searchParams.set(key,value);return url.pathname+url.search;};
      $('learning-content').innerHTML='<div id="guide-hub"></div><div id="guide-route"></div><div id="guide-studio"></div>';
-     $('guide-hub').innerHTML=renderHub({hub:messages.learningHub,paths:messages.learningPaths,beginner:messages.beginner,studio:messages.guideStudio,ui:messages.ui,urls:{home:link('home'),start:link('start'),advance:link('advance')}});
+     $('guide-hub').innerHTML=renderHub({hub:messages.learningHub,paths:messages.learningPaths,beginner:messages.beginner,studio:messages.guideStudio,ui:messages.ui,urls:{home:link('home'),start:link('start'),advance:link('advance')},started:arcadeLearningProgress(guideModel.drafts).length>0});
      const academyNavigate=(href,view)=>{history.pushState(null,'',href);if(view&&view!==guideView){guideView=view;move('guide');}};
      guideRoute=mountRoadmap($('guide-route'),{text:messages.academy,handheld:messages.handheld,uiErrors:messages.ui,onNavigate:academyNavigate,hub:messages.learningHub,embedded:true,mapText:messages.learningMap,arcadeText:messages.arcadeLearning,startIds:arcadeLearningIds,startPassed:arcadeLearningProgress(guideModel.drafts),completed:state.completed,urls:{map:link('map'),start:step=>routeUrl(location.href,lang,'start',step).pathname,build:(game,step)=>link('build',{game,step}),arena:()=>link('arena'),lesson:id=>learningRouteUrl(location.href,lang,'lesson',id),compare:link('compare')}});
     }
@@ -399,19 +401,19 @@ function renderDialog(){
    const initial=arcadeGameIds.indexOf(new URL(location.href).searchParams.get('game'));if(initial>=0)showHandheld(initial);
    return;
   }
-  if(phase==='brief'){title=c.title;body=`<p class="dialog-note">${prose(c.intro)}</p>${codeBlock(lesson().source)}${teachingReading(messages.teaching,lesson().id)}<p>${prose(c.goal)}</p>${actions([[lesson().mode==='lab'?'observe-program':'type',ui(lesson().mode==='lab'?'observeProgram':'launch')]])}`;}
-  if(phase==='predict'){title=ui('predict');body=`<p class="dialog-note">${escape(ui('predictionPrompt'))}</p>${codeBlock(lesson().source)}${choices(lesson().prediction,'prediction')}`;}
+  if(phase==='brief'){title=c.title;body=`<p class="dialog-note">${prose(c.intro)}</p><div class="lesson-columns">${codeBlock(lesson().source)}<div>${teachingReading(messages.teaching,lesson().id)}${lesson().mode==='lab'?'':`<p>${prose(c.goal)}</p>`}${actions([[lesson().mode==='lab'?'observe-program':'type',ui(lesson().mode==='lab'?'observeProgram':'launch')]])}</div></div>`;}
+  if(phase==='predict'){title=ui('predictionPrompt');body=`<div class="lesson-columns">${codeBlock(lesson().source)}${choices(lesson().prediction,'prediction')}</div>`;}
   if(phase==='output'){
     const result=run(lesson().source);title=ui('output');
-    body=`<div class="signal" dir="ltr">${escape(result.logs.join('\n'))}</div><p class="dialog-note">${prose(c.result)}</p><p class="scope-note">${escape(ui('modelSteps'))}: ${result.steps}. ${escape(ui('modelNote'))}</p>${actions([['explain',ui('why')]])}`;
+    body=`<div class="signal" dir="ltr">${escape(result.logs.join('\n'))}</div><p class="dialog-note">${prose(c.result)}</p>${actions([['explain',ui('why')]])}`;
   }
   if(phase==='explain'){title=ui('explain');body=`<p class="dialog-note">${prose(c.question)}</p>${choices(c.answers,'answer')}`;}
   if(phase==='remix'){
-    title=ui('practice');body=`<p class="dialog-note">${prose(c.remix)}</p>${codeBlock(lesson().remix.template)}<form id="program-form"><label class="editor-label" for="program-editor">${escape(ui('valueLabel'))}</label><input id="program-editor" class="practice-editor value-editor" inputmode="numeric" autocomplete="off" value="${escape(state.draft)}" dir="ltr"><div class="dialog-actions"><button class="primary" type="submit">${escape(ui('submit'))}</button></div></form>${actions([['hint',ui('hint'),true]])}`;
+    title=ui('practice');body=`<p class="dialog-note">${prose(c.remix)}</p>${codeBlock(lesson().remix.template)}<form id="program-form"><label class="editor-label" for="program-editor">${escape(ui('valueLabel'))}</label><input id="program-editor" class="practice-editor value-editor" inputmode="numeric" autocomplete="off" value="${escape(state.draft)}" dir="ltr"><div class="dialog-actions"><button class="btn btn-main" type="submit">${escape(ui('submit'))}</button></div></form>${actions([['hint',ui('hint'),true]])}`;
   }
   if(phase==='independent'){
     const a=messages.assessment;
-    title=ui('independent');body=`<div class="challenge-layout"><section class="challenge-brief"><h2>${escape(a.task)}</h2><p class="dialog-note">${prose(c.independent)}</p><p class="scope-note">${escape(a.intro)}</p>${actions([['hint',ui('hint'),true],['rewrite-program',messages.rewrite.back,true]])}<p class="scope-note">${escape(ui('scope'))}</p></section><form id="program-form"><label class="editor-label" for="program-editor">${escape(ui('codeLabel'))}</label><textarea id="program-editor" class="practice-editor" rows="8" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">${escape(state.draft)}</textarea><div class="dialog-actions"><button class="primary" type="submit">${escape(a.submit)}</button>${state.assessedSource!==null&&state.assessedSource===state.draft?`<button class="text-button" data-action="view-result" type="button">${escape(a.viewResult)}</button>`:''}</div><p id="assessment-status" class="scope-note" aria-live="polite"></p></form></div>`;
+    title=ui('independent');body=`<div class="challenge-layout"><section class="challenge-brief"><h2>${escape(a.task)}</h2><p class="dialog-note">${prose(c.independent)}</p><p class="scope-note">${escape(a.intro)}</p>${actions([['hint',ui('hint'),true],['rewrite-program',messages.rewrite.back,true]])}<p class="scope-note">${escape(ui('scope'))}</p></section><form id="program-form"><label class="editor-label" for="program-editor">${escape(ui('codeLabel'))}</label><textarea id="program-editor" class="practice-editor" rows="8" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">${escape(state.draft)}</textarea><div class="dialog-actions"><button class="btn btn-main" type="submit">${escape(a.submit)}</button>${state.assessedSource!==null&&state.assessedSource===state.draft?`<button class="btn btn-text" data-action="view-result" type="button">${escape(a.viewResult)}</button>`:''}</div><p id="assessment-status" class="scope-note" aria-live="polite"></p></form></div>`;
   }
   if(phase==='complete'){
     const application=lessonApplication(lesson().id);
@@ -426,29 +428,29 @@ function renderDialog(){
     if(!$('flow-dialog').open)$('flow-dialog').showModal();return;
   }
   $('learning-page').dataset.stage=phase;
-  const trail=`<nav class="page-trail" aria-label="${escape(ui('map'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('home'))}</a><span aria-hidden="true">/</span>${phase==='result'?`<a data-action="edit-assessment" href="${routeUrl(location.href,lang,'lesson',lesson().id).pathname}">${escape(c.title)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.assessment.title)}</span>`:`<span aria-current="page">${escape(phase==='guide'?ui('guide'):c.title)}</span>`}</nav>`;
-  $('learning-content').innerHTML=trail+(phase==='result'?assessmentPanel():`<div class="lesson-page-body${phase==='complete'&&lessonApplication(lesson().id)?' has-application':''}"><span class="eyebrow">${escape(ui('name'))} / ${String(state.lesson+1).padStart(2,'0')}</span><h1 id="learning-title">${escape(title)}</h1>${body}<p class="feedback" id="feedback" role="status" aria-live="polite">${prose(notice)}</p><div id="practice-output" class="practice-output" ${lastResult?'':'hidden'}>${lastResult?escape(ui('output'))+codeBlock(lastResult.logs.join('\n')||ui('noOutput')):''}</div></div>`);
+  const trail=`<nav class="page-trail" aria-label="${escape(ui('map'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('home'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span>${phase==='result'?`<a data-action="edit-assessment" href="${routeUrl(location.href,lang,'lesson',lesson().id).pathname}">${escape(c.title)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.assessment.title)}</span>`:`<span aria-current="page">${escape(phase==='guide'?ui('guide'):c.title)}</span>`}</nav>`;
+  $('learning-content').innerHTML=trail+(phase==='result'?assessmentPanel():`<div class="lesson-page-body${phase==='complete'&&lessonApplication(lesson().id)?' has-application':''}"><h1 id="learning-title">${escape(title)}</h1>${body}<p class="feedback" id="feedback" role="status" aria-live="polite">${prose(notice)}</p><div id="practice-output" class="practice-output" ${lastResult?'':'hidden'}>${lastResult?escape(ui('output'))+codeBlock(lastResult.logs.join('\n')||ui('noOutput')):''}</div></div>`);
 }
 function observedSource(){return state.phase==='remix'?lesson().remix.template.replace('___',state.draft.trim()):state.phase==='result'?state.assessedSource:state.phase==='independent'?state.draft:lesson().source;}
 function attachLessonScene(){
-  const phase=state.phase;if(lesson().world||!['brief','output','explain','remix','independent','result'].includes(phase))return;
+  const phase=state.phase;if(lesson().world||!['output','explain','remix','independent','result'].includes(phase))return;
   if(phase==='result'&&(state.assessedSource===null||state.assessedSource!==state.draft))return;
   const expected=phase==='remix'?lesson().remix.logs:['independent','result'].includes(phase)?lesson().independent.logs:lesson().logs;
   const root=document.createElement('div');root.className='lesson-observation';root.id='lesson-observation';
   const body=$('learning-content').querySelector('.lesson-page-body');
   if(phase==='independent'){
     body.classList.add('observed-independent');const brief=body.querySelector('.challenge-brief'),form=$('program-form');
-    body.querySelector('h1').textContent=copy().title;body.querySelector('.eyebrow').textContent=ui('independent');
+    body.querySelector('h1').textContent=copy().title;
     body.querySelector('.challenge-layout').before(brief.querySelector('.dialog-note'));brief.querySelector('h2').classList.add('sr-only');brief.prepend(root);
     const notes=document.createElement('details');notes.className='lesson-background';const summary=document.createElement('summary');summary.textContent=messages.guideStudio.background;notes.append(summary);
     for(const node of [...brief.querySelectorAll('.scope-note')])notes.append(node);form.append(notes);
     const note=document.createElement('p');note.className='scope-note';note.textContent=messages.lessonScene.practice;form.append(note);
   }else if(phase==='remix'){
     const workspace=document.createElement('div'),controls=document.createElement('div');workspace.className='scene-workbench';const intro=body.querySelector('.dialog-note');intro.remove();
-    for(const node of [...body.children].slice(2))controls.append(node);workspace.append(controls,root);body.append(intro,workspace);
+    for(const node of [...body.children].slice(1))controls.append(node);workspace.append(controls,root);body.append(intro,workspace);
   }else if(phase==='result')$('learning-content').querySelector('.result-breakdown').before(root);
   else{body.querySelector('.dialog-note').after(root);if(phase==='output')body.querySelector('.signal')?.remove();}
-  programScene=mountLessonScene(root,{text:messages.lessonScene,errors:messages.ui,expected,getSource:observedSource,locked:phase==='brief',reduced});
+  programScene=mountLessonScene(root,{text:messages.lessonScene,errors:messages.ui,expected,getSource:observedSource,reduced});
   if(['output','explain','result'].includes(phase))programScene.run({end:phase!=='output',autoplay:phase==='output'});
 }
 function jumpScene(target){
@@ -468,7 +470,7 @@ function attachJumpScene(){
   else if(state.phase==='remix'){
     body.classList.add('jump-page-body');
     const workbench=document.createElement('div'),controls=document.createElement('div');workbench.className='jump-workbench';controls.className='jump-controls';
-    for(const node of [...body.children].slice(2))controls.append(node);
+    for(const node of [...body.children].slice(1))controls.append(node);
     workbench.append(controls);workbench.insertAdjacentHTML('beforeend',jumpScene(target));body.append(workbench);
   }else{
     const anchor=content.querySelector('.result-breakdown');

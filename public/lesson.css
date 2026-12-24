@@ -1,0 +1,19 @@
+/* Lesson pages: one title, one line, the program beside what to do with it. */
+.lesson-page-body{max-width:1120px}
+.learning-page .lesson-page-body>h1{margin:0 0 8px;font-size:36px;line-height:1.4}
+.learning-page .lesson-page-body>.dialog-note{max-width:62ch;margin:0 0 28px;font-size:17px;line-height:1.8;color:var(--ui-muted);text-wrap:pretty}
+.learning-page .lesson-page-body>h1:has(+.lesson-columns){margin-bottom:28px}
+.lesson-columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.lesson-columns>*{min-width:0}
+.learning-page .lesson-columns>.exercise-code{margin:0;padding:24px 28px;border:0;border-radius:0;background:#071722;color:var(--ui-ink);font:17px/1.95 var(--mono);white-space:pre;overflow-x:auto}
+.lesson-columns .teaching-reading{margin:0}
+.learning-page .lesson-columns .teaching-reading h2{margin:0 0 12px;font:400 20px/1.5 var(--display);color:var(--ui-ink)}
+.lesson-columns .teaching-reading p{margin:0 0 8px;font-size:16px;line-height:1.8;color:var(--ui-muted)}
+.learning-page .lesson-columns .dialog-actions{margin:28px 0 0}
+.lesson-columns .choices{margin:0;gap:8px}
+.learning-page .choice.pick{border:0;border-radius:0;background:#10242d;color:var(--ui-ink);font-size:17px;min-height:56px}
+.learning-page .choice.pick:hover{background:#1b3a44}
+.learning-page .choice.pick.retry{color:var(--ui-muted)}
+.learning-page .lesson-page-body .dialog-actions .btn{min-width:44px}
+@media(max-width:800px){.lesson-columns{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:560px){.learning-page .lesson-page-body>h1{font-size:30px}.learning-page .lesson-page-body>.dialog-note{margin-bottom:20px;font-size:16px}.learning-page .lesson-columns>.exercise-code{padding:18px 16px;font-size:15px}.lesson-columns .btn-main{width:100%}}
