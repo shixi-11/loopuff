@@ -2766,7 +2766,7 @@
     "dailyLimit": "Mỗi chỉ số tăng tối đa 6 điểm mỗi ngày qua luyện tập (đặt lại lúc nửa đêm giờ Bắc Kinh).",
     "battleTitle": "Đối đấu",
     "battleIntro": "Mỗi lượt in ra một chiêu. Ba ván thắng hai, mỗi ván tối đa 30 lượt.",
-    "battleRules": "Sau khi tích lực, đòn đánh tiếp theo gây ×3 sát thương. Phòng thủ chặn một nửa đòn thường và ba phần tư đòn tích lực, nhưng phòng thủ hai hiệp liên tiếp thì không chặn được gì. Bên nhanh nhẹn hơn ra đòn trước và né nhiều hơn. luck là số ngẫu nhiên 0–9 mỗi hiệp, hai bên thấy như nhau.",
+    "battleRules": "Phòng thủ chặn một nửa đòn thường và ba phần tư đòn tích lực, nhưng phòng thủ hai hiệp liên tiếp thì không chặn được gì. Bên nhanh nhẹn hơn ra đòn trước và né nhiều hơn. luck là số ngẫu nhiên 0–9 mỗi hiệp, hai bên thấy như nhau.",
     "moves": {
       "attack": "Tấn công",
       "defend": "Phòng thủ",
@@ -2785,7 +2785,7 @@
     "beaten": "Đã thắng",
     "yourHpNote": "Máu hiện tại của Loopy: {hp} (do bền bỉ quyết định)",
     "battleProgram": "Chiến lược đối đấu",
-    "fight": "Bắt đầu thắng hai trong ba",
+    "fight": "Thi đấu",
     "matchResult": "{result}: thắng {wins}, thua {losses}",
     "round": "Ván {n}: {result}, {turns} hiệp",
     "outcome": {

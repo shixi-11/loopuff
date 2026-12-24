@@ -2766,7 +2766,7 @@
     "dailyLimit": "Chaque caractéristique peut gagner au plus 6 par jour à l’entraînement (remise à zéro à minuit, heure de Pékin).",
     "battleTitle": "Combat",
     "battleIntro": "Affichez un coup par tour. Au meilleur des trois manches, 30 tours maximum par manche.",
-    "battleRules": "Après une charge, l’attaque suivante inflige ×3 dégâts. Se défendre bloque la moitié d’une attaque normale et les trois quarts d’une attaque chargée, mais se défendre deux tours de suite ne bloque rien. Le plus agile agit en premier et esquive plus souvent. luck est un nombre aléatoire de 0 à 9 à chaque tour, le même pour les deux camps.",
+    "battleRules": "Se défendre bloque la moitié d’une attaque normale et les trois quarts d’une attaque chargée, mais se défendre deux tours de suite ne bloque rien. Le plus agile agit en premier et esquive plus souvent. luck est un nombre aléatoire de 0 à 9 à chaque tour, le même pour les deux camps.",
     "moves": {
       "attack": "Attaquer",
       "defend": "Se défendre",
@@ -2785,7 +2785,7 @@
     "beaten": "Battu",
     "yourHpNote": "Points de vie actuels de Loopy : {hp} (selon l’endurance)",
     "battleProgram": "Stratégie de combat",
-    "fight": "Lancer le match en deux manches",
+    "fight": "Combattre",
     "matchResult": "{result} : {wins} gagnées, {losses} perdues",
     "round": "Manche {n} : {result}, {turns} tours",
     "outcome": {

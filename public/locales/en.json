@@ -2766,7 +2766,7 @@
     "dailyLimit": "Each stat can rise by at most 6 a day through training (resets at midnight Beijing time).",
     "battleTitle": "Battle",
     "battleIntro": "Print one move each turn. Best of three, up to 30 turns a round.",
-    "battleRules": "After a charge, the next attack deals ×3 damage. Defending blocks half of a plain attack and three quarters of a charged one, but defending two turns in a row blocks nothing. Higher agility moves first and dodges more often. luck is a random number 0–9 each turn, the same for both sides.",
+    "battleRules": "Defending blocks half of a plain attack and three quarters of a charged one, but defending two turns in a row blocks nothing. Higher agility moves first and dodges more often. luck is a random number 0–9 each turn, the same for both sides.",
     "moves": {
       "attack": "Attack",
       "defend": "Defend",
@@ -2785,7 +2785,7 @@
     "beaten": "Beaten",
     "yourHpNote": "Loopy's health now: {hp} (set by stamina)",
     "battleProgram": "Battle strategy",
-    "fight": "Start best of three",
+    "fight": "Fight",
     "matchResult": "{result}: won {wins}, lost {losses}",
     "round": "Round {n}: {result}, {turns} turns",
     "outcome": {
