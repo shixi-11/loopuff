@@ -34,8 +34,8 @@ test('the result area asks for a guess first, then shows the result with its exp
 });
 test('every exercise is a link of its own, and opening one reports it once',()=>{
  const f=fixture('repair');try{const track=()=>f.root.querySelector('[data-start-track]').innerHTML;
-  assert.equal((track().match(/<a /g)||[]).length,arcadeLearningSteps.length);assert.match(track(),/href="\/start\/repair\/" data-learn-step="repair" aria-current="step"/);
-  f.select('strategy');assert.deepEqual(f.visited,['strategy']);assert.match(track(),/data-learn-step="strategy" aria-current="step"/);
+  assert.equal((track().match(/<a /g)||[]).length,arcadeLearningSteps.length);assert.match(track(),/href="\/start\/repair\/" data-learn-step="repair" data-name="[^"]+" aria-current="step"/);
+  f.select('strategy');assert.deepEqual(f.visited,['strategy']);assert.match(track(),/data-learn-step="strategy" data-name="[^"]+" aria-current="step"/);
   f.select('strategy');assert.deepEqual(f.visited,['strategy']);f.select('foreign');assert.deepEqual(f.visited,['strategy']);
  }finally{f.close();}
 });

@@ -2298,6 +2298,7 @@
     "case": "Probar otra entrada",
     "needsWork": "Todavía no se ha alcanzado el objetivo. Observa el resultado real, cambia una cosa y vuelve a intentarlo.",
     "next": "Siguiente paso",
+    "previous": "Paso anterior",
     "saveError": "No se han podido guardar tus cambios. Vuelve a intentarlo antes de continuar.",
     "continueCourse": "Continuar con funciones y mensajes",
     "play": "Probar libremente en la consola portátil",

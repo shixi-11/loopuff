@@ -2298,6 +2298,7 @@
     "case": "Essayer une autre entrée",
     "needsWork": "L’objectif n’est pas encore atteint. Observez le résultat réel, modifiez un élément et réessayez.",
     "next": "Étape suivante",
+    "previous": "Étape précédente",
     "saveError": "Vos modifications n’ont pas pu être enregistrées. Réessayez avant de continuer.",
     "continueCourse": "Continuer avec les fonctions et les messages",
     "play": "Essayer librement la console portable",
