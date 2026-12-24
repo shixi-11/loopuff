@@ -242,12 +242,21 @@ test('ranking sends the strategy shown, reports on the page and refuses one that
   assert.deepEqual(sent,[]);assert.match(f.root.querySelector('[data-handheld-notice]').textContent,/invalid/);
   box.value='right(); fire()';f.machine('rank');await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(sent,[['flight','right(); fire()']]);assert.equal(f.root.querySelector('[data-handheld-notice]').textContent,'judged');
-  assert.equal(f.root.querySelector('[data-machine="rank"]').disabled,false);
+  assert.equal(f.root.querySelector('[data-machine="rank"]').attributes['aria-disabled'],'false');
  }finally{f.close();}
 });
 
 test('edited strategies are handed over for keeping',()=>{
  const kept=[],f=fixture(2,null,{onCode:(id,source)=>kept.push([id,source])});try{
   f.root.emit('input',{target:{id:'handheld-strategy',value:'fire()'}});assert.deepEqual(kept,[['flight','fire()']]);assert.equal(f.model.strategies.flight,'fire()');
+ }finally{f.close();}
+});
+
+test('an edited strategy starts a new game; an unchanged one goes on after a pause',()=>{
+ let programs=0;const f=fixture(2,null,{onProgram:()=>programs++});try{
+  const box=f.root.querySelector('#handheld-strategy');f.machine('auto');f.advance(200);assert.equal(programs,1);
+  const seed=f.session.seed;f.machine('pause');f.machine('auto');assert.equal(f.session.seed,seed);assert.equal(f.session.activeMs,180);
+  f.machine('pause');box.value='left()';f.machine('auto');assert.equal(f.session.seed,seed+1);assert.equal(f.session.activeMs,0);assert.equal(box.value,'left()');
+  f.advance(100);f.machine('auto');assert.equal(f.session.seed,seed+2,'pressing it again while it runs starts over');
  }finally{f.close();}
 });

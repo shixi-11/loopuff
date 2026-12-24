@@ -1839,7 +1839,7 @@
     "invalid": "This program could not control the handheld. Check the code and the functions available for this cartridge; correct it and run again.",
     "changed": "Code changed. Run it to apply the new instructions.",
     "autopilot": "Automatic control",
-    "autoNote": "Runs every 0.25 seconds: read the values below, choose the next move.",
+    "autoNote": "Runs every 0.25 seconds: read the values under the screen, choose the next move.",
     "strategy": "Your control strategy",
     "autoApply": "Run the strategy",
     "observations": "Values your program can read",
@@ -1955,7 +1955,7 @@
       "By hand"
     ],
     "boardNotes": [
-      "The server runs your code on openings nobody has seen",
+      "The server plays your code for three rounds and ranks the total",
       "Best scores played by hand"
     ],
     "write": "Write a strategy to join"

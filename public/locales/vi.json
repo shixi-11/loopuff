@@ -1839,8 +1839,8 @@
     "invalid": "Chương trình này chưa điều khiển được máy chơi game. Kiểm tra mã và các hàm có sẵn cho băng game này, sửa rồi chạy lại.",
     "changed": "Mã đã thay đổi. Hãy chạy để áp dụng các lệnh mới.",
     "autopilot": "Điều khiển tự động",
-    "autoNote": "Chạy mỗi 0,25 giây: đọc các giá trị bên dưới rồi chọn bước tiếp theo.",
-    "strategy": "Chiến lược điều khiển của bạn",
+    "autoNote": "Chạy mỗi 0,25 giây: đọc các giá trị dưới màn hình rồi chọn bước tiếp theo.",
+    "strategy": "Chiến thuật điều khiển của bạn",
     "autoApply": "Chạy chiến thuật",
     "observations": "Các giá trị chương trình có thể đọc",
     "inputNotes": [
@@ -1955,10 +1955,10 @@
       "Chơi tay"
     ],
     "boardNotes": [
-      "Máy chủ chạy mã của bạn trên những ván mở đầu chưa công bố",
+      "Máy chủ chơi ba ván bằng mã của bạn rồi xếp hạng tổng điểm",
       "Thành tích tốt nhất khi chơi bằng tay"
     ],
-    "write": "Viết chiến thuật để lên bảng"
+    "write": "Viết chiến thuật"
   },
   "arcadeLearning": {
     "title": "Từ lệnh đầu tiên đến điều khiển trò chơi bằng mã",

@@ -8,13 +8,13 @@ const clock=ms=>`${Math.floor(ms/60000).toString().padStart(2,'0')}:${Math.floor
 export const arrowIcons={'←':'key-left','→':'key-right','↑':'key-up','↓':'key-down'};
 const modes=[['strategy','code'],['steps','screen'],['hand','gamepad']];
 /** Three ways to drive the machine: a strategy it repeats, single instructions, or the buttons. */
-export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onStep=()=>{},onEnd=()=>{},onReset=()=>{},onRank=null,onCode=()=>{}}){
+export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onStep=()=>{},onEnd=()=>{},onReset=()=>{},onRank=null,onCode=()=>{},onProgram=()=>{}}){
  model.session??=newHandheld(2741);model.consoleSource??='choose(1);\nstart();';model.strategies??={};if(!modes.some(([id])=>id===model.mode))model.mode='strategy';
  const session=model.session;let disposed=false,ranking=false,raf=0,last=0,autoClock=0,heldClock=0,streamClock=0,pulseTime=0,pulse=null,pending=[],stream=[],automaticActions=[],held=new Set(),notice='',dirty=true,accumulator=0,discreteCooldown=model.discreteCooldown??0,discreteQueue=[];
  const el=selector=>root.querySelector(selector),cart=()=>cartridges[session.selected];
  const editor=(id,label,rows,value='')=>`<label class="field-label" for="${id}">${esc(label)}</label><textarea id="${id}" class="editor" rows="${rows}" maxlength="4096" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off">${esc(value)}</textarea>`;
  root.innerHTML=`<section class="handheld-station" aria-labelledby="handheld-title" data-mode="${model.mode}">
-<header><h2 id="handheld-title" tabindex="-1"></h2><select id="handheld-game" aria-label="${esc(t.select)}">${t.games.map((game,index)=>`<option value="${index}"${index===session.selected?' selected':''}>${esc(game)}</option>`).join('')}</select></header>
+<header><h1 id="handheld-title" tabindex="-1"></h1><select id="handheld-game" aria-label="${esc(t.select)}">${t.games.map((game,index)=>`<option value="${index}"${index===session.selected?' selected':''}>${esc(game)}</option>`).join('')}</select></header>
 <div class="handheld-workbench"><section class="handheld-device" aria-label="${esc(t.device)}"><div class="handheld-bezel"><div class="handheld-screen-top"><span data-game-state role="status"></span><bdi data-game-time dir="ltr">00:00</bdi></div><canvas class="handheld-screen" width="320" height="240" tabindex="0" aria-label="${esc(t.screen)}"></canvas><div class="handheld-screen-bottom"><span>${esc(t.score)} <bdi data-game-score dir="ltr">0</bdi></span></div></div><div class="handheld-buttons"><div class="handheld-dpad"><button type="button" data-pad="up" class="pad-up" aria-label="${esc(t.up)}"></button><button type="button" data-pad="left" class="pad-left" aria-label="${esc(t.left)}"></button><span aria-hidden="true"></span><button type="button" data-pad="right" class="pad-right" aria-label="${esc(t.right)}"></button><button type="button" data-pad="down" class="pad-down" aria-label="${esc(t.down)}"></button></div><div class="handheld-ab"><button type="button" data-pad="a">A</button><button type="button" data-pad="b">B</button></div></div></section>
 <section class="handheld-code"><div class="handheld-modes" role="group" aria-label="${esc(t.title)}">${modes.map(([id,icon],index)=>`<button type="button" class="tab" data-machine-mode="${id}" aria-pressed="${id===model.mode}">${pixelIcon(icon)}<span>${esc(t.modes[index])}</span></button>`).join('')}</div>
 <section data-panel="strategy">${editor('handheld-strategy',t.strategy,8)}<p class="handheld-line">${esc(t.autoNote)}</p><div class="btn-row"><button type="button" class="btn btn-main" data-machine="auto">${pixelIcon('run')}${esc(t.autoApply)}</button><button type="button" class="btn btn-side" data-machine="pause">${pixelIcon('pause')}${esc(t.pause)}</button>${onRank?`<button type="button" class="btn btn-text" data-machine="rank">${esc(t.rank)}</button>`:''}</div></section>
@@ -22,8 +22,8 @@ export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onSte
 <section data-panel="hand"><p class="handheld-line" data-game-help></p><div class="btn-row"><button type="button" class="btn btn-main" data-machine="start">${pixelIcon('run')}${esc(t.start)}</button><button type="button" class="btn btn-side" data-machine="pause">${pixelIcon('pause')}${esc(t.pause)}</button><button type="button" class="btn btn-text" data-machine="finish">${esc(t.finish)}</button></div><div id="ranked-game"></div></section>
 <p class="handheld-notice" data-handheld-notice role="status" aria-live="polite"></p>
 </section>
-<section data-panel="strategy" class="handheld-facts"><h3>${esc(t.moves)}</h3><p class="handheld-moves" dir="ltr" data-strategy-commands></p><h3>${esc(t.observations)}</h3><pre data-game-input dir="ltr"></pre><p class="scope-note" data-game-input-note></p></section>
-<section data-panel="steps" class="handheld-facts"><h3>${esc(t.commands)}</h3><dl><div><dt><code dir="ltr">choose(1)</code></dt><dd>${esc(t.chooseNote)}</dd></div><div><dt><code dir="ltr">start() / pause() / finish()</code></dt><dd>${esc(t.lifecycleNote)}</dd></div><div><dt><code dir="ltr" data-motion-commands></code></dt><dd>${esc(t.motionNote)}</dd></div></dl></section></div></section>`;
+<section data-panel="strategy" class="handheld-facts"><h2>${esc(t.moves)}</h2><p class="handheld-moves" dir="ltr" data-strategy-commands></p><h2>${esc(t.observations)}</h2><pre data-game-input dir="ltr"></pre><p class="scope-note" data-game-input-note></p></section>
+<section data-panel="steps" class="handheld-facts"><h2>${esc(t.commands)}</h2><dl><div><dt><code dir="ltr">choose(1)</code></dt><dd>${esc(t.chooseNote)}</dd></div><div><dt><code dir="ltr">start() / pause() / finish()</code></dt><dd>${esc(t.lifecycleNote)}</dd></div><div><dt><code dir="ltr" data-motion-commands></code></dt><dd>${esc(t.motionNote)}</dd></div></dl></section></div></section>`;
  const canvas=el('canvas'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
  function paint(){
   if(disposed)return;el('#handheld-title').textContent=t.games[session.selected];el('[data-game-time]').textContent=clock(session.activeMs);el('[data-game-score]').textContent=session.world.score;
@@ -32,7 +32,7 @@ export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onSte
   el('[data-game-input]').textContent=Object.entries(handheldInput(session)).map(([key,value])=>`${key} = ${value}`).join('\n');
   cart().draw(ctx,session.world,320,240);dirty=false;
  }
- const strategy=()=>model.strategies[cart().id]??cart().starter;
+ const strategy=()=>model.strategies[cart().id]||cart().starter;
  const drawn=text=>esc(text).replace(/[←→↑↓]/g,arrow=>pixelIcon(arrowIcons[arrow]));
  function mode(next){if(!modes.some(([id])=>id===next)||model.mode===next)return;model.mode=next;el('.handheld-station').dataset.mode=next;for(const [id] of modes)el(`[data-machine-mode="${id}"]`).setAttribute('aria-pressed',String(id===next));notice='';dirty=true;}
  function selection(resetCooldown=true){
@@ -44,7 +44,7 @@ export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onSte
  }
  function commands(values){if(values.some(value=>value>=1001)){release();automaticActions=[];session.automatic=false;}const old=session.selected,previousWorld=session.world,actions=applyHandheld(session,values);if(previousWorld!==session.world){discreteQueue=[];discreteCooldown=0;onReset();}if(values.includes(2003))onEnd();if(old!==session.selected||values.some(v=>v>=1001&&v<1001+cartridges.length)){selection();onSelect(session.selected);}dirty=true;return actions;}
  function error(error){stream=[];automaticActions=[];session.automatic=false;if(session.status==='running')session.status='paused';notice=t.invalid+(errors[error.code]?' '+errors[error.code]:'');dirty=true;}
- function submit(event){if(event.target.id!=='handheld-form')return;event.preventDefault();try{const report=compileHandheld(model.consoleSource,session);takeManual();release();stream=report.commands;streamClock=.12;notice=report.commands.length?t.applied:t.none;}catch(e){error(e);}paint();}
+ function submit(event){if(event.target.id!=='handheld-form')return;event.preventDefault();try{const report=compileHandheld(model.consoleSource,session);takeManual();release();onProgram();stream=report.commands;streamClock=.12;notice=report.commands.length?t.applied:t.none;}catch(e){error(e);}paint();}
  function input(event){if(event.target.id==='handheld-editor'){model.consoleSource=event.target.value;notice=t.changed;}if(event.target.id==='handheld-strategy'){model.strategies[cart().id]=event.target.value;session.automatic=false;notice=t.changed;onCode(cart().id,event.target.value);}dirty=true;}
  function change(event){if(event.target.id==='handheld-game'){const selected=Number(event.target.value);if(model.consoleSource===`choose(${session.selected+1});\nstart();`){model.consoleSource=`choose(${selected+1});\nstart();`;el('#handheld-editor').value=model.consoleSource;}stream=[];commands([1001+selected]);notice='';paint();}}
  function click(event){
@@ -53,15 +53,15 @@ export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onSte
   const action=event.target.closest('[data-machine]')?.dataset.machine;if(!action)return;
   if(action==='rank'){void rank();return;}
   if(['start','pause','finish'].includes(action)){stream=[];commands([gameCommands[action]]);notice='';}
-  if(action==='auto'){try{const source=el('#handheld-strategy').value;compileHandheld(source,session,{strategy:true});model.strategies[cart().id]=source;stream=[];commands([2001]);session.automatic=true;autoClock=.25;notice='';}catch(e){error(e);}}
+  if(action==='auto'){try{const source=el('#handheld-strategy').value||cart().starter;compileHandheld(source,session,{strategy:true});if(session.activeMs&&!(session.status==='paused'&&model.ran===source))commands([1001+session.selected]);model.strategies[cart().id]=source;model.ran=source;el('#handheld-strategy').value=source;stream=[];onProgram();commands([2001]);session.automatic=true;autoClock=.25;notice='';}catch(e){error(e);}}
   paint();
  }
  /** The judge replays the code itself, so only the source leaves the page. */
  async function rank(){
   const source=el('#handheld-strategy').value,id=cart().id,button=el('[data-machine="rank"]');if(ranking)return;
   try{compileHandheld(source,session,{strategy:true});}catch(e){error(e);paint();return;}
-  ranking=true;button.disabled=true;
-  try{await onRank(id,source,line=>{if(disposed||cart().id!==id)return;notice=line;paint();});}finally{ranking=false;if(!disposed)button.disabled=false;}
+  ranking=true;button.setAttribute('aria-disabled','true');button.setAttribute('aria-busy','true');
+  try{await onRank(id,source,line=>{if(disposed||cart().id!==id)return;notice=line;paint();});}finally{ranking=false;if(!disposed){button.setAttribute('aria-disabled','false');button.setAttribute('aria-busy','false');}}
  }
  const physical=pad=>pad==='a'||pad==='b'?cart().physical[pad]:gameCommands[pad];
  function pointer(event){const button=event.target.closest('[data-pad]');if(!button)return;event.preventDefault();takeManual();const command=physical(button.dataset.pad);if(command===null||!Object.hasOwn(cart().actions,command))return;held.add(command);pending.push(cart().actions[command]);heldClock=0;button.setPointerCapture?.(event.pointerId);}
