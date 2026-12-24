@@ -418,10 +418,7 @@
     "viewResult": "Ver resultado"
   },
   "jump": {
-    "eyebrow": "CÓDIGO · ACCIÓN",
-    "title": "Ayuda al avión a cruzar",
     "target": "Objetivo: {n} casillas",
-    "rule": "Esta misión usa un único entero mostrado como distancia del vuelo. La escala va de 0 a 12.",
     "try": "Vuelo de prueba",
     "ready": "Listo. La isla está a {n} casillas.",
     "running": "Salida {n}, despegando…",

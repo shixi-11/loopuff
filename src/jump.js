@@ -1,4 +1,3 @@
-import { drawPlane, whenPlaneReady } from './plane.js';
 // The game interprets one displayed integer as a jump distance. It is not a
 // Tolang built-in operation and never changes the runner's language semantics.
 export function jumpOutcome(logs,target,maximum=12){
@@ -13,45 +12,47 @@ export function jumpPosition(progress,distance){
   return {forward:distance*t,height:Math.sin(Math.PI*t)};
 }
 
-export function drawExplorer(ctx,x,y,size,time=0,jumping=false){
-  drawPlane(ctx,x,y,size,time,jumping?Math.PI/3:0);
-}
+// The ship, one letter a dot: hull, shade, dark, window, flame.
+const ship=['..ss.................','..hss................','..hhss....hwww.......','ffdhhsshhhhwwwws.....','fffdhhhhhhhhhhhhhhs..','ffdsssssssssssssssss.','..dddsssssssddd......','....ddss.............','....ss...............'];
+const inks={h:'#dce5df',s:'#9fb5b1',d:'#41686c',w:'#7fd1d8',f:'#ffcc68'};
+// Each island is a list of rows: how far it reaches to the left and right of its middle.
+const rock=[[13,13],[13,13],[12,12],[10,11],[9,10],[8,7],[6,6],[5,3],[3,2],[2,1]];
 
 export function mountJumpLab(root,{target,text,reduced}){
   const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),status=root.querySelector('[role=status]');
-  let width=800,height=320,frameId=0,disposed=false,outcome=null,start=null,lastProgress=0;
+  // Everything is drawn small, one dot at a time, then enlarged so each dot is three wide.
+  const small=document.createElement('canvas'),pen=small.getContext('2d'),dot=3;
+  let width=800,height=320,scale=1,frameId=0,disposed=false,outcome=null,start=null,lastProgress=0;
   const fill=(key,number)=>text[key].replace('{n}',String(number));
-  const position=n=>36+(width-72)*n/12;
+  const position=n=>Math.round((42+(width-84)*n/12)/dot);
+  const paint=(x,y,w,h,colour)=>{pen.fillStyle=colour;pen.fillRect(Math.round(x),Math.round(y),w,h);};
   function platform(at,goal=false){
-    const x=position(at),y=height*.72,w=Math.min(84,width*.14);
-    ctx.fillStyle='#2a3858';ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w*.28,y+32);ctx.lineTo(x-w*.16,y+53);ctx.lineTo(x-w*.44,y+27);ctx.closePath();ctx.fill();
-    const top=ctx.createLinearGradient(x-w/2,y-8,x+w/2,y+6);top.addColorStop(0,goal?'#e8cf87':'#8da3c9');top.addColorStop(1,'#4b638d');
-    ctx.fillStyle=top;ctx.beginPath();ctx.ellipse(x,y,w/2,10,0,0,Math.PI*2);ctx.fill();
-    if(goal){ctx.strokeStyle='#edd68d';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y-4,w*.28,5,0,0,Math.PI*2);ctx.stroke();}
+    const x=position(at),y=Math.round(height*.66/dot),reach=width<500?.72:1;
+    rock.forEach(([left,right],i)=>{
+      const l=Math.round(left*reach),r=Math.round(right*reach),colour=i<1?(goal?'#ffcc68':'#688c89'):i<2?(goal?'#d6782c':'#41686c'):i<6?'#1b3a44':'#132b34';
+      paint(x-l,y+i,l+r,1,colour);if(i>1&&i<8)paint(x-l,y+i,2,1,'#284b53');
+    });
+    if(goal){paint(x-1,y-9,2,9,'#9fb5b1');paint(x+1,y-9,6,4,'#ffcc68');paint(x+1,y-6,6,1,'#d6782c');}
   }
   function draw(progress=0){
     if(disposed)return;
     lastProgress=progress;
-    ctx.clearRect(0,0,width,height);
-    const sky=ctx.createLinearGradient(0,0,width,height);sky.addColorStop(0,'#0c142b');sky.addColorStop(1,'#252747');
-    ctx.fillStyle=sky;ctx.fillRect(0,0,width,height);
-    ctx.fillStyle='#bed1f099';
-    for(let i=0;i<22;i++){const x=((i*137+43)%997)/997*width,y=((i*71+19)%211)/211*height;ctx.beginPath();ctx.arc(x,y,i%5===0?1.2:.65,0,Math.PI*2);ctx.fill();}
-    const ground=height*.72;
-    ctx.strokeStyle='#a7beeb52';ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(position(0),ground+65);ctx.lineTo(position(12),ground+65);ctx.stroke();ctx.setLineDash([]);
-    ctx.textAlign='center';ctx.font='12px monospace';ctx.fillStyle='#d7e0f3';
-    for(let n=0;n<=12;n++){const x=position(n);ctx.fillText(String(n),x,ground+84);}
+    const across=small.width,down=small.height,ground=Math.round(height*.66/dot);
+    paint(0,0,across,down,'#071722');
+    for(let i=0;i<34;i++)paint(((i*137+43)%997)/997*across,((i*71+19)%211)/211*ground,1,1,i%5===0?'#9fb5b1':'#284b53');
+    const line=ground+17;
+    for(let x=position(0);x<position(12);x+=3)paint(x,line,1,1,'#41686c');
+    for(let n=0;n<=12;n++)paint(position(n),line-1,1,3,'#688c89');
     platform(0);platform(target,true);
-    ctx.fillStyle='#f3d99f';ctx.font='600 15px monospace';ctx.fillText(String(target),position(target),ground-25);
     const motion=jumpPosition(progress,outcome?.distance||0),finished=outcome&&progress===1;
-    const falling=finished&&!outcome.landed;
-    const x=position(motion.forward),size=Math.max(34,Math.min(62,width*.11));
-    const y=ground-size*.46-motion.height*Math.min(95,height*.32)+(falling?48:0);
-    if(outcome){
-      ctx.strokeStyle='#f0cf8b99';ctx.lineWidth=2;ctx.setLineDash([2,6]);ctx.beginPath();
-      for(let i=0;i<=40;i++){const t=progress*i/40,p=jumpPosition(t,outcome.distance),px=position(p.forward),py=ground-size*.46-p.height*Math.min(95,height*.32);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();ctx.setLineDash([]);
-    }
-    drawExplorer(ctx,x,y,size,0,!!outcome&&progress<1);
+    const place=p=>[position(p.forward),ground-8-Math.round(p.height*height*.3/dot)];
+    if(outcome)for(let i=0;i<=24;i++){const t=i/24;if(t>progress)break;const [px,py]=place(jumpPosition(t,outcome.distance));paint(px,py+3,1,1,'#ffcc68');}
+    const [x,y]=place(motion),drop=finished&&!outcome.landed?16:0,flying=!!outcome&&progress<1;
+    ship.forEach((row,j)=>[...row].forEach((ink,i)=>{if(ink!=='.'&&(ink!=='f'||flying))paint(x-10+i,y+j-1+drop,1,1,inks[ink]);}));
+    ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(small,0,0,across*dot*scale,down*dot*scale);
+    ctx.fillStyle='#9fb5b1';ctx.textAlign='center';ctx.font=`${14*scale}px monospace`;
+    for(let n=0;n<=12;n++)if(width>=500||n%2===0||n===target)ctx.fillText(String(n),(position(n)+.5)*dot*scale,(line*dot+24)*scale);
   }
   function animate(now){
     if(disposed)return;
@@ -61,11 +62,11 @@ export function mountJumpLab(root,{target,text,reduced}){
     else if(outcome)status.textContent=fill(outcome.direction,outcome.distance);
   }
   function resize(){
-    width=root.clientWidth;height=width<500?290:340;
-    const dpr=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);draw(lastProgress);
+    width=root.clientWidth;height=width<500?264:300;scale=Math.max(1,Math.round(devicePixelRatio||1));
+    small.width=Math.ceil(width/dot);small.height=Math.ceil(height/dot);
+    canvas.width=width*scale;canvas.height=height*scale;canvas.style.height=height+'px';draw(lastProgress);
   }
   const observer=new ResizeObserver(resize);observer.observe(root);
-  const detachPlane=whenPlaneReady(()=>draw(lastProgress));
   const onMotion=()=>{if(reduced.matches&&outcome){cancelAnimationFrame(frameId);draw(1);status.textContent=fill(outcome.direction,outcome.distance);}};
   reduced.addEventListener('change',onMotion);status.textContent=fill('ready',target);resize();
   return {
@@ -78,6 +79,6 @@ export function mountJumpLab(root,{target,text,reduced}){
       root.dataset.outcome=next.direction;root.dataset.distance=String(next.distance);return next;
     },
     error(){cancelAnimationFrame(frameId);outcome=null;draw();status.textContent=text.codeError;delete root.dataset.outcome;delete root.dataset.distance;},
-    dispose(){disposed=true;cancelAnimationFrame(frameId);observer.disconnect();reduced.removeEventListener('change',onMotion);detachPlane();}
+    dispose(){disposed=true;cancelAnimationFrame(frameId);observer.disconnect();reduced.removeEventListener('change',onMotion);}
   };
 }

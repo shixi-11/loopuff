@@ -418,10 +418,7 @@
     "viewResult": "View result"
   },
   "jump": {
-    "eyebrow": "CODE · ACTION",
-    "title": "Fly to the next island",
     "target": "Target: {n} spaces",
-    "rule": "This mission uses one displayed whole number as the flight distance. The scale runs from 0 to 12.",
     "try": "Test flight",
     "ready": "Ready. The island is {n} spaces away.",
     "running": "Output {n}, taking off…",

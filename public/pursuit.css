@@ -1,5 +1,6 @@
 /* The long chase: twenty streets, played by hand or by a program. */
 .chase-modes{display:flex;gap:8px;margin:0 0 32px}
+.chase-modes .tab{font:15px/1.35 var(--sans)}
 .pursuit-page{color:var(--ui-ink)}
 .pursuit-heading{display:flex;justify-content:space-between;align-items:start;gap:28px;margin-bottom:28px}
 .learning-page .pursuit-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
@@ -12,6 +13,7 @@
 .pursuit-energy{display:flex;flex-wrap:wrap;gap:8px 28px;margin-inline-start:auto}
 .pursuit-energy label{display:grid;grid-template-columns:96px 28px;gap:2px 10px;align-items:center}
 .pursuit-energy label>span{grid-column:1/-1}
+.learning-page .pursuit-energy meter{width:100%}
 .pursuit-energy bdi{font:15px var(--mono)}
 .pursuit-scene{position:relative;min-width:0;line-height:0;background:#071722}
 .pursuit-scene:focus-visible{outline:2px solid #fff0be;outline-offset:3px}

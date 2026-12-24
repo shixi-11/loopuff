@@ -8,6 +8,7 @@
 .learning-page .vault-console h2{margin:0 0 8px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
 .learning-page .vault-console p{margin:0;font-size:16px;line-height:1.8;color:var(--ui-ink)}
 .vault-clues{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}
+[dir=rtl] .vault-clues{justify-content:flex-end}
 .vault-clues span{display:inline-flex;align-items:baseline;gap:12px;padding:8px 18px;background:#071722;color:#ffdf9a;font:20px/1.4 var(--mono)}
 .vault-clues small{color:var(--ui-muted);font:14px var(--mono)}
 .learning-page .vault-console .vault-first-step{margin:0 0 20px;font-size:15px;color:var(--ui-muted)}

@@ -73,8 +73,6 @@ body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 
 /* Compact, illustrated game invitations keep their action in the first view. */
 
-.learning-page .jump-section header h2,.learning-page .jump-section>p{color:var(--ui-muted)}
-.learning-page .jump-target{color:var(--ui-muted);border-color:var(--ui-line);background:var(--ui-deep)}
 
 @media(max-width:560px){
  .learning-page h1{font-size:30px;line-height:1.4;letter-spacing:0}

@@ -418,10 +418,7 @@
     "viewResult": "Ergebnis ansehen"
   },
   "jump": {
-    "eyebrow": "CODE · BEWEGUNG",
-    "title": "Hilf dem Flieger hinüber",
     "target": "Ziel: {n} Felder",
-    "rule": "Diese Mission nutzt eine ausgegebene ganze Zahl als Flugstrecke. Die Skala reicht von 0 bis 12.",
     "try": "Probeflug",
     "ready": "Bereit. Die Insel ist {n} Felder entfernt.",
     "running": "Ausgabe {n}, Start läuft…",

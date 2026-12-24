@@ -418,10 +418,7 @@
     "viewResult": "Xem kết quả"
   },
   "jump": {
-    "eyebrow": "MÃ · HÀNH ĐỘNG",
-    "title": "Giúp máy bay vượt qua",
     "target": "Mục tiêu: {n} ô",
-    "rule": "Nhiệm vụ này dùng một số nguyên được hiển thị làm độ dài chuyến bay, từ 0 đến 12 ô.",
     "try": "Bay thử",
     "ready": "Sẵn sàng. Đảo cách {n} ô.",
     "running": "Đầu ra {n}, đang cất cánh…",

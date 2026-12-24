@@ -418,10 +418,7 @@
     "viewResult": "Voir le résultat"
   },
   "jump": {
-    "eyebrow": "CODE · ACTION",
-    "title": "Voler jusqu’à l’île suivante",
     "target": "Objectif : {n} cases",
-    "rule": "Cette mission utilise un unique entier affiché comme distance de vol. L’échelle va de 0 à 12.",
     "try": "Vol d’essai",
     "ready": "Prêt. L’île est à {n} cases.",
     "running": "Sortie {n}, décollage…",
