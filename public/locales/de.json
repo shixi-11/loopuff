@@ -1839,7 +1839,7 @@
     "invalid": "Dieses Programm konnte den Handheld nicht steuern. Prüfe den Code und die verfügbaren Funktionen dieses Spielmoduls, korrigiere ihn und führe ihn erneut aus.",
     "changed": "Code geändert. Führe ihn aus, um die neuen Anweisungen anzuwenden.",
     "autopilot": "Automatische Steuerung",
-    "autoNote": "Läuft alle 0,25 Sekunden: Werte unten lesen, nächsten Zug wählen.",
+    "autoNote": "Läuft alle 0,25 Sekunden: Werte unter dem Bildschirm lesen, nächsten Zug wählen.",
     "strategy": "Deine Steuerungsstrategie",
     "autoApply": "Strategie starten",
     "observations": "Werte, die dein Programm lesen kann",
@@ -1955,8 +1955,8 @@
       "Von Hand"
     ],
     "boardNotes": [
-      "Der Server testet deinen Code auf geheimen Startaufstellungen",
-      "Bestleistungen von Hand"
+      "Der Server spielt drei Runden mit deinem Code, die Summe zählt",
+      "Beste Ergebnisse, von Hand gespielt"
     ],
     "write": "Strategie schreiben"
   },

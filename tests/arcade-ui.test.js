@@ -101,6 +101,12 @@ test('90000 ticks are retained and the next tick switches to ordinary play witho
   await f.toolbar.end(); assert.equal(f.calls.finish.length, 0); assert.ok(f.root.innerHTML.includes(text.recordLimit)); f.toolbar.dispose();
 });
 
+test('a program taking over stops a recording meant for scores played by hand', async () => {
+  const f = fixture(); f.root.press('start'); await settle(); f.toolbar.step(20000, [1]); f.toolbar.program();
+  assert.equal(f.model.arcadeRanked.status, 'invalid'); f.toolbar.step(20000, [1]); await f.toolbar.end();
+  assert.equal(f.calls.finish.length, 0); assert.ok(f.root.innerHTML.includes(text.recordInvalid)); f.toolbar.dispose();
+});
+
 test('duplicate end hooks and finish buttons cause one upload; disposing preserves active recordings', async () => {
   const upload = deferred(), model = {}, f = fixture({model, client: {finish: (_id, steps) => { f.calls.finish.push(steps); return upload.promise; }}});
   f.root.press('start'); await settle(); f.toolbar.step(20000, [2]); f.toolbar.dispose();
@@ -220,8 +226,9 @@ test('one board failing leaves the other readable', async () => {
 test('code written at the machine is kept in this browser and a damaged copy is ignored', () => {
   const store = new Map(), storage = {getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value)};
   assert.deepEqual(loadArcadeCode(storage), {strategies: {}});
-  assert.equal(saveArcadeCode({strategies: {snake: 'up()', other: 'x'}, mode: 'hand'}, storage), true);
-  assert.deepEqual(loadArcadeCode(storage), {strategies: {snake: 'up()'}});
+  assert.equal(saveArcadeCode('snake', 'up()', storage), true); saveArcadeCode('flight', 'fire()', storage);
+  assert.deepEqual(loadArcadeCode(storage), {strategies: {snake: 'up()', flight: 'fire()'}});
+  saveArcadeCode('flight', ' ', storage); assert.deepEqual(loadArcadeCode(storage), {strategies: {snake: 'up()'}}, 'an emptied box brings the starter back');
   store.set(arcadeCodeKey, '{'); assert.deepEqual(loadArcadeCode(storage), {strategies: {}});
-  assert.equal(saveArcadeCode({}, {setItem() { throw Error(); }}), false);
+  assert.equal(saveArcadeCode('snake', 'up()', {getItem: () => null, setItem() { throw Error(); }}), false);
 });

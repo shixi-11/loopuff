@@ -227,8 +227,7 @@ body[data-view=learning] .learning-page{background:radial-gradient(ellipse at 10
 .arcade-game .game-record{color:var(--ui-muted)}
 
 /* Learning stations live inside the arcade, alongside their playable uses. */
-body[data-phase=play] .arcade-page>h1{font-size:clamp(34px,4vw,46px);margin-block:12px 18px}
-body[data-phase=play] .arcade-page>.levels-intro{margin-block:0 22px}
+body[data-phase=play] #arcade-street>h1{font-size:36px;line-height:1.4;margin-block:0 12px}
 .journey-panel.journey-compact{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px;padding:18px 24px;margin-block:26px;background:var(--ui-panel)}
 .journey-compact .journey-next{border:0;padding:0;flex:1;min-width:180px}
 .journey-compact .journey-next strong{font-size:17px}

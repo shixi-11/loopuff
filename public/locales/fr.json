@@ -1839,7 +1839,7 @@
     "invalid": "Ce programme n'a pas pu commander la console. Vérifiez le code et les fonctions disponibles pour cette cartouche, corrigez-le et relancez-le.",
     "changed": "Le code a changé. Exécutez-le pour appliquer les nouvelles instructions.",
     "autopilot": "Commande automatique",
-    "autoNote": "S’exécute toutes les 0,25 seconde : lisez les valeurs ci-dessous, choisissez le coup suivant.",
+    "autoNote": "S’exécute toutes les 0,25 seconde : lisez les valeurs sous l’écran, choisissez le coup suivant.",
     "strategy": "Votre stratégie de commande",
     "autoApply": "Lancer la stratégie",
     "observations": "Valeurs que votre programme peut lire",
@@ -1955,7 +1955,7 @@
       "À la main"
     ],
     "boardNotes": [
-      "Le serveur teste votre code sur des départs cachés",
+      "Le serveur joue trois manches avec votre code et classe le total",
       "Meilleurs scores joués à la main"
     ],
     "write": "Écrire une stratégie"

@@ -1839,7 +1839,7 @@
     "invalid": "Este programa no pudo controlar la consola. Revisa el código y las funciones disponibles para este cartucho; corrígelo y vuelve a ejecutarlo.",
     "changed": "El código ha cambiado. Ejecútalo para aplicar las nuevas instrucciones.",
     "autopilot": "Control automático",
-    "autoNote": "Se ejecuta cada 0,25 segundos: lee los valores de abajo y elige el siguiente movimiento.",
+    "autoNote": "Se ejecuta cada 0,25 segundos: lee los valores bajo la pantalla y elige el siguiente movimiento.",
     "strategy": "Tu estrategia de control",
     "autoApply": "Ejecutar estrategia",
     "observations": "Valores que puede leer tu programa",
@@ -1955,7 +1955,7 @@
       "A mano"
     ],
     "boardNotes": [
-      "El servidor prueba tu código con aperturas ocultas",
+      "El servidor juega tres rondas con tu código y cuenta el total",
       "Mejores resultados jugando a mano"
     ],
     "write": "Escribir estrategia"
