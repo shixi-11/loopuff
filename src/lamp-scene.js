@@ -18,7 +18,7 @@ export function sceneShots(run){
    const from=near?-70:HOME_X,options={value:beat.value,from,inside:inside[0]??''};
    add('arrive',walkTime(from),beat,options);add('put',lasts.put,beat,options);inside=beat.after.box;near=true;
   }
-  if(beat.kind==='wait'){if(!near)add('come',walkTime(HOME_X),beat,{from:HOME_X});add('nothing',900,beat);near=true;}
+  if(beat.kind==='wait'){if(!near)add('come',walkTime(HOME_X),beat,{from:HOME_X});add(inside.length?'waiting':'nothing',900,beat,{value:inside[0]??''});near=true;}
   if(beat.kind==='receive'){if(!near)add('come',walkTime(HOME_X),beat,{from:HOME_X});add('take',lasts.take,beat,{value:beat.value});inside=beat.after.box;held=beat.value;near=true;}
   if(beat.kind==='log')add(held!==''?'taken':inside.length?'waiting':near?'nothing':'home',1100,beat,{value:held!==''?held:inside[0]??''});
  }

@@ -17,8 +17,6 @@ body[data-view=learning] .brand .mark-cockpit{fill:var(--ui-deep)}
 body[data-view=learning] .brand .mark-star{fill:var(--ui-muted)}
 body[data-view=learning] .masthead .page-navigation a{color:var(--ui-muted)}
 body[data-view=learning] .masthead .page-navigation a[aria-current]{color:var(--ui-muted);border-color:var(--ui-line)}
-body[data-view=learning] .nav-button{background:var(--ui-deep);color:var(--ui-muted);border-color:var(--ui-line)}
-body[data-view=learning] .nav-button:hover{background:var(--ui-deep)}
 body[data-view=learning] .page-foot{border-color:var(--ui-line);color:var(--ui-muted);text-shadow:none}
 body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 .learning-page{
@@ -183,14 +181,9 @@ body[data-view=learning] .course-progress{color:var(--ui-muted);border-color:var
  .language-control::before{content:"";padding-inline:28px}
  .language-control select{padding-inline:56px 0;overflow:hidden}
  .language-control .pixel-icon{margin-inline:10px}
- #pause-button{min-width:44px}
- .masthead:has(#pause-button:not([hidden])) .brand{gap:6px}
- .masthead:has(#pause-button:not([hidden])) .brand>span{font-size:18px;letter-spacing:1px}
- .masthead:has(#pause-button:not([hidden])) .brand .orbit-mark{width:28px;height:28px}
 }
 /* The account is a full page; the header entry stays compact in every locale. */
 .account-entry{color:var(--ui-muted);border:1px solid var(--ui-line);border-radius:6px;padding:8px 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1.4;text-align:center;max-width:170px}
-body[data-phase=typing] .account-entry,body[data-phase=pause] .account-entry{display:none}
 .account-entry:hover{background:var(--ui-deep)}
 .account-entry[aria-current=page]{background:var(--ui-deep);border-color:var(--ui-line)}
 .account-page{max-width:900px;margin:24px auto 50px}
@@ -286,6 +279,4 @@ body[data-phase=play] .arcade-vault-art,body[data-phase=play] .arcade-jump-art{m
 
 .sound-toggle{background:transparent;color:var(--ui-muted);border:1px solid var(--ui-line);border-radius:6px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 
-
 .sound-toggle:hover{background:var(--ui-deep);color:var(--ui-ink)}
-body[data-phase=typing] .sound-toggle,body[data-phase=pause] .sound-toggle{display:none}

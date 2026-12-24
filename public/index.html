@@ -15,11 +15,9 @@
 <span><span id="brand-name">Loopuff</span></span></a>
 <span class="edition">从零开始，读懂并写出代码。</span>
 <nav id="page-navigation" class="page-navigation" aria-label="主导航" hidden></nav>
-<div class="header-controls" role="group" aria-label="游戏操作"><a id="account-entry" class="account-entry" data-action="open-account" href="./zh/account/">登录 / 注册</a><button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="声音"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="wave" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9"/><path class="cross" d="M11 6l4 4M15 6l-4 4"/></svg></button><label class="language-control"><span class="sr-only" id="language-label">Language</span><select id="language-select" aria-label="Language"></select></label><button id="pause-button" class="nav-button" hidden aria-label="暂停游戏"><span class="pause-word">暂停</span></button></div>
+<div class="header-controls" role="group" aria-label="游戏操作"><a id="account-entry" class="account-entry" data-action="open-account" href="./zh/account/">登录 / 注册</a><button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="声音"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="wave" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9"/><path class="cross" d="M11 6l4 4M15 6l-4 4"/></svg></button><label class="language-control"><span class="sr-only" id="language-label">Language</span><select id="language-select" aria-label="Language"></select></label></div>
 </header>
 <main class="universe" id="universe" aria-label="打字飞行场">
-<canvas id="space" aria-hidden="true"></canvas><div class="scene-grain" aria-hidden="true"></div>
-<div class="coordinate" aria-hidden="true">ORBIT 01 <span>·</span> HELLO, UNIVERSE</div>
 <section id="welcome" class="welcome"><img class="expedition-hero" loading="lazy" src="./assets/pixel-expedition.webp?v=1" alt="" fetchpriority="high">
 <div class="home-intro"><div class="eyebrow"><i></i>从零开始，写出自己的程序</div>
 <h1>敲下代码，<br>去更远的<span class="hero-accent">星球</span>。</h1>
@@ -32,22 +30,11 @@
 <div id="home-plane-slot" aria-hidden="true"></div>
 <button id="home-plane" class="home-plane" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home Enter" hidden><img src="./assets/aircraft-2d.png?v=6fa6af1aeee1" alt="" draggable="false" loading="lazy"></button>
 </div>
-<div id="flight-hud" class="flight-hud" hidden><div class="mission"><span id="mission-number" class="eyebrow">航程 01</span><h2 id="mission-title">发出第一条信号</h2><p id="mission-hint">照着目标敲，飞船会自动发射。</p></div><div class="flight-stats"><div><small>本次得分</small><strong id="score">0000</strong></div><div id="shield-box" hidden><small>护盾</small><strong id="shields" aria-label="护盾剩余 3"></strong></div></div></div>
-<aside id="code-coach" class="code-coach" aria-label="当前代码的意思" hidden><div><span class="coach-label">这段在做什么</span><strong id="meaning-title"></strong></div><p id="meaning-text"></p><span class="meaning-connection" id="meaning-connection"></span></aside>
-<div id="target" class="target" hidden><div class="target-label"><span id="fragment-label">数值</span><span id="fragment-count">01 / 03</span></div><div class="target-word" id="target-word" aria-hidden="true"></div><div class="target-tail" aria-hidden="true"></div></div>
-<div id="combo-pop" class="combo-pop" aria-hidden="true"></div>
-<section id="cockpit" class="cockpit" aria-label="飞船指令台" hidden>
-<div class="code-rail"><span class="rail-label">已接回的指令</span><pre id="assembled">等待第一块碎片…</pre><span id="fragment-progress">0 / 3</span></div>
-<div class="typing-row"><label for="typing-field" class="input-label"><i></i>键盘已就位</label><textarea id="typing-field" aria-label="输入当前指令片段" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="敲下目标片段…"></textarea><div class="next-key"><small>下一个按键</small><kbd id="next-key">7</kbd></div></div>
-<div class="cockpit-foot"><p id="typing-help" role="status" aria-live="polite">照着目标逐字敲，输对就会发射。</p><span id="combo-text">准备起飞</span></div>
-</section>
-
 <div class="welcome-foot" id="welcome-foot"><span><i></i>不懂编程，也能开始</span><span>读懂并跟写，预测与解释，自主编程</span><span class="flight-number">FLIGHT SCHOOL / 001</span></div>
 <div id="home-content" class="home-content"></div>
 </main>
 <main id="learning-page" class="learning-page" hidden tabindex="-1" aria-labelledby="learning-title"><div id="learning-content" class="learning-content"></div></main>
 <footer class="page-foot"><span>环灵，边玩边学 Tolang。</span><span id="save-status">学到哪里会自动保存</span></footer>
 </div>
-<dialog id="flow-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 </body></html>

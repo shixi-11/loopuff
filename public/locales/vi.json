@@ -23,20 +23,7 @@
     "done": "Đã hoàn thành · chơi lại",
     "open": "Sẵn sàng khám phá",
     "locked": "Chưa mở khóa",
-    "pause": "Tạm dừng",
-    "paused": "Nghỉ một chút. Mã của bạn vẫn ở đây.",
-    "resumePlay": "Tiếp tục",
-    "restart": "Làm lại nhiệm vụ",
-    "read": "ĐOẠN MÃ NÀY LÀM GÌ",
-    "assembled": "Chương trình đến lúc này",
-    "nextKey": "Phím tiếp theo",
-    "typeHelp": "Gõ đoạn mã được hiển thị. Dùng dấu câu tiếng Anh.",
-    "wrong": "Kiểm tra ký tự tiếp theo. Dùng Backspace để sửa.",
-    "typeLabel": "Nhập bằng bàn phím",
-    "typePlaceholder": "Gõ đoạn mã…",
-    "takeTime": "Không giới hạn thời gian",
     "mission": "Nhiệm vụ",
-    "fragment": "Đoạn mã",
     "noOutput": "Không có đầu ra",
     "predict": "Dự đoán trước khi chạy",
     "predictionPrompt": "Đoán thử xem, sẽ hiển thị gì?",
@@ -53,9 +40,6 @@
     "codeLabel": "Chương trình của bạn",
     "scope": "Trình thông dịch dùng để học này hỗ trợ số nguyên trong phạm vi giới hạn, giá trị luận lý, danh sách, phép tính, tên, điều kiện, vòng lặp, hàm, thông điệp và nhận kết hợp. Đây không phải là trình biên dịch Tolang đầy đủ hay TVM.",
     "complete": "Bạn đã học xong bài này",
-    "score": "Điểm bay",
-    "accuracy": "Độ chính xác khi gõ",
-    "masteryNote": "Điểm gõ phím ghi lại việc luyện nhập, không đo mức thành thạo lập trình.",
     "next": "Nhiệm vụ tiếp theo",
     "home": "Về trang đầu",
     "replay": "Học lại",
@@ -72,7 +56,7 @@
     "close": "Đóng",
     "chapterNote": "13 nhiệm vụ · Nền tảng lập trình, Tolang và phối hợp",
     "footer": "Loopuff: vừa chơi vừa học Tolang.",
-    "launch": "Hiểu rồi, bắt đầu gõ",
+    "launch": "Tự viết",
     "navigation": "Điều hướng chính",
     "navHome": "Trang chủ",
     "navCourse": "Bài học",
@@ -91,7 +75,10 @@
     "zeroDivision": "Số chia trong phép chia và phép lấy dư không thể bằng 0.",
     "waiting": "Chương trình đang chờ phản hồi hoặc các thông điệp chưa đến.",
     "bindingScope": "Không thể liên kết lại tên này ở đây. Hãy kiểm tra phạm vi của nhánh điều kiện hoặc phần tử vòng lặp.",
-    "replyUsed": "Hàm này đã phản hồi. Cùng một lần gọi không thể sử dụng kênh phản hồi của nó lần thứ hai."
+    "replyUsed": "Hàm này đã phản hồi. Cùng một lần gọi không thể sử dụng kênh phản hồi của nó lần thứ hai.",
+    "writeReady": "Viết xong thì chạy thử.",
+    "writeDone": "Bạn làm được rồi. Chương trình bạn tự viết đã chạy.",
+    "writeBack": "Xem lại ví dụ"
   },
   "lessons": [
     {
@@ -111,23 +98,8 @@
         "Cộng thêm 1 vào số.",
         "Lưu thông điệp lên blockchain."
       ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "7 là số mà ta muốn hiển thị.",
-          "Đọc từng phần rồi gửi số 7."
-        ],
-        [
-          "Đoạn mã",
-          "Dấu chấm nối giá trị với thao tác hiển thị log.",
-          "Đọc từng phần rồi gửi số 7."
-        ],
-        [
-          "Đoạn mã",
-          "() gọi thao tác đó. Ngoặc rỗng vì lần gọi này không có đối số bổ sung.",
-          "Đọc từng phần rồi gửi số 7."
-        ]
-      ]
+      "write": "Viết một dòng mã hiển thị 4.",
+      "writeHint": "Ví dụ hiển thị 7. Hãy thay bằng 4."
     },
     {
       "title": "Tính một lộ trình",
@@ -146,23 +118,8 @@
         "Vì ghép các chữ số thành 23.",
         "Vì dấu ngoặc tự cộng thêm 1."
       ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "(2 + 3) cộng hai số, cho giá trị 5.",
-          "Tính 2 + 3 rồi hiển thị kết quả."
-        ],
-        [
-          "Đoạn mã",
-          "Dấu chấm nối giá trị với thao tác hiển thị log.",
-          "Tính 2 + 3 rồi hiển thị kết quả."
-        ],
-        [
-          "Đoạn mã",
-          "() gọi thao tác đó. Ngoặc rỗng vì lần gọi này không có đối số bổ sung.",
-          "Tính 2 + 3 rồi hiển thị kết quả."
-        ]
-      ]
+      "write": "Viết một phép cộng: tính 3 + 6 rồi hiển thị kết quả.",
+      "writeHint": "Đặt phép tính trong ngoặc, rồi thêm .log()."
     },
     {
       "title": "Đặt tên cho giá trị",
@@ -181,33 +138,8 @@
         "Tên n lúc nào cũng có nghĩa là 7.",
         "Dấu + đổi n thành 7 vĩnh viễn."
       ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "let n = 5 đặt tên n cho giá trị 5.",
-          "Dùng tên n trong phép tính mới."
-        ],
-        [
-          "Đoạn mã",
-          "Xuống dòng để tách hai câu lệnh, không làm hiện ra dòng trống.",
-          "Dùng tên n trong phép tính mới."
-        ],
-        [
-          "Đoạn mã",
-          "(n + 2) đọc giá trị có tên n rồi cộng 2.",
-          "Dùng tên n trong phép tính mới."
-        ],
-        [
-          "Đoạn mã",
-          "Dấu chấm nối giá trị với thao tác hiển thị log.",
-          "Dùng tên n trong phép tính mới."
-        ],
-        [
-          "Đoạn mã",
-          "() gọi thao tác đó. Ngoặc rỗng vì lần gọi này không có đối số bổ sung.",
-          "Dùng tên n trong phép tính mới."
-        ]
-      ]
+      "write": "Đặt tên cho 4, lấy tên đó cộng 5 rồi hiển thị kết quả.",
+      "writeHint": "Dòng đầu dùng let, dòng sau dùng tên vừa đặt."
     },
     {
       "title": "Bay sang đảo tiếp theo",
@@ -226,23 +158,8 @@
         "Vì ghép các chữ số thành 23.",
         "Vì dấu ngoặc tự cộng thêm 1."
       ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "(2 + 3) cộng hai số, cho giá trị 5.",
-          "Tính 2 + 3 rồi hiển thị kết quả."
-        ],
-        [
-          "Đoạn mã",
-          "Dấu chấm nối giá trị với thao tác hiển thị log.",
-          "Tính 2 + 3 rồi hiển thị kết quả."
-        ],
-        [
-          "Đoạn mã",
-          "() gọi thao tác đó. Ngoặc rỗng vì lần gọi này không có đối số bổ sung.",
-          "Tính 2 + 3 rồi hiển thị kết quả."
-        ]
-      ]
+      "write": "Dùng phép cộng để được 4 và bay bốn ô.",
+      "writeHint": "Chọn hai số cộng lại bằng 4."
     },
     {
       "title": "Kiểm tra nhiên liệu",
@@ -260,23 +177,6 @@
         "Giá trị luận lý: true.",
         "Lượng nhiên liệu: 6.",
         "Số 4."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Đặt tên cho giá trị nhiên liệu để biểu thức tiếp theo dùng được.",
-          "Kiểm tra xem giá trị fuel có lớn hơn 4 không."
-        ],
-        [
-          "Đoạn mã",
-          "So sánh fuel với 4. Biểu thức cho ra true hoặc false.",
-          "Kiểm tra xem giá trị fuel có lớn hơn 4 không."
-        ],
-        [
-          "Đoạn mã",
-          "Hiển thị kết quả so sánh.",
-          "Kiểm tra xem giá trị fuel có lớn hơn 4 không."
-        ]
       ]
     },
     {
@@ -295,33 +195,6 @@
         "Điều kiện true chọn nhánh then.",
         "Cả hai nhánh đều chạy, nhưng 2 bị ẩn.",
         "if luôn chọn nhánh đầu tiên."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Gắn giá trị dùng trong điều kiện với một tên.",
-          "Dùng kết quả kiểm tra nhiên liệu để chọn một tín hiệu."
-        ],
-        [
-          "Đoạn mã",
-          "Điều kiện true dẫn vào nhánh này.",
-          "Dùng kết quả kiểm tra nhiên liệu để chọn một tín hiệu."
-        ],
-        [
-          "Đoạn mã",
-          "Đây là lệnh hiển thị của nhánh khi điều kiện true.",
-          "Dùng kết quả kiểm tra nhiên liệu để chọn một tín hiệu."
-        ],
-        [
-          "Đoạn mã",
-          "else mở đầu nhánh dành cho điều kiện false.",
-          "Dùng kết quả kiểm tra nhiên liệu để chọn một tín hiệu."
-        ],
-        [
-          "Đoạn mã",
-          "Lệnh hiển thị này chỉ chạy khi điều kiện là false.",
-          "Dùng kết quả kiểm tra nhiên liệu để chọn một tín hiệu."
-        ]
       ]
     },
     {
@@ -340,23 +213,6 @@
         "Mỗi lượt, dock chỉ đến một phần tử khác trong danh sách.",
         "log tự động cộng thêm 2.",
         "Chỉ phần tử cuối được chạy."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Lần lượt lấy từng giá trị dock từ danh sách.",
-          "Hiển thị số của từng bến tàu theo thứ tự trong danh sách."
-        ],
-        [
-          "Đoạn mã",
-          "Hiển thị phần tử của lượt này.",
-          "Hiển thị số của từng bến tàu theo thứ tự trong danh sách."
-        ],
-        [
-          "Đoạn mã",
-          "Quay lại để lấy phần tử tiếp theo; kết thúc khi hết danh sách.",
-          "Hiển thị số của từng bến tàu theo thứ tự trong danh sách."
-        ]
       ]
     },
     {
@@ -375,33 +231,6 @@
         "Khi tick đạt 4, điều kiện tiếp theo là false.",
         "Vòng lặp ẩn kết quả hiển thị cuối cùng.",
         "while luôn chạy đúng ba lần."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Cho bộ đếm bắt đầu từ 1.",
-          "Hiển thị 1, 2 và 3, rồi dừng trước 4."
-        ],
-        [
-          "Đoạn mã",
-          "Kiểm tra bộ đếm hiện tại trước khi vào thân vòng lặp.",
-          "Hiển thị 1, 2 và 3, rồi dừng trước 4."
-        ],
-        [
-          "Đoạn mã",
-          "Hiển thị giá trị hiện tại.",
-          "Hiển thị 1, 2 và 3, rồi dừng trước 4."
-        ],
-        [
-          "Đoạn mã",
-          "Cập nhật bộ đếm cho lần kiểm tra điều kiện tiếp theo.",
-          "Hiển thị 1, 2 và 3, rồi dừng trước 4."
-        ],
-        [
-          "Đoạn mã",
-          "Quay lại kiểm tra điều kiện.",
-          "Hiển thị 1, 2 và 3, rồi dừng trước 4."
-        ]
       ]
     },
     {
@@ -420,33 +249,6 @@
         "Lời gọi trả về a + b, và giá trị đó được gắn với load.",
         "Đặt tên hàm sẽ tự động hiển thị 7.",
         "Dấu chấm phẩy cộng các đối số."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Định nghĩa một hàm đồng bộ có hai tham số.",
-          "Gọi combine và hiển thị giá trị trả về."
-        ],
-        [
-          "Đoạn mã",
-          "Trả tổng về nơi gọi hàm.",
-          "Gọi combine và hiển thị giá trị trả về."
-        ],
-        [
-          "Đoạn mã",
-          "Đóng phần định nghĩa hàm.",
-          "Gọi combine và hiển thị giá trị trả về."
-        ],
-        [
-          "Đoạn mã",
-          "Gọi hàm và đặt tên cho giá trị trả về.",
-          "Gọi combine và hiển thị giá trị trả về."
-        ],
-        [
-          "Đoạn mã",
-          "Hiển thị giá trị mà lời gọi trả về.",
-          "Gọi combine và hiển thị giá trị trả về."
-        ]
       ]
     },
     {
@@ -465,33 +267,6 @@
         "boost phản hồi bằng 5 mà không thay đổi giá trị.",
         "return ! phản hồi bằng 5 + 2; nơi gọi dùng giá trị đó.",
         "Nơi gọi luôn thay phản hồi bị thiếu bằng 0."
-      ],
-      "coach": [
-        [
-          "Hàm",
-          "boost nhận một giá trị có tên load.",
-          "Theo dõi một giá trị đi vào hàm và quay lại qua phản hồi."
-        ],
-        [
-          "Phản hồi",
-          "return ! phản hồi bằng load + 2. Cách này khác với trả về qua ngăn xếp trong hàm sync.",
-          "Theo dõi một giá trị đi vào hàm và quay lại qua phản hồi."
-        ],
-        [
-          "Định nghĩa",
-          "Dấu ngoặc nhọn đóng kết thúc phần định nghĩa hàm.",
-          "Theo dõi một giá trị đi vào hàm và quay lại qua phản hồi."
-        ],
-        [
-          "Lời gọi",
-          "Nơi gọi truyền 5 và đặt tên phản hồi là result.",
-          "Theo dõi một giá trị đi vào hàm và quay lại qua phản hồi."
-        ],
-        [
-          "Hiển thị",
-          "Hiển thị phản hồi mà result chỉ đến.",
-          "Theo dõi một giá trị đi vào hàm và quay lại qua phản hồi."
-        ]
       ]
     },
     {
@@ -510,28 +285,6 @@
         "Nó được gắn với thông điệp nhận từ parcel.",
         "Nó luôn là 7, bất kể giá trị được gửi.",
         "Tên kênh được chuyển thành một số."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Tạo kênh mà không gán giá trị số.",
-          "Gửi 7 và hiển thị giá trị nhận được từ parcel."
-        ],
-        [
-          "Đoạn mã",
-          "Gửi số 7 qua parcel.",
-          "Gửi 7 và hiển thị giá trị nhận được từ parcel."
-        ],
-        [
-          "Đoạn mã",
-          "Nhận từ parcel và gắn thông điệp với value.",
-          "Gửi 7 và hiển thị giá trị nhận được từ parcel."
-        ],
-        [
-          "Đoạn mã",
-          "Hiển thị giá trị nhận được.",
-          "Gửi 7 và hiển thị giá trị nhận được từ parcel."
-        ]
       ]
     },
     {
@@ -550,33 +303,6 @@
         "Bên nhận tiếp tục chờ; phần thân chưa chạy.",
         "Phần thân dùng 0 thay cho thông điệp còn thiếu.",
         "Thông điệp đầu tiên được cộng hai lần."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Tạo một kênh cho mỗi báo cáo.",
-          "Nhận cả hai báo cáo và hiển thị tổng."
-        ],
-        [
-          "Đoạn mã",
-          "Gửi báo cáo west.",
-          "Nhận cả hai báo cáo và hiển thị tổng."
-        ],
-        [
-          "Đoạn mã",
-          "Gửi báo cáo east.",
-          "Nhận cả hai báo cáo và hiển thị tổng."
-        ],
-        [
-          "Đoạn mã",
-          "Chờ một thông điệp trên mỗi kênh và gắn cả hai giá trị với tên.",
-          "Nhận cả hai báo cáo và hiển thị tổng."
-        ],
-        [
-          "Đoạn mã",
-          "Cộng hai giá trị nhận được và hiển thị kết quả.",
-          "Nhận cả hai báo cáo và hiển thị tổng."
-        ]
       ]
     },
     {
@@ -595,58 +321,6 @@
         "Tổng hai báo cáo là 13; nhánh khi điều kiện true cộng thêm 5.",
         "Bên nhận luôn hiển thị 18 bất kể thông điệp.",
         "Mỗi bên trong hai bên gửi đều hiển thị 9."
-      ],
-      "coach": [
-        [
-          "Đoạn mã",
-          "Định nghĩa phép tính báo cáo có thể dùng lại.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Trả về tổng phụ thuộc vào cả hai đầu vào.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Hoàn tất hàm và tạo hai kênh báo cáo.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Gửi một báo cáo trên mỗi kênh.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Chờ cả hai báo cáo và đặt tên cho các giá trị.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Truyền cả hai giá trị nhận được vào hàm.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "So sánh tổng đã tính để chọn một nhánh.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Tính đầu ra này từ tổng được trả về.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Nếu không, hiển thị tổng chưa điều chỉnh.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ],
-        [
-          "Đoạn mã",
-          "Ngoặc nhọn đóng kết thúc phần làm sau khi nhận.",
-          "Nhận kết hợp cả hai báo cáo, gọi total và chỉ cộng thêm 5 khi tổng lớn hơn 12."
-        ]
       ]
     }
   ],
@@ -3005,7 +2679,7 @@
   "pet": {
     "title": "Nuôi thú",
     "eyebrow": "Cơ bản · Thú cưng",
-    "intro": "Thú cưng của bạn chỉ nghe theo chương trình: viết Tolang để chăm sóc nó, rồi viết chiến lược đấu để đưa nó đi thi đấu. Mỗi thay đổi đều cho thấy dòng mã nào đã gây ra.",
+    "intro": "Viết Tolang để chăm sóc Loopy, rồi viết chiến thuật cho nó thi đấu.",
     "name": "Loopy",
     "needs": {
       "hunger": "No bụng",
@@ -3024,7 +2698,7 @@
     "careIntro": "Gửi thư tới pet. Loopy làm theo rồi trả lời, tối đa 4 thư mỗi lần chạy.",
     "reference": "Tên và số có thể dùng",
     "careProgram": "Chương trình chăm sóc",
-    "runCare": "Chạy chương trình chăm sóc",
+    "runCare": "Chạy",
     "stop": "Dừng",
     "examples": {
       "own": "Chương trình của tôi",
@@ -3091,7 +2765,7 @@
     },
     "dailyLimit": "Mỗi chỉ số tăng tối đa 6 điểm mỗi ngày qua luyện tập (đặt lại lúc nửa đêm giờ Bắc Kinh).",
     "battleTitle": "Đối đấu",
-    "battleIntro": "Mỗi hiệp, chiến lược của bạn đọc trạng thái hai bên và in ra một chiêu. Thắng hai trong ba ván, mỗi ván tối đa 30 hiệp; cùng chương trình và cùng chỉ số thì kết quả luôn giống nhau.",
+    "battleIntro": "Mỗi lượt in ra một chiêu. Ba ván thắng hai, mỗi ván tối đa 30 lượt.",
     "battleRules": "Sau khi tích lực, đòn đánh tiếp theo gây ×3 sát thương. Phòng thủ chặn một nửa đòn thường và ba phần tư đòn tích lực, nhưng phòng thủ hai hiệp liên tiếp thì không chặn được gì. Bên nhanh nhẹn hơn ra đòn trước và né nhiều hơn. luck là số ngẫu nhiên 0–9 mỗi hiệp, hai bên thấy như nhau.",
     "moves": {
       "attack": "Tấn công",
@@ -3124,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Máu Loopy",
     "rivalHp": "Máu đối thủ",
-    "saveNote": "Thú cưng được lưu trong trình duyệt này và có trong bản sao lưu. Tải lên từ trang tiến độ để giữ trong tài khoản và lấy lại trên thiết bị khác. Thú cưng không tính vào xu sao hay bảng xếp hạng.",
+    "saveNote": "Thú cưng được lưu trong trình duyệt này. Tải lên từ trang tiến độ để lấy lại trên thiết bị khác. Thú cưng không tính vào xu sao hay bảng xếp hạng.",
     "saveFailed": "Thay đổi này chưa được lưu. Có thể một trang khác hoặc một lần khôi phục đã thay đổi tiến độ của bạn. Hãy tải lại trang này hoặc mở trang tiến độ."
   },
   "learningHub": {
@@ -3147,6 +2821,73 @@
       "build": "Hiểu luật của một trò chơi và dựng lại bằng mã, từng luật một.",
       "arena": "Điều chỉnh chiến lược tự động theo tình huống và so sánh hai cách viết bằng điểm số.",
       "deep": "Viết chương trình mà các hàm và thông điệp phối hợp với nhau."
+    }
+  },
+  "tvm": {
+    "title": "TVM chạy chương trình thế nào",
+    "lead": "TVM là máy ảo chạy các chương trình Tolang. Chọn một chương trình, chạy thử và xem nó làm gì.",
+    "flow": [
+      "Bạn viết Tolang",
+      "Biên dịch thành bytecode TVM",
+      "TVM chạy"
+    ],
+    "run": "Chạy",
+    "picture": "Cảnh chương trình đang chạy",
+    "ready": "Sửa xong rồi thì chạy thử xem.",
+    "programs": {
+      "keep": {
+        "name": "Chỉ gửi",
+        "rule": "Thư không ai lấy thì vẫn ở đó",
+        "predict": "Ở đây chỉ gửi thư, không ai nhận. Thử đoán xem thư đi đâu.",
+        "try": "Thêm dòng `?(mail <- box) mail.log()` để lấy thư ra."
+      },
+      "wait": {
+        "name": "Chỉ chờ",
+        "rule": "Chưa có thư thì chờ",
+        "predict": "Ở đây chỉ chờ thư, không ai gửi. Thử đoán xem có bị lỗi không.",
+        "try": "Thêm `box ! 7` vào dòng cuối, nó sẽ làm tiếp."
+      },
+      "meet": {
+        "name": "Gửi gặp chờ",
+        "rule": "Thư đến rồi mới chạy tiếp",
+        "predict": "Dòng 2 chờ trước, dòng 3 mới gửi. Thử đoán xem hiện ra gì.",
+        "try": "Đổi chỗ hai dòng cuối. Kết quả vẫn là 7."
+      },
+      "hidden": {
+        "name": "Tên được giấu",
+        "rule": "Không có tên thì không lấy được thư",
+        "predict": "Tên safe chỉ có trong ngoặc nhọn, còn dòng 4 hỏi từ bên ngoài. Thử đoán xem có lấy được không.",
+        "try": "Chuyển dòng 4 vào trong ngoặc nhọn rồi chạy lại."
+      }
+    },
+    "beats": {
+      "send": "Bỏ {value} vào hộp thư.",
+      "receive": "Thư đến rồi, lấy ra {value}.",
+      "log": "Hiện {value}.",
+      "wait": "Hộp thư chưa có gì nên chờ."
+    },
+    "ends": {
+      "received": "Thư đến thì phần mã phía sau mới chạy. Lấy ra được {value}.",
+      "waiting": "Chưa có thư nên dừng ở đây chờ. Đó không phải lỗi. Có thư là nó làm tiếp.",
+      "elsewhere": "Hộp thư nó đang chờ không có thư. {value} nằm ở hộp khác, không ai lấy.",
+      "unread": "{value} vẫn nằm trong hộp thư, ở đó cho đến khi có người lấy.",
+      "nothing": "Không gửi gì và cũng không chờ gì.",
+      "missing": "Dòng {line} dùng `{name}`, nhưng ở đó không có tên này nên chương trình chưa chạy."
+    },
+    "scene": {
+      "idle": "Loopy ngồi ở xa, đèn trên đuôi ghi số 7. Hộp thư tối.",
+      "received": "Loopy ngồi cạnh hộp thư, đèn trên đuôi ghi {value}. Hộp thư trống.",
+      "waiting": "Hộp thư tối, Loopy ngồi chờ bên cạnh.",
+      "elsewhere": "Hộp thư sáng, bên trong là {value}. Loopy ngồi bên cạnh.",
+      "unread": "Hộp thư sáng, bên trong là {value}. Loopy ngồi bên cạnh.",
+      "nothing": "Hộp thư tối, Loopy ngồi bên cạnh.",
+      "error": "Loopy vẫn ngồi ở xa, không di chuyển. Hộp thư tối."
+    },
+    "checked": {
+      "title": "Đối chiếu với TVM chính thức",
+      "runner": "Trang này chạy mã bằng trình thông dịch dạy học của riêng mình, không phải TVM. Tháng 12 năm 2026, chúng tôi cũng chạy một số chương trình của trang trên TVM chính thức và không thấy khác biệt.",
+      "pet": "chương trình chăm thú cho cùng kết quả",
+      "site": "chương trình lấy từ bài học và trò chơi cho cùng kết quả in ra. 4 chương trình còn lại báo lỗi ở cả hai bên"
     }
   }
 }

@@ -23,20 +23,7 @@
     "done": "Geschafft · wiederholen",
     "open": "Bereit zum Start",
     "locked": "Noch gesperrt",
-    "pause": "Pause",
-    "paused": "Mach kurz Pause. Dein Code bleibt hier.",
-    "resumePlay": "Weiter",
-    "restart": "Mission neu starten",
-    "read": "WAS DIESER CODE BEWIRKT",
-    "assembled": "Dein bisheriges Programm",
-    "nextKey": "Nächste Taste",
-    "typeHelp": "Tippe den Abschnitt ab. Verwende die gezeigten Satzzeichen.",
-    "wrong": "Prüfe das nächste Zeichen. Mit der Rücktaste kannst du es ändern.",
-    "typeLabel": "Tastatureingabe",
-    "typePlaceholder": "Codeabschnitt eingeben…",
-    "takeTime": "Ohne Zeitdruck",
     "mission": "Mission",
-    "fragment": "Abschnitt",
     "noOutput": "Keine Ausgabe",
     "predict": "Erst vorhersagen, dann ausführen",
     "predictionPrompt": "Rate mal, was wird angezeigt?",
@@ -53,9 +40,6 @@
     "codeLabel": "Dein Programm",
     "scope": "Dieser Lerninterpreter unterstützt Ganzzahlen mit begrenztem Wertebereich, Wahrheitswerte, Listen, Berechnungen, Namen, Bedingungen, Schleifen, Funktionen, Nachrichten und den gemeinsamen Empfang mehrerer Nachrichten. Er ist weder der vollständige Tolang-Compiler noch die TVM.",
     "complete": "Diese Lektion kannst du jetzt",
-    "score": "Flugpunkte",
-    "accuracy": "Tippgenauigkeit",
-    "masteryNote": "Tipp-Punkte beschreiben die Eingabeübung, nicht deine Programmierkenntnisse.",
     "next": "Nächste Mission",
     "home": "Zur Startseite",
     "replay": "Noch einmal lernen",
@@ -72,7 +56,7 @@
     "close": "Schließen",
     "chapterNote": "13 Missionen · Programmiergrundlagen, Tolang und Koordination",
     "footer": "Loopuff: Tolang spielend lernen.",
-    "launch": "Verstanden, jetzt eintippen",
+    "launch": "Selbst schreiben",
     "navigation": "Hauptnavigation",
     "navHome": "Startseite",
     "navCourse": "Lektionen",
@@ -91,7 +75,10 @@
     "zeroDivision": "Bei Division und Restberechnung darf der Divisor nicht 0 sein.",
     "waiting": "Das Programm wartet auf eine Antwort oder auf noch nicht eingetroffene Nachrichten.",
     "bindingScope": "Dieser Name kann hier nicht erneut gebunden werden. Prüfe den Gültigkeitsbereich des Bedingungszweigs oder des Schleifenelements.",
-    "replyUsed": "Diese Funktion hat bereits geantwortet. Derselbe Aufruf kann seinen Antwortkanal nicht ein zweites Mal verwenden."
+    "replyUsed": "Diese Funktion hat bereits geantwortet. Derselbe Aufruf kann seinen Antwortkanal nicht ein zweites Mal verwenden.",
+    "writeReady": "Schreib dein Programm und führe es aus.",
+    "writeDone": "Geschafft. Dein eigenes Programm läuft.",
+    "writeBack": "Beispiel noch einmal ansehen"
   },
   "lessons": [
     {
@@ -111,23 +98,8 @@
         "Es erhöht die Zahl um 1.",
         "Es speichert eine Nachricht auf einer Blockchain."
       ],
-      "coach": [
-        [
-          "Abschnitt",
-          "7 ist die Zahl, die wir anzeigen möchten.",
-          "Lies die Teile und sende die Zahl 7."
-        ],
-        [
-          "Abschnitt",
-          "Der Punkt verbindet den Wert mit der Ausgabeoperation log.",
-          "Lies die Teile und sende die Zahl 7."
-        ],
-        [
-          "Abschnitt",
-          "() ruft die Operation auf. Die Klammern sind leer, weil es keine zusätzlichen Argumente gibt.",
-          "Lies die Teile und sende die Zahl 7."
-        ]
-      ]
+      "write": "Schreib eine Zeile, die 4 anzeigt.",
+      "writeHint": "Das Beispiel zeigt 7. Setz 4 an diese Stelle."
     },
     {
       "title": "Eine Route berechnen",
@@ -146,23 +118,8 @@
         "Es verbindet die Ziffern zu 23.",
         "Die Klammern addieren einen weiteren Punkt."
       ],
-      "coach": [
-        [
-          "Abschnitt",
-          "(2 + 3) addiert die beiden Zahlen. Der Wert ist 5.",
-          "Berechne 2 + 3 und zeige das Ergebnis an."
-        ],
-        [
-          "Abschnitt",
-          "Der Punkt verbindet den Wert mit der Ausgabeoperation log.",
-          "Berechne 2 + 3 und zeige das Ergebnis an."
-        ],
-        [
-          "Abschnitt",
-          "() ruft die Operation auf. Die Klammern sind leer, weil es keine zusätzlichen Argumente gibt.",
-          "Berechne 2 + 3 und zeige das Ergebnis an."
-        ]
-      ]
+      "write": "Schreib eine Addition: Berechne 3 + 6 und zeig das Ergebnis.",
+      "writeHint": "Setz die Rechnung in Klammern und häng .log() an."
     },
     {
       "title": "Einem Wert einen Namen geben",
@@ -181,33 +138,8 @@
         "Der Name n bedeutet immer 7.",
         "+ ändert n dauerhaft auf 7."
       ],
-      "coach": [
-        [
-          "Abschnitt",
-          "let n = 5 gibt dem Wert 5 den Namen n.",
-          "Nutze den Namen n in einer neuen Rechnung."
-        ],
-        [
-          "Abschnitt",
-          "Der Zeilenumbruch trennt die beiden Anweisungen. Er zeigt keine leere Zeile an.",
-          "Nutze den Namen n in einer neuen Rechnung."
-        ],
-        [
-          "Abschnitt",
-          "(n + 2) liest den Wert mit dem Namen n und addiert 2.",
-          "Nutze den Namen n in einer neuen Rechnung."
-        ],
-        [
-          "Abschnitt",
-          "Der Punkt verbindet den Wert mit der Ausgabeoperation log.",
-          "Nutze den Namen n in einer neuen Rechnung."
-        ],
-        [
-          "Abschnitt",
-          "() ruft die Operation auf. Die Klammern sind leer, weil es keine zusätzlichen Argumente gibt.",
-          "Nutze den Namen n in einer neuen Rechnung."
-        ]
-      ]
+      "write": "Gib der 4 einen Namen, addiere 5 zu diesem Namen und zeig das Ergebnis.",
+      "writeHint": "In der ersten Zeile steht let, in der zweiten benutzt du den Namen."
     },
     {
       "title": "Flug zur nächsten Insel",
@@ -226,23 +158,8 @@
         "Es verbindet die Ziffern zu 23.",
         "Die Klammern addieren einen weiteren Punkt."
       ],
-      "coach": [
-        [
-          "Abschnitt",
-          "(2 + 3) addiert die beiden Zahlen. Der Wert ist 5.",
-          "Berechne 2 + 3 und zeige das Ergebnis an."
-        ],
-        [
-          "Abschnitt",
-          "Der Punkt verbindet den Wert mit der Ausgabeoperation log.",
-          "Berechne 2 + 3 und zeige das Ergebnis an."
-        ],
-        [
-          "Abschnitt",
-          "() ruft die Operation auf. Die Klammern sind leer, weil es keine zusätzlichen Argumente gibt.",
-          "Berechne 2 + 3 und zeige das Ergebnis an."
-        ]
-      ]
+      "write": "Berechne 4 mit einer Addition und flieg vier Felder.",
+      "writeHint": "Nimm zwei Zahlen, die zusammen 4 ergeben."
     },
     {
       "title": "Prüfe den Treibstoff",
@@ -260,23 +177,6 @@
         "Einen Wahrheitswert: true.",
         "Die Treibstoffzahl: 6.",
         "Die Zahl 4."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Gib dem Treibstoffwert einen Namen, damit der nächste Ausdruck ihn verwenden kann.",
-          "Prüfe, ob der Treibstoffwert größer als 4 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Vergleiche fuel mit 4. Der Ausdruck ergibt true oder false.",
-          "Prüfe, ob der Treibstoffwert größer als 4 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Gib das Vergleichsergebnis aus.",
-          "Prüfe, ob der Treibstoffwert größer als 4 ist."
-        ]
       ]
     },
     {
@@ -295,33 +195,6 @@
         "Die Bedingung true wählt den then-Zweig aus.",
         "Beide Zweige werden ausgeführt, aber 2 wird ausgeblendet.",
         "if wählt immer den ersten Zweig."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Binde den Wert, den die Bedingung verwendet, an einen Namen.",
-          "Wähle mit der Treibstoffprüfung ein Signal aus."
-        ],
-        [
-          "Ausschnitt",
-          "Bei einer Bedingung mit dem Wert true wird dieser Zweig betreten.",
-          "Wähle mit der Treibstoffprüfung ein Signal aus."
-        ],
-        [
-          "Ausschnitt",
-          "Dies ist die Ausgabe des Zweigs für true.",
-          "Wähle mit der Treibstoffprüfung ein Signal aus."
-        ],
-        [
-          "Ausschnitt",
-          "else leitet den Zweig für eine Bedingung mit dem Wert false ein.",
-          "Wähle mit der Treibstoffprüfung ein Signal aus."
-        ],
-        [
-          "Ausschnitt",
-          "Diese Ausgabe wird nur ausgeführt, wenn die Bedingung false ist.",
-          "Wähle mit der Treibstoffprüfung ein Signal aus."
-        ]
       ]
     },
     {
@@ -340,23 +213,6 @@
         "dock verweist in jedem Durchlauf auf ein anderes Listenelement.",
         "log addiert automatisch 2.",
         "Nur das letzte Element wird verarbeitet."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Nimm jeden Dockwert der Reihe nach aus der Liste.",
-          "Gib jede Docknummer in der Reihenfolge der Liste aus."
-        ],
-        [
-          "Ausschnitt",
-          "Gib das Element dieses Durchlaufs aus.",
-          "Gib jede Docknummer in der Reihenfolge der Liste aus."
-        ],
-        [
-          "Ausschnitt",
-          "Fahre mit dem nächsten Element fort; beende die Schleife, wenn alle Elemente verarbeitet sind.",
-          "Gib jede Docknummer in der Reihenfolge der Liste aus."
-        ]
       ]
     },
     {
@@ -375,33 +231,6 @@
         "Wenn tick 4 erreicht, ergibt die nächste Bedingungsprüfung false.",
         "Die Schleife blendet ihre letzte Ausgabe aus.",
         "while wird immer genau dreimal ausgeführt."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Starte den Zähler bei 1.",
-          "Gib 1, 2 und 3 aus und höre vor 4 auf."
-        ],
-        [
-          "Ausschnitt",
-          "Prüfe den aktuellen Zähler, bevor der Schleifenrumpf ausgeführt wird.",
-          "Gib 1, 2 und 3 aus und höre vor 4 auf."
-        ],
-        [
-          "Ausschnitt",
-          "Gib den aktuellen Wert aus.",
-          "Gib 1, 2 und 3 aus und höre vor 4 auf."
-        ],
-        [
-          "Ausschnitt",
-          "Aktualisiere den Zähler für die nächste Bedingungsprüfung.",
-          "Gib 1, 2 und 3 aus und höre vor 4 auf."
-        ],
-        [
-          "Ausschnitt",
-          "Kehre zur Bedingung zurück.",
-          "Gib 1, 2 und 3 aus und höre vor 4 auf."
-        ]
       ]
     },
     {
@@ -420,33 +249,6 @@
         "Der Aufruf gibt a + b zurück, und dieser Wert wird an load gebunden.",
         "Das Benennen der Funktion gibt automatisch 7 aus.",
         "Das Semikolon addiert die Argumente."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Definiere eine synchrone Funktion mit zwei Parametern.",
-          "Rufe combine auf und gib den Rückgabewert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Gib die Summe an den Aufrufer zurück.",
-          "Rufe combine auf und gib den Rückgabewert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Schließe die Funktionsdefinition ab.",
-          "Rufe combine auf und gib den Rückgabewert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Rufe die Funktion auf und gib ihrem Rückgabewert einen Namen.",
-          "Rufe combine auf und gib den Rückgabewert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Gib den vom Aufruf zurückgegebenen Wert aus.",
-          "Rufe combine auf und gib den Rückgabewert aus."
-        ]
       ]
     },
     {
@@ -465,33 +267,6 @@
         "boost antwortet unverändert mit 5.",
         "return ! antwortet mit 5 + 2; der Aufrufer verwendet diesen Wert.",
         "Der Aufrufer ersetzt eine fehlende Antwort immer durch 0."
-      ],
-      "coach": [
-        [
-          "Funktion",
-          "boost erhält einen Wert namens load.",
-          "Verfolge, wie ein Wert in eine Funktion gelangt und als Antwort zurückkommt."
-        ],
-        [
-          "Antwort",
-          "return ! antwortet mit load + 2. Das unterscheidet sich von der Rückgabe über den Aufrufstapel einer sync-Funktion.",
-          "Verfolge, wie ein Wert in eine Funktion gelangt und als Antwort zurückkommt."
-        ],
-        [
-          "Definition",
-          "Die schließende geschweifte Klammer beendet die Funktionsdefinition.",
-          "Verfolge, wie ein Wert in eine Funktion gelangt und als Antwort zurückkommt."
-        ],
-        [
-          "Aufruf",
-          "Der Aufrufer übergibt 5 und nennt die Antwort result.",
-          "Verfolge, wie ein Wert in eine Funktion gelangt und als Antwort zurückkommt."
-        ],
-        [
-          "Ausgabe",
-          "Gib die Antwort aus, auf die result verweist.",
-          "Verfolge, wie ein Wert in eine Funktion gelangt und als Antwort zurückkommt."
-        ]
       ]
     },
     {
@@ -510,28 +285,6 @@
         "value wird an die von parcel empfangene Nachricht gebunden.",
         "value ist immer 7, unabhängig von der gesendeten Nachricht.",
         "Der Kanalname wird in eine Zahl umgewandelt."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Erstelle den Kanal, ohne ihm einen Zahlenwert zuzuweisen.",
-          "Sende 7 und gib den von parcel empfangenen Wert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Sende die Zahl 7 über parcel.",
-          "Sende 7 und gib den von parcel empfangenen Wert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Empfange eine Nachricht von parcel und binde sie an value.",
-          "Sende 7 und gib den von parcel empfangenen Wert aus."
-        ],
-        [
-          "Ausschnitt",
-          "Gib den empfangenen Wert aus.",
-          "Sende 7 und gib den von parcel empfangenen Wert aus."
-        ]
       ]
     },
     {
@@ -550,33 +303,6 @@
         "Der Empfänger wartet; sein Rumpf wird noch nicht ausgeführt.",
         "Der Rumpf verwendet 0 für die fehlende Nachricht.",
         "Die erste Nachricht wird zweimal addiert."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Erstelle für jeden Bericht einen Kanal.",
-          "Empfange beide Berichte und gib ihre Summe aus."
-        ],
-        [
-          "Ausschnitt",
-          "Sende den Bericht auf west.",
-          "Empfange beide Berichte und gib ihre Summe aus."
-        ],
-        [
-          "Ausschnitt",
-          "Sende den Bericht auf east.",
-          "Empfange beide Berichte und gib ihre Summe aus."
-        ],
-        [
-          "Ausschnitt",
-          "Warte auf eine Nachricht auf jedem Kanal und binde beide Werte an Namen.",
-          "Empfange beide Berichte und gib ihre Summe aus."
-        ],
-        [
-          "Ausschnitt",
-          "Addiere die beiden empfangenen Werte und gib das Ergebnis aus.",
-          "Empfange beide Berichte und gib ihre Summe aus."
-        ]
       ]
     },
     {
@@ -595,58 +321,6 @@
         "Beide Berichte ergeben zusammen 13; der Zweig für true addiert 5.",
         "Der Empfänger gibt unabhängig von seinen Nachrichten immer 18 aus.",
         "Die beiden Sender geben jeweils 9 aus."
-      ],
-      "coach": [
-        [
-          "Ausschnitt",
-          "Definiere die wiederverwendbare Berechnung für die Berichte.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Gib eine Summe zurück, die von beiden Eingaben abhängt.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Schließe die Funktion ab und erstelle zwei Berichtskanäle.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Sende einen Bericht auf jedem Kanal.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Warte auf beide Berichte und gib ihren Werten Namen.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Übergib beide empfangenen Werte an die Funktion.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Vergleiche die berechnete Summe, um einen Zweig auszuwählen.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Berechne diese Ausgabe aus der zurückgegebenen Summe.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Gib andernfalls die unveränderte Summe aus.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ],
-        [
-          "Ausschnitt",
-          "Die schließende Klammer beendet, was nach dem Empfang geschieht.",
-          "Empfange beide Berichte gemeinsam, rufe total auf und addiere 5 nur dann, wenn die Summe größer als 12 ist."
-        ]
       ]
     }
   ],
@@ -3005,7 +2679,7 @@
   "pet": {
     "title": "Haustier",
     "eyebrow": "Grundlagen · Haustier",
-    "intro": "Dein Haustier hört nur auf Programme: Schreib Tolang, um es zu versorgen, und dann eine Kampfstrategie für Wettkämpfe. Jede Änderung zeigt, welche Codezeile sie ausgelöst hat.",
+    "intro": "Schreib Tolang, um Loopy zu versorgen, und dann eine Strategie für seine Kämpfe.",
     "name": "Loopy",
     "needs": {
       "hunger": "Sättigung",
@@ -3024,7 +2698,7 @@
     "careIntro": "Schick einen Brief an pet. Loopy handelt danach und antwortet, höchstens 4-mal pro Lauf.",
     "reference": "Verfügbare Namen und Zahlen",
     "careProgram": "Pflegeprogramm",
-    "runCare": "Pflegeprogramm ausführen",
+    "runCare": "Ausführen",
     "stop": "Stopp",
     "examples": {
       "own": "Mein Programm",
@@ -3091,7 +2765,7 @@
     },
     "dailyLimit": "Jeder Wert steigt durch Training höchstens um 6 pro Tag (Neustart um Mitternacht Pekinger Zeit).",
     "battleTitle": "Kampf",
-    "battleIntro": "In jeder Runde liest deine Strategie beide Seiten und gibt einen Zug aus. Zwei Gewinnsätze aus drei, höchstens 30 Runden pro Satz; gleiches Programm und gleiche Werte ergeben immer dasselbe Ergebnis.",
+    "battleIntro": "Gib pro Zug eine Aktion aus. Zwei Siege aus drei Runden, höchstens 30 Züge pro Runde.",
     "battleRules": "Nach dem Aufladen macht der nächste Angriff ×3 Schaden. Verteidigen blockt die Hälfte eines normalen und drei Viertel eines aufgeladenen Angriffs, zwei Runden hintereinander blockt es aber nichts. Mehr Geschick zieht zuerst und weicht öfter aus. luck ist jede Runde eine Zufallszahl 0–9, für beide Seiten gleich.",
     "moves": {
       "attack": "Angriff",
@@ -3124,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Loopy LP",
     "rivalHp": "Gegner LP",
-    "saveNote": "Das Haustier wird in diesem Browser gespeichert und ist Teil der Sicherungen. Lade es auf der Fortschrittsseite hoch, um es im Konto zu behalten und auf einem anderen Gerät zurückzuholen. Es zählt nicht für Sternmünzen oder die Bestenliste.",
+    "saveNote": "Das Tier wird in diesem Browser gespeichert. Lade es auf der Fortschrittsseite hoch, um es auf einem anderen Gerät wiederzubekommen. Es zählt nicht für Sternmünzen oder die Rangliste.",
     "saveFailed": "Diese Änderung wurde nicht gespeichert. Eine andere Seite oder eine Wiederherstellung hat deinen Fortschritt vielleicht geändert. Lade diese Seite neu oder öffne die Fortschrittsseite."
   },
   "learningHub": {
@@ -3147,6 +2821,73 @@
       "build": "Die Regeln eines Spiels verstehen und sie Regel für Regel im Code nachbauen.",
       "arena": "Eine automatische Strategie an die Lage anpassen und zwei Varianten am Punktestand vergleichen.",
       "deep": "Ein Programm schreiben, in dem Funktionen und Nachrichten zusammenarbeiten."
+    }
+  },
+  "tvm": {
+    "title": "Wie die TVM ein Programm ausführt",
+    "lead": "Die TVM ist die virtuelle Maschine, die Tolang-Programme ausführt. Wähl ein Programm, starte es und sieh zu.",
+    "flow": [
+      "Du schreibst Tolang",
+      "Es wird zu TVM-Bytecode",
+      "Die TVM führt es aus"
+    ],
+    "run": "Ausführen",
+    "picture": "Das laufende Programm",
+    "ready": "Geändert? Dann führ es aus.",
+    "programs": {
+      "keep": {
+        "name": "Nur senden",
+        "rule": "Ein Brief, den niemand holt, bleibt liegen",
+        "predict": "Hier wird ein Brief geschickt, aber niemand holt ihn. Rate, wo er landet.",
+        "try": "Füg die Zeile `?(mail <- box) mail.log()` hinzu und hol den Brief heraus."
+      },
+      "wait": {
+        "name": "Nur warten",
+        "rule": "Noch kein Brief? Dann wartet es",
+        "predict": "Hier wird auf einen Brief gewartet, aber niemand schickt einen. Rate, ob das ein Fehler ist.",
+        "try": "Schreib `box ! 7` in die letzte Zeile, dann geht es weiter."
+      },
+      "meet": {
+        "name": "Senden trifft Warten",
+        "rule": "Weiter geht es erst mit dem Brief",
+        "predict": "Zeile 2 wartet zuerst, Zeile 3 sendet. Rate, was angezeigt wird.",
+        "try": "Tausch die letzten beiden Zeilen. Es kommt wieder 7 heraus."
+      },
+      "hidden": {
+        "name": "Ein versteckter Name",
+        "rule": "Ohne den Namen kommt niemand an den Brief",
+        "predict": "Den Namen safe gibt es nur in den geschweiften Klammern, Zeile 4 fragt von außen danach. Rate, was passiert.",
+        "try": "Verschieb Zeile 4 in die Klammern und starte noch einmal."
+      }
+    },
+    "beats": {
+      "send": "{value} kommt in den Briefkasten.",
+      "receive": "Der Brief ist da, {value} wird herausgeholt.",
+      "log": "{value} wird angezeigt.",
+      "wait": "Der Briefkasten ist leer, also wird gewartet."
+    },
+    "ends": {
+      "received": "Der Code nach dem Warten lief erst, als der Brief da war. Herausgeholt wurde {value}.",
+      "waiting": "Noch kein Brief, also bleibt das Programm hier stehen und wartet. Das ist kein Fehler. Sobald einer kommt, geht es weiter.",
+      "elsewhere": "Der Briefkasten, an dem es wartet, ist leer. {value} liegt in einem anderen, den niemand leert.",
+      "unread": "{value} liegt noch im Briefkasten und bleibt dort, bis jemand den Brief holt.",
+      "nothing": "Es wurde nichts gesendet und nichts wartet.",
+      "missing": "In Zeile {line} steht `{name}`, aber diesen Namen gibt es dort nicht. Deshalb ist das Programm nicht gestartet."
+    },
+    "scene": {
+      "idle": "Loopy sitzt weit weg, auf der Lampe am Schwanz steht 7. Der Briefkasten ist dunkel.",
+      "received": "Loopy sitzt am Briefkasten, auf der Lampe steht {value}. Der Briefkasten ist leer.",
+      "waiting": "Der Briefkasten ist dunkel, Loopy wartet daneben.",
+      "elsewhere": "Der Briefkasten leuchtet, darin liegt {value}. Loopy sitzt daneben.",
+      "unread": "Der Briefkasten leuchtet, darin liegt {value}. Loopy sitzt daneben.",
+      "nothing": "Der Briefkasten ist dunkel, Loopy sitzt daneben.",
+      "error": "Loopy sitzt weit weg und hat sich nicht bewegt. Der Briefkasten ist dunkel."
+    },
+    "checked": {
+      "title": "Mit der offiziellen TVM verglichen",
+      "runner": "Diese Website führt Code mit ihrem eigenen Übungsinterpreter aus, nicht mit der TVM. Im Dezember 2026 haben wir Programme der Website auch auf der offiziellen TVM ausgeführt und keine Unterschiede gefunden.",
+      "pet": "Pflegeprogramme mit gleichem Ergebnis",
+      "site": "Programme aus Lektionen und Spielen mit gleicher Ausgabe. Die übrigen 4 brechen auf beiden Seiten ab"
     }
   }
 }

@@ -23,20 +23,7 @@
     "done": "Completada · repetir",
     "open": "Lista para explorar",
     "locked": "Aún bloqueada",
-    "pause": "Pausa",
-    "paused": "Descansa un momento. Tu código sigue aquí.",
-    "resumePlay": "Continuar",
-    "restart": "Reiniciar misión",
-    "read": "QUÉ HACE ESTE CÓDIGO",
-    "assembled": "Tu programa hasta ahora",
-    "nextKey": "Siguiente tecla",
-    "typeHelp": "Escribe el fragmento. Usa los signos tal como aparecen.",
-    "wrong": "Revisa el siguiente carácter. Puedes corregirlo con Retroceso.",
-    "typeLabel": "Entrada de teclado",
-    "typePlaceholder": "Escribe el fragmento…",
-    "takeTime": "Sin límite de tiempo",
     "mission": "Misión",
-    "fragment": "Fragmento",
     "noOutput": "Sin salida",
     "predict": "Predice antes de ejecutar",
     "predictionPrompt": "Adivina, ¿qué se mostrará?",
@@ -53,9 +40,6 @@
     "codeLabel": "Tu programa",
     "scope": "Este intérprete de aprendizaje admite enteros con un rango limitado, booleanos, listas, cálculos, nombres, condiciones, bucles, funciones, mensajes y recepciones conjuntas. No es el compilador completo de Tolang ni la TVM.",
     "complete": "Lección aprendida",
-    "score": "Puntos de vuelo",
-    "accuracy": "Precisión al teclear",
-    "masteryNote": "Los puntos reflejan la práctica de escritura, no el dominio de la programación.",
     "next": "Siguiente misión",
     "home": "Volver al inicio",
     "replay": "Repasar la lección",
@@ -72,7 +56,7 @@
     "close": "Cerrar",
     "chapterNote": "13 misiones · Fundamentos de programación, Tolang y coordinación",
     "footer": "Loopuff: aprende Tolang jugando.",
-    "launch": "Entendido, a escribir",
+    "launch": "Escribir el mío",
     "navigation": "Navegación principal",
     "navHome": "Inicio",
     "navCourse": "Lecciones",
@@ -91,7 +75,10 @@
     "zeroDivision": "La división y el resto no admiten un divisor igual a 0.",
     "waiting": "El programa espera una respuesta o mensajes que aún no han llegado.",
     "bindingScope": "No se puede volver a vincular este nombre aquí. Comprueba el ámbito de la rama condicional o del elemento del bucle.",
-    "replyUsed": "Esta función ya ha respondido. Una misma llamada no puede usar su canal de respuesta por segunda vez."
+    "replyUsed": "Esta función ya ha respondido. Una misma llamada no puede usar su canal de respuesta por segunda vez.",
+    "writeReady": "Escribe tu programa y ejecútalo.",
+    "writeDone": "Lo lograste. Tu propio programa funcionó.",
+    "writeBack": "Ver otra vez el ejemplo"
   },
   "lessons": [
     {
@@ -111,23 +98,8 @@
         "Suma 1 al número.",
         "Guarda un mensaje en una blockchain."
       ],
-      "coach": [
-        [
-          "Fragmento",
-          "7 es el valor numérico que queremos mostrar.",
-          "Lee cada parte y envía el número 7."
-        ],
-        [
-          "Fragmento",
-          "El punto conecta el valor con la operación de salida log.",
-          "Lee cada parte y envía el número 7."
-        ],
-        [
-          "Fragmento",
-          "() llama a la operación. Los paréntesis están vacíos porque esta llamada no tiene argumentos adicionales.",
-          "Lee cada parte y envía el número 7."
-        ]
-      ]
+      "write": "Escribe una línea que muestre 4.",
+      "writeHint": "El ejemplo muestra 7. Pon 4 en su lugar."
     },
     {
       "title": "Calcula una ruta",
@@ -146,23 +118,8 @@
         "Une los dígitos para formar 23.",
         "Los paréntesis añaden un punto extra."
       ],
-      "coach": [
-        [
-          "Fragmento",
-          "(2 + 3) suma los dos números. Su valor es 5.",
-          "Calcula 2 + 3 y muestra el resultado."
-        ],
-        [
-          "Fragmento",
-          "El punto conecta el valor con la operación de salida log.",
-          "Calcula 2 + 3 y muestra el resultado."
-        ],
-        [
-          "Fragmento",
-          "() llama a la operación. Los paréntesis están vacíos porque esta llamada no tiene argumentos adicionales.",
-          "Calcula 2 + 3 y muestra el resultado."
-        ]
-      ]
+      "write": "Escribe una suma: calcula 3 + 6 y muestra el resultado.",
+      "writeHint": "Pon la suma entre paréntesis y añade .log()."
     },
     {
       "title": "Dale nombre a un valor",
@@ -181,33 +138,8 @@
         "El nombre n siempre significa 7.",
         "+ cambia n a 7 de forma permanente."
       ],
-      "coach": [
-        [
-          "Fragmento",
-          "let n = 5 da el nombre n al valor 5.",
-          "Usa el nombre n en un cálculo nuevo."
-        ],
-        [
-          "Fragmento",
-          "El salto de línea separa las dos instrucciones. No muestra una línea vacía.",
-          "Usa el nombre n en un cálculo nuevo."
-        ],
-        [
-          "Fragmento",
-          "(n + 2) lee el valor llamado n y suma 2.",
-          "Usa el nombre n en un cálculo nuevo."
-        ],
-        [
-          "Fragmento",
-          "El punto conecta el valor con la operación de salida log.",
-          "Usa el nombre n en un cálculo nuevo."
-        ],
-        [
-          "Fragmento",
-          "() llama a la operación. Los paréntesis están vacíos porque esta llamada no tiene argumentos adicionales.",
-          "Usa el nombre n en un cálculo nuevo."
-        ]
-      ]
+      "write": "Dale un nombre al 4, súmale 5 a ese nombre y muestra el resultado.",
+      "writeHint": "Usa let en la primera línea y el nombre en la segunda."
     },
     {
       "title": "Vuela a la siguiente isla",
@@ -226,23 +158,8 @@
         "Une los dígitos para formar 23.",
         "Los paréntesis añaden un punto extra."
       ],
-      "coach": [
-        [
-          "Fragmento",
-          "(2 + 3) suma los dos números. Su valor es 5.",
-          "Calcula 2 + 3 y muestra el resultado."
-        ],
-        [
-          "Fragmento",
-          "El punto conecta el valor con la operación de salida log.",
-          "Calcula 2 + 3 y muestra el resultado."
-        ],
-        [
-          "Fragmento",
-          "() llama a la operación. Los paréntesis están vacíos porque esta llamada no tiene argumentos adicionales.",
-          "Calcula 2 + 3 y muestra el resultado."
-        ]
-      ]
+      "write": "Usa una suma para obtener 4 y vuela cuatro casillas.",
+      "writeHint": "Elige dos números que sumen 4."
     },
     {
       "title": "Comprueba el combustible",
@@ -260,23 +177,6 @@
         "Un booleano: true.",
         "La cantidad de combustible: 6.",
         "El número 4."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Asigna un nombre al valor del combustible para que la siguiente expresión pueda usarlo.",
-          "Comprueba si el valor del combustible es mayor que 4."
-        ],
-        [
-          "Fragmento",
-          "Compara fuel con 4. La expresión produce true o false.",
-          "Comprueba si el valor del combustible es mayor que 4."
-        ],
-        [
-          "Fragmento",
-          "Muestra el resultado de la comparación.",
-          "Comprueba si el valor del combustible es mayor que 4."
-        ]
       ]
     },
     {
@@ -295,33 +195,6 @@
         "La condición true selecciona la rama then.",
         "Se ejecutan ambas ramas, pero 2 queda oculto.",
         "if siempre elige la primera rama."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Vincula a un nombre el valor que usa la condición.",
-          "Usa la comprobación del combustible para elegir una señal."
-        ],
-        [
-          "Fragmento",
-          "Si la condición es true, se entra en esta rama.",
-          "Usa la comprobación del combustible para elegir una señal."
-        ],
-        [
-          "Fragmento",
-          "Esta es la salida de la rama para true.",
-          "Usa la comprobación del combustible para elegir una señal."
-        ],
-        [
-          "Fragmento",
-          "else introduce la rama para una condición false.",
-          "Usa la comprobación del combustible para elegir una señal."
-        ],
-        [
-          "Fragmento",
-          "Esta salida solo se ejecuta si la condición es false.",
-          "Usa la comprobación del combustible para elegir una señal."
-        ]
       ]
     },
     {
@@ -340,23 +213,6 @@
         "dock se refiere a un elemento distinto de la lista en cada iteración.",
         "log suma 2 automáticamente.",
         "Solo se procesa el último elemento."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Toma cada valor de muelle de la lista en orden.",
-          "Muestra cada número de muelle en el orden de la lista."
-        ],
-        [
-          "Fragmento",
-          "Muestra el elemento de esta iteración.",
-          "Muestra cada número de muelle en el orden de la lista."
-        ],
-        [
-          "Fragmento",
-          "Vuelve para tomar el siguiente elemento; termina cuando no queden más.",
-          "Muestra cada número de muelle en el orden de la lista."
-        ]
       ]
     },
     {
@@ -375,33 +231,6 @@
         "Cuando tick llega a 4, la siguiente condición es false.",
         "El bucle oculta su última salida.",
         "while siempre se ejecuta exactamente tres veces."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Inicia el contador en 1.",
-          "Muestra 1, 2 y 3, y detente antes de 4."
-        ],
-        [
-          "Fragmento",
-          "Comprueba el contador actual antes de entrar en el cuerpo.",
-          "Muestra 1, 2 y 3, y detente antes de 4."
-        ],
-        [
-          "Fragmento",
-          "Muestra el valor actual.",
-          "Muestra 1, 2 y 3, y detente antes de 4."
-        ],
-        [
-          "Fragmento",
-          "Actualiza el contador para la siguiente comprobación de la condición.",
-          "Muestra 1, 2 y 3, y detente antes de 4."
-        ],
-        [
-          "Fragmento",
-          "Vuelve a la condición.",
-          "Muestra 1, 2 y 3, y detente antes de 4."
-        ]
       ]
     },
     {
@@ -420,33 +249,6 @@
         "La llamada devuelve a + b, y ese valor se vincula a load.",
         "Asignar un nombre a la función muestra 7 automáticamente.",
         "El punto y coma suma los argumentos."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Define una función síncrona con dos parámetros.",
-          "Llama a combine y muestra el valor que devuelve."
-        ],
-        [
-          "Fragmento",
-          "Devuelve la suma a quien llama a la función.",
-          "Llama a combine y muestra el valor que devuelve."
-        ],
-        [
-          "Fragmento",
-          "Cierra la definición de la función.",
-          "Llama a combine y muestra el valor que devuelve."
-        ],
-        [
-          "Fragmento",
-          "Llama a la función y asigna un nombre a su valor de retorno.",
-          "Llama a combine y muestra el valor que devuelve."
-        ],
-        [
-          "Fragmento",
-          "Muestra el valor devuelto por la llamada.",
-          "Llama a combine y muestra el valor que devuelve."
-        ]
       ]
     },
     {
@@ -465,33 +267,6 @@
         "boost responde con 5 sin modificarlo.",
         "return ! responde con 5 + 2; quien llama a la función usa ese valor.",
         "Quien llama a la función siempre sustituye una respuesta ausente por 0."
-      ],
-      "coach": [
-        [
-          "Función",
-          "boost recibe un valor llamado load.",
-          "Sigue el recorrido de un valor hasta una función y su vuelta como respuesta."
-        ],
-        [
-          "Respuesta",
-          "return ! responde con load + 2. Es distinto del retorno por la pila de llamadas de una función sync.",
-          "Sigue el recorrido de un valor hasta una función y su vuelta como respuesta."
-        ],
-        [
-          "Definición",
-          "La llave de cierre termina la definición de la función.",
-          "Sigue el recorrido de un valor hasta una función y su vuelta como respuesta."
-        ],
-        [
-          "Llamada",
-          "Quien llama pasa 5 y asigna a la respuesta el nombre result.",
-          "Sigue el recorrido de un valor hasta una función y su vuelta como respuesta."
-        ],
-        [
-          "Salida",
-          "Muestra la respuesta a la que se refiere result.",
-          "Sigue el recorrido de un valor hasta una función y su vuelta como respuesta."
-        ]
       ]
     },
     {
@@ -510,28 +285,6 @@
         "Se vincula al mensaje recibido de parcel.",
         "Siempre vale 7, se envíe lo que se envíe.",
         "El nombre del canal se convierte en un número."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Crea el canal sin asignarle un valor numérico.",
-          "Envía 7 y muestra el valor recibido de parcel."
-        ],
-        [
-          "Fragmento",
-          "Envía el número 7 por parcel.",
-          "Envía 7 y muestra el valor recibido de parcel."
-        ],
-        [
-          "Fragmento",
-          "Recibe de parcel y vincula el mensaje a value.",
-          "Envía 7 y muestra el valor recibido de parcel."
-        ],
-        [
-          "Fragmento",
-          "Muestra el valor recibido.",
-          "Envía 7 y muestra el valor recibido de parcel."
-        ]
       ]
     },
     {
@@ -550,33 +303,6 @@
         "El receptor espera; su cuerpo aún no se ejecuta.",
         "El cuerpo usa 0 en lugar del mensaje que falta.",
         "El primer mensaje se suma dos veces."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Crea un canal para cada informe.",
-          "Recibe ambos informes y muestra su suma."
-        ],
-        [
-          "Fragmento",
-          "Envía el informe por west.",
-          "Recibe ambos informes y muestra su suma."
-        ],
-        [
-          "Fragmento",
-          "Envía el informe por east.",
-          "Recibe ambos informes y muestra su suma."
-        ],
-        [
-          "Fragmento",
-          "Espera un mensaje en cada canal y vincula ambos valores a nombres.",
-          "Recibe ambos informes y muestra su suma."
-        ],
-        [
-          "Fragmento",
-          "Suma los dos valores recibidos y muestra el resultado.",
-          "Recibe ambos informes y muestra su suma."
-        ]
       ]
     },
     {
@@ -595,58 +321,6 @@
         "Ambos informes suman 13; la rama para true suma 5.",
         "El receptor siempre muestra 18, sin importar sus mensajes.",
         "Los dos emisores muestran 9 cada uno."
-      ],
-      "coach": [
-        [
-          "Fragmento",
-          "Define el cálculo reutilizable para los informes.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "Devuelve una suma que dependa de ambas entradas.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "Termina la función y crea dos canales para los informes.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "Envía un informe por cada canal.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "Espera ambos informes y asigna nombres a sus valores.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "Pasa ambos valores recibidos a la función.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "Compara el total calculado para elegir una rama.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "Calcula esta salida a partir del total devuelto.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "En caso contrario, muestra el total sin ajustar.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ],
-        [
-          "Fragmento",
-          "La llave de cierre termina lo que se hace al recibir.",
-          "Recibe ambos informes conjuntamente, llama a total y suma 5 solo si el total es mayor que 12."
-        ]
       ]
     }
   ],
@@ -3005,7 +2679,7 @@
   "pet": {
     "title": "Mascota",
     "eyebrow": "Fundamentos · Mascota",
-    "intro": "Tu mascota solo obedece a programas: escribe Tolang para cuidarla y luego una estrategia de combate para llevarla a competir. Cada cambio muestra qué línea de código lo causó.",
+    "intro": "Escribe Tolang para cuidar a Loopy y luego una estrategia para sus combates.",
     "name": "Loopy",
     "needs": {
       "hunger": "Saciedad",
@@ -3024,7 +2698,7 @@
     "careIntro": "Envía una carta a pet. Loopy actúa y responde, hasta 4 veces por ejecución.",
     "reference": "Nombres y números disponibles",
     "careProgram": "Programa de cuidado",
-    "runCare": "Ejecutar programa de cuidado",
+    "runCare": "Ejecutar",
     "stop": "Parar",
     "examples": {
       "own": "Mi programa",
@@ -3091,7 +2765,7 @@
     },
     "dailyLimit": "Cada atributo puede subir como máximo 6 al día entrenando (se reinicia a medianoche, hora de Pekín).",
     "battleTitle": "Combate",
-    "battleIntro": "En cada turno tu estrategia lee a ambos lados e imprime un movimiento. Al mejor de tres, hasta 30 turnos por ronda; el mismo programa y los mismos valores dan siempre el mismo resultado.",
+    "battleIntro": "Imprime un movimiento por turno. Al mejor de tres, hasta 30 turnos por ronda.",
     "battleRules": "Tras cargar, el siguiente ataque hace ×3 de daño. Defender bloquea la mitad de un ataque normal y tres cuartos de uno cargado, pero defender dos turnos seguidos no bloquea nada. Más agilidad actúa primero y esquiva más. luck es un número aleatorio 0–9 cada turno, igual para ambos.",
     "moves": {
       "attack": "Atacar",
@@ -3124,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Vida de Loopy",
     "rivalHp": "Vida del rival",
-    "saveNote": "La mascota se guarda en este navegador y se incluye en las copias de seguridad. Súbela desde la página de progreso para conservarla en tu cuenta y recuperarla en otro dispositivo. No cuenta para monedas estelares ni para la clasificación.",
+    "saveNote": "La mascota se guarda en este navegador. Súbela desde la página de progreso para recuperarla en otro dispositivo. No cuenta para las monedas estelares ni la clasificación.",
     "saveFailed": "Este cambio no se guardó. Puede que otra página o una restauración haya cambiado tu progreso. Recarga esta página o abre la página de progreso."
   },
   "learningHub": {
@@ -3147,6 +2821,73 @@
       "build": "Entender las reglas de un juego y reconstruirlas en código, regla a regla.",
       "arena": "Ajustar una estrategia automática a la situación y comparar dos versiones por la puntuación.",
       "deep": "Escribir un programa en el que funciones y mensajes trabajan juntos."
+    }
+  },
+  "tvm": {
+    "title": "Cómo ejecuta la TVM un programa",
+    "lead": "La TVM es la máquina virtual que ejecuta los programas de Tolang. Elige un programa, ejecútalo y mira qué hace.",
+    "flow": [
+      "Escribes Tolang",
+      "Se compila a bytecode de la TVM",
+      "La TVM lo ejecuta"
+    ],
+    "run": "Ejecutar",
+    "picture": "El programa en marcha",
+    "ready": "¿Lo has cambiado? Ejecútalo y mira.",
+    "programs": {
+      "keep": {
+        "name": "Solo enviar",
+        "rule": "La carta que nadie recoge se queda",
+        "predict": "Aquí se envía una carta y nadie la recoge. Adivina adónde va.",
+        "try": "Añade la línea `?(mail <- box) mail.log()` para sacar la carta."
+      },
+      "wait": {
+        "name": "Solo esperar",
+        "rule": "Si no hay carta, espera",
+        "predict": "Aquí se espera una carta y nadie la envía. Adivina si eso es un error.",
+        "try": "Añade `box ! 7` en la última línea y seguirá adelante."
+      },
+      "meet": {
+        "name": "Envío y espera se encuentran",
+        "rule": "Sigue cuando llega la carta",
+        "predict": "La línea 2 espera primero y la 3 envía. Adivina qué se muestra.",
+        "try": "Cambia el orden de las dos últimas líneas. Sigue saliendo 7."
+      },
+      "hidden": {
+        "name": "Un nombre escondido",
+        "rule": "Sin el nombre no se llega a la carta",
+        "predict": "El nombre safe solo existe dentro de las llaves y la línea 4 lo pide desde fuera. Adivina qué pasa.",
+        "try": "Mete la línea 4 dentro de las llaves y ejecuta otra vez."
+      }
+    },
+    "beats": {
+      "send": "{value} entra en el buzón.",
+      "receive": "Ha llegado la carta y sale {value}.",
+      "log": "Se muestra {value}.",
+      "wait": "El buzón está vacío, así que espera."
+    },
+    "ends": {
+      "received": "El código que va después de la espera se ejecutó al llegar la carta. Sacó {value}.",
+      "waiting": "Todavía no hay carta, así que se queda aquí esperando. No es un error. Cuando llegue una, seguirá.",
+      "elsewhere": "El buzón donde espera está vacío. {value} está en otro buzón y nadie lo recoge.",
+      "unread": "{value} sigue en el buzón y se queda ahí hasta que alguien lo recoja.",
+      "nothing": "No se ha enviado nada y nadie espera.",
+      "missing": "La línea {line} usa `{name}`, pero ahí ese nombre no existe. Por eso el programa no ha empezado."
+    },
+    "scene": {
+      "idle": "Loopy está sentado lejos, con un 7 en la lámpara de la cola. El buzón está apagado.",
+      "received": "Loopy está junto al buzón y su lámpara dice {value}. El buzón está vacío.",
+      "waiting": "El buzón está apagado y Loopy espera al lado.",
+      "elsewhere": "El buzón brilla con {value} dentro. Loopy está al lado.",
+      "unread": "El buzón brilla con {value} dentro. Loopy está al lado.",
+      "nothing": "El buzón está apagado y Loopy está al lado.",
+      "error": "Loopy sigue lejos y no se ha movido. El buzón está apagado."
+    },
+    "checked": {
+      "title": "Comparado con la TVM oficial",
+      "runner": "Este sitio ejecuta el código con su propio intérprete de aprendizaje, no con la TVM. En diciembre de 2026 ejecutamos también programas del sitio en la TVM oficial y no encontramos diferencias.",
+      "pet": "programas de cuidados con el mismo resultado",
+      "site": "programas de las lecciones y los juegos con la misma salida. Los otros 4 fallan en ambos"
     }
   }
 }

@@ -23,20 +23,7 @@
     "done": "Completed · replay",
     "open": "Ready to explore",
     "locked": "Not unlocked yet",
-    "pause": "Pause",
-    "paused": "Take a breath. Your code is still here.",
-    "resumePlay": "Continue",
-    "restart": "Restart mission",
-    "read": "WHAT THIS CODE DOES",
-    "assembled": "Your program so far",
-    "nextKey": "Next key",
-    "typeHelp": "Type the fragment. Use English punctuation.",
-    "wrong": "Check the next character. Backspace lets you correct it.",
-    "typeLabel": "Your keyboard",
-    "typePlaceholder": "Type the fragment…",
-    "takeTime": "Take your time",
     "mission": "Task",
-    "fragment": "Fragment",
     "noOutput": "No output",
     "predict": "Predict before you run",
     "predictionPrompt": "Take a guess, what will it show?",
@@ -53,9 +40,6 @@
     "codeLabel": "Your program",
     "scope": "This learning interpreter supports bounded integers, booleans, lists, calculations, names, conditions, loops, functions, messages and joint receives. It is not the full Tolang compiler or TVM.",
     "complete": "You've learned this lesson",
-    "score": "Practice points",
-    "accuracy": "Typing accuracy",
-    "masteryNote": "Typing scores describe practice, not programming mastery.",
     "next": "Next task",
     "home": "Back home",
     "replay": "Learn it again",
@@ -72,7 +56,7 @@
     "close": "Close",
     "chapterNote": "13 missions · Programming foundations, Tolang and coordination",
     "footer": "Loopuff: learn Tolang by playing.",
-    "launch": "Got it, start typing",
+    "launch": "Write my own",
     "navigation": "Main navigation",
     "navHome": "Home",
     "navCourse": "Course",
@@ -91,7 +75,10 @@
     "zeroDivision": "Division and remainder cannot use a zero divisor.",
     "waiting": "The program is waiting for a reply or for messages that have not arrived.",
     "bindingScope": "This name cannot be rebound here. Check the scope of the conditional arm or loop element.",
-    "replyUsed": "This function has already replied. The same call cannot use its reply channel a second time."
+    "replyUsed": "This function has already replied. The same call cannot use its reply channel a second time.",
+    "writeReady": "Write your program, then run it.",
+    "writeDone": "You did it. Your own program ran.",
+    "writeBack": "See the example again"
   },
   "lessons": [
     {
@@ -111,23 +98,8 @@
         "It adds one to the number.",
         "It stores a message on a blockchain."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "7 is a number: the value we want to display.",
-          "Read each part, then send the number 7."
-        ],
-        [
-          "Fragment",
-          "The dot connects the value to log, the display operation.",
-          "Read each part, then send the number 7."
-        ],
-        [
-          "Fragment",
-          "() calls the operation. The parentheses are empty because this call has no extra arguments.",
-          "Read each part, then send the number 7."
-        ]
-      ]
+      "write": "Write one line that shows 4.",
+      "writeHint": "The example shows 7. Put 4 in its place."
     },
     {
       "title": "Calculate a route",
@@ -146,23 +118,8 @@
         "It joins the digits into 23.",
         "The parentheses add an extra point."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "(2 + 3) adds the two numbers. Its value is 5.",
-          "Calculate 2 + 3, then display the result."
-        ],
-        [
-          "Fragment",
-          "The dot connects the value to log, the display operation.",
-          "Calculate 2 + 3, then display the result."
-        ],
-        [
-          "Fragment",
-          "() calls the operation. The parentheses are empty because this call has no extra arguments.",
-          "Calculate 2 + 3, then display the result."
-        ]
-      ]
+      "write": "Write a sum: work out 3 + 6 and show it.",
+      "writeHint": "Put the sum in brackets, then add .log()."
     },
     {
       "title": "Give a value a name",
@@ -181,33 +138,8 @@
         "The name n always means 7.",
         "The + sign changes n permanently to 7."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "let n = 5 gives the value 5 the name n.",
-          "Use the name n in a new calculation."
-        ],
-        [
-          "Fragment",
-          "The line break separates the two statements. It does not display an empty line.",
-          "Use the name n in a new calculation."
-        ],
-        [
-          "Fragment",
-          "(n + 2) reads the value named n and adds 2.",
-          "Use the name n in a new calculation."
-        ],
-        [
-          "Fragment",
-          "The dot connects the value to log, the display operation.",
-          "Use the name n in a new calculation."
-        ],
-        [
-          "Fragment",
-          "() calls the operation. The parentheses are empty because this call has no extra arguments.",
-          "Use the name n in a new calculation."
-        ]
-      ]
+      "write": "Give 4 a name, add 5 to that name, and show the result.",
+      "writeHint": "Use let on the first line. Use the name in the second."
     },
     {
       "title": "Fly to the next island",
@@ -226,23 +158,8 @@
         "It joins the digits into 23.",
         "The parentheses add an extra point."
       ],
-      "coach": [
-        [
-          "Fragment",
-          "(2 + 3) adds the two numbers. Its value is 5.",
-          "Calculate 2 + 3, then display the result."
-        ],
-        [
-          "Fragment",
-          "The dot connects the value to log, the display operation.",
-          "Calculate 2 + 3, then display the result."
-        ],
-        [
-          "Fragment",
-          "() calls the operation. The parentheses are empty because this call has no extra arguments.",
-          "Calculate 2 + 3, then display the result."
-        ]
-      ]
+      "write": "Use addition to get 4 and fly four spaces.",
+      "writeHint": "Pick two numbers that add up to 4."
     },
     {
       "title": "Check the fuel",
@@ -260,23 +177,6 @@
         "A boolean: true.",
         "The fuel number: 6.",
         "The number 4."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Name the fuel value so the next expression can use it.",
-          "Check whether the fuel value is greater than 4."
-        ],
-        [
-          "Fragment",
-          "Compare fuel with 4. The expression produces true or false.",
-          "Check whether the fuel value is greater than 4."
-        ],
-        [
-          "Fragment",
-          "Display the comparison result.",
-          "Check whether the fuel value is greater than 4."
-        ]
       ]
     },
     {
@@ -295,33 +195,6 @@
         "The true condition selects the then branch.",
         "Both branches run, but 2 is hidden.",
         "if always chooses the first branch."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Bind the value used by the condition.",
-          "Use the fuel check to choose one signal."
-        ],
-        [
-          "Fragment",
-          "A true condition enters this branch.",
-          "Use the fuel check to choose one signal."
-        ],
-        [
-          "Fragment",
-          "This is the output for the true branch.",
-          "Use the fuel check to choose one signal."
-        ],
-        [
-          "Fragment",
-          "else introduces the branch for a false condition.",
-          "Use the fuel check to choose one signal."
-        ],
-        [
-          "Fragment",
-          "This output runs only when the condition is false.",
-          "Use the fuel check to choose one signal."
-        ]
       ]
     },
     {
@@ -340,23 +213,6 @@
         "dock refers to a different list item on each turn.",
         "log adds 2 automatically.",
         "Only the final item runs."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Take each dock value from the list in order.",
-          "Display each dock number in list order."
-        ],
-        [
-          "Fragment",
-          "Display the item for this turn.",
-          "Display each dock number in list order."
-        ],
-        [
-          "Fragment",
-          "Return for the next item; finish when the list is exhausted.",
-          "Display each dock number in list order."
-        ]
       ]
     },
     {
@@ -375,33 +231,6 @@
         "When tick reaches 4, the next condition is false.",
         "The loop hides its last output.",
         "while always runs exactly three times."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Start the counter at 1.",
-          "Display 1, 2, and 3, then stop before 4."
-        ],
-        [
-          "Fragment",
-          "Check the current counter before entering the body.",
-          "Display 1, 2, and 3, then stop before 4."
-        ],
-        [
-          "Fragment",
-          "Display the current value.",
-          "Display 1, 2, and 3, then stop before 4."
-        ],
-        [
-          "Fragment",
-          "Update the counter for the next condition check.",
-          "Display 1, 2, and 3, then stop before 4."
-        ],
-        [
-          "Fragment",
-          "Return to the condition.",
-          "Display 1, 2, and 3, then stop before 4."
-        ]
       ]
     },
     {
@@ -420,33 +249,6 @@
         "The call returns a + b, and that value is bound to load.",
         "Naming the function automatically displays 7.",
         "The semicolon adds the arguments."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Define a synchronous function with two parameters.",
-          "Call combine and display its returned value."
-        ],
-        [
-          "Fragment",
-          "Return the sum to the caller.",
-          "Call combine and display its returned value."
-        ],
-        [
-          "Fragment",
-          "Close the function definition.",
-          "Call combine and display its returned value."
-        ],
-        [
-          "Fragment",
-          "Call the function and name its return value.",
-          "Call combine and display its returned value."
-        ],
-        [
-          "Fragment",
-          "Display the value returned by the call.",
-          "Call combine and display its returned value."
-        ]
       ]
     },
     {
@@ -465,33 +267,6 @@
         "boost replies with 5 without changing it.",
         "return ! replies with 5 + 2; the caller uses that value.",
         "The caller always substitutes 0 for a missing reply."
-      ],
-      "coach": [
-        [
-          "Function",
-          "boost receives a value named load.",
-          "Follow a value into a function and back through its reply."
-        ],
-        [
-          "Reply",
-          "return ! replies with load + 2. It differs from the stack return used in a sync function.",
-          "Follow a value into a function and back through its reply."
-        ],
-        [
-          "Definition",
-          "The closing brace finishes the function definition.",
-          "Follow a value into a function and back through its reply."
-        ],
-        [
-          "Call",
-          "The caller passes 5 and names the reply result.",
-          "Follow a value into a function and back through its reply."
-        ],
-        [
-          "Display",
-          "Display the reply that result refers to.",
-          "Follow a value into a function and back through its reply."
-        ]
       ]
     },
     {
@@ -510,28 +285,6 @@
         "It is bound to the message received from parcel.",
         "It is always 7, whatever is sent.",
         "The channel name is converted into a number."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Create the channel without assigning a numeric value.",
-          "Send 7 and display the value received from parcel."
-        ],
-        [
-          "Fragment",
-          "Send the number 7 on parcel.",
-          "Send 7 and display the value received from parcel."
-        ],
-        [
-          "Fragment",
-          "Receive from parcel and bind the message to value.",
-          "Send 7 and display the value received from parcel."
-        ],
-        [
-          "Fragment",
-          "Display the received value.",
-          "Send 7 and display the value received from parcel."
-        ]
       ]
     },
     {
@@ -550,33 +303,6 @@
         "The receiver waits; its body does not run yet.",
         "The body uses 0 for the missing message.",
         "The first message is added twice."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Create a channel for each report.",
-          "Receive both reports and display their sum."
-        ],
-        [
-          "Fragment",
-          "Send the west report.",
-          "Receive both reports and display their sum."
-        ],
-        [
-          "Fragment",
-          "Send the east report.",
-          "Receive both reports and display their sum."
-        ],
-        [
-          "Fragment",
-          "Wait for one message on each channel and bind both values.",
-          "Receive both reports and display their sum."
-        ],
-        [
-          "Fragment",
-          "Add the two received values and display the result.",
-          "Receive both reports and display their sum."
-        ]
       ]
     },
     {
@@ -595,58 +321,6 @@
         "Both reports total 13; the true branch adds 5.",
         "The receiver always displays 18 regardless of its messages.",
         "The two senders each display 9."
-      ],
-      "coach": [
-        [
-          "Fragment",
-          "Define the reusable report calculation.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Return a sum that depends on both inputs.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Finish the function and create two report channels.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Send one report on each channel.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Wait for both reports and name their values.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Pass both received values to the function.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Compare the computed total to select a branch.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Calculate this output from the returned total.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "Otherwise, display the unadjusted total.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ],
-        [
-          "Fragment",
-          "The closing brace ends what happens after receiving.",
-          "Join both reports, call total, and add 5 only when the total is greater than 12."
-        ]
       ]
     }
   ],
@@ -3005,7 +2679,7 @@
   "pet": {
     "title": "Pet care",
     "eyebrow": "Basics · Pet",
-    "intro": "Your pet only listens to programs: write Tolang to look after it, then a battle strategy to take it into matches. Every change shows which line of code caused it.",
+    "intro": "Write Tolang to look after Loopy, then a strategy for its battles.",
     "name": "Loopy",
     "needs": {
       "hunger": "Fullness",
@@ -3024,7 +2698,7 @@
     "careIntro": "Send a letter to pet. Loopy acts on it, then answers. It answers up to 4 letters a run.",
     "reference": "Names and numbers you can use",
     "careProgram": "Care program",
-    "runCare": "Run care program",
+    "runCare": "Run",
     "stop": "Stop",
     "examples": {
       "own": "My program",
@@ -3091,7 +2765,7 @@
     },
     "dailyLimit": "Each stat can rise by at most 6 a day through training (resets at midnight Beijing time).",
     "battleTitle": "Battle",
-    "battleIntro": "Each turn your strategy reads both sides and prints one move. Best of three, up to 30 turns a round; the same program and values always give the same result.",
+    "battleIntro": "Print one move each turn. Best of three, up to 30 turns a round.",
     "battleRules": "After a charge, the next attack deals ×3 damage. Defending blocks half of a plain attack and three quarters of a charged one, but defending two turns in a row blocks nothing. Higher agility moves first and dodges more often. luck is a random number 0–9 each turn, the same for both sides.",
     "moves": {
       "attack": "Attack",
@@ -3124,7 +2798,7 @@
     "you": "Loopy",
     "yourHp": "Loopy HP",
     "rivalHp": "Rival HP",
-    "saveNote": "The pet is saved in this browser and included in backups. Upload from the progress page to keep it in your account and get it back on another device. It does not count toward star coins or the leaderboard.",
+    "saveNote": "The pet is saved in this browser. Upload it from the progress page to get it back on another device. It does not count toward star coins or the leaderboard.",
     "saveFailed": "This change was not saved. Another page or a restore may have changed your progress. Reload this page or open the progress page."
   },
   "learningHub": {
@@ -3149,51 +2823,71 @@
       "deep": "Write a program whose functions and messages work together."
     }
   },
-  "messageLearning": {
-    "title": "Mailboxes and messages",
-    "picture": "The letter on its way",
-    "ready": "Ready? Run it and watch where the letter goes.",
-    "runner": "This code runs on Loopuff's practice interpreter, not on Tolang's official virtual machine.",
-    "beats": {
-      "send": "Loopy puts {value} into the mailbox.",
-      "receive": "The letter has arrived. Loopy takes out {value}.",
-      "log": "The number in the letter is displayed: {value}.",
-      "wait": "There is no letter in the mailbox, so Loopy waits beside it."
+  "tvm": {
+    "title": "How the TVM runs a program",
+    "lead": "The TVM is the virtual machine that runs Tolang programs. Pick a program, run it and see what happens.",
+    "flow": [
+      "You write Tolang",
+      "It compiles to TVM bytecode",
+      "The TVM runs it"
+    ],
+    "run": "Run",
+    "picture": "The program running",
+    "ready": "Changed it? Run it and see.",
+    "programs": {
+      "keep": {
+        "name": "Only send",
+        "rule": "A letter nobody collects stays",
+        "predict": "This program sends a letter and nobody collects it. Guess where it goes.",
+        "try": "Add the line `?(mail <- box) mail.log()` to take the letter out."
+      },
+      "wait": {
+        "name": "Only wait",
+        "rule": "No letter yet? It waits",
+        "predict": "This program waits for a letter and nobody sends one. Guess whether that is an error.",
+        "try": "Add `box ! 7` as the last line and it carries on."
+      },
+      "meet": {
+        "name": "Send and wait meet",
+        "rule": "The rest runs once the letter arrives",
+        "predict": "Line 2 waits first and line 3 sends. Guess what gets printed.",
+        "try": "Swap the last two lines. The result is still 7."
+      },
+      "hidden": {
+        "name": "A hidden name",
+        "rule": "Without the name you cannot reach the letter",
+        "predict": "The name safe exists only inside the braces, and line 4 asks for it from outside. Guess what happens.",
+        "try": "Move line 4 inside the braces and run it again."
+      }
     },
-    "outcomes": {
-      "passed": "It arrived!",
-      "waiting": "There is no letter, so Loopy keeps waiting. That is not an error. Send one.",
-      "wrong": "The letter says {value}, but it should be {goal}. Change the number in the letter.",
-      "silent": "The letter was taken out, but its number was not displayed. Is `mail.log()` still there?",
-      "unread": "The letter is still in the mailbox and nobody takes it. Put the waiting line back.",
-      "shortcut": "{goal} was displayed, but it did not come from a letter. Try sending it.",
-      "nothing": "Nothing happened. Put up a mailbox first, then send a letter."
+    "beats": {
+      "send": "{value} goes into the mailbox.",
+      "receive": "The letter is here. {value} comes out.",
+      "log": "It prints {value}.",
+      "wait": "The mailbox is empty, so it waits."
+    },
+    "ends": {
+      "received": "The code after the wait ran only when the letter arrived. It took out {value}.",
+      "waiting": "No letter yet, so it stops here and waits. That is not an error. It carries on as soon as one arrives.",
+      "elsewhere": "The mailbox it waits at is empty. {value} is in another mailbox, where nobody collects it.",
+      "unread": "{value} is still in the mailbox. It stays there until somebody collects it.",
+      "nothing": "Nothing was sent and nothing is waiting.",
+      "missing": "Line {line} uses `{name}`, but that name does not exist there, so the program did not start."
     },
     "scene": {
-      "idle": "At night, Loopy sits at a distance with a lamp on its tail. The lamp says {goal}. The mailbox is dark.",
-      "passed": "Loopy sits by the mailbox. The lamp on its tail is lit and says {goal}.",
-      "waiting": "The mailbox is dark. Loopy sits beside it and waits.",
-      "wrong": "Loopy puts the lamp that says {value} on the ground and leans back.",
-      "silent": "Loopy sits by the mailbox with a lamp that says {value}.",
-      "unread": "The mailbox window is lit and shows {value}. Loopy sits beside it.",
-      "shortcut": "The mailbox is dark. Loopy sits beside it without a lamp.",
-      "nothing": "The mailbox is dark. Loopy sits beside it."
+      "idle": "Loopy sits far off with a lamp on its tail that says 7. The mailbox is dark.",
+      "received": "Loopy sits by the mailbox and the lamp on its tail says {value}. The mailbox is empty.",
+      "waiting": "The mailbox is dark and Loopy waits beside it.",
+      "elsewhere": "The mailbox glows with {value} inside. Loopy sits beside it.",
+      "unread": "The mailbox glows with {value} inside. Loopy sits beside it.",
+      "nothing": "The mailbox is dark and Loopy sits beside it.",
+      "error": "Loopy sits far off and has not moved. The mailbox is dark."
     },
-    "steps": {
-      "send": {
-        "title": "Help Loopy send a letter",
-        "goal": "The lamp on Loopy's tail is the letter, with a number in it. Add one line of code that sends {goal} into the mailbox.",
-        "hint": "Add `box ! 7` as the last line. The mailbox goes left of the exclamation mark, the number to send goes right.",
-        "predict": "Take a guess: what happens if you run it without that line?",
-        "passed": "It arrived!",
-        "reflect": "`!` puts a letter in the mailbox. `?` waits beside it and takes the letter out when it arrives. You can write the waiting first.",
-        "parts": [
-          "Put up a new mailbox and call it box.",
-          "Send 3 into the mailbox.",
-          "Wait at the mailbox. When a letter comes, take it out and call it mail.",
-          "Display the number in the letter."
-        ]
-      }
+    "checked": {
+      "title": "Compared with the official TVM",
+      "runner": "This site runs code on its own teaching interpreter, not on the TVM. In December 2026 we also ran programs from the site on the official TVM and found no differences.",
+      "pet": "pet care programs with the same result",
+      "site": "programs taken from the lessons and games with the same output. The other 4 fail on both"
     }
   }
 }
