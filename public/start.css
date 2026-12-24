@@ -163,7 +163,7 @@
 .tvm-flow li:not(:last-child)>.pixel-icon{color:var(--ui-muted)}
 .tvm-picks{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 24px}
 .learning-page .tvm-page .tvm-rule{font:400 24px/1.5 var(--display);color:var(--ui-ink)}
-.tvm-page .message-words{min-height:92px}
+.tvm-page .message-words{min-height:64px}
 .tvm-page .message-editor[data-wrong]::before{border-color:var(--ui-warning)}
 .tvm-try{color:var(--ui-muted);font-size:16px;line-height:1.75}
 .tvm-checked{margin-top:56px}

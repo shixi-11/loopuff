@@ -2875,7 +2875,7 @@
       "missing": "In Zeile {line} steht `{name}`, aber diesen Namen gibt es dort nicht. Deshalb ist das Programm nicht gestartet."
     },
     "scene": {
-      "idle": "Loopy sitzt weit weg, auf der Lampe am Schwanz steht 7. Der Briefkasten ist dunkel.",
+      "idle": "Loopy sitzt weit weg, am Schwanz leuchtet ein Ring. Der Briefkasten ist dunkel.",
       "received": "Loopy sitzt am Briefkasten, auf der Lampe steht {value}. Der Briefkasten ist leer.",
       "waiting": "Der Briefkasten ist dunkel, Loopy wartet daneben.",
       "elsewhere": "Der Briefkasten leuchtet, darin liegt {value}. Loopy sitzt daneben.",

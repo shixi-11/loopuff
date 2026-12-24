@@ -2875,7 +2875,7 @@
       "missing": "Line {line} uses `{name}`, but that name does not exist there, so the program did not start."
     },
     "scene": {
-      "idle": "Loopy sits far off with a lamp on its tail that says 7. The mailbox is dark.",
+      "idle": "Loopy sits far off with a ring of light on its tail. The mailbox is dark.",
       "received": "Loopy sits by the mailbox and the lamp on its tail says {value}. The mailbox is empty.",
       "waiting": "The mailbox is dark and Loopy waits beside it.",
       "elsewhere": "The mailbox glows with {value} inside. Loopy sits beside it.",
