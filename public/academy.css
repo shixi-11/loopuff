@@ -255,7 +255,14 @@ html[dir=rtl] :is(.academy,.roadmap) :is(.eyebrow,h2,h3,.academy-switch a){lette
 .arena-ladder-week{margin:0;font-size:13px}
 /* Pet page */
 .pet-card{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:var(--ac-gap);align-items:center;border:1px solid var(--ui-line);background:var(--ui-panel);padding:24px;margin-bottom:var(--ac-gap)}
-.pet-portrait svg{width:100%;height:auto;image-rendering:pixelated}
+.pet-portrait{justify-self:center}
+/* 16 frames across, one state a row, 96px a frame shown at twice the size */
+.pet-lamp{display:block;width:192px;height:192px;background:url("./assets/pet-lamp.webp?v=1") 0 0/1600% 400% no-repeat;image-rendering:pixelated;animation:pet-idle 3.6s steps(16) infinite}
+.pet-lamp[data-state=calm]{background-position-y:33.3333%;animation-duration:4.4s}
+.pet-lamp[data-state=low]{background-position-y:66.6667%;animation-duration:5.2s}
+.pet-lamp[data-state=sleep]{background-position-y:100%;animation-duration:6s}
+@keyframes pet-idle{from{background-position-x:0}to{background-position-x:106.6667%}}
+@media(prefers-reduced-motion:reduce){.pet-lamp{animation:none}}
 .pet-status h2{margin:0 0 12px}
 .pet-meter{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) 3ch;gap:12px;align-items:center;margin:8px 0;color:var(--ui-muted);font-size:14px}
 .pet-meter meter{width:100%;height:12px}
@@ -282,4 +289,4 @@ html[dir=rtl] :is(.academy,.roadmap) :is(.eyebrow,h2,h3,.academy-switch a){lette
 .pet-log th,.pet-log td{padding:6px 8px;border-bottom:1px solid var(--ui-line);text-align:start}
 .pet-page details>summary{cursor:pointer;min-height:40px;line-height:40px}
 .pet-away{margin-bottom:12px}
-@media(max-width:700px){.pet-card{grid-template-columns:1fr;justify-items:center}.pet-portrait{width:140px}.pet-status{width:100%}.pet-log{font-size:12px}.pet-log th,.pet-log td{padding:4px}}
+@media(max-width:700px){.pet-card{grid-template-columns:1fr;justify-items:center}.pet-lamp{width:144px;height:144px}.pet-status{width:100%}.pet-log{font-size:12px}.pet-log th,.pet-log td{padding:4px}}
