@@ -229,7 +229,7 @@ function arcadeMissions(){
   return `<details class="arcade-track"${track===active?' open':''}><summary><span><small>${escape(station)}</small><strong>${escape(ui(label))}</strong></span><bdi dir="ltr">${completed} / ${items.length}</bdi></summary><ol>${items.map(({l,i})=>`<li data-state="${state.completed.includes(l.id)?'done':i===next?'next':'available'}"><a href="${routeUrl(location.href,lang,'lesson',l.id).pathname}" data-lesson="${i}"><span class="mission-number" aria-hidden="true">${state.completed.includes(l.id)?pixelIcon('done'):String(i+1).padStart(2,'0')}</span><span><strong>${escape(messages.lessons[i].title)}</strong><span>${escape(messages.lessons[i].goal)}</span></span><small>${escape(ui(state.completed.includes(l.id)?'done':lessonWork(state,l.id)?'resume':i===next?'next':'open'))}</small></a></li>`).join('')}</ol><a class="mission-destination" data-action="open-${view}" href="${routeUrl(location.href,lang,view).pathname}">${escape(station)} ${pixelIcon('next')}</a></details>`;
  }).join('')}</section>`;
 }
-function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button type="button" class="choice pick" data-${action}="${index}">${prose(text||ui('noOutput'))}</button>`).join('')}</div>`;}
+function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button type="button" class="choice pick" data-${action}="${index}"><span>${prose(text||ui('noOutput'))}</span></button>`).join('')}</div>`;}
 /** Title, canonical address and indexing of the address now showing. */
 function pageMeta(){
   const view=parseRoute(location.pathname)?.view||'home';
@@ -357,8 +357,9 @@ function renderDialog(){
     return;
   }
   const c=copy(),phase=state.phase;let title='',body='';
+  const trail=`<nav class="page-trail" aria-label="${escape(ui('map'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span>${phase==='result'?`<a data-action="edit-assessment" href="${routeUrl(location.href,lang,'lesson',lesson().id).pathname}">${escape(c.title)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.assessment.title)}</span>`:`<span aria-current="page">${escape(phase==='guide'?ui('guide'):c.title)}</span>`}</nav>`;
   if(phase==='rewrite'){
-   $('learning-page').dataset.stage=phase;$('learning-content').innerHTML=`<nav class="page-trail"><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}">${escape(messages.vault.arcade)}</a><span aria-hidden="true">/</span><span>${escape(c.title)}</span></nav><div id="rewrite-page"></div>`;
+   $('learning-page').dataset.stage=phase;$('learning-content').innerHTML=`${trail}<div id="rewrite-page"></div>`;
    guidePage=mountRewrite($('rewrite-page'),{id:lesson().id,text:messages.rewrite,ui:messages.ui,sceneText:messages.lessonScene,assessmentText:messages.assessment,hintText:messages.diagnosticFeedback,jumpText:messages.jump,reduced,getSource:()=>state.rewriteDraft,onChange:value=>{state.rewriteDraft=value;return save();},onIndependent:()=>{move('independent');$('program-editor')?.focus();}});return;
   }
   if(phase==='heist'){
@@ -417,7 +418,7 @@ function renderDialog(){
   }
   if(phase==='independent'){
     const a=messages.assessment;
-    title=c.title;body=`<p class="dialog-note">${prose(c.independent)}</p><div class="lesson-columns"><form id="program-form"><label class="field-label" for="program-editor">${escape(ui('codeLabel'))}</label><textarea id="program-editor" class="editor" rows="8" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">${escape(state.draft)}</textarea><div class="btn-row"><button class="btn btn-main" type="submit">${escape(a.submit)}</button>${hintButton}${state.assessedSource!==null&&state.assessedSource===state.draft?`<button class="btn btn-text" data-action="view-result" type="button">${escape(a.viewResult)}</button>`:''}<button class="btn btn-text" data-action="rewrite-program" type="button">${escape(messages.rewrite.back)}</button></div><p id="assessment-status" class="scope-note" aria-live="polite"></p></form>${slot}</div>`;
+    title=c.title;body=`<p class="dialog-note">${prose(c.independent)}</p><div class="lesson-columns"><form id="program-form"><label class="field-label" for="program-editor">${escape(ui('codeLabel'))}</label><textarea id="program-editor" class="editor" rows="6" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">${escape(state.draft)}</textarea><div class="btn-row"><button class="btn btn-main" type="submit">${escape(a.submit)}</button>${hintButton}${state.assessedSource!==null&&state.assessedSource===state.draft?`<button class="btn btn-text" data-action="view-result" type="button">${escape(a.viewResult)}</button>`:''}<button class="btn btn-text" data-action="rewrite-program" type="button">${escape(messages.rewrite.back)}</button></div><p id="assessment-status" class="scope-note" aria-live="polite"></p></form>${slot}</div>`;
   }
   if(phase==='complete'){
     const application=lessonApplication(lesson().id);
@@ -432,7 +433,6 @@ function renderDialog(){
     if(!$('flow-dialog').open)$('flow-dialog').showModal();return;
   }
   $('learning-page').dataset.stage=phase;
-  const trail=`<nav class="page-trail" aria-label="${escape(ui('map'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span>${phase==='result'?`<a data-action="edit-assessment" href="${routeUrl(location.href,lang,'lesson',lesson().id).pathname}">${escape(c.title)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.assessment.title)}</span>`:`<span aria-current="page">${escape(phase==='guide'?ui('guide'):c.title)}</span>`}</nav>`;
   $('learning-content').innerHTML=trail+(phase==='result'?assessmentPanel():`<div class="lesson-page-body${phase==='complete'&&lessonApplication(lesson().id)?' has-application':''}"><h1 id="learning-title">${escape(title)}</h1>${body}<p class="feedback" id="feedback" role="status" aria-live="polite">${prose(notice)}</p><div id="practice-output" class="practice-output" ${lastResult?'':'hidden'}>${lastResult?escape(ui('output'))+codeBlock(lastResult.logs.join('\n')||ui('noOutput')):''}</div></div>`);
 }
 function observedSource(){return state.phase==='remix'?lesson().remix.template.replace('___',state.draft.trim()):state.phase==='result'?state.assessedSource:state.phase==='independent'?state.draft:lesson().source;}

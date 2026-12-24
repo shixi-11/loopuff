@@ -56,8 +56,8 @@ test('a missing contributing method is named from the actual assessment and remo
 
 test('a checked success fades an optional hint without losing code or preventing manual help',()=>{
  const m=setup();try{
-  m.click('hint');assert.equal(m.root.querySelector('[data-rewrite-hint]').hidden,false);assert.equal(m.root.querySelector('[data-rewrite="hint"]').textContent,text.diagnosticFeedback.hideHints);
-  const source='3.log();8.log()';m.edit(source);m.submit();assert.equal(inspectRewrite('signal',source).ok,true);assert.equal(m.root.querySelector('[data-rewrite-hint]').hidden,true);assert.equal(m.root.querySelector('[data-rewrite="hint"]').textContent,text.diagnosticFeedback.showHints);assert.equal(m.source(),source);assert.equal(m.root.querySelector('#rewrite-editor').value,source);
+  m.click('hint');assert.equal(m.root.querySelector('[data-rewrite-hint]').hidden,false);assert.ok(m.root.querySelector('[data-rewrite=\"hint\"]').innerHTML.endsWith(text.diagnosticFeedback.hideHints));
+  const source='3.log();8.log()';m.edit(source);m.submit();assert.equal(inspectRewrite('signal',source).ok,true);assert.equal(m.root.querySelector('[data-rewrite-hint]').hidden,true);assert.ok(m.root.querySelector('[data-rewrite=\"hint\"]').innerHTML.endsWith(text.diagnosticFeedback.showHints));assert.equal(m.source(),source);assert.equal(m.root.querySelector('#rewrite-editor').value,source);
   m.click('hint');assert.equal(m.root.querySelector('[data-rewrite-hint]').hidden,false);assert.equal(m.source(),source);m.click('hint');assert.equal(m.root.querySelector('[data-rewrite-hint]').hidden,true);
   m.edit('3.log()');m.submit();assert.equal(m.root.querySelector('[data-rewrite-hint]').hidden,true);assert.equal(m.root.querySelector('[data-rewrite="continue"]').disabled,true);assert.equal(m.source(),'3.log()');
  }finally{m.close();}

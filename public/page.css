@@ -125,6 +125,7 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .program-scene[data-ran=false] .program-stage{min-height:0}
 .lesson-columns .program-scene[data-ran=false] :is(.program-stage,.program-records,.program-scope,.program-position,.btn-icon){display:none}
 .lesson-columns .program-scene[data-ran=false] .program-controls{margin-top:0}
+.rewrite-page .program-scene[data-ran=false]{display:none}
 .lesson-verdict>p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--ui-ink)}
 .learning-page .rewrite-outcome{margin:0 0 20px;padding:0;border:0}
 .result-score{margin:0 0 20px;font-size:16px;color:var(--ui-muted)}
