@@ -46,3 +46,4 @@
 .masthead .language-control .pixel-icon{color:#dce5df;transform:translateY(-1px)}
 @media(hover:hover){.masthead :is(.sound-toggle,.account-entry,.language-control select):hover{background:#1f434e;color:#fff}}
 .masthead :is(.sound-toggle,.account-entry,.language-control select):focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+@media(max-width:420px){.masthead .account-entry .pixel-icon{display:none}}

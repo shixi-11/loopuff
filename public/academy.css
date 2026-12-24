@@ -242,7 +242,7 @@
 .pet-code+.pet-note{margin-top:10px}
 @media(forced-colors:active){.pet-columns .pet-sheet .academy-editor{color:CanvasText}.pet-paper{visibility:hidden}.pet-line[data-on]{outline:2px solid Highlight}}
 @media(min-width:861px){.pet-care>aside{position:sticky;top:112px}}
-@media(max-width:860px){.pet-care>aside{display:contents}.pet-care .pet-portrait{position:sticky;top:76px;z-index:2;margin-bottom:-24px}}
+@media(max-width:860px){.pet-care>aside{display:contents}.pet-care .pet-portrait{position:sticky;top:0;z-index:2;margin-bottom:-24px}}
 @media(max-width:860px) and (max-height:560px){.pet-care .pet-portrait{position:static}}
 @media(max-width:560px){.pet-steps li>.pet-lost{grid-column:1/-1}}
 /* 16 frames across, one state a row, 96px a frame shown at twice the size */
