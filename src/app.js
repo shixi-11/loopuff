@@ -68,7 +68,7 @@ let learningNavigation=null;
 let programScene=null,jumpLab=null,vaultGame=null,chaseGame=null,pursuitGame=null,heistGame=null,dispatchGame=null,accountPage=null,savesPage=null,guidePage=null,guideRoute=null;
 const savesModel={},diagnosticModel={};
 const guideModel={selected:saved.state?.guideSelected,drafts:readGuideWork(saved.state?.guideWork)};
-const pursuitModel={},heistModel={},handheldModel={},districtModel={};
+const pursuitModel={},heistModel={},tvmModel={},handheldModel={},districtModel={};
 let handheldGame=null,districtGame=null,rankedGame=null,leaderboardPage=null,rewardView=null;
 const arcadeModel={};let accountIdentity=null;
 const arcade=createArcadeClient({url:location.href});
@@ -299,7 +299,7 @@ function renderDialog(){
     }
     if(guideView==='check'){guidePage=mountDiagnostic($('guide-studio'),{text:messages.diagnostic,feedbackText:messages.diagnosticFeedback,applicationText:messages.learningTransfer,applicationTitles:messages.dispatch.missions.map(m=>m.title),onSelect:area=>{const url=diagnosticAreaUrl(location.href,lang,area);if(location.href!==url.href)history.replaceState(null,'',url);},ui:messages.ui,errors:messages.ui,concepts:messages.assessment.concepts,statuses:messages.assessment,lessons:Object.fromEntries(course.map((l,i)=>[l.id,messages.lessons[i]])),initial:state.diagnostic,model:diagnosticModel,onPassed:(id,source)=>showReward('diagnostic:'+id,source),reduced,urls:{home:routeUrl(location.href,lang,'home').pathname,guide:routeUrl(location.href,lang,'guide').pathname,map:routeUrl(location.href,lang,'map').pathname,saves:routeUrl(location.href,lang,'saves').pathname,lesson:id=>learningRouteUrl(location.href,lang,'lesson',id),application:mission=>dispatchMissionUrl(location.href,lang,mission).href},onChange:value=>{state.diagnostic=value;return save();}});return;}
     if(['pet','tvm','map'].includes(guideView))$('guide-studio').insertAdjacentHTML('beforebegin',`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(guideView==='pet'?messages.pet.title:guideView==='tvm'?messages.tvm.title:messages.academy.map.title)}</span></nav>`);
-    if(guideView==='tvm'){guidePage=mountTvm($('guide-studio'),{text:messages.tvm,common:messages.arcadeLearning,errors:messages.ui,reduced,links:[{action:'open-pet',label:messages.pet.title,href:routeUrl(location.href,lang,'pet').pathname}],lesson:{label:messages.lessons[course.findIndex(item=>item.id==='message')].title,href:learningRouteUrl(location.href,lang,'lesson','message')}});return;}
+    if(guideView==='tvm'){guidePage=mountTvm($('guide-studio'),{text:messages.tvm,model:tvmModel,common:messages.arcadeLearning,errors:messages.ui,reduced,links:[{action:'open-pet',label:messages.pet.title,href:routeUrl(location.href,lang,'pet').pathname}],lesson:{label:messages.lessons[course.findIndex(item=>item.id==='message')].title,href:learningRouteUrl(location.href,lang,'lesson','message')}});return;}
     if(guideView==='pet'){guidePage=mountPet($('guide-studio'),{text:messages.pet,uiErrors:messages.ui});return;}
     if(['map','build','arena'].includes(guideView)){
      const academyNavigate=(href,view)=>{history.pushState(null,'',href);if(view&&view!==guideView){guideView=view;move('guide');}};

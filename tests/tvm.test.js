@@ -31,6 +31,21 @@ test('a letter in another mailbox stays lit while the program waits', () => {
   assert.equal(shots.at(-1).state, 'waiting'); assert.deepEqual(last, {state: 'waiting', value: '7'});
 });
 
+test('letters and waits left over are told, and other lines run on', () => {
+  const two = runForTvm(`let box\nbox ! 7\nbox ! 8\n${receive}`);
+  assert.deepEqual([two.outcome, two.value, two.left], ['received', '7', '8']); assert.equal(sceneShots(two).last.inside, '8');
+  assert.equal(runForTvm(`let box\nbox ! 7\n${receive}\n${receive}`).waiting, 1);
+  assert.equal(runForTvm('let a\nlet b\na ! 1\n?(x <- a & y <- b) x.log()').outcome, 'unmatched');
+  assert.equal(runForTvm('let box\nbox ! 7\n?(8 <- box) 1.log()').outcome, 'unmatched');
+  assert.deepEqual(runForTvm(`let box\n${receive}\n1.log()\nbox ! 7`).state.shown, ['1', '7']);
+});
+
+test('a long run ends soon and still ends the right way', () => {
+  const counted = runForTvm('let box\nlet i = 0\nwhile i < 200 { i = i + 1 }\nbox ! 7');
+  assert.deepEqual([counted.outcome, counted.value], ['unread', '7']);
+  for (const source of ['let box\nwhile true { box ! 1 }', 'let box\nfor i in 0..100 { box ! i }']) assert.ok(sceneShots(runForTvm(source)).length < 20000, source);
+});
+
 test('empty and broken programs are told apart', () => {
   assert.equal(runForTvm('').outcome, 'nothing');
   assert.equal(runForTvm('let box\nbox !').outcome, 'error');

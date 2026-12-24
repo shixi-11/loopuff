@@ -63,9 +63,9 @@ export function draw(state, ms, {value = '', from = -70, inside = ''} = {}) {
   } else if (state === 'take') {
     const slip = 5 - Math.floor(ms / 65), reach = 7 - Math.floor((ms - 430) / 90);
     if (ms < 390) { light(box.slot[0], 1 - Math.max(0, slip) / 8); boxAt('slot'); beast('put', 7, PUT_X); const [tx, ty] = tips.put[7]; ring(PUT_X + tx + slip * .7, stage.ground + ty, 2 + slip, false); }
-    else { const f = Math.max(0, Math.min(7, reach)); light(PUT_X + tips.put[f][0]); boxAt('empty'); beast('put', f, PUT_X); held('put', f, PUT_X)(); }
+    else { const f = Math.max(0, Math.min(7, reach)); light(PUT_X + tips.put[f][0]); boxAt('empty'); other(); beast('put', f, PUT_X); held('put', f, PUT_X)(); }
   } else if (state === 'taken') {
-    const frame = loop('sit-ring', 210); light(SIT_X + tips['sit-ring'][frame][0]); boxAt('empty'); beast('sit-ring', frame, SIT_X); held('sit-ring', frame, SIT_X)();
+    const frame = loop('sit-ring', 210); light(SIT_X + tips['sit-ring'][frame][0]); boxAt('empty'); other(); beast('sit-ring', frame, SIT_X); held('sit-ring', frame, SIT_X)();
   } else if (state === 'wrong') {
     const frame = Math.min(9, Math.floor(Math.max(0, ms - 250) / 90)), [tx] = tips.refuse[frame];
     light(SIT_X + tx, 1 - frame * .055); boxAt('empty'); beast('refuse', frame, SIT_X); held('refuse', frame, SIT_X, frame > 6 ? 1 : 0)();
@@ -77,7 +77,7 @@ export function paint(ctx, images, state, ms, options) {
   const {list, text} = draw(state, ms, options);
   ctx.imageSmoothingEnabled = false;
   for (const {file, x, y, sx = 0, sw, alpha = 1} of list) {
-    const image = images[file], width = sw || image.width;
+    const image = images[file]; if (!image.width) continue; const width = sw || image.width;
     ctx.globalAlpha = alpha; ctx.drawImage(image, sx, 0, width, image.height, x, y, width, image.height);
   }
   ctx.globalAlpha = 1;

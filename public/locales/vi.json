@@ -14,7 +14,7 @@
     "movePlane": "Kéo để bay. Phím mũi tên để di chuyển; Home hoặc Enter để về vị trí ban đầu.",
     "firstSignal": "Lệnh đầu tiên của bạn",
     "welcomeFoot": "Chỉ cần tò mò, không cần kinh nghiệm.",
-    "learningLoop": "Đọc hiểu và viết theo, dự đoán và giải thích, tự viết chương trình",
+    "learningLoop": "Đọc ví dụ, tự viết mã, giải thích vì sao",
     "save": "Đã lưu tiến độ trong trình duyệt này",
     "nosave": "Trình duyệt này không lưu được tiến độ",
     "storageBlocked": "Trình duyệt này chặn dữ liệu trang web nên tiến độ không được lưu. Hãy cho phép dữ liệu của trang này trong cài đặt trình duyệt rồi tải lại trang.",
@@ -2766,7 +2766,7 @@
     "dailyLimit": "Mỗi chỉ số tăng tối đa 6 điểm mỗi ngày qua luyện tập (đặt lại lúc nửa đêm giờ Bắc Kinh).",
     "battleTitle": "Đối đấu",
     "battleIntro": "Mỗi lượt in ra một chiêu. Ba ván thắng hai, mỗi ván tối đa 30 lượt.",
-    "battleRules": "Phòng thủ chặn một nửa đòn thường và ba phần tư đòn tích lực, nhưng phòng thủ hai hiệp liên tiếp thì không chặn được gì. Bên nhanh nhẹn hơn ra đòn trước và né nhiều hơn. luck là số ngẫu nhiên 0–9 mỗi hiệp, hai bên thấy như nhau.",
+    "battleRules": "Phòng thủ chặn một nửa đòn thường và ba phần tư đòn tích lực, nhưng phòng thủ hai lượt liên tiếp thì không chặn được gì. Bên nhanh nhẹn hơn ra đòn trước và né nhiều hơn. luck là số ngẫu nhiên 0–9 mỗi lượt, hai bên thấy như nhau.",
     "moves": {
       "attack": "Tấn công",
       "defend": "Phòng thủ",
@@ -2774,7 +2774,7 @@
     },
     "moveHelp": {
       "attack": "gây 4 + sức mạnh÷3 sát thương",
-      "defend": "giảm sát thương nhận trong hiệp này",
+      "defend": "giảm sát thương nhận trong lượt này",
       "charge": "đòn tiếp theo gây ×3 sát thương"
     },
     "rival": "Đối thủ",
@@ -2787,14 +2787,14 @@
     "battleProgram": "Chiến lược đối đấu",
     "fight": "Thi đấu",
     "matchResult": "{result}: thắng {wins}, thua {losses}",
-    "round": "Ván {n}: {result}, {turns} hiệp",
+    "round": "Ván {n}: {result}, {turns} lượt",
     "outcome": {
       "win": "Thắng",
       "loss": "Thua",
       "draw": "Hòa",
       "error": "Lỗi chương trình"
     },
-    "turn": "Hiệp",
+    "turn": "Lượt",
     "you": "Loopy",
     "yourHp": "Máu Loopy",
     "rivalHp": "Máu đối thủ",
@@ -2845,12 +2845,12 @@
         "name": "Chỉ chờ",
         "rule": "Chưa có thư thì chờ",
         "predict": "Ở đây chỉ chờ thư, không ai gửi. Thử đoán xem có bị lỗi không.",
-        "try": "Thêm `box ! 7` vào dòng cuối, nó sẽ làm tiếp."
+        "try": "Thêm `box ! 7` vào dòng cuối, dòng đang chờ sẽ chạy."
       },
       "meet": {
         "name": "Gửi gặp chờ",
-        "rule": "Thư đến rồi mới chạy tiếp",
-        "predict": "Dòng 2 chờ trước, dòng 3 mới gửi. Thử đoán xem hiện ra gì.",
+        "rule": "Thư đến thì dòng đó mới chạy",
+        "predict": "Dòng 2 chờ thư, dòng 3 gửi thư. Thử đoán xem hiện ra gì.",
         "try": "Đổi chỗ hai dòng cuối. Kết quả vẫn là 7."
       },
       "hidden": {
@@ -2867,12 +2867,15 @@
       "wait": "Hộp thư chưa có gì nên chờ."
     },
     "ends": {
-      "received": "Thư đến thì phần mã phía sau mới chạy. Lấy ra được {value}.",
-      "waiting": "Chưa có thư nên dừng ở đây chờ. Đó không phải lỗi. Có thư là nó làm tiếp.",
+      "received": "Thư đến nên dòng đang chờ đã chạy. Lấy ra được {value}.",
+      "waiting": "Chưa có thư nên dòng này chờ, các dòng khác vẫn chạy. Đó không phải lỗi. Có thư là nó chạy.",
       "elsewhere": "Hộp thư nó đang chờ không có thư. {value} nằm ở hộp khác, không ai lấy.",
       "unread": "{value} vẫn nằm trong hộp thư, ở đó cho đến khi có người lấy.",
       "nothing": "Không gửi gì và cũng không chờ gì.",
-      "missing": "Dòng {line} dùng `{name}`, nhưng ở đó không có tên này nên chương trình chưa chạy."
+      "missing": "Dòng {line} dùng `{name}`, nhưng ở đó không có tên này nên chương trình chưa chạy.",
+      "unmatched": "Thư nó chờ chưa đến đủ, hoặc không khớp. {value} tạm nằm lại trong hộp thư.",
+      "left": "Trong hộp thư vẫn còn {value}, không ai lấy.",
+      "still": "Vẫn còn một dòng khác đang chờ thư."
     },
     "scene": {
       "idle": "Loopy ngồi ở xa, trên đuôi có một vòng sáng. Hộp thư tối.",

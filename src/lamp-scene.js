@@ -5,7 +5,7 @@ import {stage,files,lasts,walkTime,HOME_X,paint} from './lamp-art.js';
 export const sceneSize={width:stage.width,height:stage.height,scale:4};
 export function loadScene(ready){
  const images={};let left=files.length;
- for(const file of files){const image=images[file]=new Image();image.onload=()=>{if(--left===0)ready();};image.src=new URL(`../assets/lamp/${file}.webp?v=1`,import.meta.url).href;}
+ for(const file of files){const image=images[file]=new Image();image.onload=()=>{if(--left===0)ready();};image.onerror=()=>{if(--left===0)ready();};image.src=new URL(`../assets/lamp/${file}.webp?v=1`,import.meta.url).href;}
  return images;
 }
 
@@ -19,11 +19,13 @@ export function sceneShots(run){
    add('arrive',walkTime(from),beat,options);add('put',lasts.put,beat,options);inside=beat.after.box;near=true;
   }
   if(beat.kind==='wait'){if(!near)add('come',walkTime(HOME_X),beat,{from:HOME_X});add(inside.length?'waiting':'nothing',900,beat,{value:inside[0]??''});near=true;}
-  if(beat.kind==='receive'){if(!near)add('come',walkTime(HOME_X),beat,{from:HOME_X});add('take',lasts.take,beat,{value:beat.value});inside=beat.after.box;held=beat.value;near=true;}
-  if(beat.kind==='log')add(held!==''?'taken':inside.length?'waiting':near?'nothing':'home',1100,beat,{value:held!==''?held:inside[0]??''});
+  if(beat.kind==='receive'){if(!near)add('come',walkTime(HOME_X),beat,{from:HOME_X});add('take',lasts.take,beat,{value:beat.value,inside:beat.after.box[0]??''});inside=beat.after.box;held=beat.value;near=true;}
+  if(beat.kind==='log')add(held!==''?'taken':inside.length?'waiting':near?'nothing':'home',1100,beat,{value:held!==''?held:inside[0]??'',inside:held!==''?inside[0]??'':''});
  }
  if(run.outcome!=='error'&&!near)add('come',walkTime(HOME_X),null,{from:HOME_X});
- const last=run.outcome==='error'&&!near?{state:'home',value:run.first??''}:run.outcome==='wrong'&&held!==''?{state:'wrong',value:held,hold:lasts.wrong}:held!==''?{state:'taken',value:held}:inside.length?{state:'waiting',value:inside[0]}:{state:'nothing'};
+ // Where the run ends comes from the run itself, so a shortened replay ends the same way.
+ const end=run.state.held??'',rest=run.state.box;
+ const last=run.outcome==='error'&&!near?{state:'home',value:run.first??''}:run.outcome==='wrong'&&end!==''?{state:'wrong',value:end,hold:lasts.wrong}:end!==''?{state:'taken',value:end,inside:rest[0]??''}:rest.length?{state:'waiting',value:rest[0]}:{state:'nothing'};
  return {shots,last,length:shots.reduce((sum,shot)=>sum+shot.length,0)};
 }
 
@@ -42,7 +44,7 @@ export function playScene(ctx,images,run,at,clock=0,goal=[],still=false){
  const {shots,last}=run.scene??=sceneShots(run);let left=at,index=0;
  while(index<shots.length&&left>=shots[index].length)left-=shots[index++].length;
  const shot=shots[index];
- if(!shot){show(last.state,last.hold?Math.min(last.hold,still?last.hold:left):still?0:left,{value:last.value??''});return {beat:null,done:true,shown:run.state.shown};}
+ if(!shot){show(last.state,last.hold?Math.min(last.hold,still?last.hold:left):still?0:left,{value:last.value??'',inside:last.inside??''});return {beat:null,done:true,shown:run.state.shown};}
  show(shot.state,left,shot);
  const before=run.beats[run.beats.indexOf(shot.beat)-1]?.after.shown||[];
  return {beat:shot.beat,done:false,shown:shot.beat?(shot.beat.kind==='log'?shot.beat.after.shown:before):[]};

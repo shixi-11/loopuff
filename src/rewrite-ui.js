@@ -38,7 +38,7 @@ export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintTex
   // Read the editor directly so a submit in the same turn cannot check old text.
   const source=root.querySelector('#rewrite-editor').value;
   persist(source);const report=inspect(id,source);checked=report.ok?source:null;next.disabled=!report.ok;
-  status.textContent=report.ok?success:report.code==='waiting'?ui.waiting:['conceptMissing','syncRequired'].includes(report.code)?t.missing:report.result?t.retry:ui[report.code==='name'?'nameError':report.code]||ui.limit;
+  status.textContent=!source.trim()?ready:report.ok?success:report.code==='syntax'?`${ui.syntax} ${(report.position??0)+1}`:report.code==='waiting'?ui.waiting:['conceptMissing','syncRequired'].includes(report.code)?t.missing:report.result?t.retry:ui[report.code==='name'?'nameError':report.code]||ui.limit;
   paintResult(report);if(report.ok)hint.hidden=true;paintHint();
   if(id==='leap'){if(report.result)scene.play(report.result.logs);else scene.error();}else scene.run();
  }
