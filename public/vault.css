@@ -13,18 +13,19 @@
 .learning-page .vault-console .vault-first-step{margin:0 0 20px;font-size:15px;color:var(--ui-muted)}
 .vault-theatre{position:relative;overflow:hidden;background:#071722}
 .vault-theatre svg{display:block;width:100%;height:auto}
-.vault-dial{position:absolute;left:50%;top:46.9%;transform:translate(-50%,-50%);color:#ffdf9a;font:600 26px/1 var(--mono)}
-.vault-lamps path{fill:#284b53}
-.vault-theatre[data-state=open] .vault-lamps path{fill:#98c99d}
-.vault-theatre[data-state=retry] .vault-lamps path{fill:#d6782c}
-.vault-theatre[data-state=running] .vault-lamps path{fill:#ffcc68;animation:vault-lamp .9s steps(1) infinite}
-.vault-theatre[data-state=running] .vault-lamps path:nth-child(2){animation-delay:.3s}
-.vault-theatre[data-state=running] .vault-lamps path:nth-child(3){animation-delay:.6s}
+.vault-dial{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:#ffdf9a;font:600 26px/1 var(--mono)}
+.vault-lamp{fill:#284b53}
+.vault-theatre[data-state=open] .vault-lamp{fill:#98c99d}
+.vault-theatre[data-state=retry] .vault-lamp{fill:#d6782c}
+.vault-theatre[data-state=running] .vault-lamp{fill:#ffcc68;animation:vault-lamp .9s steps(1) infinite}
+.vault-theatre[data-state=running] .vault-lamp:nth-of-type(4){animation-delay:.3s}
+.vault-theatre[data-state=running] .vault-lamp:nth-of-type(6){animation-delay:.6s}
 @keyframes vault-lamp{0%{fill:#ffcc68}33%{fill:#284b53}}
-.vault-theatre[data-state=open] .vault-door{transform:translate(34px,0);transition:transform .8s steps(17)}
+.vault-theatre[data-state=open] .vault-door{transform:translate(58px,0);transition:transform .9s steps(29)}
 .vault-theatre[data-state=open] .vault-dial{visibility:hidden}
 .vault-receivers{display:flex;gap:8px;margin-top:8px}
 .vault-receivers>span{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;padding:10px 16px;background:#10242d;color:var(--ui-ink);font:20px/1.4 var(--mono)}
+.vault-receivers small .pixel-icon{margin-inline-end:8px}
 .vault-receivers small{color:var(--ui-muted);font:15px var(--mono)}
 .vault-receivers [data-match=true] b{color:var(--ui-positive)}
 .vault-receivers [data-match=false] b{color:var(--ui-warning)}

@@ -13,6 +13,10 @@
 
 /* The six games */
 .academy-tracks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+/* Wiring the machine comes first and gets the wide row. */
+.academy-tracks li:first-child{grid-column:1/-1}
+.academy-tracks li:first-child .academy-track{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.65fr);gap:32px;align-items:center}
+.academy-tracks li:first-child .academy-track-body{padding:0}
 .academy-track{display:block;height:100%;color:inherit;text-decoration:none}
 .academy-track-art{display:block}
 .academy-track-art :is(img,svg){display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;image-rendering:pixelated}
@@ -38,7 +42,7 @@
 .academy-vars>div{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:16px;align-items:baseline}
 .academy-vars code,.academy-outputs code{color:#ffdf9a;font-size:15px}
 .academy-vars dd{margin:0;color:var(--ui-muted);font-size:15px;line-height:1.7}
-.academy-vars+h2{margin-top:20px}
+.learning-page .academy .academy-vars+h2{margin-top:20px}
 .academy-outputs{margin:0;padding-inline-start:24px;display:flex;flex-wrap:wrap;gap:4px 32px;color:var(--ui-muted)}
 .academy-sample{max-height:220px;margin:0;padding:14px 16px;overflow:auto;background:#071722;color:var(--ui-ink);font:14px/1.75 var(--mono)}
 .academy summary{min-height:44px;display:flex;align-items:center;color:var(--ui-ink);font-size:15px;cursor:pointer}
@@ -158,7 +162,7 @@
 .handheld-workshop b{color:#ffdf9a;font-weight:600}
 @media(max-width:1000px){.academy-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-games{grid-template-columns:repeat(3,minmax(0,1fr))}.arena-rivals{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-machine{top:16px}}
 @media(max-width:860px){.academy-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"brief" "work" "machine";grid-template-rows:none}.academy-machine{position:static}}
-@media(max-width:560px){.learning-page .academy h1{font-size:30px}.academy-tracks{grid-template-columns:minmax(0,1fr);gap:32px}.academy-stepper a:not([aria-current])>span:last-child{display:none}.academy-seeds{grid-template-columns:minmax(0,1fr)}.arena-rivals{grid-template-columns:minmax(0,1fr)}.arena-screens{gap:8px}.arena-ladder-table :is(th,td){padding-inline:6px}.arena-ladder-table :is(th,td):nth-child(4){display:none}.academy-machine .handheld-buttons{padding-inline:12px}}
+@media(max-width:560px){.learning-page .academy h1{font-size:30px}.academy-tracks{grid-template-columns:minmax(0,1fr);gap:32px}.academy-tracks li:first-child .academy-track{display:block}.academy-tracks li:first-child .academy-track-body{padding-top:16px}.academy-stepper a:not([aria-current])>span:last-child{display:none}.academy-seeds{grid-template-columns:minmax(0,1fr)}.arena-rivals{grid-template-columns:minmax(0,1fr)}.arena-screens{gap:8px}.arena-ladder-table :is(th,td){padding-inline:6px}.arena-ladder-table :is(th,td):nth-child(4){display:none}.academy-machine .handheld-buttons{padding-inline:12px}}
 
 /* Pet page: the pet and its numbers beside the program that changes them. */
 .pet-page :is(h1,h2,h3,p){margin:0}

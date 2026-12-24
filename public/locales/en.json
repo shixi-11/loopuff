@@ -2,7 +2,6 @@
   "ui": {
     "name": "Loopuff",
     "tagline": "Play your way into programming.",
-    "pilot": "Your first program starts here",
     "hero": "Write code.\\nExplore further.",
     "lead": "Learn programming with Tolang. Run a small program, change it, then use code to control a game.",
     "start": "Learn programming from scratch",
