@@ -142,7 +142,7 @@
 .message-stage{position:relative}
 .message-output{position:absolute;inset-block-start:12px;inset-inline-start:14px;margin:0;display:flex;align-items:baseline;gap:10px;color:var(--ui-muted);font-size:14px;pointer-events:none}
 .message-output output{color:var(--ui-ink);font:600 24px/1.2 var(--mono)}
-.message-words{display:grid;gap:6px;align-content:start;min-height:64px}
+.message-words{display:grid;gap:6px;align-content:start;min-height:40px}
 .message-caption{font-size:17px;line-height:1.75;text-wrap:pretty}
 .message-editor{position:relative;overflow:hidden;background:var(--ui-space)}
 .message-editor::before{content:"";position:absolute;inset-inline:2px;top:calc(16px + var(--line,0)*1.8*18px);height:calc(1.8*18px);background:var(--ui-panel-raised);border-inline-start:4px solid var(--ui-gold);box-sizing:border-box;visibility:hidden}
