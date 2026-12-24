@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>pet check</title>
+<style>body{margin:0;background:#444;color:#fff;font:14px sans-serif}iframe{border:0;height:560px;margin:4px}div{display:inline-block}</style>
+<body><pre id="log"></pre><script>
+// ?w=390&still=1 : the pet page in its four moods, at the given width; still=1 turns the reduced motion rule on
+const q=new URLSearchParams(location.search),w=q.get('w')||'390',key='loopuff-pet-v1',log=[];
+const moods={happy:[90,90],calm:[50,60],low:[15,60],sleep:[50,8]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{for(const [name,[mood,energy]] of Object.entries(moods)){
+ const pet={version:1,hunger:61,mood,energy,power:23,agility:17,stamina:11,cares:42,updatedAt:Date.now(),day:Math.floor((Date.now()+288e5)/864e5),gained:{power:0,agility:0,stamina:0}};
+ localStorage.setItem(key,JSON.stringify({version:1,pet,care:'',battle:'',badges:[],wins:0}));
+ const f=document.createElement('iframe');f.width=w;f.src='./zh/guide/pet/';document.body.append(f);
+ let el;for(let i=0;i<80&&!(el=f.contentDocument?.querySelector('.pet-lamp'));i++)await wait(150);
+ const d=f.contentDocument;await wait(400);
+ if(q.get('still'))for(const s of d.styleSheets)for(const r of s.cssRules)if(r.media&&r.media.mediaText.includes('reduce'))r.media.mediaText='all';
+ el?.scrollIntoView({block:'center',behavior:'instant'});
+ const seen=new Set(),t=performance.now();let c=getComputedStyle(el);
+ while(performance.now()-t<+(q.get('watch')||6200)){seen.add(c.backgroundPosition);await new Promise(requestAnimationFrame)}
+ log.push([name,el.dataset.state,c.width,c.animationName,c.animationDuration,seen.size+' positions',[...seen].slice(0,3).join(' | '),d.querySelector('[data-mood]')?.textContent,d.querySelector('[data-energy]')?.textContent,d.querySelector('.pet-stats')?.textContent.trim(),'overflow '+(d.documentElement.scrollWidth-f.clientWidth)].join('  '));
+ document.querySelector('#log').textContent=log.join('\n')}
+document.querySelector('#log').textContent+='\nfinished'})();
+</script>
