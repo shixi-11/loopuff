@@ -174,3 +174,4 @@
 .tvm-checked dd{font:30px/1.2 var(--mono);color:var(--ui-gold)}
 .tvm-checked dt{font-size:16px;line-height:1.7;color:var(--ui-ink);text-wrap:pretty}
 @media(max-width:560px){.tvm-checked dl{grid-template-columns:minmax(0,1fr)}.tvm-flow{font-size:15px;gap:8px 12px}.tvm-flow li{gap:12px}}
+@media(max-width:850px){.learning-page .tvm-page .message-workbench>.start-panel{padding-inline:0}.tvm-page .message-words{min-height:0}.tvm-page .message-workbench{gap:28px}}
