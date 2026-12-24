@@ -3116,6 +3116,7 @@
   "messageLearning": {
     "title": "信箱和消息",
     "picture": "信箱",
+    "ready": "改好了就运行，看看信会怎么走。",
     "runner": "这里的代码由环灵自带的教学运行器执行，还不是 Tolang 的正式虚拟机。",
     "beats": {
       "send": "{value} 正飞进信箱。",

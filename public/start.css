@@ -139,7 +139,8 @@
 .message-picture{order:2;flex:11 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
 .message-workbench>.start-panel{flex:9 1 0;min-width:0;box-sizing:border-box}
 .message-picture canvas{aspect-ratio:2/1;max-height:none}
-.message-caption{min-height:3.5em;font-size:17px;line-height:1.75;text-wrap:pretty}
+.message-words{display:grid;gap:6px;align-content:start;min-height:64px}
+.message-caption{font-size:17px;line-height:1.75;text-wrap:pretty}
 .message-editor{position:relative;overflow:hidden;background:var(--ui-space)}
 .message-editor::before{content:"";position:absolute;inset-inline:2px;top:calc(16px + var(--line,0)*1.8*18px);height:calc(1.8*18px);background:var(--ui-panel-raised);border-inline-start:4px solid var(--ui-gold);box-sizing:border-box;visibility:hidden}
 .message-editor[data-marked]::before{visibility:visible}
@@ -151,7 +152,8 @@
  .message-workbench{flex-direction:column;gap:14px}
  .message-workbench>*{flex:none!important;width:100%;order:0!important}
  .message-picture{gap:10px}
- .message-caption{min-height:3.4em;font-size:16px;line-height:1.7}
+ .message-words{min-height:56px}
+ .message-caption{font-size:16px;line-height:1.7}
  .message-editor textarea{font-size:16px}
  .message-editor::before{top:calc(16px + var(--line,0)*1.8*16px);height:calc(1.8*16px)}
 }

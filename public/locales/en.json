@@ -3116,6 +3116,7 @@
   "messageLearning": {
     "title": "Mailboxes and messages",
     "picture": "Mailbox",
+    "ready": "Ready? Run it and watch where the letter goes.",
     "runner": "This code runs on Loopuff's own teaching runner, not yet on Tolang's official virtual machine.",
     "beats": {
       "send": "{value} is on its way into the mailbox.",
