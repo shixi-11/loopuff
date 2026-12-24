@@ -14,21 +14,21 @@ function events(){
   count(){return [...listeners.values()].reduce((n,set)=>n+set.size,0);}
  };
 }
-function fixture(game=2,existingModel=null){
+function fixture(game=2,existingModel=null,options={}){
  const previous=new Map(['document','window','requestAnimationFrame','cancelAnimationFrame'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
  const documentMock={...events(),hidden:false},windowMock=events(),queue=new Map();let next=0,now=1000;
  const ctx=new Proxy({}, {get:(obj,key)=>obj[key]??(()=>{})});
  const pads=['up','right','down','left','a','b'].map(pad=>({dataset:{pad},disabled:false}));
  const nodes=new Map(),root={...events(),contains:()=>true,querySelectorAll(selector){assert.equal(selector,'[data-pad]');return pads;},querySelector(selector){
-  if(!nodes.has(selector))nodes.set(selector,{value:'',textContent:'',tagName:selector==='canvas'?'CANVAS':'DIV',setAttribute(){},insertAdjacentHTML(){},getContext:()=>ctx});
+  if(!nodes.has(selector))nodes.set(selector,{value:'',textContent:'',dataset:{},attributes:{},tagName:selector==='canvas'?'CANVAS':'DIV',setAttribute(name,value){this.attributes[name]=value;},getContext:()=>ctx});
   return nodes.get(selector);
  }};
  documentMock.activeElement=root.querySelector('canvas');
  Object.assign(globalThis,{document:documentMock,window:windowMock,requestAnimationFrame:fn=>{queue.set(++next,fn);return next;},cancelAnimationFrame:id=>queue.delete(id)});
  const session=existingModel?.session??newHandheld(42);if(!existingModel)applyHandheld(session,[1001+game,2001]);
  const model=existingModel??{session,strategies:{flight:'right(); fire()',blocks:'right()',tanks:'right(); fire()'}};
- const text=new Proxy({games:['Blocks','Tanks','Flight','Snake','Breakout','Sokoban'],help:Array(6).fill(''),inputNotes:Array(6).fill('')},{get:(o,k)=>o[k]??String(k)});
- const selections=[],steps=[];let resets=0,ends=0;const view=mountHandheld(root,{text,errors:{},model,onSelect:index=>selections.push(index),onStep:(dt,actions)=>steps.push({dt,actions:[...actions],activeMs:session.activeMs}),onReset:()=>resets++,onEnd:()=>ends++});
+ const text=new Proxy({modes:['Strategy','Steps','Hand'],games:['Blocks','Tanks','Flight','Snake','Breakout','Sokoban'],help:Array(6).fill(''),inputNotes:Array(6).fill('')},{get:(o,k)=>o[k]??String(k)});
+ const selections=[],steps=[];let resets=0,ends=0;const view=mountHandheld(root,{text,errors:{},model,onSelect:index=>selections.push(index),onStep:(dt,actions)=>steps.push({dt,actions:[...actions],activeMs:session.activeMs}),onReset:()=>resets++,onEnd:()=>ends++,...options});
  const frame=(ms=20)=>{now+=ms;const callbacks=[...queue.values()];queue.clear();for(const fn of callbacks)fn(now);};
  const advance=ms=>{for(let elapsed=0;elapsed<ms;elapsed+=20)frame();};
  const machine=action=>root.emit('click',{target:{closest:()=>({dataset:{machine:action}})}});
@@ -205,4 +205,49 @@ test('host begin uses its verified seed without a reset loop and finish ends the
 test('remounting a recorded discrete game preserves the action cooldown across a language or page change',()=>{
  const first=fixture(0);first.frame();first.key('ArrowRight');first.advance(20);const model=first.model,initial=first.steps.map(step=>step.actions);first.close();
  const second=fixture(0,model);try{second.frame();second.machine('start');second.key('ArrowLeft');second.advance(140);const ticks=[...initial,...second.steps.map(step=>step.actions)],moves=ticks.flatMap((actions,index)=>actions.some(a=>a!==0)?[index]:[]);assert.ok(moves.length>=2);assert.ok(moves[1]-moves[0]>=6,'the server must be able to validate the resumed actual recording');}finally{second.close();}
+});
+
+test('the machine opens on writing a strategy and every game has a starter that runs',()=>{
+ for(let index=0;index<cartridges.length;index++){
+  const f=fixture(index,null,{onRank:()=>{}});try{
+   f.model.strategies={};f.view.select(index);
+   assert.equal(f.model.mode,'strategy');assert.match(f.root.innerHTML,/data-mode="strategy"/);
+   assert.equal(f.root.querySelector('#handheld-strategy').value,cartridges[index].starter);
+   f.machine('auto');f.advance(600);
+   assert.equal(f.session.automatic,true,cartridges[index].id);assert.equal(f.session.status,'running');
+   assert.ok(f.steps.some(step=>step.actions.some(action=>action!==0)),cartridges[index].id+' starter must act');
+   assert.ok(f.root.innerHTML.indexOf('handheld-strategy')<f.root.innerHTML.indexOf('data-machine="start"'),'code comes before the buttons');
+  }finally{f.close();}
+ }
+});
+
+test('changing the way of playing pauses the game; keys on the screen switch to playing by hand',()=>{
+ const f=fixture();try{
+  const pick=id=>f.root.emit('click',{target:{closest:selector=>selector==='[data-machine-mode]'?{dataset:{machineMode:id}}:null}});
+  f.machine('auto');f.advance(60);pick('steps');
+  assert.equal(f.model.mode,'steps');assert.equal(f.session.status,'paused');assert.equal(f.session.automatic,false);
+  assert.equal(f.root.querySelector('.handheld-station').dataset.mode,'steps');
+  assert.equal(f.root.querySelector('[data-machine-mode="steps"]').attributes['aria-pressed'],'true');
+  pick('nowhere');assert.equal(f.model.mode,'steps');
+  f.key('ArrowLeft');assert.equal(f.model.mode,'hand');f.key('ArrowLeft','keyup');
+  pick('strategy');const canvas=f.documentMock.activeElement;f.documentMock.activeElement={tagName:'BUTTON'};
+  f.key('ArrowLeft');assert.equal(f.model.mode,'strategy','arrows on other controls do not take over');
+  f.documentMock.activeElement=canvas;
+ }finally{f.close();}
+});
+
+test('ranking sends the strategy shown, reports on the page and refuses one that cannot run',async()=>{
+ const sent=[],f=fixture(2,null,{onRank:async(id,source,say)=>{sent.push([id,source]);say('judged');}});try{
+  const box=f.root.querySelector('#handheld-strategy');box.value='if';f.machine('rank');await Promise.resolve();
+  assert.deepEqual(sent,[]);assert.match(f.root.querySelector('[data-handheld-notice]').textContent,/invalid/);
+  box.value='right(); fire()';f.machine('rank');await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(sent,[['flight','right(); fire()']]);assert.equal(f.root.querySelector('[data-handheld-notice]').textContent,'judged');
+  assert.equal(f.root.querySelector('[data-machine="rank"]').disabled,false);
+ }finally{f.close();}
+});
+
+test('edited strategies are handed over for keeping',()=>{
+ const kept=[],f=fixture(2,null,{onCode:(id,source)=>kept.push([id,source])});try{
+  f.root.emit('input',{target:{id:'handheld-strategy',value:'fire()'}});assert.deepEqual(kept,[['flight','fire()']]);assert.equal(f.model.strategies.flight,'fire()');
+ }finally{f.close();}
 });

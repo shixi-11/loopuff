@@ -1815,7 +1815,6 @@
   },
   "handheld": {
     "title": "Máy chơi game cầm tay do mã của bạn điều khiển",
-    "intro": "Chọn băng game, bắt đầu chơi và điều khiển bằng Tolang. Bạn cũng có thể dùng các nút trước để làm quen với trò chơi.",
     "open": "Mở máy chơi game",
     "device": "Máy chơi game cầm tay lập trình được",
     "screen": "Màn hình trò chơi. Phím mũi tên để di chuyển; Space hoặc Z tương ứng với A, X tương ứng với B.",
@@ -1828,7 +1827,6 @@
       "Đẩy thùng"
     ],
     "select": "Chọn băng game",
-    "first": "Chọn băng game rồi chạy start(). Thêm một lệnh hành động và xem màn hình thay đổi ra sao.",
     "console": "Lệnh điều khiển Tolang của bạn",
     "run": "Chạy các lệnh này",
     "commands": "Tôi có thể viết gì?",
@@ -1841,10 +1839,9 @@
     "invalid": "Chương trình này chưa điều khiển được máy chơi game. Kiểm tra mã và các hàm có sẵn cho băng game này, sửa rồi chạy lại.",
     "changed": "Mã đã thay đổi. Hãy chạy để áp dụng các lệnh mới.",
     "autopilot": "Điều khiển tự động",
-    "autoNote": "Cứ mỗi 0.25 giây, máy đọc trạng thái trò chơi hiện tại và chạy lại chiến lược này. Hãy dùng choose(), start(), pause() và finish() trong phần điều khiển chính.",
+    "autoNote": "Chạy mỗi 0,25 giây: đọc các giá trị bên dưới rồi chọn bước tiếp theo.",
     "strategy": "Chiến lược điều khiển của bạn",
-    "autoApply": "Áp dụng chiến lược và chơi",
-    "manual": "Quay lại dùng nút",
+    "autoApply": "Chạy chiến thuật",
     "observations": "Các giá trị chương trình có thể đọc",
     "inputNotes": [
       "x và y xác định vị trí khung 4 × 4 của khối hiện tại; targetX gợi ý cột cho hướng xoay hiện tại. danger là chiều cao chồng khối, từ 0 đến 20. Khung có thể vượt ra ngoài bảng nếu những ô nằm ngoài đều trống.",
@@ -1883,7 +1880,14 @@
       "Ăn mồi để lớn lên và chừa chỗ cho lần rẽ tiếp theo.",
       "Dùng thanh đỡ hứng bóng và phá hết gạch.",
       "Sắp xếp các lượt đẩy để đưa mọi thùng vào ô đích."
-    ]
+    ],
+    "modes": [
+      "Viết chiến thuật",
+      "Từng lệnh",
+      "Chơi bằng tay"
+    ],
+    "rank": "Gửi lên bảng xếp hạng",
+    "moves": "Các lệnh dùng được"
   },
   "district": {
     "title": "Phố trò chơi",
@@ -1899,7 +1903,6 @@
   },
   "leaderboard": {
     "title": "Bảng xếp hạng",
-    "intro": "So sánh thành tích tốt nhất riêng cho từng trò chơi. Xu sao ghi nhận các thành tích học tập và chơi game chỉ được thưởng một lần.",
     "nav": "Bảng xếp hạng",
     "game": "Chọn trò chơi",
     "rank": "Hạng",
@@ -1946,7 +1949,16 @@
     "nicknameHint": "Dùng 2–24 ký tự: chữ cái, chữ số, khoảng trắng, dấu gạch dưới hoặc dấu gạch nối.",
     "claimReward": "Nhận phần thưởng học tập",
     "rewardSaving": "Đang lưu phần thưởng học tập…",
-    "rewardError": "Phần thưởng chưa được lưu. Vui lòng thử lại. Tiến độ học tập không bị ảnh hưởng."
+    "rewardError": "Phần thưởng chưa được lưu. Vui lòng thử lại. Tiến độ học tập không bị ảnh hưởng.",
+    "boards": [
+      "Chiến thuật",
+      "Chơi tay"
+    ],
+    "boardNotes": [
+      "Máy chủ chạy mã của bạn trên những ván mở đầu chưa công bố",
+      "Thành tích tốt nhất khi chơi bằng tay"
+    ],
+    "write": "Viết chiến thuật để lên bảng"
   },
   "arcadeLearning": {
     "title": "Từ lệnh đầu tiên đến điều khiển trò chơi bằng mã",

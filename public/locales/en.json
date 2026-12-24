@@ -1815,7 +1815,6 @@
   },
   "handheld": {
     "title": "A handheld, powered by your code",
-    "intro": "Choose a cartridge, start a game and control it with Tolang. You can also use the buttons to get a feel for the game first.",
     "open": "Open the handheld",
     "device": "Programmable handheld",
     "screen": "Game screen. Arrow keys move; Space or Z is A, X is B.",
@@ -1828,7 +1827,6 @@
       "Box pusher"
     ],
     "select": "Choose a cartridge",
-    "first": "Choose a cartridge, then run start(). Add an action command and see what changes on screen.",
     "console": "Your Tolang controls",
     "run": "Run these instructions",
     "commands": "What can I write?",
@@ -1841,10 +1839,9 @@
     "invalid": "This program could not control the handheld. Check the code and the functions available for this cartridge; correct it and run again.",
     "changed": "Code changed. Run it to apply the new instructions.",
     "autopilot": "Automatic control",
-    "autoNote": "Every 0.25 seconds, the handheld reads the current game state and runs this strategy again. Use choose(), start(), pause() and finish() in the main controls instead.",
+    "autoNote": "Runs every 0.25 seconds: read the values below, choose the next move.",
     "strategy": "Your control strategy",
-    "autoApply": "Apply strategy and play",
-    "manual": "Return to the buttons",
+    "autoApply": "Run the strategy",
     "observations": "Values your program can read",
     "inputNotes": [
       "x and y locate the current piece's 4 × 4 frame; targetX suggests a column for its current rotation. danger is the height of the stack, from 0 to 20. A frame can extend outside the board if its empty cells are outside.",
@@ -1883,7 +1880,14 @@
       "Eat to grow, leaving room for your next turn.",
       "Catch the ball with the paddle and clear every brick.",
       "Plan your pushes to get every box onto a goal."
-    ]
+    ],
+    "modes": [
+      "Write a strategy",
+      "Step by step",
+      "Play by hand"
+    ],
+    "rank": "Send to the ranking",
+    "moves": "Moves you can call"
   },
   "district": {
     "title": "Game District",
@@ -1899,7 +1903,6 @@
   },
   "leaderboard": {
     "title": "Leaderboard",
-    "intro": "Compare personal bests separately for each game. Star Coins record one-time learning and game achievements.",
     "nav": "Leaderboard",
     "game": "Choose a game",
     "rank": "Rank",
@@ -1946,7 +1949,16 @@
     "nicknameHint": "Use 2–24 characters: letters, numbers, spaces, underscores or hyphens.",
     "claimReward": "Claim learning reward",
     "rewardSaving": "Saving learning reward…",
-    "rewardError": "Your reward has not been saved yet. Please retry. Your learning progress is unaffected."
+    "rewardError": "Your reward has not been saved yet. Please retry. Your learning progress is unaffected.",
+    "boards": [
+      "Strategies",
+      "By hand"
+    ],
+    "boardNotes": [
+      "The server runs your code on openings nobody has seen",
+      "Best scores played by hand"
+    ],
+    "write": "Write a strategy to join"
   },
   "arcadeLearning": {
     "title": "From your first instruction to playing with code",

@@ -1815,7 +1815,6 @@
   },
   "handheld": {
     "title": "Ein Handheld, gesteuert mit deinem Code",
-    "intro": "Wähle ein Spielmodul, starte ein Spiel und steuere es mit Tolang. Du kannst zuerst auch die Tasten benutzen, um das Spiel kennenzulernen.",
     "open": "Handheld öffnen",
     "device": "Programmierbarer Handheld",
     "screen": "Spielbildschirm. Pfeiltasten bewegen; Space oder Z entspricht A, X entspricht B.",
@@ -1828,7 +1827,6 @@
       "Kisten schieben"
     ],
     "select": "Spielmodul wählen",
-    "first": "Wähle ein Spielmodul und führe start() aus. Ergänze einen Aktionsbefehl und beobachte die Veränderung auf dem Bildschirm.",
     "console": "Deine Tolang-Steuerung",
     "run": "Diese Anweisungen ausführen",
     "commands": "Was kann ich schreiben?",
@@ -1841,10 +1839,9 @@
     "invalid": "Dieses Programm konnte den Handheld nicht steuern. Prüfe den Code und die verfügbaren Funktionen dieses Spielmoduls, korrigiere ihn und führe ihn erneut aus.",
     "changed": "Code geändert. Führe ihn aus, um die neuen Anweisungen anzuwenden.",
     "autopilot": "Automatische Steuerung",
-    "autoNote": "Alle 0.25 Sekunden liest der Handheld den aktuellen Spielzustand und führt diese Strategie erneut aus. Verwende choose(), start(), pause() und finish() stattdessen in der Hauptsteuerung.",
+    "autoNote": "Läuft alle 0,25 Sekunden: Werte unten lesen, nächsten Zug wählen.",
     "strategy": "Deine Steuerungsstrategie",
-    "autoApply": "Strategie anwenden und spielen",
-    "manual": "Zur Tastensteuerung zurückkehren",
+    "autoApply": "Strategie starten",
     "observations": "Werte, die dein Programm lesen kann",
     "inputNotes": [
       "x und y geben die Position des 4 × 4 großen Rahmens des aktuellen Steins an; targetX schlägt eine Spalte für seine aktuelle Drehung vor. danger ist die Stapelhöhe von 0 bis 20. Der Rahmen darf über das Spielfeld hinausragen, wenn außerhalb nur leere Felder liegen.",
@@ -1883,7 +1880,14 @@
       "Sammle Futter und lass Platz für die nächste Kurve.",
       "Fange den Ball mit dem Schläger und räume alle Steine ab.",
       "Plane deine Schübe, damit jede Kiste ein Ziel erreicht."
-    ]
+    ],
+    "modes": [
+      "Strategie schreiben",
+      "Schritt für Schritt",
+      "Selbst spielen"
+    ],
+    "rank": "In die Rangliste",
+    "moves": "Mögliche Züge"
   },
   "district": {
     "title": "Spieleviertel",
@@ -1899,7 +1903,6 @@
   },
   "leaderboard": {
     "title": "Bestenliste",
-    "intro": "Vergleiche persönliche Bestleistungen für jedes Spiel getrennt. Sternmünzen halten einmalige Lern- und Spielerfolge fest.",
     "nav": "Bestenliste",
     "game": "Spiel wählen",
     "rank": "Platz",
@@ -1946,7 +1949,16 @@
     "nicknameHint": "Verwende 2–24 Zeichen: Buchstaben, Zahlen, Leerzeichen, Unterstriche oder Bindestriche.",
     "claimReward": "Lernbelohnung abholen",
     "rewardSaving": "Lernbelohnung wird gespeichert…",
-    "rewardError": "Die Belohnung wurde noch nicht gespeichert. Bitte versuche es erneut. Dein Lernfortschritt bleibt erhalten."
+    "rewardError": "Die Belohnung wurde noch nicht gespeichert. Bitte versuche es erneut. Dein Lernfortschritt bleibt erhalten.",
+    "boards": [
+      "Strategien",
+      "Von Hand"
+    ],
+    "boardNotes": [
+      "Der Server testet deinen Code auf geheimen Startaufstellungen",
+      "Bestleistungen von Hand"
+    ],
+    "write": "Strategie schreiben und mitmachen"
   },
   "arcadeLearning": {
     "title": "Von der ersten Anweisung zum Spiel mit Code",

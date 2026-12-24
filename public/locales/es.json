@@ -1815,7 +1815,6 @@
   },
   "handheld": {
     "title": "Una consola portátil controlada por tu código",
-    "intro": "Elige un cartucho, inicia una partida y contrólala con Tolang. También puedes usar primero los botones para familiarizarte con el juego.",
     "open": "Abrir la consola",
     "device": "Consola portátil programable",
     "screen": "Pantalla de juego. Las flechas mueven; Space o Z corresponde a A, y X a B.",
@@ -1828,7 +1827,6 @@
       "Empuja cajas"
     ],
     "select": "Elegir un cartucho",
-    "first": "Elige un cartucho y ejecuta start(). Añade una orden de acción y observa qué cambia en la pantalla.",
     "console": "Tus controles en Tolang",
     "run": "Ejecutar estas instrucciones",
     "commands": "¿Qué puedo escribir?",
@@ -1841,10 +1839,9 @@
     "invalid": "Este programa no pudo controlar la consola. Revisa el código y las funciones disponibles para este cartucho; corrígelo y vuelve a ejecutarlo.",
     "changed": "El código ha cambiado. Ejecútalo para aplicar las nuevas instrucciones.",
     "autopilot": "Control automático",
-    "autoNote": "Cada 0.25 segundos, la consola lee el estado actual del juego y vuelve a ejecutar esta estrategia. Usa choose(), start(), pause() y finish() en los controles principales.",
+    "autoNote": "Se ejecuta cada 0,25 segundos: lee los valores de abajo y elige el siguiente movimiento.",
     "strategy": "Tu estrategia de control",
-    "autoApply": "Aplicar la estrategia y jugar",
-    "manual": "Volver a los botones",
+    "autoApply": "Ejecutar estrategia",
     "observations": "Valores que puede leer tu programa",
     "inputNotes": [
       "x e y indican la posición del marco de 4 × 4 de la pieza actual; targetX sugiere una columna para su rotación actual. danger es la altura de la pila, de 0 a 20. El marco puede sobresalir del tablero si las celdas que quedan fuera están vacías.",
@@ -1883,7 +1880,14 @@
       "Come para crecer y deja espacio para el siguiente giro.",
       "Devuelve la pelota con la paleta y elimina todos los bloques.",
       "Planifica los empujes para llevar cada caja a una meta."
-    ]
+    ],
+    "modes": [
+      "Escribir estrategia",
+      "Paso a paso",
+      "Jugar a mano"
+    ],
+    "rank": "Enviar a la clasificación",
+    "moves": "Movimientos disponibles"
   },
   "district": {
     "title": "Barrio de juegos",
@@ -1899,7 +1903,6 @@
   },
   "leaderboard": {
     "title": "Clasificación",
-    "intro": "Compara los mejores resultados de cada juego por separado. Las monedas estelares registran logros únicos de aprendizaje y juego.",
     "nav": "Clasificación",
     "game": "Elegir juego",
     "rank": "Puesto",
@@ -1946,7 +1949,16 @@
     "nicknameHint": "Usa entre 2 y 24 caracteres: letras, números, espacios, guiones bajos o guiones.",
     "claimReward": "Recibir recompensa de aprendizaje",
     "rewardSaving": "Guardando recompensa de aprendizaje…",
-    "rewardError": "La recompensa aún no se ha guardado. Vuelve a intentarlo. Tu progreso de aprendizaje no se ve afectado."
+    "rewardError": "La recompensa aún no se ha guardado. Vuelve a intentarlo. Tu progreso de aprendizaje no se ve afectado.",
+    "boards": [
+      "Estrategias",
+      "A mano"
+    ],
+    "boardNotes": [
+      "El servidor prueba tu código con aperturas ocultas",
+      "Mejores resultados jugando a mano"
+    ],
+    "write": "Escribe una estrategia y participa"
   },
   "arcadeLearning": {
     "title": "De tu primera instrucción a controlar un juego",

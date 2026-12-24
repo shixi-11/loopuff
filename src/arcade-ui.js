@@ -1,4 +1,5 @@
 import {pixelIcon} from './pixel-icons.js';
+import {ladderReset} from './ladder-text.js';
 import {arcadeGameIds, arcadeTickUs} from './arcade-protocol.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
@@ -9,43 +10,73 @@ const pending = new WeakMap();
 const observers = new WeakMap();
 const failure = (cause, t) => cause?.code === 'NETWORK' ? t.network : cause?.code === 'AUTH_REQUIRED' ? t.login : cause?.code === 'INVALID_NICKNAME' ? t.nicknameHint : t.error;
 function profileMarkup(profile, t) {
-  return profile ? `<section class="arcade-profile"><h2>${esc(t.profile)}</h2><p><bdi>${esc(profile.nickname)}</bdi></p><dl><div><dt>${esc(t.coins)}</dt><dd><bdi>${profile.coins}</bdi></dd></div><div><dt>${esc(t.achievements)}</dt><dd><bdi>${profile.achievements.length}</bdi></dd></div></dl></section>` : '';
+  return profile ? `<section class="arcade-profile"><h2><bdi>${esc(profile.nickname)}</bdi></h2><dl><div><dt>${pixelIcon('coin')}${esc(t.coins)}</dt><dd><bdi>${profile.coins}</bdi></dd></div><div><dt>${pixelIcon('star')}${esc(t.achievements)}</dt><dd><bdi>${profile.achievements.length}</bdi></dd></div></dl></section>` : '';
 }
+const boards = ['strategy', 'hand'];
+const table = (caption, heads, rows) => `<table class="arcade-leaderboard"><caption class="sr-only">${esc(caption)}</caption><thead><tr>${heads.map(head => `<th scope="col">${esc(head)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 
-/** Public board and private nickname/coin summary; never renders account email. */
-export function mountLeaderboard(root, {client, account, text: t, games, model = {}, urls, onPlay = () => {}, onSelect = () => {}}) {
-  model.arcadeLeaderboard ??= {game: 'blocks'};
-  const state = model.arcadeLeaderboard;
-  let disposed = false, version = 0, controller, status = 'loading', rows = [], message = '', saving = false, profile = null;
+/**
+ * Strategies first, scores played by hand second. The account service judges
+ * both; this page shows nicknames and results, never source or email.
+ */
+export function mountLeaderboard(root, {client, account, text: t, ladder: l, games, model = {}, urls, locale = 'en', onPlay = () => {}, onSelect = () => {}}) {
+  const state = model.arcadeLeaderboard ??= {game: 'snake'};
+  if (!arcadeGameIds.includes(state.game)) state.game = 'snake';
+  if (!boards.includes(state.board)) state.board = 'strategy';
+  if (!['current', 'previous'].includes(state.week)) state.week = 'current';
+  const empty = () => ({status: 'loading', rows: [], mine: null, endsAt: 0});
+  let disposed = false, version = 0, controller, message = '', saving = false, profile = null;
+  let hand = empty(), strategy = empty();
   let draft = client.profile?.nickname || '';
+  const strategyRows = () => strategy.rows.map(row => {
+    const me = strategy.mine?.id === row.id;
+    return `<tr${me ? ' data-me' : ''}><td><bdi>${row.rank}</bdi></td><td><bdi>${esc(row.nickname)}</bdi>${me ? ` <em>${esc(l.you)}</em>` : ''}</td><td><bdi>${row.score}</bdi></td><td><bdi>${row.wins}</bdi></td></tr>`;
+  });
+  const handRows = () => hand.rows.map(row => `<tr><td><bdi>${row.rank}</bdi></td><td><bdi>${esc(row.nickname)}</bdi></td><td><bdi>${row.score}</bdi></td><td><bdi dir="ltr">${clock(row.durationMs)}</bdi></td></tr>`);
+  function results() {
+    const ranked = state.board === 'strategy', view = ranked ? strategy : hand, name = games[arcadeGameIds.indexOf(state.game)];
+    if (view.status === 'loading') return `<p role="status">${esc(ranked ? l.loading : t.loading)}</p>`;
+    if (view.status === 'error') return `<p role="alert">${esc(ranked ? l.errors.default : t.error)}</p><button type="button" class="btn btn-side" data-arcade="retry">${esc(t.retry)}</button>`;
+    if (!view.rows.length) return `<p role="status">${esc(!ranked ? t.empty : state.week === 'current' ? l.empty : l.lastWeekEmpty)}</p>`;
+    return ranked ? table(name, [l.rank, l.player, l.score, l.wins], strategyRows()) : table(name, [t.rank, t.player, t.score, t.time], handRows());
+  }
   function render() {
     if (disposed) return;
-    const signed = !!authId(account), visibleProfile = state.profileOwner === authId(account) ? profile : null;
-    const content = status === 'loading' ? `<p role="status">${esc(t.loading)}</p>`
-      : status === 'error' ? `<p role="alert">${esc(t.error)}</p><button type="button" data-arcade="retry">${esc(t.retry)}</button>`
-      : rows.length ? `<table class="arcade-leaderboard"><caption>${esc(games[arcadeGameIds.indexOf(state.game)])}</caption><thead><tr>${['rank', 'player', 'score', 'time', 'verified'].map(k => `<th scope="col">${esc(t[k])}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><td><bdi>${row.rank}</bdi></td><td><bdi>${esc(row.nickname)}</bdi></td><td><bdi>${row.score}</bdi></td><td><bdi dir="ltr">${clock(row.durationMs)}</bdi></td><td aria-label="${esc(t.verified)}">${pixelIcon('done')}</td></tr>`).join('')}</tbody></table>`
-      : `<p role="status">${esc(t.empty)}</p>`;
-    root.innerHTML = `<section class="arcade-page arcade-ranking"><header><h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p></header><nav class="arcade-tabs" aria-label="${esc(t.game)}">${arcadeGameIds.map((id, i) => `<button type="button" data-arcade-game="${id}" aria-pressed="${id === state.game}">${esc(games[i])}</button>`).join('')}</nav><div class="arcade-results">${content}</div><a data-arcade="play" href="${esc(urls.play)}">${esc(t.startGuest)}</a>${signed ? profileMarkup(visibleProfile, t) + `<form data-arcade-name><label for="arcade-nickname">${esc(t.nickname)}</label><input id="arcade-nickname" name="nickname" autocomplete="nickname" minlength="2" maxlength="48" required value="${esc(draft)}"><small>${esc(t.nicknameHint)}</small><button type="submit"${saving ? ' disabled' : ''}>${esc(t.saveName)}</button></form>` : `<p>${esc(t.login)}</p><a href="${esc(urls.account)}">${esc(t.signIn)}</a>`}<p>${esc(t.publishNote)}</p><p role="status" aria-live="polite">${esc(message)}</p><section class="arcade-rules"><h2>${esc(t.rulesTitle)}</h2><ul>${t.rules.map(rule => `<li>${esc(rule)}</li>`).join('')}</ul></section></section>`;
+    const signed = !!authId(account), visibleProfile = state.profileOwner === authId(account) ? profile : null, ranked = state.board === 'strategy';
+    const weeks = ranked ? `<div class="arcade-weeks"><div role="group" aria-label="${esc(l.title)}">${['current', 'previous'].map(week => `<button type="button" class="tab" data-arcade-week="${week}" aria-pressed="${week === state.week}">${esc(week === 'current' ? l.thisWeek : l.lastWeek)}</button>`).join('')}</div>${strategy.status === 'ready' && state.week === 'current' ? `<p>${esc(ladderReset(l, strategy.endsAt, locale))}</p>` : ''}</div>` : '';
+    const mine = ranked && state.week === 'current' && strategy.mine ? `<p class="arcade-mine">${esc(l.mine.replace('{rank}', strategy.mine.rank).replace('{score}', strategy.mine.score))}</p>` : '';
+    const name = signed ? profileMarkup(visibleProfile, t) + `<form data-arcade-name><label class="field-label" for="arcade-nickname">${esc(t.nickname)}</label><input id="arcade-nickname" name="nickname" autocomplete="nickname" minlength="2" maxlength="48" required value="${esc(draft)}"><button type="submit" class="btn btn-side"${saving ? ' disabled' : ''}>${esc(t.saveName)}</button><small>${esc(t.nicknameHint)} ${esc(t.publishNote)}</small></form>` : `<p>${esc(t.login)}</p><a class="btn btn-side" href="${esc(urls.account)}">${pixelIcon('account')}${esc(t.signIn)}</a>`;
+    root.innerHTML = `<section class="arcade-page arcade-ranking"><h1>${esc(t.title)}</h1><nav class="arcade-boards" aria-label="${esc(t.title)}">${boards.map((id, i) => `<button type="button" class="pick" data-arcade-board="${id}" aria-pressed="${id === state.board}"><strong>${esc(t.boards[i])}</strong><span>${esc(t.boardNotes[i])}</span></button>`).join('')}</nav><nav class="arcade-tabs" aria-label="${esc(t.game)}">${arcadeGameIds.map((id, i) => `<button type="button" class="tab" data-arcade-game="${id}" aria-pressed="${id === state.game}">${esc(games[i])}</button>`).join('')}</nav>${weeks}<div class="arcade-results">${results()}</div>${mine}<div class="btn-row"><a class="btn btn-main" data-arcade="play" href="${esc(urls.play)}">${pixelIcon(ranked ? 'code' : 'gamepad')}${esc(ranked ? t.write : t.startGuest)}</a>${ranked ? `<a class="btn btn-text" data-arcade="arena" href="${esc(urls.arena)}?game=${state.game}">${esc(urls.arenaLabel)}</a>` : ''}</div><section class="arcade-name">${name}<p role="status" aria-live="polite">${esc(message)}</p></section><section class="arcade-rules"><h2>${esc(t.rulesTitle)}</h2><ul>${t.rules.map(rule => `<li>${esc(rule)}</li>`).join('')}</ul></section></section>`;
   }
   async function refresh() {
-    const own = ++version, game = state.game, owner = authId(account);
-    if (state.profileOwner !== owner) { rows = []; profile = null; draft = ''; state.profileOwner = null; }
-    controller?.abort(); controller = new AbortController(); status = 'loading'; render();
-    try {
-      const data = await client.getLeaderboard(game, {signal: controller.signal});
-      if (disposed || own !== version || state.game !== game || owner !== authId(account)) return;
-      rows = data.leaderboard.slice(0, 20); status = 'ready';
-      profile = Object.hasOwn(client, 'profile') ? client.profile : data.profile; state.profileOwner = owner;
-      if (!draft && profile) draft = profile.nickname;
-    } catch (cause) { if (disposed || own !== version) return; status = 'error'; }
-    render();
+    const own = ++version, {game, week} = state, owner = authId(account);
+    if (state.profileOwner !== owner) { profile = null; draft = ''; state.profileOwner = null; }
+    controller?.abort(); controller = new AbortController(); hand = empty(); strategy = empty(); render();
+    const current = () => !disposed && own === version && owner === authId(account), {signal} = controller;
+    await Promise.all([
+      client.getStrategyBoard(game, {previous: week === 'previous', signal}).then(data => {
+        if (current()) strategy = {status: 'ready', rows: data.ladder.slice(0, 20), mine: data.mine, endsAt: data.week.endsAt};
+      }, () => { if (current()) strategy = {...empty(), status: 'error'}; }).then(() => { if (current()) render(); }),
+      client.getLeaderboard(game, {signal}).then(data => {
+        if (!current()) return;
+        hand = {...empty(), status: 'ready', rows: data.leaderboard.slice(0, 20)};
+        profile = Object.hasOwn(client, 'profile') ? client.profile : data.profile; state.profileOwner = owner;
+        if (!draft && profile) draft = profile.nickname;
+      }, () => { if (current()) hand = {...empty(), status: 'error'}; }).then(() => { if (current()) render(); })
+    ]);
   }
+  /** A redraw replaces the pressed button, so put the focus back on it. */
+  const keepFocus = selector => root.querySelector?.(selector)?.focus();
   const click = event => {
     const selected = event.target.closest('[data-arcade-game]')?.dataset.arcadeGame;
-    if (gameId(selected)) { state.game = selected; onSelect(selected); void refresh(); return; }
+    if (gameId(selected)) { state.game = selected; onSelect(selected); void refresh(); keepFocus(`[data-arcade-game="${selected}"]`); return; }
+    const board = event.target.closest('[data-arcade-board]')?.dataset.arcadeBoard;
+    if (boards.includes(board)) { state.board = board; render(); keepFocus(`[data-arcade-board="${board}"]`); return; }
+    const week = event.target.closest('[data-arcade-week]')?.dataset.arcadeWeek;
+    if (week) { if (week !== state.week) { state.week = week; void refresh(); keepFocus(`[data-arcade-week="${week}"]`); } return; }
     const action = event.target.closest('[data-arcade]')?.dataset.arcade;
     if (action === 'retry') void refresh();
-    if (action === 'play') { event.preventDefault(); onPlay(state.game); }
+    if (action === 'play') { event.preventDefault(); onPlay(state.game, state.board); }
   };
   const input = event => { if (event.target.name === 'nickname') draft = event.target.value; };
   const submit = async event => {
@@ -79,7 +110,7 @@ export function mountRankedGame(root, {client, account, text: t, model = {}, get
     const signed = !!authId(account), recording = state.status === 'recording', submitting = state.status === 'submitting';
     const status = message || (recording ? t.recording : submitting ? t.submitting : state.status === 'starting' ? t.starting : state.status === 'submitted' ? t.submitted : state.status === 'limit' ? t.recordLimit : state.status === 'invalid' ? t.recordInvalid : t.practiceOnly);
     const receipt = state.receipt;
-    root.innerHTML = `<section class="arcade-toolbar" aria-label="${esc(t.title)}">${signed ? `<button type="button" data-ranked="start"${recording || submitting || state.status === 'starting' ? ' disabled' : ''}>${esc(t.startRanked)}</button>${recording || state.status === 'submitError' ? `<button type="button" data-ranked="finish">${esc(state.status === 'submitError' ? t.retry : t.finishSubmit)}</button>` : ''}` : `<p>${esc(t.login)}</p><button type="button" data-ranked="login">${esc(t.signIn)}</button><span>${esc(t.startGuest)}</span>`}<p role="status" aria-live="polite">${esc(status)}</p>${receipt && signed ? `<p>${esc(t.verified)} · ${esc(t.score)} <bdi>${receipt.score}</bdi> · ${esc(t.time)} <bdi dir="ltr">${clock(receipt.durationMs)}</bdi></p><p>${esc(t.claimed)}: <bdi>${receipt.awarded}</bdi> ${esc(t.coins)}</p>` : ''}${signed && profileOwner === authId(account) ? profileMarkup(profile, t) : ''}</section>`;
+    root.innerHTML = `<section class="arcade-toolbar" aria-label="${esc(t.title)}">${signed ? `<button type="button" class="btn btn-side" data-ranked="start"${recording || submitting || state.status === 'starting' ? ' disabled' : ''}>${esc(t.startRanked)}</button>${recording || state.status === 'submitError' ? `<button type="button" class="btn btn-side" data-ranked="finish">${esc(state.status === 'submitError' ? t.retry : t.finishSubmit)}</button>` : ''}` : `<p>${esc(t.login)}</p><button type="button" class="btn btn-text" data-ranked="login">${esc(t.signIn)}</button>`}${signed ? `<p role="status" aria-live="polite">${esc(status)}</p>` : ""}${receipt && signed ? `<p>${esc(t.verified)} · ${esc(t.score)} <bdi>${receipt.score}</bdi> · ${esc(t.time)} <bdi dir="ltr">${clock(receipt.durationMs)}</bdi></p><p>${esc(t.claimed)}: <bdi>${receipt.awarded}</bdi> ${esc(t.coins)}</p>` : ''}${signed && profileOwner === authId(account) ? profileMarkup(profile, t) : ''}</section>`;
   }
   async function start() {
     if (disposed || !authId(account) || ['starting', 'recording', 'submitting'].includes(state.status)) return;

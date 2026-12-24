@@ -2,6 +2,7 @@
 // and simulations live in academy.js and arena.js.
 import {pixelIcon} from './pixel-icons.js';
 import {pixelPicture} from './pixel-pictures.js';
+import {ladderError, ladderReceipt, ladderReset} from './ladder-text.js';
 import {academyGames, academyTracks, academyTrack, academyStep, assembleRules, checkRule, runRule, commandTable, cartridgeOf} from './academy.js';
 import {arenaRivals, arenaRivalIds, arenaSeeds, checkStrategy, createStrategyRun, strategyGoals, strategyTick, measure} from './arena.js';
 import {loadAcademy, updateAcademy, passedCount} from './academy-work.js';
@@ -207,16 +208,15 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
   }
   // Player ladder: the server judges every entry on the same openings; the
   // page only ever sees nicknames, scores and an opaque entry id.
-  const ladderError = code => { const e = t.ladder.errors; return code === 'AUTH_REQUIRED' ? t.ladder.signIn : e[code] || (['REPLAY_BUSY', 'RATE_LIMITED', 'TOO_MANY_REQUESTS'].includes(code) ? e.REPLAY_BUSY : e.default); };
+  const why = code => ladderError(t.ladder, code);
   function renderLadder() {
     const box = root.querySelector('[data-ladder]'); if (!box) return;
     const l = t.ladder, current = ladderView === 'current', shown = ladder?.game === game && ladder.week.current === current ? ladder : null;
     const signedIn = !!account?.user, mine = shown?.mine ?? null, rows = shown ? shown.ladder : null;
     const tabs = `<div class="arena-ladder-weeks" role="group" aria-label="${esc(l.title)}">${['current', 'previous'].map(view => `<button type="button" data-ladder-week="${view}" aria-pressed="${view === ladderView}">${esc(view === 'current' ? l.thisWeek : l.lastWeek)}</button>`).join('')}</div>`;
     const head = `<header><h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p></header>${tabs}`;
-    const left = shown && current ? shown.week.endsAt - Date.now() : 0;
-    const when = left > 0 ? new Intl.RelativeTimeFormat(document.documentElement.lang || 'en', {numeric: 'auto'}).format(left >= 86400000 ? Math.ceil(left / 86400000) : Math.max(1, Math.ceil(left / 3600000)), left >= 86400000 ? 'day' : 'hour') : '';
-    const status = !shown || (current && !when) ? '' : `<p class="academy-muted arena-ladder-week">${esc(current ? fill(l.resetIn, {when}) : l.lastWeekNote)}</p>`;
+    const reset = shown && current ? ladderReset(l, shown.week.endsAt, document.documentElement.lang) : '';
+    const status = !shown || (current && !reset) ? '' : `<p class="academy-muted arena-ladder-week">${esc(current ? reset : l.lastWeekNote)}</p>`;
     const actions = !current ? '' : signedIn
       ? `<div class="arena-ladder-actions"><button type="button" class="btn btn-main" data-ladder-submit ${ladderBusy ? 'disabled' : ''}>${esc(l.submit)}</button><span class="academy-muted">${esc(mine ? fill(l.mine, {rank: mine.rank, score: mine.score}) : l.none)}</span></div>`
       : `<div class="arena-ladder-actions"><a class="btn btn-text" href="${esc(accountUrl)}">${esc(l.signIn)}</a></div>`;
@@ -234,19 +234,19 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
     const serial = ++ladderSerial, wanted = game, previous = ladderView === 'previous';
     ladder = null; renderLadder();
     client.getStrategyBoard(wanted, {previous}).then(board => { if (!disposed && serial === ladderSerial && wanted === game) { ladder = board; renderLadder(); } },
-      caught => { if (!disposed && serial === ladderSerial && wanted === game && caught.code !== 'ABORTED') { ladder = {game: wanted, week: {current: !previous, endsAt: 0}, ladder: [], mine: null}; ladderNote = {tone: 'warn', text: ladderError(caught.code)}; renderLadder(); } });
+      caught => { if (!disposed && serial === ladderSerial && wanted === game && caught.code !== 'ABORTED') { ladder = {game: wanted, week: {current: !previous, endsAt: 0}, ladder: [], mine: null}; ladderNote = {tone: 'warn', text: why(caught.code)}; renderLadder(); } });
   }
   function ladderAction(work) {
     if (ladderBusy) return;
     const wanted = game; ladderBusy = true; renderLadder();
     work().then(result => { if (disposed || wanted !== game) return; ladderView = 'current'; ladderBusy = false; ladderNote = result.note; if (result.board) ladder = result.board; duel = result.duel ?? duel; renderLadder(); },
-      caught => { if (disposed || wanted !== game) return; ladderBusy = false; ladderNote = {tone: 'warn', text: ladderError(caught.code)}; renderLadder(); });
+      caught => { if (disposed || wanted !== game) return; ladderBusy = false; ladderNote = {tone: 'warn', text: why(caught.code)}; renderLadder(); });
   }
   function submitLadder() {
     const code = root.querySelector('#arena-editor').value, l = t.ladder;
     ladderNote = {tone: 'info', text: l.submitting}; duel = null;
     ladderAction(() => client.submitStrategy(game, code).then(result => ({board: result.board,
-      note: {tone: 'ok', text: fill(result.improved ? l.submitted : l.kept, {score: result.score, best: result.best, scores: result.scores.join(' + ')})}})));
+      note: {tone: 'ok', text: ladderReceipt(l, result)}})));
   }
   function duelLadder(id) {
     const l = t.ladder, row = ladder?.ladder.find(item => item.id === id);
