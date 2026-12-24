@@ -3,8 +3,8 @@ import {observeProgram} from './program-scene.js';
 import {mailboxBeats} from './mailbox-scene.js';
 // Messages, one idea per step. The learner's code runs on the site's own teaching interpreter.
 export const messageSteps=[
- {id:'send',logs:['7'],require:['send','receive'],dataRequire:['send','receive'],starter:'let mailbox\n?(letter <- mailbox) letter.log()\n',solution:'let mailbox\n?(letter <- mailbox) letter.log()\nmailbox ! 7',
-  example:'let mailbox\nmailbox ! 3\n?(letter <- mailbox) letter.log()',parts:['let mailbox','mailbox ! 3','?(letter <- mailbox)','letter.log()']}
+ {id:'send',logs:['7'],require:['send','receive'],dataRequire:['send','receive'],starter:'let box\n?(mail <- box) mail.log()\n',solution:'let box\n?(mail <- box) mail.log()\nbox ! 7',
+  example:'let box\nbox ! 3\n?(mail <- box) mail.log()',parts:['let box','box ! 3','?(mail <- box)','mail.log()']}
 ];
 export const messageStepIds=messageSteps.map(step=>step.id);
 export function inspectMessage(id,source){

@@ -3128,7 +3128,7 @@
       "passed": "It arrived!",
       "waiting": "With no letter, it simply keeps waiting. That is not an error. Send it one.",
       "wrong": "It got {value}, but this time it hopes for {goal}. Change the number in the letter.",
-      "silent": "The letter was taken, but the board is empty. Is `letter.log()` still there?",
+      "silent": "The letter was taken, but the board is empty. Is `mail.log()` still there?",
       "unread": "The letter is lying in the mailbox and nobody takes it. Put the waiting line back.",
       "shortcut": "The board shows {goal}, but it did not come from a letter. Try sending it.",
       "nothing": "Nothing happened. Put up a mailbox first, then send a letter."
@@ -3147,14 +3147,14 @@
       "send": {
         "title": "Send the robot a letter",
         "goal": "The small robot is waiting by its mailbox. Add one line of code that sends it a {goal}.",
-        "hint": "Add `mailbox ! 7` as the last line. The mailbox goes left of the exclamation mark, the number to send goes right.",
+        "hint": "Add `box ! 7` as the last line. The mailbox goes left of the exclamation mark, the number to send goes right.",
         "predict": "Take a guess: what happens if you run it without sending a letter?",
         "passed": "It arrived!",
         "reflect": "`!` puts a letter in the mailbox, `?` waits beside it. You can write the waiting first: the letter is taken as soon as it arrives.",
         "parts": [
-          "Put up a new mailbox and call it mailbox.",
+          "Put up a new mailbox and call it box.",
           "Send 3 into the mailbox.",
-          "Wait at the mailbox. When a letter comes, take it out and call it letter.",
+          "Wait at the mailbox. When a letter comes, take it out and call it mail.",
           "Show the number from the letter."
         ]
       }

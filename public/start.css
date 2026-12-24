@@ -154,6 +154,7 @@
  .message-picture{gap:10px}
  .message-words{min-height:56px}
  .message-caption{font-size:16px;line-height:1.7}
- .message-editor textarea{font-size:16px}
+ .message-workbench>.start-panel{padding-inline:12px}
+ .message-editor textarea{font-size:16px;padding-inline:14px 6px}
  .message-editor::before{top:calc(16px + var(--line,0)*1.8*16px);height:calc(1.8*16px)}
 }
