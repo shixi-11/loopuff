@@ -4,7 +4,7 @@
 .heist-heading{display:flex;align-items:start;justify-content:space-between;gap:24px;margin-bottom:32px}
 .learning-page .heist-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
 .heist-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
-.heist-theatre{min-width:0}
+.heist-workspace>*{min-width:0}
 .heist-hud{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;margin-bottom:16px}
 .heist-hud>div>span{display:block;margin-bottom:2px;color:var(--ui-muted);font-size:14px}
 .heist-hud bdi{font:600 22px/1.4 var(--mono);font-variant-numeric:tabular-nums}
@@ -39,7 +39,8 @@
 .heist-inputs dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 24px;margin:0 0 12px}
 .heist-inputs dl>div{display:flex;justify-content:space-between;gap:12px;font:15px/1.7 var(--mono);color:var(--ui-muted)}
 .heist-inputs dd{margin:0;color:var(--ui-ink)}
-.heist-help{margin-top:40px}
+.heist-help{margin-top:28px}
+.heist-history{margin-top:12px}
 .heist-help p{max-width:80ch}
 .heist-history ol{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none;font-size:15px}
 .heist-history li{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:560px}
@@ -47,6 +48,7 @@
 .heist-history dl{display:flex;gap:28px;margin:0;font-size:15px}
 .heist-history dl>div{display:flex;gap:12px}
 .heist-history dd{margin:0;font-family:var(--mono)}
+.heist-page>[data-heist-save]:empty{display:none}
 .heist-page>[data-heist-save]{font-size:15px;color:var(--ui-warning)}
 :is(.heist-settings,.pursuit-settings){position:relative;flex:none;z-index:5}
 .learning-page :is(.heist-settings,.pursuit-settings)>summary{display:flex;align-items:center;min-height:44px;padding:0 16px 4px;background:#1b3a44;box-shadow:inset 0 2px #41686c,inset 0 -4px #10262f;color:#dce5df;font:600 15px/1.35 var(--sans);cursor:pointer}

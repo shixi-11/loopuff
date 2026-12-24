@@ -18,7 +18,7 @@ export function landPlane(point, bounds, obstacles, width, height, gap=12){
 export function mountHomePlane(field,button,slot){
  let position=null,relative=null,geometry=null,drag=null,resizeObserver=null;
  const localRect=element=>{const r=element.getBoundingClientRect(),f=field.getBoundingClientRect();return {left:r.left-f.left,right:r.right-f.left,top:r.top-f.top,bottom:r.bottom-f.top};};
- const obstacleSelectors='[data-plane-obstacle],.welcome .eyebrow,.welcome h1,.welcome-copy,.welcome-actions,.first-command,#welcome-foot';
+ const obstacleSelectors='[data-plane-obstacle],.welcome h1,.welcome-copy,.welcome-actions,.first-command,#welcome-foot';
  function measure(){
   const f=field.getBoundingClientRect(),b=button.getBoundingClientRect();
   geometry={width:b.width,height:b.height,bounds:{left:12,right:f.width-12,top:12,bottom:f.height-12},obstacles:[...field.querySelectorAll(obstacleSelectors)].filter(e=>!e.hidden).map(localRect)};

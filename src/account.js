@@ -39,7 +39,7 @@ export function createAccountClient({url,fetchImpl=fetch,onChange=()=>{}}){
 }
 
 const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function mountAccount(root,{client,text:t,locale,saveNote,homeUrl,savesUrl,saveLabel,tokens={},clearTokens=()=>{}}){
+export function mountAccount(root,{client,text:t,locale,homeUrl,savesUrl,saveLabel,tokens={},clearTokens=()=>{}}){
   let disposed=false,busy=false,message='',isError=false;
   const f=client.form;if(locale)client.locale=locale;
   // Tokens from a mail link live only in memory once read, so they do not stay in the address bar or history.
@@ -60,7 +60,7 @@ export function mountAccount(root,{client,text:t,locale,saveNote,homeUrl,savesUr
   function render(){
     if(disposed)return;
     const signed=!!client.user&&f.mode!=='reset';
-    root.innerHTML=`<section class="account-page"><header><h1 id="learning-title">${html(title(signed))}</h1><p class="page-lead">${html(t.intro)}</p></header><div class="account-workspace"><aside class="account-story"><img src="${new URL('../assets/mark.svg?v=pixel-ring-1',import.meta.url).href}" alt="" aria-hidden="true"><p>${html(saveNote)}</p><a class="btn btn-text" data-action="home" href="${html(homeUrl)}">${html(t.guest)}</a></aside><div class="account-form-area">${signed?signedView():formView()}<p class="account-status" role="status" aria-live="polite" data-error="${isError}">${html(message||(!signed&&client.available===false?t.unavailable:''))}</p></div></div></section>`;
+    root.innerHTML=`<section class="account-page"><header><h1 id="learning-title">${html(title(signed))}</h1><p class="page-lead">${html(t.intro)}</p></header><div class="account-workspace"><aside class="account-story"><img src="${new URL('../assets/mark.svg?v=pixel-ring-1',import.meta.url).href}" alt="" aria-hidden="true"><a class="btn btn-text" data-action="home" href="${html(homeUrl)}">${html(t.guest)}</a></aside><div class="account-form-area">${signed?signedView():formView()}<p class="account-status" role="status" aria-live="polite" data-error="${isError}">${html(message||(!signed&&client.available===false?t.unavailable:''))}</p></div></div></section>`;
     if(savesUrl)root.querySelector('.account-story').insertAdjacentHTML('beforeend',`<a class="btn btn-side" data-action="open-saves" href="${html(savesUrl)}">${pixelIcon('save')}${html(saveLabel)}</a>`);
     const password=root.querySelector('#account-password');if(password)password.value=f.password;
     for(const control of root.querySelectorAll('button,input'))control.disabled=busy;
