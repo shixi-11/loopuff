@@ -33,7 +33,7 @@ html{scroll-padding-block-start:112px}
 @media(max-width:760px){
  .masthead .page-navigation{grid-template-columns:repeat(2,minmax(0,1fr))}
  .page-trail a{min-width:44px;min-height:44px}
- .learning-page :is(.guide-crosslink,.guide-map-link,.path-heading>a,.advanced-game-strategies a,.arcade-ranking>a,.text-button){min-width:44px;min-height:44px;display:inline-flex;align-items:center}
+ .learning-page :is(.guide-crosslink,.guide-map-link,.path-heading>a,.advanced-game-strategies a,.arcade-ranking>a){min-width:44px;min-height:44px;display:inline-flex;align-items:center}
  .learning-page .guide-map-link{margin-block:12px;padding-block:8px}
  .pursuit-hud>button,.pursuit-route button,.pursuit-settings>summary{min-height:44px}
  .heist-page>a,.heist-settings a,.pursuit-settings a{min-height:44px;display:inline-flex;align-items:center}

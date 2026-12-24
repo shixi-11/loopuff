@@ -34,6 +34,6 @@ test('every locale explains the six beginning steps and each executable course p
   assert.deepEqual(keys(text.steps),['calculate','change','decide','name','repair','run']);
   assert.deepEqual(keys(text.lessons),course.map(item=>item.id).sort());
   for(const value of [...Object.values(text.steps),...Object.values(text.lessons)])assert.ok(value.trim().length>0,locale);
-  assert.ok(teachingIntroduction(text).includes('data-teach-run'));assert.ok(teachingReading(text,'function').includes(text.lessons.function));
+  assert.ok(teachingIntroduction(text).includes('data-teach-run'));for(const line of text.lessons.function.split('\n'))assert.ok(teachingReading(text,'function').includes(line));
  }
 });

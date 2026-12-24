@@ -8,15 +8,15 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
  const title=event=>event?t.events[event.type==='receive'&&event.channels.length>1?'join':event.type]||t.processing:t.processing;
  const detail=(event,frame)=>{
   if(!event)return '…';
-  if(event.type==='calculate')return `${event.left} ${event.operator} ${event.right} → ${event.value}`;
+  if(event.type==='calculate')return `${event.left} ${event.operator} ${event.right} = ${event.value}`;
   if(event.type==='call'||event.type==='function')return `${event.name}(${(event.args||event.params).join(', ')})`;
-  if(event.type==='call-result')return `${event.name}(…) → ${event.value}`;
+  if(event.type==='call-result')return `${event.name}(…) = ${event.value}`;
   if(event.type==='bind'||event.type==='assign')return event.channel?event.name:`${event.name} = ${event.value}`;
   if(event.type==='channel')return event.name;
   if(event.type==='iteration')return `${event.name} = ${event.value}`;
   if(event.type==='list')return event.value;
-  if(event.type==='send')return `${event.value} → ${frame.channels.find(port=>port.id===event.channel)?.names.join(' / ')||'?'}`;
-  if(event.type==='receive')return event.values.map((value,index)=>`${event.bindings[index]?event.bindings[index]+' ← ':''}${value}`).join(' & ');
+  if(event.type==='send')return `${frame.channels.find(port=>port.id===event.channel)?.names.join(' / ')||'?'} ! ${event.value}`;
+  if(event.type==='receive')return event.values.map((value,index)=>`${event.bindings[index]?event.bindings[index]+' = ':''}${value}`).join(' & ');
   if(event.type==='wait')return event.channels.map(id=>frame.channels.find(port=>port.id===id)?.names.join(' / ')||'?').join(' & ');
   if(event.type==='received-names')return event.bindings.map((name,index)=>name+' = '+event.values[index]).join(', ');
   return event.value??'';
@@ -24,7 +24,7 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
  function paint(){
   if(disposed)return;
   const frame=programFrame(report,cursor),event=frame.event,ended=frame.finished;
-  const field=root.querySelector('.program-world');field.dataset.event=event?.type||'idle';field.dataset.playing=String(playing);
+  const field=root.querySelector('.program-world');field.dataset.event=event?.type||'idle';field.dataset.playing=String(playing);root.querySelector('.program-scene').dataset.ran=String(!!report);
   root.querySelector('[data-scene-input-title]').textContent=frame.channels.length?t.messages:t.inputs;
   root.querySelector('[data-scene-input]').innerHTML=frame.channels.length?frame.channels.map(port=>`<article class="program-port" data-waiting="${frame.waiting.some(wait=>wait.channels.includes(port.id))}"><header>${code(port.label.join(' / ')||'?')}${port.reply?`<small>${esc(t.reply)}</small>`:''}</header><div>${port.messages.length?port.messages.map(message=>`<span class="program-packet" data-message="${message.id}">${code(message.value)}</span>`).join(''):`<small>${esc(t.empty)}</small>`}</div></article>`).join(''):Object.keys(frame.names).length?Object.entries(frame.names).map(([name,value])=>`<div class="program-name">${code(name)}<span>=</span>${code(value)}</div>`).join(''):`<p class="program-empty">${esc(t.emptyInputs)}</p>`;
   root.querySelector('[data-scene-operation-title]').textContent=title(event);root.querySelector('[data-scene-operation]').textContent=detail(event,frame);

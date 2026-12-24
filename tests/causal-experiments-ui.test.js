@@ -12,7 +12,7 @@ function mount(kind,model={}){
 
 test('the link back to the editor stays on the guide despite a root base URL',()=>{
  const m=mount('function');try{
-  const href=m.root.innerHTML.match(/class="text-button causal-own" href="([^"]+)"/)[1];
+  const href=m.root.innerHTML.match(/class="btn btn-text causal-own" href="([^"]+)"/)[1];
   assert.equal(new URL(href,'https://example.com/games/loopuff/').pathname,'/games/loopuff/zh/guide/');
  }finally{m.view.dispose();}
 });

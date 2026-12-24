@@ -6,7 +6,7 @@
  */
 .btn{--face:transparent;--lit:transparent;--foot:transparent;--ink:var(--ui-ink);--drop:4px;position:relative;isolation:isolate;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0;padding:0 18px 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink);font:600 15px/1.35 var(--sans);letter-spacing:0;text-align:center;text-decoration:none;white-space:normal;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--lit) 0 2px,var(--face) 2px calc(100% - var(--drop)),var(--foot) calc(100% - var(--drop)));clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
-.btn .pixel-icon{width:16px;height:16px;vertical-align:0}
+.btn .pixel-icon{vertical-align:0}
 .btn.btn-main{--face:#e8b85c;--lit:#ffdf9a;--foot:#9a6227;--ink:#1f1708;background:none;border:0;box-shadow:none;color:var(--ink)}
 .btn.btn-side{--face:#1b3a44;--lit:#41686c;--foot:#10262f;--ink:#dce5df;background:none;border:0;box-shadow:none;color:var(--ink)}
 .btn.btn-icon{--face:#1b3a44;--lit:#41686c;--foot:#10262f;--ink:#dce5df;background:none;border:0;box-shadow:none;width:44px;padding:0 0 4px;color:var(--ink)}

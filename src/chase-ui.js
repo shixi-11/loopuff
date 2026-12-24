@@ -1,3 +1,4 @@
+import {pixelIcon} from './pixel-icons.js';
 import { chaseRoles, chasePuzzle, newChase, restoreChase, inspectChase, submitChase, advanceChase } from './chase.js';
 import { mountChaseScene } from './chase-scene.js';
 import {progressStorage,browserStorage} from './save-data.js';
@@ -19,15 +20,15 @@ export function mountChase(root,{text:t,errors,reduced}){
     const w=work(),p=chasePuzzle(w.stage);
     report=w.submitted!==null&&w.submitted===w.drafts[w.stage]?inspectChase(state.role,w.stage,w.submitted):null;
     root.innerHTML=`<section class="chase-page"><header class="chase-heading"><div><span class="eyebrow">${html(t.tag)} · <bdi dir="ltr">0${w.stage+1} / 03</bdi></span><h1 id="learning-title">${html(t.title)}</h1><p>${html(t.intro)}</p></div><div class="chase-roles" role="group" aria-label="${html(t.choose)}">${chaseRoles.map(role=>`<button type="button" data-chase-role="${role}" aria-pressed="${state.role===role}"><img src="${asset(role)}" alt="" aria-hidden="true"><span>${html(t[role])}<small><bdi dir="ltr">${state.work[role].cleared.length} / 3</bdi></small></span></button>`).join('')}</div></header>
-    <ol class="vault-path">${t.stages.map((s,i)=>`<li aria-current="${i===w.stage?'step':'false'}" data-cleared="${w.cleared.includes(i)}"><bdi dir="ltr">${w.cleared.includes(i)?'✓':i+1}</bdi><span>${html(s)}</span></li>`).join('')}</ol>
+    <ol class="vault-path">${t.stages.map((s,i)=>`<li aria-current="${i===w.stage?'step':'false'}" data-cleared="${w.cleared.includes(i)}"><bdi dir="ltr">${w.cleared.includes(i)?pixelIcon('done'):i+1}</bdi><span>${html(s)}</span></li>`).join('')}</ol>
     <section class="chase-theatre"><header><h2>${html(t[state.role+'Goal'])}</h2><dl class="chase-legend">${chaseRoles.map(role=>`<div><dt>${html(t[role])}</dt><dd data-position="${role}" dir="ltr">${role==='police'?0:p.gap}</dd></div>`).join('')}<div><dt>${html(t.blocks)}</dt><dd dir="ltr">${p.blocks.join(', ')||'—'}</dd></div></dl></header>
     <div class="chase-scene" data-chase-scene data-scene="loading" tabindex="0" role="group" aria-label="${html(t.sceneControls)}" aria-describedby="chase-controls-note"><canvas aria-hidden="true"></canvas><p class="chase-scene-loading" data-scene-status>${html(t.loading)}</p></div>
-    <div class="chase-controlbar"><div class="chase-practice"><button type="button" class="text-button" data-chase-action="practice" disabled>${html(t.practice)}</button><div role="group" aria-label="${html(t.sceneControls)}" class="chase-moves">${[1,2,3].map(n=>`<button type="button" data-chase-move="${n}" disabled><kbd>${n}</kbd><span>${html(t.moveButton.replace('{n}',n))}</span></button>`).join('')}</div></div><div class="dialog-actions"><button class="text-button" type="button" data-chase-action="pause" hidden>${html(t.pause)}</button><button class="text-button" type="button" data-chase-action="watch" hidden>${html(t.watch)}</button></div></div>
+    <div class="chase-controlbar"><div class="chase-practice"><button type="button" class="btn btn-text" data-chase-action="practice" disabled>${html(t.practice)}</button><div role="group" aria-label="${html(t.sceneControls)}" class="chase-moves">${[1,2,3].map(n=>`<button type="button" data-chase-move="${n}" disabled><kbd>${n}</kbd><span>${html(t.moveButton.replace('{n}',n))}</span></button>`).join('')}</div></div><div class="dialog-actions"><button class="btn btn-text" type="button" data-chase-action="pause" hidden>${html(t.pause)}</button><button class="btn btn-text" type="button" data-chase-action="watch" hidden>${html(t.watch)}</button></div></div>
     <p id="chase-controls-note" class="chase-controls-note">${html(t.practiceHint)}</p><p data-chase-trace role="status" aria-live="polite" class="chase-move"></p>
-    <details class="chase-trace" data-chase-review hidden open><summary>${html(t.debugTitle)}</summary><p>${html(t.debugHint)}</p><div data-chase-debug-controls hidden><p data-chase-debug-count role="status" aria-live="polite"></p><div class="dialog-actions"><button class="text-button" type="button" data-chase-action="debug-back">${html(t.debugBack)}</button><button class="primary" type="button" data-chase-action="debug-next">${html(t.debugNext)}</button><button class="text-button" type="button" data-chase-action="debug-restart">${html(t.debugRestart)}</button></div></div><p data-chase-trace-empty>${html(t.traceEmpty)}</p><ol class="chase-trace-list" data-chase-trace-list tabindex="0" aria-label="${html(t.debugTitle)}"></ol><p data-chase-unused hidden></p></details>
-    <button class="text-button" type="button" data-chase-action="copy-plan" hidden>${html(t.copyPlan)}</button><button class="text-button" type="button" data-chase-action="reload-art" hidden>${html(t.retryArt)}</button></section>
-    <div class="chase-workspace"><section class="chase-console"><form data-chase-form><label for="chase-editor">${html(t.editor)}</label><p>${html(t.signalRule)}</p><textarea id="chase-editor" class="practice-editor" rows="7" maxlength="4096" spellcheck="false" autocapitalize="off" autocomplete="off" dir="ltr" aria-describedby="chase-keyboard">${html(w.drafts[w.stage])}</textarea><small id="chase-keyboard">${html(t.keyboard)}</small><div class="dialog-actions"><button class="primary" type="submit" data-chase-run disabled>${html(t.run)} ↗</button><button class="text-button" type="button" data-chase-action="debug" disabled>${html(t.debug)}</button><button class="text-button" type="button" data-chase-action="reset">${html(t.reset)}</button></div></form></section>
-    <section class="chase-debrief"><div class="chase-feedback" role="status" aria-live="polite"><strong data-chase-status>${html(t.ready)}</strong><p data-chase-detail></p><code data-chase-output dir="ltr"></code></div><button class="primary" type="button" data-chase-action="next" hidden>${html(w.stage===2?t.replay:t.next)} →</button><details class="vault-help" open><summary>${html(t.help)}</summary><p>${html(t.hints[w.stage])}</p><pre dir="ltr">${html(w.stage===0?'3.log();\n3.log()':w.stage===1?'let step = 1;\n(step + 1).log()':'let step = 3;\nstep.log();\n(1 + 1).log()')}</pre><p>${html(t.meaning)}</p></details><details class="vault-help" open><summary>${html(t.rulesTitle)}</summary><p>${html(t.rules)}</p><p>${html(t.clue)}</p></details></section></div><p data-chase-save role="status">${saveFailed?html(t.noSave):''}</p><p class="vault-footnote">${html(t.local)}</p></section>`;
+    <details class="chase-trace" data-chase-review hidden open><summary>${html(t.debugTitle)}</summary><p>${html(t.debugHint)}</p><div data-chase-debug-controls hidden><p data-chase-debug-count role="status" aria-live="polite"></p><div class="dialog-actions"><button class="btn btn-text" type="button" data-chase-action="debug-back">${html(t.debugBack)}</button><button class="btn btn-main" type="button" data-chase-action="debug-next">${html(t.debugNext)}</button><button class="btn btn-text" type="button" data-chase-action="debug-restart">${html(t.debugRestart)}</button></div></div><p data-chase-trace-empty>${html(t.traceEmpty)}</p><ol class="chase-trace-list" data-chase-trace-list tabindex="0" aria-label="${html(t.debugTitle)}"></ol><p data-chase-unused hidden></p></details>
+    <button class="btn btn-text" type="button" data-chase-action="copy-plan" hidden>${html(t.copyPlan)}</button><button class="btn btn-text" type="button" data-chase-action="reload-art" hidden>${html(t.retryArt)}</button></section>
+    <div class="chase-workspace"><section class="chase-console"><form data-chase-form><label for="chase-editor">${html(t.editor)}</label><p>${html(t.signalRule)}</p><textarea id="chase-editor" class="practice-editor" rows="7" maxlength="4096" spellcheck="false" autocapitalize="off" autocomplete="off" dir="ltr" aria-describedby="chase-keyboard">${html(w.drafts[w.stage])}</textarea><small id="chase-keyboard">${html(t.keyboard)}</small><div class="dialog-actions"><button class="btn btn-main" type="submit" data-chase-run disabled>${html(t.run)} ${pixelIcon('next')}</button><button class="btn btn-text" type="button" data-chase-action="debug" disabled>${html(t.debug)}</button><button class="btn btn-text" type="button" data-chase-action="reset">${html(t.reset)}</button></div></form></section>
+    <section class="chase-debrief"><div class="chase-feedback" role="status" aria-live="polite"><strong data-chase-status>${html(t.ready)}</strong><p data-chase-detail></p><code data-chase-output dir="ltr"></code></div><button class="btn btn-main" type="button" data-chase-action="next" hidden>${html(w.stage===2?t.replay:t.next)} ${pixelIcon('next')}</button><details class="vault-help" open><summary>${html(t.help)}</summary><p>${html(t.hints[w.stage])}</p><pre dir="ltr">${html(w.stage===0?'3.log();\n3.log()':w.stage===1?'let step = 1;\n(step + 1).log()':'let step = 3;\nstep.log();\n(1 + 1).log()')}</pre><p>${html(t.meaning)}</p></details><details class="vault-help" open><summary>${html(t.rulesTitle)}</summary><p>${html(t.rules)}</p><p>${html(t.clue)}</p></details></section></div><p data-chase-save role="status">${saveFailed?html(t.noSave):''}</p><p class="vault-footnote">${html(t.local)}</p></section>`;
     const mounted=mountChaseScene(el('[data-chase-scene]'),{role:state.role,puzzle:p,reduced,text:t,onError:()=>{if(disposed||scene!==mounted)return;el('[data-scene-status]').textContent=t.artError;action('reload-art').hidden=false;}});
     scene=mounted;
     mounted.ready.then(ok=>{if(!ok||disposed||scene!==mounted)return;el('[data-scene-status]').hidden=true;controls();});
@@ -54,7 +55,7 @@ export function mountChase(root,{text:t,errors,reduced}){
     el(`[data-chase-role="${state.role}"] small bdi`).textContent=`${work().cleared.length} / 3`;
     for(const [index,item] of [...root.querySelectorAll('.vault-path li')].entries()){
       const cleared=work().cleared.includes(index);item.dataset.cleared=String(cleared);
-      item.querySelector('bdi').textContent=cleared?'✓':index+1;
+      item.querySelector('bdi').innerHTML=cleared?pixelIcon('done'):index+1;
     }
     showTrace(current,current.frames.length);
   }
@@ -74,7 +75,7 @@ export function mountChase(root,{text:t,errors,reduced}){
     el('[data-chase-trace-empty]').hidden=count>0;
     el('[data-chase-trace-list]').innerHTML=current.frames.slice(0,count).map((frame,index)=>{
       const names=Object.entries(frame.output.names).map(([name,value])=>`${name} = ${value}`).join(', ');
-      return `<li${index===count-1?' aria-current="step"':''}><strong>${html(t.traceSignal)} <bdi dir="ltr">${index+1}</bdi></strong><dl><div><dt>${html(t.traceCode)}</dt><dd><code dir="ltr">${html(current.source.slice(frame.output.start,frame.output.end))} → ${html(frame.output.value)}</code>${names?`<small>${html(t.traceBindings)}: <bdi dir="ltr">${html(names)}</bdi></small>`:''}</dd></div><div><dt>${html(t.tracePositions)}</dt><dd>${html(t.police)} <bdi dir="ltr">${frame.police}</bdi> · ${html(t.thief)} <bdi dir="ltr">${frame.thief}</bdi></dd></div><div><dt>${html(t.traceEvent)}</dt><dd>${html(stepReason(current,index))}</dd></div></dl></li>`;
+      return `<li${index===count-1?' aria-current="step"':''}><strong>${html(t.traceSignal)} <bdi dir="ltr">${index+1}</bdi></strong><dl><div><dt>${html(t.traceCode)}</dt><dd><code dir="ltr">${html(current.source.slice(frame.output.start,frame.output.end))} ${pixelIcon('next')} ${html(frame.output.value)}</code>${names?`<small>${html(t.traceBindings)}: <bdi dir="ltr">${html(names)}</bdi></small>`:''}</dd></div><div><dt>${html(t.tracePositions)}</dt><dd>${html(t.police)} <bdi dir="ltr">${frame.police}</bdi> · ${html(t.thief)} <bdi dir="ltr">${frame.thief}</bdi></dd></div><div><dt>${html(t.traceEvent)}</dt><dd>${html(stepReason(current,index))}</dd></div></dl></li>`;
     }).join('');
     const list=el('[data-chase-trace-list]');list.scrollTop=list.scrollHeight;
     const unused=count===current.frames.length?current.logs.length-current.frames.length:0;
@@ -87,7 +88,7 @@ export function mountChase(root,{text:t,errors,reduced}){
     const beginning=start?current.frames[start-1]:initial();
     scene.show(beginning);positions(beginning);showTrace(current,start);
     action('next').hidden=true;action('watch').hidden=true;action('copy-plan').hidden=true;
-    el('[data-chase-status]').textContent=t.running;el('[data-chase-detail]').textContent='';el('[data-chase-output]').textContent=current.logs.join(' → ');
+    el('[data-chase-status]').textContent=t.running;el('[data-chase-detail]').textContent='';el('[data-chase-output]').textContent=current.logs.join(', ');
     for(let i=start;i<current.frames.length;i++){
       trace(current.frames[i],i);
       const completed=await scene.play(i?current.frames[i-1]:initial(),current.frames[i]);
@@ -113,7 +114,7 @@ export function mountChase(root,{text:t,errors,reduced}){
   function submit(event){
     if(!event.target.matches('[data-chase-form]'))return;event.preventDefault();if(playing)return;
     practiceMode=false;const current=submitChase(state,el('#chase-editor').value);persist();render();
-    if(current.frames.length)play(current);else{el('[data-chase-output]').textContent=current.logs.join(' → ');finish(current);}
+    if(current.frames.length)play(current);else{el('[data-chase-output]').textContent=current.logs.join(', ');finish(current);}
   }
   function practiceMove(n){
     const button=el(`button[data-chase-move="${n}"]`);if(!button||button.disabled)return;
@@ -123,7 +124,7 @@ export function mountChase(root,{text:t,errors,reduced}){
   function debugDisplay(){
     const frame=debugCursor?report.frames[debugCursor-1]:initial();scene.show(frame);positions(frame);
     el('[data-chase-status]').textContent=debugCursor?format(t.debugCount,{n:debugCursor,total:report.logs.length}):t.debugReady;
-    el('[data-chase-detail]').textContent='';el('[data-chase-output]').textContent=report.logs.slice(0,debugCursor).join(' → ');
+    el('[data-chase-detail]').textContent='';el('[data-chase-output]').textContent=report.logs.slice(0,debugCursor).join(', ');
     el('[data-chase-trace]').textContent=debugCursor?stepReason(report,debugCursor-1):'';
     delete el('.chase-feedback').dataset.ok;
     for(const name of ['next','watch','copy-plan'])action(name).hidden=true;
@@ -132,7 +133,7 @@ export function mountChase(root,{text:t,errors,reduced}){
   function startDebug(){
     if(playing||action('debug').disabled)return;
     resetDisplay();const current=inspectChase(state.role,work().stage,el('#chase-editor').value);report=current;
-    if(!current.frames.length){el('[data-chase-output]').textContent=current.logs.join(' → ');finish(current);return;}
+    if(!current.frames.length){el('[data-chase-output]').textContent=current.logs.join(', ');finish(current);return;}
     debugMode=true;work().submitted=null;persist();
     el('[data-chase-review]').open=true;debugDisplay();action('debug-next').focus();
   }

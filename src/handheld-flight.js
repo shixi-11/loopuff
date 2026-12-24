@@ -1,3 +1,4 @@
+import {drawPixelIcon} from './pixel-icons.js';
 // Original geometric arcade art and deterministic simulation; no external assets.
 const W=320,H=240,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function random(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
@@ -71,7 +72,7 @@ export function drawFlight(ctx,s,w=W,h=H){
  if(!s.over&&(s.player.shield<=0||Math.floor(s.time*12)%2===0))plane(ctx,s.player.x,s.player.y,false);
  if(s.player.shield>0&&!s.over){ctx.strokeStyle='#76d9f9';ctx.strokeRect(Math.round(s.player.x)-11,Math.round(s.player.y)-12,22,25);}
  for(const fx of s.effects){const r=Math.floor((.36-fx.life)*35)+2;ctx.fillStyle=fx.color;for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(Math.round(fx.x+Math.cos(a)*r),Math.round(fx.y+Math.sin(a)*r),3,3);}}
- ctx.fillStyle='#b3fff4';ctx.font='10px monospace';ctx.textAlign='left';ctx.fillText(String(s.score).padStart(6,'0'),7,12);ctx.textAlign='right';ctx.fillText('♥'.repeat(s.health),313,12);
- if(s.over){ctx.fillStyle='#090f29dd';ctx.fillRect(62,99,196,43);ctx.fillStyle='#e2fffa';ctx.textAlign='center';ctx.font='20px monospace';ctx.fillText('×',160,126);}
+ ctx.fillStyle='#b3fff4';ctx.font='10px monospace';ctx.textAlign='left';ctx.fillText(String(s.score).padStart(6,'0'),7,12);ctx.textAlign='right';for(let i=0;i<s.health;i++)drawPixelIcon(ctx,'heart',303-i*11,4);
+ if(s.over){ctx.fillStyle='#090f29dd';ctx.fillRect(62,99,196,43);ctx.fillStyle='#e2fffa';ctx.textAlign='center';ctx.font='20px monospace';drawPixelIcon(ctx,'wrong',152,113,2);}
  ctx.restore();
 }
