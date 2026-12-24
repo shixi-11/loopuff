@@ -17,7 +17,6 @@ body[data-view=learning] .brand .mark-cockpit{fill:var(--ui-deep)}
 body[data-view=learning] .brand .mark-star{fill:var(--ui-muted)}
 body[data-view=learning] .masthead .page-navigation a{color:var(--ui-muted)}
 body[data-view=learning] .masthead .page-navigation a[aria-current]{color:var(--ui-muted);border-color:var(--ui-line)}
-body[data-view=learning] .language-control select{background-color:var(--ui-deep);color:var(--ui-muted);border-color:var(--ui-line)}
 body[data-view=learning] .nav-button{background:var(--ui-deep);color:var(--ui-muted);border-color:var(--ui-line)}
 body[data-view=learning] .nav-button:hover{background:var(--ui-deep)}
 body[data-view=learning] .page-foot{border-color:var(--ui-line);color:var(--ui-muted);text-shadow:none}
@@ -154,48 +153,43 @@ body[data-view=learning] .course-progress{color:var(--ui-muted);border-color:var
  .nav-label-full{display:none}.nav-label-short{display:inline}
 }
 
-/* Keep the locale picker native while giving its text and chevron a stable box. */
+/* The locale picker stays native. The label carries its globe and arrow, and a hidden
+   copy of the current name sets the width, so no empty space is left beside it. */
+.language-control{position:relative;display:inline-grid;align-items:center;color:var(--ui-muted)}
+.language-control::before{content:attr(data-name);grid-area:1/1;visibility:hidden;padding-inline:38px 34px;font:14px/1.3 var(--sans);white-space:nowrap}
 .language-control select{
+ grid-area:1/1;
+ box-sizing:border-box;
+ width:0;
+ min-width:100%;
+ height:44px;
+ margin:0;
+ padding:0;
+ padding-inline:37px 0;
  appearance:none;
  -webkit-appearance:none;
- width:136px;
- max-width:100%;
- min-height:44px;
- padding:8px 32px 8px 11px;
- border:1px solid color-mix(in srgb,var(--ui-line) 53%,transparent);
- border-radius:7px;
- background-color:var(--ui-panel);
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23c5d8bb' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E");
- background-position:right 10px center;
- background-repeat:no-repeat;
- background-size:12px 8px;
- color:var(--cream);
- line-height:1.3;
- text-overflow:ellipsis;
-}
-.language-control select:focus-visible{
- border-color:var(--ui-line);
-}
-html[dir=rtl] .language-control select{
- direction:rtl;
- padding-inline:11px 32px;
- background-position:left 10px center;
+ border:1px solid #6f8f854d;
+ border-radius:2px;
+ background:#0c1c25;
+ color:#c8d5d0;
+ font:14px/1.3 var(--sans);
  text-align:start;
+ cursor:pointer;
 }
+.language-control select:hover{border-color:var(--ui-line-active)}
+.language-control select:focus-visible{outline:2px solid var(--ui-gold);outline-offset:2px}
+.language-control option{background:#0c1c25;color:#c8d5d0}
+.language-control .pixel-icon{grid-area:1/1;z-index:1;pointer-events:none;margin-inline:12px}
+.language-control .pixel-icon:last-child{justify-self:end}
 @media(max-width:560px){
- .language-control select{
-  width:136px;
-  padding-inline:9px 30px;
- }
- html[dir=rtl] .language-control select{padding-inline:9px 30px}
- .header-controls:has(#pause-button:not([hidden])) .language-control select{width:100px}
+ /* Room for the account link: the globe and arrow stay, the name shows in the open list. */
+ .language-control::before{content:"";padding-inline:28px}
+ .language-control select{padding-inline:56px 0;overflow:hidden}
+ .language-control .pixel-icon{margin-inline:10px}
  #pause-button{min-width:44px}
  .masthead:has(#pause-button:not([hidden])) .brand{gap:6px}
  .masthead:has(#pause-button:not([hidden])) .brand>span{font-size:18px;letter-spacing:1px}
  .masthead:has(#pause-button:not([hidden])) .brand .orbit-mark{width:28px;height:28px}
-}
-@media(max-width:400px){
- body[data-view=learning] .language-control select{max-width:136px}
 }
 /* The account is a full page; the header entry stays compact in every locale. */
 .account-entry{color:var(--ui-muted);border:1px solid var(--ui-line);border-radius:6px;padding:8px 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1.4;text-align:center;max-width:170px}
@@ -227,8 +221,8 @@ body[data-phase=typing] .account-entry,body[data-phase=pause] .account-entry{dis
 .account-note{font-size:15px;line-height:1.8;color:var(--ui-muted);margin:0 0 16px}
 .account-form-area>.text-button{display:block;margin-top:14px;min-height:44px;white-space:normal;text-align:start}
 @media(max-width:700px){.account-workspace{grid-template-columns:1fr;gap:32px}.account-story{order:2;align-items:center;text-align:center;border-top:1px solid var(--ui-line);padding-top:24px}.account-story img{width:80px;height:90px;margin-bottom:12px}.account-page h1{font-size:32px}}
-@media(max-width:560px){.header-controls{gap:8px}.account-entry{font-size:11px;padding:7px 9px;max-width:120px}.header-controls .language-control select{width:112px}body[data-phase=welcome] .masthead .brand>span,body[data-view=learning] .masthead .brand>span{font-size:18px;letter-spacing:1px}body[data-phase=welcome] .masthead .brand .orbit-mark,body[data-view=learning] .masthead .brand .orbit-mark{width:30px;height:30px}}
-@media(max-width:380px){.header-controls .language-control select{width:94px}.account-entry{max-width:106px;padding-inline:6px}.masthead,.masthead:has(.account-entry){column-gap:8px}}
+@media(max-width:560px){.header-controls{gap:8px}.account-entry{font-size:11px;padding:7px 9px;max-width:120px}body[data-phase=welcome] .masthead .brand>span,body[data-view=learning] .masthead .brand>span{font-size:18px;letter-spacing:1px}body[data-phase=welcome] .masthead .brand .orbit-mark,body[data-view=learning] .masthead .brand .orbit-mark{width:30px;height:30px}}
+@media(max-width:380px){.account-entry{max-width:88px;padding-inline:6px}.masthead,.masthead:has(.account-entry){column-gap:8px}}
 
 /* One restrained action colour, with a darker code surface inside each panel. */
 :root{color-scheme:dark;--paper:var(--ui-deep);--ink:var(--ui-panel);--night:var(--ui-deep);--cream:#f2f1ed;--muted:var(--ui-muted);--mint:var(--ui-muted);--line:color-mix(in srgb,var(--ui-line) 40%,transparent)}
@@ -236,7 +230,7 @@ body[data-view=learning] .learning-page{background:radial-gradient(ellipse at 10
 .learning-page .primary,.account-form-area .primary{background:var(--ui-muted);color:var(--ui-deep);border-color:var(--ui-muted)}
 .learning-page .primary:hover,.account-form-area .primary:hover{background:var(--ui-ink)}
 .learning-page .practice-editor{background:var(--ui-deep);color:var(--ui-ink)}
-.language-control select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23bdcbed' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E")}
+
 :is(button,a,input,textarea,select,[tabindex]):focus-visible{outline-color:var(--ui-muted)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 

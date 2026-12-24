@@ -1,4 +1,5 @@
 import {gamePrefix} from './routing.js';
+import {explicitSource} from './source-format.js';
 import {arcadeGameIds, arcadeTickUs} from './arcade-protocol.js';
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -133,7 +134,7 @@ export function createArcadeClient({url, fetchImpl = globalThis.fetch, onChange 
   client.claim = async (lessonId, source, options) => {
     if (!text(lessonId, 256) || typeof source !== 'string' || source.length > 4096) throw error('INVALID_REQUEST');
     const scope = identity;
-    const {data, order} = await request('claim', {lessonId, source}, options);
+    const {data, order} = await request('claim', {lessonId, source: explicitSource(source)}, options);
     requireValid(object(data) && data.passed === true && integer(data.awarded) && profileValid(data.profile));
     acceptMutation(data, order, scope); return data;
   };
@@ -145,7 +146,7 @@ export function createArcadeClient({url, fetchImpl = globalThis.fetch, onChange 
   };
   client.submitStrategy = async (game, source, options) => {
     if (!gameValid(game) || typeof source !== 'string' || !source.trim() || source.length > 4096) throw error('INVALID_STRATEGY');
-    const {data} = await request('strategy-submit', {game, source}, options);
+    const {data} = await request('strategy-submit', {game, source: explicitSource(source)}, options);
     requireValid(object(data) && data.game === game && integer(data.score) && integer(data.best) && typeof data.improved === 'boolean' &&
       Array.isArray(data.scores) && data.scores.length <= 3 && data.scores.every(integer) && strategyBoardValid(data.board, game));
     return data;

@@ -1,3 +1,4 @@
+import {pixelIcon} from './pixel-icons.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function actionAttribute(action){
@@ -7,7 +8,7 @@ function actionAttribute(action){
 
 export function renderLearningNavigation({label,shortLabel=label,href,active=false,items=[]}={}){
  const menuItems=(Array.isArray(items)?items:[]).map(item=>`<a class="learning-navigation-item${item.active?' is-active':''}" href="${esc(item.href)}"${actionAttribute(item.action)}${item.active?' aria-current="page"':''}>${esc(item.label)}</a>`).join('');
- return `<div class="learning-navigation${active?' is-active':''}"><a class="learning-navigation-parent" data-action="open-guide" href="${esc(href)}"${active?' aria-current="page"':''}><span class="nav-label-full">${esc(label)}</span><span class="nav-label-short">${esc(shortLabel)}</span></a><button class="learning-navigation-caret" type="button" data-learning-menu aria-expanded="false" aria-controls="learning-navigation-panel" aria-label="${esc(label)}">⌄</button><div class="learning-navigation-panel" id="learning-navigation-panel" hidden>${menuItems}</div></div>`;
+ return `<div class="learning-navigation${active?' is-active':''}"><a class="learning-navigation-parent" data-action="open-guide" href="${esc(href)}"${active?' aria-current="page"':''}><span class="nav-label-full">${esc(label)}</span><span class="nav-label-short">${esc(shortLabel)}</span></a><button class="learning-navigation-caret" type="button" data-learning-menu aria-expanded="false" aria-controls="learning-navigation-panel" aria-label="${esc(label)}">${pixelIcon('down')}</button><div class="learning-navigation-panel" id="learning-navigation-panel" hidden>${menuItems}</div></div>`;
 }
 
 export function mountLearningNavigation(root){

@@ -6,12 +6,12 @@ import {arcadeTickUs, arcadeActionCooldown} from './arcade-protocol.js';
 const legacyIds = ['run', 'change', 'repair', 'calculate', 'name'];
 export const arcadeLearningSteps = [
   ...legacyIds.map(id => ({...JSON.parse(JSON.stringify(startSteps.find(item => item.id === id))), kind: 'output', game: 'blocks', legacy: true})),
-  {id: 'score', kind: 'output', game: 'blocks', starter: 'if score > 9 then { 0.log() } else { 0.log() }', example: 'if score > 9 then { 1.log() } else { 0.log() }'},
+  {id: 'score', kind: 'output', game: 'blocks', starter: 'if score > 9 then 0.log() else 0.log()', example: 'if score > 9 then 1.log() else 0.log()'},
   {id: 'select', kind: 'game', game: 'blocks', starter: 'choose(1)', example: 'choose(3)'},
-  {id: 'control', kind: 'game', game: 'tanks', starter: 'start()', example: 'start();\nright();\nfire()'},
-  {id: 'repeat', kind: 'game', game: 'blocks', starter: 'start();\nright()', example: 'start();\nfor n in [1, 2, 3] { right() }'},
+  {id: 'control', kind: 'game', game: 'tanks', starter: 'start()', example: 'start()\nright()\nfire()'},
+  {id: 'repeat', kind: 'game', game: 'blocks', starter: 'start()\nright()', example: 'start()\nfor n in [1, 2, 3] { right() }'},
   {id: 'finish', kind: 'game', game: 'flight', starter: 'pause()', example: 'finish()'},
-  {id: 'strategy', kind: 'strategy', game: 'blocks', starter: 'if x < targetX then { left() } else {\n  if x > targetX then { right() } else { drop() }\n}', example: cartridges[0].strategy}
+  {id: 'strategy', kind: 'strategy', game: 'blocks', starter: 'if x < targetX then left()\nelse if x > targetX then right()\nelse drop()', example: 'if x < targetX then right()\nelse if x > targetX then left()\nelse drop()'}
 ];
 export const arcadeLearningIds = arcadeLearningSteps.map(step => step.id);
 export const arcadeScoreInputs = Object.freeze([0, 9, 10, 12, 20]);

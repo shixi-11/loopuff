@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { locales } from '../src/course.js';
+import { startRouteSteps } from '../src/guide-work.js';
 import { pathLocale, selectedLocale, languageUrl, parseRoute, routeUrl } from '../src/routing.js';
 
 test('lesson and result links survive language switches on both hosts',()=>{
@@ -35,13 +36,23 @@ test('language paths win over saved and browser preferences',()=>{
   assert.equal(selectedLocale('https://example.com/',null,['vi-VN']),'vi');
   assert.equal(selectedLocale('https://example.com/',null,['zh-TW']),'zh-Hant');
 });
+test('every starting exercise has a readable address that survives a language change',()=>{
+  for(const [locale]of locales)for(const prefix of ['', '/games/loopuff'])for(const step of startRouteSteps){
+    const url=routeUrl(`https://example.com${prefix}/zh/guide/start/?step=run#code`,locale,'start',step);
+    assert.equal(url.pathname,`${prefix}/${locale}/guide/start/${step}/`);assert.equal(url.search,'');
+    assert.deepEqual(parseRoute(url.pathname),{locale,view:'start',step});
+    assert.equal(languageUrl(url.href,'en').pathname,`${prefix}/en/guide/start/${step}/`);
+  }
+  for(const path of ['/zh/guide/start/unknown/','/zh/guide/start/change/more/','/zh/guide/advance/change/'])assert.equal(parseRoute(path),null);
+  assert.throws(()=>routeUrl('https://example.com/zh/','zh','start','signal'));
+});
 test('build emits localized entry points with canonical metadata',async()=>{
   execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/build.mjs',import.meta.url))],{cwd:fileURLToPath(new URL('../',import.meta.url))});
   for(const [locale]of locales){
     const html=await readFile(new URL(`../dist/${locale}/index.html`,import.meta.url),'utf8');
     assert.ok(html.includes(`https://shixilin.com/games/loopuff/${locale}/`));
     assert.ok(!html.includes('?lang='));
-    for(const suffix of ['levels/','guide/','guide/start/','guide/advance/','guide/compare/','guide/map/','guide/check/','saves/','leaderboard/','play/','play/vault/','play/chase/','play/dispatch/','play/heist/','learn/signal/','learn/names/result/']){
+    for(const suffix of ['levels/','guide/','guide/start/','guide/start/change/','guide/start/strategy/','guide/advance/','guide/compare/','guide/map/','guide/check/','saves/','leaderboard/','play/','play/vault/','play/chase/','play/dispatch/','play/heist/','learn/signal/','learn/names/result/']){
       const page=await readFile(new URL(`../dist/${locale}/${suffix}index.html`,import.meta.url),'utf8');
       assert.ok(page.includes(`https://shixilin.com/games/loopuff/${locale}/${suffix==='levels/'?'play/':suffix}`));
       const navigation=page.match(/<nav id="page-navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];

@@ -9,7 +9,7 @@ body[data-view=learning] .dispatch-missions button{background:#11232b;border-col
 body[data-phase=welcome] .masthead,body[data-view=learning] .masthead,.masthead{background:#08131bf5;border-bottom:1px solid #6c8b8938;backdrop-filter:none}
 .brand .pixel-mark{width:42px;height:42px;flex:none;image-rendering:pixelated;filter:none}
 .brand #brand-name{font-weight:600;letter-spacing:.06em;color:#e1e8df}
-.language-control select,.account-entry{background:#0c1c25!important;border-color:#6f8f854d!important;border-radius:2px!important;color:#c8d5d0!important}
+.account-entry{background:#0c1c25!important;border-color:#6f8f854d!important;border-radius:2px!important;color:#c8d5d0!important}
 .page-navigation a[aria-current=page]{border-color:#b2c4b4!important;color:#e4ece3!important}
 .learning-page{background:#0c1820}.learning-page h1,.learning-page h2{color:#e1e8df}.page-foot{background:#08131b!important;color:#91a8a4!important}
 .primary,.learning-page .primary,body[data-phase=welcome] .welcome-actions .primary,.home-demo .primary{background:#c4d1b8;color:#142125;border:1px solid #c4d1b8;border-radius:2px;box-shadow:3px 3px 0 #253c40;font-weight:600}
