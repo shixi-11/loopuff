@@ -133,6 +133,7 @@ body[data-view=game] .welcome-copy{margin-inline:auto;max-width:610px;color:#ced
 body[data-view=game] .welcome-actions{justify-content:center}
 body[data-view=game] .first-command{justify-content:center}
 .jump-section{min-width:0}
+[data-rewrite-scene]>.jump-section{margin-top:40px}
 .jump-lab{overflow:hidden;background:#071722}
 .jump-lab canvas{display:block;width:100%;image-rendering:pixelated}
 .jump-lab [role=status]{margin:0;padding:12px 18px;min-height:52px;box-sizing:border-box;background:#10242d;color:var(--ui-muted);font-size:15px;line-height:1.8}

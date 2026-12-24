@@ -42,5 +42,6 @@ Validation: 28 automated checks, real desktop mouse drag/drop over controls, key
 - 按钮只有四种，都在 `public/controls.css`：`.btn-main` 每屏一个，`.btn-side` 次要动作，`.btn-text` 文字链接，`.btn-icon` 只有图标。二选一或多选一用 `.pick`，结果分页用 `.tab`。
 - 图标全部是点阵，一格等于 2 个 CSS 像素。原图在 `src/icon-bitmaps.js`，页面用 `pixelIcon(name)`，画布用 `drawPixelIcon()`，样式表用 `--icon-*`。文字里不写箭头、勾叉或表情符号，`tests/pixel-icons.test.js` 会检查。
 - 有方向的图标带 `data-directional`，在从右到左的语言里自动翻转。
-- 学习页共用 `public/page.css` 里的 `.bench`（左边写，右边看结果）、`.page-section`、`.editor` 和 `.field-label`。新页面先用这些，不另写一套。
+- 学习页共用 `public/page.css` 里的 `.bench`（左边写，右边看结果）、`.page-section`、`.editor` 和 `.field-label`。新页面先用这些，不另写一套。关卡进度用 `.step-path`（在 `public/vault.css`）。
+- 保险库（`src/vault-ui.js`）和飞行课（`src/jump.js`）的画面由代码按格画出，放大后每格仍是整块，不用渐变和圆角。
 - 每页一个大标题，下面最多一句话。课程执行画面在运行之前只留一个运行按钮。

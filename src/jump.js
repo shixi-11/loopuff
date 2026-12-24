@@ -32,7 +32,7 @@ export function mountJumpLab(root,{target,text,reduced}){
       const l=Math.round(left*reach),r=Math.round(right*reach),colour=i<1?(goal?'#ffcc68':'#688c89'):i<2?(goal?'#d6782c':'#41686c'):i<6?'#1b3a44':'#132b34';
       paint(x-l,y+i,l+r,1,colour);if(i>1&&i<8)paint(x-l,y+i,2,1,'#284b53');
     });
-    if(goal){paint(x-1,y-9,2,9,'#9fb5b1');paint(x+1,y-9,6,4,'#ffcc68');paint(x+1,y-6,6,1,'#d6782c');}
+    if(goal){const pole=x+Math.round(9*reach);paint(pole,y-14,1,14,'#9fb5b1');paint(pole+1,y-14,6,4,'#ffcc68');paint(pole+1,y-11,6,1,'#d6782c');}
   }
   function draw(progress=0){
     if(disposed)return;
