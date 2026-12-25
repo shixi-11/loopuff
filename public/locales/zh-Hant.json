@@ -1242,6 +1242,16 @@
       "wait": "等待訊息",
       "received-names": "為收到的值命名",
       "log": "記錄輸出"
+    },
+    "mail": {
+      "open": "{name} 是一個新信箱。",
+      "send": "{value} 寄進了 {name}。",
+      "receive": "信到了，取出 {value}。",
+      "join": "信到齊了，一起取出 {value}。",
+      "wait": "信還沒到，先等著。",
+      "waitAll": "信還沒到齊，先等著。",
+      "log": "顯示 {value}。",
+      "ready": "小環等著，執行看看。"
     }
   },
   "heist": {

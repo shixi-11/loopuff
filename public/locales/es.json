@@ -1242,6 +1242,16 @@
       "wait": "Esperar mensajes",
       "received-names": "Nombrar los valores recibidos",
       "log": "Registrar la salida"
+    },
+    "mail": {
+      "open": "{name} es un buzón nuevo.",
+      "send": "{value} entra en {name}.",
+      "receive": "Ha llegado la carta y sale {value}.",
+      "join": "Han llegado todas las cartas y salen juntas: {value}.",
+      "wait": "La carta aún no ha llegado, así que espera.",
+      "waitAll": "Aún falta alguna carta, así que espera.",
+      "log": "Se muestra {value}.",
+      "ready": "Loopy está esperando. Ejecuta el programa."
     }
   },
   "heist": {

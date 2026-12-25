@@ -293,7 +293,8 @@ export const course = [
       ]
     },
     "explanationAnswer": 1,
-    "mode": "lab"
+    "mode": "lab",
+    "mailboxes": 1
   },
   {
     "id": "message",
@@ -337,7 +338,8 @@ export const course = [
         "send"
       ]
     },
-    "mode": "lab"
+    "mode": "lab",
+    "mailboxes": 1
   },
   {
     "id": "join",
@@ -386,7 +388,8 @@ export const course = [
         "add"
       ]
     },
-    "mode": "lab"
+    "mode": "lab",
+    "mailboxes": 2
   },
   {
     "id": "coordination",
@@ -444,7 +447,8 @@ export const course = [
         "call"
       ]
     },
-    "mode": "lab"
+    "mode": "lab",
+    "mailboxes": 2
   }
 ];
 export const locales = [

@@ -1242,6 +1242,16 @@
       "wait": "Chờ tin nhắn",
       "received-names": "Đặt tên cho các giá trị nhận được",
       "log": "Ghi lại đầu ra"
+    },
+    "mail": {
+      "open": "{name} là một hộp thư mới.",
+      "send": "Bỏ {value} vào {name}.",
+      "receive": "Thư đến rồi, lấy ra {value}.",
+      "join": "Thư đã đến đủ, lấy ra cùng lúc {value}.",
+      "wait": "Thư chưa đến nên chờ.",
+      "waitAll": "Thư chưa đến đủ nên chờ.",
+      "log": "Hiện {value}.",
+      "ready": "Loopy đang chờ. Chạy thử xem."
     }
   },
   "heist": {

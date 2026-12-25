@@ -3,11 +3,11 @@
 // Numbers are not part of the art; `text` lists where they belong.
 export const stage = {width: 320, height: 160, ground: 132};
 export const box = {x: 216, slot: [207, 82], window: [210, 105]};
-const CELL = {w: 128, h: 104, x: 50, y: 92}, PUT_X = 159, SIT_X = 148;
+export const CELL = {w: 128, h: 104, x: 50, y: 92}, PUT_X = 159, SIT_X = 148;
 export const HOME_X = 62;
 /** Walking pace, the same from anywhere on the stage. */
 export const walkTime = from => Math.round(Math.abs(PUT_X - from) * 10.5);
-const frames = {walk: 8, put: 8, 'walk-dark': 8, 'sit-dark': 16, 'sit-lit': 16, 'sit-ring': 16, refuse: 10};
+export const frames = {walk: 8, put: 8, 'walk-dark': 8, 'sit-dark': 16, 'sit-lit': 16, 'sit-ring': 16, refuse: 10};
 /** Centre of the ring for each frame, counted from the point the beast stands on. */
 export const tips = {
   'walk': [[31.5,-47.8],[33.0,-47.8],[33.7,-47.8],[33.0,-47.8],[31.5,-47.8],[30.0,-47.8],[29.3,-47.8],[30.0,-47.8]],
@@ -75,11 +75,18 @@ export function draw(state, ms, {value = '', from = -70, inside = ''} = {}) {
 /** Paints one moment onto a 2d canvas context. `images` maps each name in `files` to a loaded image. */
 export function paint(ctx, images, state, ms, options) {
   const {list, text} = draw(state, ms, options);
+  paintLayers(ctx, images, list);
+  return text;
+}
+/** Paints the layers in order. A layer with `flip` faces the other way. */
+export function paintLayers(ctx, images, list) {
   ctx.imageSmoothingEnabled = false;
-  for (const {file, x, y, sx = 0, sw, alpha = 1} of list) {
+  for (const {file, x, y, sx = 0, sw, alpha = 1, flip} of list) {
     const image = images[file]; if (!image.width) continue; const width = sw || image.width;
-    ctx.globalAlpha = alpha; ctx.drawImage(image, sx, 0, width, image.height, x, y, width, image.height);
+    ctx.globalAlpha = alpha;
+    if (flip) { ctx.save(); ctx.translate(x + width, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(image, sx, 0, width, image.height, flip ? 0 : x, y, width, image.height);
+    if (flip) ctx.restore();
   }
   ctx.globalAlpha = 1;
-  return text;
 }

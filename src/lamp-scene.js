@@ -31,7 +31,7 @@ export function sceneShots(run){
 
 const glyphs={0:'0e11191513110e',1:'040c040404040e',2:'0e11010204081f',3:'1f02040201110e',4:'02060a121f0202',5:'1f101e0101110e',6:'0608101e11110e',7:'1f010204080808',8:'0e11110e11110e',9:'0e11110f01020c','-':'0000001f000000','…':'00000000000015'};
 const ink={ring:'#fff0c8',window:'#40220a'};
-function number(ctx,{value,x,y,on}){
+export function number(ctx,{value,x,y,on}){
  const text=/^-?\d{1,3}$/.test(value)&&value.length<4?value:'…',size=[1.5,1.25,.75][text.length-1];
  ctx.fillStyle=ink[on];let left=x-(text.length*6-1)*size/2;const top=y-3.5*size;
  for(const char of text){for(let row=0;row<7;row++){const bits=parseInt(glyphs[char].slice(row*2,row*2+2),16);for(let col=0;col<5;col++)if(bits&(16>>col))ctx.fillRect(left+col*size,top+row*size,size,size);}left+=6*size;}

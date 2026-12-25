@@ -1242,6 +1242,16 @@
       "wait": "Wait for messages",
       "received-names": "Name the received values",
       "log": "Record output"
+    },
+    "mail": {
+      "open": "{name} is a new mailbox.",
+      "send": "{value} goes into {name}.",
+      "receive": "The letter is here. {value} comes out.",
+      "join": "All the letters are here. {value} come out together.",
+      "wait": "The letter is not here yet, so it waits.",
+      "waitAll": "Not every letter is here yet, so it waits.",
+      "log": "It prints {value}.",
+      "ready": "Loopy is waiting. Run it and see."
     }
   },
   "heist": {
