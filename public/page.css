@@ -129,7 +129,8 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 /* A lesson about letters shows its mailboxes before the first run. */
 .lesson-columns .program-scene[data-mail=true]{display:block}
 .lesson-columns .program-scene[data-ran=false][data-mail=true] .program-stage{display:grid}
-.lesson-columns .program-scene[data-ran=false][data-mail=true] .program-code{display:none}
+/* The code is already beside it; it comes back to show where a program stopped. */
+.lesson-columns .program-scene[data-mail=true]:not(:has([data-error=true])) .program-code{display:none}
 .lesson-columns .program-scene[data-ran=false][data-mail=true] .program-controls{margin-top:16px}
 .lesson-verdict>p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--ui-ink)}
 .learning-page .rewrite-outcome{margin:0 0 20px;padding:0;border:0}
