@@ -47,11 +47,11 @@ export const stepLength=step=>lengths[step.said]??1000;
 /** One moment of one step, or of the rest before and after when `step` is null. */
 export function paintNote(ctx,images,{step,at,lamp},ms,clock){
  const {scale}=sceneSize;ctx.setTransform(scale,0,0,scale,0,0);
- const back=[{file:'back',x:0,y:0}],front=[],labels=[];
+ const back=[{file:'back',x:0,y:0}],front=[],top=[],labels=[];
  const add=(to,file,x,y,extra)=>to.push({file,x:Math.round(x),y:Math.round(y),...extra});
  const glow=(x,alpha=1)=>add(back,'ground-light',x-58,stage.ground-11,{alpha});
  const box=(kind,alpha=1)=>add(back,`box-${kind}`,BOX-32,stage.ground-86,{alpha});
- const ring=(x,y,look=0,alpha=1)=>{add(front,'ring',x-24,y-24,{sx:look*48,sw:48,alpha});if(look<2)labels.push({value:String(LAMP),x:Math.round(x),y:Math.round(y),on:'ring'});};
+ const ring=(x,y,look=0,alpha=1)=>{add(top,'ring',x-24,y-24,{sx:look*48,sw:48,alpha});if(look<2)labels.push({value:String(LAMP),x:Math.round(x),y:Math.round(y),on:'ring'});};
  const beast=(name,index,x,flip=false)=>add(front,`beast-${name}`,flip?x+CELL.x-CELL.w:x-CELL.x,stage.ground-CELL.y,{sx:index*CELL.w,sw:CELL.w,flip});
  const ground=spot=>[spots[spot]+30,stage.ground-14];
  const lying=spot=>{const [x,y]=ground(spot);glow(x,.8);ring(x,y);};
@@ -81,7 +81,7 @@ export function paintNote(ctx,images,{step,at,lamp},ms,clock){
  const shown=back.some(item=>item.label);
  paintLayers(ctx,images,back.filter(item=>item.file));
  // The places it can stand on, so steps can be counted.
- ctx.fillStyle='#5d8079';spots.forEach((spot,index)=>{ctx.globalAlpha=index===was.at?1:.45;ctx.fillRect(spot-7,stage.ground+7,14,2);});ctx.globalAlpha=1;
+ ctx.fillStyle='#a9bfba';spots.forEach((spot,index)=>{ctx.globalAlpha=index===was.at?1:.5;ctx.fillRect(spot-7,stage.ground+4,14,2);});ctx.globalAlpha=1;
  if(shown)number(ctx,{value:String(LAMP),x:BOX-6,y:105,on:'window'});
- paintLayers(ctx,images,front);labels.forEach(item=>number(ctx,item));
+ paintLayers(ctx,images,front);paintLayers(ctx,images,top);labels.forEach(item=>number(ctx,item));
 }
