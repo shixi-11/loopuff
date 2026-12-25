@@ -10,15 +10,15 @@ export function mountPlayer(canvas,{reduced={matches:false}}={}){
  const images=loadScene(()=>{loaded=true;frame(performance.now());});
  function frame(time){
   if(disposed||!now)return;
-  const ms=reduced.matches?Infinity:time-began;
+  const ms=reduced.matches||now.still?Infinity:Math.max(0,time-began);
   if(loaded)now.paint(canvas.getContext('2d'),images,ms,reduced.matches?0:time);
-  now.during?.(ms);
   if(ms>=now.length&&!now.over){now.over=true;now.done?.();}
  }
  function tick(time){if(disposed)return;raf=requestAnimationFrame(tick);const beat=Math.floor(time/80);if(beat===drawn||document.hidden)return;drawn=beat;frame(time);}
  if(!reduced.matches)raf=requestAnimationFrame(tick);
  return {
-  play(paint,length,{done,during}={}){now={paint,length,done,during,over:false};began=performance.now();frame(began);},
+  /** `still` shows the last moment at once. */
+  play(paint,length,{done,still=false}={}){now={paint,length,done,still,over:false};began=performance.now();frame(began);},
   dispose(){disposed=true;if(raf)cancelAnimationFrame(raf);},
  };
 }
@@ -26,7 +26,7 @@ export function mountPlayer(canvas,{reduced={matches:false}}={}){
 /** Where the numbers of a run line up, and how long each takes to get there. */
 const HOME=74,SHELF=158,GAP=52,EACH=900;
 export const shelfLength=count=>count*EACH+300;
-/** A run without letters: every printed number leaves the tail and stays. `failed` lowers the light. */
+/** A run without letters: every printed number leaves the tail and stays. `failed` puts the light out. */
 export function paintShelf(values,{failed=false,rest=''}={}){
  return (ctx,images,ms,clock)=>{
   const {scale}=sceneSize;ctx.setTransform(scale,0,0,scale,0,0);
@@ -35,8 +35,9 @@ export function paintShelf(values,{failed=false,rest=''}={}){
   const ring=(x,y,value,look=0)=>{list.push({file:'ring',x:Math.round(x-24),y:Math.round(y-24),sx:look*48,sw:48});if(value!==''&&value!==undefined)labels.push({value:String(value),x:Math.round(x),y:Math.round(y),on:'ring'});};
   const beast=(name,index)=>list.push({file:`beast-${name}`,x:HOME-CELL.x,y:stage.ground-CELL.y,sx:index*CELL.w,sw:CELL.w});
   if(failed){
-   const index=Math.min(9,Math.floor(Math.max(0,ms-250)/90)),[tx,ty]=tips.refuse[index];
-   glow(HOME+tx,1-index*.055);beast('refuse',index);ring(HOME+tx,stage.ground+ty,rest,index>6?1:0);
+   // The light goes out: nothing was printed, so no number stays on show.
+   const index=Math.floor(clock/210)%frames['sit-dark'],[tx,ty]=tips['sit-dark'][index],slip=Math.floor((ms-350)/90);
+   if(slip<6)glow(HOME+tx,Math.min(1,Math.max(0,1-slip/6)));beast('sit-dark',index);if(slip<6)ring(HOME+tx,stage.ground+ty,'',Math.max(0,2+slip));
   }else{
    const next=step<values.length?values[step]:values.length?undefined:rest,held=next!==undefined&&next!=='',name=held?'sit-ring':'sit-dark',index=Math.floor(clock/210)%frames[name],[tx,ty]=tips[name][index];
    const x=HOME+tx,y=stage.ground+ty,way=held&&step<values.length&&ms!==Infinity?Math.max(0,(part-.45)/.55):0,ease=way*way*(3-2*way);
