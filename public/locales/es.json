@@ -250,39 +250,39 @@
       ]
     },
     {
-      "title": "Espera la respuesta de una función",
+      "title": "Espera a que la función conteste",
       "intro": "Haz que la función mande el resultado en una carta de respuesta.",
       "goal": "Llama a boost y muestra su respuesta.",
       "result": "Entra 5 y la respuesta es 7.",
-      "question": "¿Qué permite que result.log() muestre 7?",
+      "question": "¿Por qué result.log() muestra 7?",
       "remix": "Rellena el hueco para mostrar 10.",
-      "remixHint": "La función suma 2 a su entrada.",
+      "remixHint": "La función suma 2 al número que recibe.",
       "independent": "Escribe una función que responda con return !, llámala y muestra 12.",
-      "independentHint": "Usa return ! para la respuesta y después utiliza el resultado de llamar a esa función.",
-      "learned": "Has usado una respuesta de función como dato para quien la llama.",
-      "answerHint": "El cuerpo de una función no devuelve automáticamente su última expresión. Esta función responde de forma explícita.",
+      "independentHint": "Devuelve el resultado con return ! y luego muéstralo.",
+      "learned": "Has hecho que una función conteste y has usado el número de su carta.",
+      "answerHint": "Una función no entrega su resultado por sí sola. Lo devuelve con return !.",
       "answers": [
-        "boost responde con 5 sin modificarlo.",
-        "return ! responde con 5 + 2; quien llama a la función usa ese valor.",
-        "Quien llama a la función siempre sustituye una respuesta ausente por 0."
+        "boost devuelve el 5 tal cual.",
+        "return ! devuelve 5 más 2.",
+        "Si no hay respuesta, cuenta como 0."
       ]
     },
     {
-      "title": "Entrega un mensaje de carga",
+      "title": "Envía una carta",
       "intro": "Envía un número a un buzón y luego recógelo.",
       "goal": "Envía 7 y muéstralo cuando llegue.",
       "result": "El 7 enviado se recogió y recibió el nombre value.",
-      "question": "¿De dónde obtiene value su número?",
+      "question": "¿De dónde sale el número de value?",
       "remix": "Rellena el hueco para mostrar 9.",
-      "remixHint": "Cambia el valor que sigue a !, no el nombre del patrón de recepción.",
+      "remixHint": "Cambia el número que va después de !.",
       "independent": "Envía un número a un buzón y, al recibirlo, muestra 11, si quieres con un cálculo antes.",
-      "independentHint": "Envía 11 directamente o transforma otro número recibido en 11.",
-      "learned": "Has pasado un valor de un emisor a un receptor.",
-      "answerHint": "El nombre del patrón de recepción se vincula al mensaje que llega. No es un contador automático.",
+      "independentHint": "Envía 11 directamente, o envía otro número y conviértelo en 11 al recibirlo.",
+      "learned": "Has enviado un número y lo has vuelto a sacar.",
+      "answerHint": "El número que trae la carta es el número de value.",
       "answers": [
-        "Se vincula al mensaje recibido de parcel.",
-        "Siempre vale 7, se envíe lo que se envíe.",
-        "El nombre del canal se convierte en un número."
+        "Se sacó del buzón parcel.",
+        "Siempre es 7, envíes lo que envíes.",
+        "Es el nombre del buzón convertido en número."
       ]
     },
     {
@@ -290,35 +290,35 @@
       "intro": "Con & esperas dos cartas a la vez, y solo se sigue cuando han llegado las dos.",
       "goal": "Recibe los dos números y muestra el total.",
       "result": "Las dos cartas traen 4 y 6, que suman 10.",
-      "question": "¿Qué ocurre si east aún no ha recibido ningún mensaje?",
+      "question": "¿Qué pasa si en east aún no hay carta?",
       "remix": "Rellena el hueco para que el total sea 12.",
-      "remixHint": "El informe de west sigue siendo 4. Elige la otra parte del total.",
+      "remixHint": "west es 4. ¿Cuánto falta para 12?",
       "independent": "Espera dos cartas a la vez, suma los dos números recibidos y muestra 15.",
-      "independentHint": "Elige dos valores para enviar; también puedes sumar un ajuste fijo tras recibir ambos.",
-      "learned": "Has coordinado dos entradas antes de calcular un resultado.",
-      "answerHint": "& requiere ambos mensajes. No elige el que llegue primero.",
+      "independentHint": "Envía un número a cada buzón para que sumen 15.",
+      "learned": "Has hecho que el programa espere las dos cartas antes de sumar.",
+      "answerHint": "& necesita las dos cartas. No usa la primera que llegue.",
       "answers": [
-        "El receptor espera; su cuerpo aún no se ejecuta.",
-        "El cuerpo usa 0 en lugar del mensaje que falta.",
-        "El primer mensaje se suma dos veces."
+        "Sigue esperando y lo demás aún no se hace.",
+        "La carta que falta cuenta como 0.",
+        "Suma dos veces la primera carta."
       ]
     },
     {
-      "title": "Coordina un informe de despegue",
+      "title": "Reúne y luego decide",
       "intro": "Recibe los dos números, súmalos con una función y decide si hay que añadir 5.",
       "goal": "Recibe los dos números y suma 5 solo si el total es mayor que 12.",
       "result": "El total es 13, mayor que 12, así que se suma 5 y se muestra 18.",
-      "question": "¿Qué recorrido produce el 18 final?",
+      "question": "¿De dónde sale el 18 final?",
       "remix": "Rellena el hueco para mostrar 19.",
-      "remixHint": "Calcula hacia atrás a partir del ajuste final de 5 y mantén la condición en true.",
+      "remixHint": "Resta primero de 19 el 5 que se suma al final.",
       "independent": "Espera dos cartas a la vez, calcula el total con sync fn, decide con if qué mostrar y acaba mostrando 18.",
-      "independentHint": "Elige los valores de los informes, un umbral y un ajuste. Ambos mensajes deben influir en el resultado de la función, y la rama elegida debe calcular su salida a partir de ese resultado.",
-      "learned": "Has conectado comunicación, cálculos reutilizables y una decisión condicional en un mismo programa.",
-      "answerHint": "Sigue el camino de los valores: informes recibidos, resultado de la función, condición, cálculo elegido.",
+      "independentHint": "Tú eliges los números, con cuál comparar y cuánto sumar. Las dos cartas deben contar, y el número que muestres debe salir del total.",
+      "learned": "Has usado cartas, una función e if en un mismo programa.",
+      "answerHint": "Sigue los números: las dos cartas, el total, la comparación y la última suma.",
       "answers": [
-        "Ambos informes suman 13; la rama para true suma 5.",
-        "El receptor siempre muestra 18, sin importar sus mensajes.",
-        "Los dos emisores muestran 9 cada uno."
+        "Las cartas suman 13, que es más que 12, así que se suma 5.",
+        "Muestra 18 llegue lo que llegue.",
+        "Cada buzón muestra 9."
       ]
     }
   ],

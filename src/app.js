@@ -443,7 +443,8 @@ function submitProgram(){
     if(!/^\d+$/.test(state.draft.trim())){feedback('numberRequired');return;}
     const goal={logs:lesson().remix.logs,require:[]};
     const check=assess(source,goal);lastResult=check.result;
-    if(!check.ok){feedback(check.code);return;}
+    // A wrong number is easier to see than to read about.
+    if(!check.ok){if(lesson().mailboxes)programScene?.run();feedback(check.code);return;}
     state.draft='';state.assessedSource=null;openRewrite(source);
   }catch(error){lastResult=null;feedback(error.code==='syntax'?'syntax':error.code==='name'?'nameError':'limit',false,error.code==='syntax'?` ${error.position+1}.`:'');}
 }

@@ -250,39 +250,39 @@
       ]
     },
     {
-      "title": "Warte auf eine Funktionsantwort",
+      "title": "Warte, bis die Funktion antwortet",
       "intro": "Lass eine Funktion ihr Ergebnis als Antwort zurückschicken.",
       "goal": "Ruf boost auf und zeig die Antwort an.",
       "result": "5 geht hinein, die Antwort ist 7.",
-      "question": "Wodurch kann result.log() den Wert 7 ausgeben?",
+      "question": "Warum zeigt result.log() 7 an?",
       "remix": "Füll die Lücke, sodass 10 erscheint.",
-      "remixHint": "Die Funktion addiert 2 zu ihrer Eingabe.",
+      "remixHint": "Die Funktion zählt 2 zu der Zahl dazu, die sie bekommt.",
       "independent": "Schreib eine Funktion, die mit return ! antwortet, ruf sie auf und zeig 12 an.",
-      "independentHint": "Verwende return ! für die Antwort und nutze dann das Ergebnis des Funktionsaufrufs.",
-      "learned": "Du hast eine Funktionsantwort als Daten für den Aufrufer verwendet.",
-      "answerHint": "Ein Funktionsrumpf gibt seinen letzten Ausdruck nicht automatisch zurück. Diese Funktion antwortet ausdrücklich.",
+      "independentHint": "Schick das Ergebnis mit return ! zurück und zeig es an.",
+      "learned": "Du hast eine Funktion antworten lassen und die Zahl aus ihrem Brief benutzt.",
+      "answerHint": "Eine Funktion gibt ihr Ergebnis nicht von selbst heraus. Sie schickt es mit return ! zurück.",
       "answers": [
-        "boost antwortet unverändert mit 5.",
-        "return ! antwortet mit 5 + 2; der Aufrufer verwendet diesen Wert.",
-        "Der Aufrufer ersetzt eine fehlende Antwort immer durch 0."
+        "boost schickt die 5 unverändert zurück.",
+        "return ! schickt 5 plus 2 zurück.",
+        "Kommt keine Antwort, zählt sie als 0."
       ]
     },
     {
-      "title": "Übermittle eine Frachtnachricht",
+      "title": "Verschick einen Brief",
       "intro": "Schick eine Zahl an einen Briefkasten und nimm sie wieder heraus.",
       "goal": "Schick 7 ab und zeig sie an, wenn sie ankommt.",
       "result": "Die abgeschickte 7 wurde herausgenommen und heißt jetzt value.",
-      "question": "Woher erhält value seine Zahl?",
+      "question": "Woher kommt die Zahl in value?",
       "remix": "Füll die Lücke, sodass 9 erscheint.",
-      "remixHint": "Ändere den Wert nach !, nicht den Namen im Empfangsmuster.",
+      "remixHint": "Ändere die Zahl hinter !.",
       "independent": "Schick eine Zahl an einen Briefkasten und zeig nach dem Empfang 11 an, gern auch erst nach einer Rechnung.",
-      "independentHint": "Sende direkt 11 oder rechne eine andere empfangene Zahl in 11 um.",
-      "learned": "Du hast einen Wert von einem Sender an einen Empfänger übergeben.",
-      "answerHint": "Der Name im Empfangsmuster wird an die eingehende Nachricht gebunden. Er ist kein automatischer Zähler.",
+      "independentHint": "Schick gleich 11, oder schick eine andere Zahl und mach nach dem Empfang 11 daraus.",
+      "learned": "Du hast eine Zahl verschickt und wieder herausgeholt.",
+      "answerHint": "Die Zahl im Brief ist auch die Zahl in value.",
       "answers": [
-        "value wird an die von parcel empfangene Nachricht gebunden.",
-        "value ist immer 7, unabhängig von der gesendeten Nachricht.",
-        "Der Kanalname wird in eine Zahl umgewandelt."
+        "Sie wurde aus dem Briefkasten parcel geholt.",
+        "Sie ist immer 7, egal was du schickst.",
+        "Sie ist der Name des Briefkastens als Zahl."
       ]
     },
     {
@@ -290,35 +290,35 @@
       "intro": "Mit & wartest du auf zwei Briefe zugleich, und erst wenn beide da sind, geht es weiter.",
       "goal": "Empfange beide Zahlen und zeig die Summe an.",
       "result": "In den zwei Briefen stehen 4 und 6, zusammen 10.",
-      "question": "Was passiert, wenn auf east noch keine Nachricht eingegangen ist?",
+      "question": "Was passiert, wenn in east noch kein Brief ist?",
       "remix": "Füll die Lücke, sodass die Summe 12 ist.",
-      "remixHint": "Der Bericht auf west bleibt 4. Wähle den anderen Teil der Summe.",
+      "remixHint": "west ist 4. Wie viel fehlt bis 12?",
       "independent": "Warte auf zwei Briefe zugleich, zähl die beiden Zahlen zusammen und zeig 15 an.",
-      "independentHint": "Wähle zwei Sendewerte; nach dem Empfang beider Werte darfst du auch eine feste Zahl addieren.",
-      "learned": "Du hast zwei Eingaben koordiniert, bevor du ein Ergebnis berechnet hast.",
-      "answerHint": "& benötigt beide Nachrichten. Es wählt nicht einfach die zuerst eingetroffene aus.",
+      "independentHint": "Schick in jeden Briefkasten eine Zahl, zusammen 15.",
+      "learned": "Dein Programm hat auf beide Briefe gewartet und dann gerechnet.",
+      "answerHint": "& braucht beide Briefe. Es nimmt nicht einfach den ersten.",
       "answers": [
-        "Der Empfänger wartet; sein Rumpf wird noch nicht ausgeführt.",
-        "Der Rumpf verwendet 0 für die fehlende Nachricht.",
-        "Die erste Nachricht wird zweimal addiert."
+        "Es wartet weiter, der Rest kommt später.",
+        "Der fehlende Brief zählt als 0.",
+        "Der erste Brief wird zweimal gezählt."
       ]
     },
     {
-      "title": "Koordiniere einen Startbericht",
+      "title": "Erst sammeln, dann entscheiden",
       "intro": "Empfange zwei Zahlen, bilde mit einer Funktion die Summe und entscheide dann, ob noch 5 dazukommt.",
       "goal": "Empfange beide Zahlen und zähl nur dann 5 dazu, wenn die Summe größer als 12 ist.",
       "result": "Die Summe ist 13, also größer als 12, darum kommt 5 dazu und 18 erscheint.",
-      "question": "Welcher Ablauf führt zur endgültigen 18?",
+      "question": "Woher kommt die 18 am Ende?",
       "remix": "Füll die Lücke, sodass 19 erscheint.",
-      "remixHint": "Rechne von der abschließenden Addition von 5 rückwärts und sorge dafür, dass die Bedingung true bleibt.",
+      "remixHint": "Zieh von 19 zuerst die 5 ab, die am Ende dazukommt.",
       "independent": "Warte auf zwei Briefe zugleich, bilde die Summe mit sync fn, lass if entscheiden, was erscheint, und zeig am Ende 18 an.",
-      "independentHint": "Wähle Berichtswerte, einen Grenzwert und eine Anpassung. Beide Nachrichten müssen das Funktionsergebnis beeinflussen, und der gewählte Zweig muss daraus seine Ausgabe berechnen.",
-      "learned": "Du hast Kommunikation, wiederverwendbare Berechnungen und eine bedingte Entscheidung in einem Programm verbunden.",
-      "answerHint": "Verfolge die Werte: empfangene Briefe, Ergebnis der Funktion, Bedingung, gewählte Rechnung.",
+      "independentHint": "Du wählst die Zahlen, den Vergleich und was am Ende dazukommt. Beide Briefe müssen zählen, und die angezeigte Zahl muss aus der Summe berechnet sein.",
+      "learned": "Du hast Briefe, eine Funktion und if in einem Programm benutzt.",
+      "answerHint": "Folge den Zahlen: die zwei Briefe, die Summe, der Vergleich, die letzte Rechnung.",
       "answers": [
-        "Beide Berichte ergeben zusammen 13; der Zweig für true addiert 5.",
-        "Der Empfänger gibt unabhängig von seinen Nachrichten immer 18 aus.",
-        "Die beiden Sender geben jeweils 9 aus."
+        "Die Briefe ergeben 13, das ist mehr als 12, also kommt 5 dazu.",
+        "Es erscheint immer 18, egal was ankommt.",
+        "Jeder Briefkasten zeigt 9 an."
       ]
     }
   ],
