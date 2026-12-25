@@ -20,7 +20,7 @@ export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintTex
   missing.hidden=!requirements.length;root.querySelector('[data-rewrite-missing-list]').innerHTML=requirements.map(item=>`<li>${esc(assessmentText.concepts[item.concept])}</li>`).join('');
  }
  const sceneRoot=root.querySelector('[data-rewrite-scene]');
- if(id==='leap')sceneRoot.innerHTML=`<section class="walk-section"><h2 class="field-label">${esc(walkText.target.replace('{n}',task.goal.logs[0]))}</h2><div class="walk-board" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite"></p></div></section>`;
+ if(id==='leap')sceneRoot.innerHTML=`<section class="walk-section"><h2 class="field-label">${esc(walkText.target.replace('{n}',task.goal.logs[0]))}</h2><div class="walk-board" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite" dir="auto"></p></div></section>`;
  const scene=id==='leap'?mountSnakeWalk(sceneRoot.querySelector('.walk-board'),{text:walkText,target:Number(task.goal.logs[0]),reduced}):mountLessonScene(sceneRoot,{text:sceneText,errors:ui,expected:task.goal.logs,getSource,reduced});
  if(id!=='leap')sceneRoot.querySelector('[data-scene-action="run"]').hidden=true;
  function persist(source){
