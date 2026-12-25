@@ -145,7 +145,7 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .complete-facts{display:flex;gap:40px;margin:0}
 .complete-facts dt{font-size:15px;color:var(--ui-muted)}
 .complete-facts dd{margin:4px 0 0;font:600 28px/1.2 var(--mono);color:var(--ui-ink)}
-.jump-section>.field-label{margin-bottom:10px}
+.walk-section>.field-label{margin-bottom:10px}
 .lesson-observation>.btn{margin-top:16px}
 .learning-page .learning-application{margin:0;padding:0;border:0}
 .learning-page .learning-application :is(h2,h3){margin:0 0 8px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}

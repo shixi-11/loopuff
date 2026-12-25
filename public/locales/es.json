@@ -10,7 +10,6 @@
     "map": "Tu ruta",
     "language": "Idioma",
     "sound": "Sonido",
-    "movePlane": "Arrastra para volar. Usa las flechas para moverte; Inicio o Intro para volver.",
     "firstSignal": "Tu primera instrucción",
     "welcomeFoot": "Solo necesitas curiosidad, no experiencia.",
     "learningLoop": "Lee un ejemplo, escribe tu código y explica por qué funciona",
@@ -141,14 +140,14 @@
       "writeHint": "Usa let en la primera línea y el nombre en la segunda."
     },
     {
-      "title": "Vuela a la siguiente isla",
-      "intro": "El avión avanza tantas casillas como el número que muestra el programa.",
-      "goal": "Vuela cinco casillas.",
-      "result": "Se mostró 5 y el avión voló cinco casillas.",
+      "title": "Da de comer a la serpiente",
+      "intro": "La serpiente avanza tantas casillas como el número que muestra el programa.",
+      "goal": "Avanza cinco casillas.",
+      "result": "Se mostró 5 y la serpiente avanzó cinco casillas.",
       "question": "¿Por qué la salida es 5?",
-      "remix": "Rellena el hueco para volar siete casillas.",
+      "remix": "Rellena el hueco para avanzar siete casillas.",
       "remixHint": "2 más el número que falta debe dar 7.",
-      "independent": "Calcula 6 con una suma y vuela a la isla que está a seis casillas.",
+      "independent": "Calcula 6 con una suma y llega a la fruta que está a seis casillas.",
       "independentHint": "Elige dos números que sumen 6. También puedes reutilizar un valor con nombre.",
       "learned": "Has usado la salida de un programa para controlar una acción y comprobar el resultado.",
       "answerHint": "+ suma los números; los paréntesis no añaden ningún valor.",
@@ -157,7 +156,7 @@
         "Une los dígitos para formar 23.",
         "Los paréntesis añaden un punto extra."
       ],
-      "write": "Usa una suma para obtener 4 y vuela cuatro casillas.",
+      "write": "Usa una suma para obtener 4 y avanza cuatro casillas.",
       "writeHint": "Elige dos números que sumen 4."
     },
     {
@@ -417,16 +416,16 @@
     "noReportHint": "Escribe y envía un programa para esta tarea. El resultado se guardará en este navegador.",
     "viewResult": "Ver resultado"
   },
-  "jump": {
+  "snakeWalk": {
     "target": "Objetivo: {n} casillas",
-    "try": "Vuelo de prueba",
-    "ready": "Listo. La isla está a {n} casillas.",
-    "running": "Salida {n}, despegando…",
-    "landed": "Ha volado {n} casillas y aterrizado.",
+    "try": "Probar",
+    "ready": "La fruta está a {n} casillas.",
+    "running": "Salida {n}. La serpiente avanza.",
+    "landed": "Avanzó {n} casillas y se comió la fruta.",
     "short": "{n} casillas no bastan. Cambia el código e inténtalo de nuevo.",
     "long": "{n} casillas es demasiado. Cambia el código e inténtalo de nuevo.",
     "invalid": "Muestra exactamente un entero entre 0 y 12.",
-    "codeError": "El código no se ejecutó. Revisa el programa antes de volar."
+    "codeError": "El código no se ejecutó. Revisa primero el programa."
   },
   "vault": {
     "arcade": "Barrio de juegos",
@@ -459,7 +458,6 @@
     "changed": "El código ha cambiado. Ejecútalo para comprobarlo.",
     "noSave": "Este navegador no ha podido guardar tu progreso.",
     "puzzleTag": "PUZLE · 3 MECANISMOS",
-    "jumpTag": "VUELO · CÓDIGO Y DISTANCIA",
     "enter": "Jugar",
     "stages": [
       {
@@ -1373,7 +1371,7 @@
         "hint": "Puedes usar el mismo nombre dos veces y sumar un número distinto cada vez."
       },
       "leap": {
-        "goal": "Calcula 9 con una suma y vuela nueve casillas.",
+        "goal": "Calcula 9 con una suma y avanza nueve casillas.",
         "hint": "Elige dos números que sumen 9."
       },
       "comparison": {
@@ -1481,9 +1479,9 @@
         "read": "let n = 5 le pone el nombre n al número 5. Después, n + 2 significa 5 + 2. Puedes elegir otro nombre, pero escríbelo siempre igual."
       },
       "leap": {
-        "term": "Distancia: controla un vuelo con un cálculo",
-        "meaning": "Un juego puede leer un número de tu programa y usarlo como la distancia de un vuelo.",
-        "read": "Calcula la distancia y luego muéstrala con .log(). Volar es lo que este juego hace con el número; .log() por sí mismo solo lo registra."
+        "term": "Distancia: calcula cuánto avanza la serpiente",
+        "meaning": "Un juego puede leer un número de tu programa y mover la serpiente ese número de casillas.",
+        "read": "Calcula la distancia y luego muéstrala con .log(). El juego mueve la serpiente; .log() por sí mismo solo registra el número."
       },
       "comparison": {
         "term": "Comparación: comprobar si hay suficiente",
@@ -1493,7 +1491,7 @@
       "branch": {
         "term": "Condiciones: elegir según la situación",
         "meaning": "Como salir cuando hay suficiente combustible y reabastecerse si no lo hay, una condición permite que la computadora elija qué hacer.",
-        "read": "let fuel = 6 registra el combustible como 6. if comprueba fuel > 4. Si se cumple, hace lo que va después de then; si no, lo que va después de else. Este ejemplo muestra 1 o 2; no mueve el avión."
+        "read": "let fuel = 6 registra el combustible como 6. if comprueba fuel > 4. Si se cumple, hace lo que va después de then; si no, lo que va después de else. Este ejemplo muestra 1 o 2."
       },
       "repeat": {
         "term": "Repetición: hacer lo mismo varias veces",
@@ -1769,7 +1767,7 @@
       "signal": ".log() muestra el número que está antes del punto.",
       "addition": "Primero se hace la suma entre paréntesis.\nEl número que sale se lo pasa a .log() para mostrarlo.",
       "names": "La primera línea le pone al 5 el nombre n.\nLa segunda suma con el número que representa n y lo muestra.",
-      "leap": "Primero se hace la suma entre paréntesis y luego se muestra.\nEn esta lección, el avión vuela tantas casillas como el número mostrado.",
+      "leap": "Primero se hace la suma entre paréntesis y luego se muestra.\nEn esta lección, la serpiente avanza tantas casillas como el número mostrado.",
       "comparison": "fuel es el nombre que le damos al 6.\n> compara los números, y la respuesta es true (verdadero) o false (falso).",
       "branch": "if primero compara.\nSi es verdadero hace lo que sigue a then, si no lo que sigue a else, y solo se hace una de las dos partes.",
       "repeat": "for toma los números de la lista en orden, uno cada vez, y lo llama dock.\nLo que hay entre llaves se hace una vez por cada número.",
