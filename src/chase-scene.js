@@ -1,3 +1,4 @@
+import {createPixelStage,stageDot,streetDots} from './pixel-stage.js';
 import {chaseAssets,chaseAtlas,chaseLoadTimeoutMs} from './chase-assets.js';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const ease=t=>t*t*(3-2*t);
@@ -61,63 +62,46 @@ export function chaseMotion(from,to,role,progress){
 }
 
 export function mountChaseScene(root,{role,puzzle,reduced,text,onError=()=>{}}){
-  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d');
+  const canvas=root.querySelector('canvas'),stage=createPixelStage(canvas);
   let art=null,width=0,height=0,raf=0,disposed=false,paused=false,animation=null,playVersion=0;
   let state={police:0,thief:puzzle.gap,poses:{police:0,thief:0},lift:0};
   const ready=loadChaseAssets().then(value=>{if(disposed)return false;art=value;root.dataset.scene='ready';draw();return true;}).catch(()=>{if(!disposed){root.dataset.scene='error';onError();}return false;});
   function size(){
     width=Math.max(1,root.clientWidth);height=clamp(width*.43,290,470);
-    const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-    canvas.style.height=`${height}px`;ctx.setTransform(dpr,0,0,dpr,0,0);draw();
-  }
-  function sprite(kind,index,x,ground,scale,flip=false){
-    const r=art.atlas[kind].frames[index];ctx.save();ctx.translate(x,ground);if(flip)ctx.scale(-1,1);
-    ctx.drawImage(art[kind],...r,-r[2]*scale/2,-r[3]*scale,r[2]*scale,r[3]*scale);ctx.restore();
+    stage.resize(width,height,stageDot(width,height));draw();
   }
   function draw(){
-    if(disposed)return;ctx.clearRect(0,0,width,height);if(!art)return;
-    const unit=Math.min(108,width/7.5),targetHeight=clamp(height*.39,105,178);
-    const margin=Math.max(unit*.9,targetHeight*.85),world=puzzle.finish*unit+margin*2;
+    if(disposed||!art)return;
+    const dot=stage.dot,{rect}=stage,tall=art.atlas[role].frames[0][3]*dot,unit=Math.min(108,width/7.5);
+    const margin=Math.max(unit*.9,tall*.85),world=puzzle.finish*unit+margin*2;
     const middle=(state.police+state.thief)/2*unit+margin,follow=state[role]*unit+margin;
     const followWeight=clamp((Math.abs(state.police-state.thief)*unit-width*.7)/(width*.2),0,1);
     const camera=clamp(middle*(1-followWeight)+follow*followWeight-width*.45,0,Math.max(0,world-width));
-    const x=n=>margin+n*unit-camera,ground=height*.735;
-    const bgScale=Math.max(width/art.street.width,height/art.street.height)*1.14;
-    const bw=art.street.width*bgScale,bh=art.street.height*bgScale;
-    const pan=(camera/Math.max(1,world-width))*(bw-width);
-    // The painted sidewalk's walking line is 70% down the original plate.
-    // Register feet to it instead of letting cover-cropping move the ground.
-    ctx.drawImage(art.street,-pan,ground-bh*.70,bw,bh);
+    const x=n=>margin+n*unit-camera,ground=Math.round(height*.735/dot)*dot;
+    const bw=streetDots.width*dot,bh=streetDots.height*dot,pan=(camera/Math.max(1,world-width))*Math.max(0,bw-width);
+    // The sidewalk's walking line is 70% down the street picture; feet stay on it.
+    stage.begin('#071722');stage.picture(art.street,-pan,ground-bh*streetDots.ground);
     // Paving marks and numbered route stones stay in world space as the camera follows.
-    ctx.font=`600 ${width<600?11:13}px ui-monospace,monospace`;ctx.textAlign='center';
     for(let n=0;n<=puzzle.finish;n++){
       const sx=x(n);if(sx<-30||sx>width+30)continue;
-      ctx.strokeStyle='#e6d5a76b';ctx.beginPath();ctx.moveTo(sx,ground+10);ctx.lineTo(sx,ground+16);ctx.stroke();
-      ctx.fillStyle='#f4e8c9';ctx.fillText(String(n),sx,ground+33);
+      rect(sx,ground+3*dot,dot,3*dot,'#ffe2a0');stage.text(String(n),sx,ground+36);
     }
-    const gateHeight=targetHeight*1.45,gate=art.atlas.props.frames[1];
-    sprite('props',1,x(puzzle.finish),ground+3,gateHeight/gate[3]);
-    for(const n of puzzle.blocks){
-      const r=art.atlas.props.frames[0];sprite('props',0,x(n),ground+3,(targetHeight*.40)/r[3]);
-    }
+    const prop=(index,at)=>stage.figure(art.props,art.atlas.props.frames[index],at,ground+2*dot);
+    prop(1,x(puzzle.finish));
+    for(const n of puzzle.blocks)prop(0,x(n));
     for(const kind of ['police','thief']){
-      const actorScale=targetHeight/art.atlas[kind].frames[0][3];
-      const lift=kind===role?state.lift*targetHeight*.55:0;
-      const captured=state.poses.police===7&&state.poses.thief===6;
-      const sx=x(state[kind])+(captured?(kind==='police'?-.4:.4)*targetHeight:0);
-      ctx.fillStyle='#090f1b66';ctx.beginPath();ctx.ellipse(sx,ground+3,targetHeight*.19*(1-lift/targetHeight*.4),4,0,0,Math.PI*2);ctx.fill();
-      sprite(kind,state.poses[kind],sx,ground-lift,actorScale);
-      ctx.fillStyle=kind===role?'#fff0bc':'#d6e4ff';ctx.font='600 12px system-ui,sans-serif';
-      const head=ground-targetHeight-lift-17;
-      ctx.shadowColor='#080f21';ctx.shadowBlur=4;ctx.fillText(text[kind],sx,Math.max(20,head));ctx.shadowBlur=0;
-      if(kind===role){ctx.fillStyle='#f0cf82';ctx.beginPath();ctx.moveTo(sx-4,head+5);ctx.lineTo(sx+4,head+5);ctx.lineTo(sx,head+10);ctx.fill();}
+      const lift=kind===role?state.lift*tall*.55:0,captured=state.poses.police===7&&state.poses.thief===6;
+      const sx=x(state[kind])+(captured?(kind==='police'?-.4:.4)*tall:0);
+      stage.shadow(sx,ground,26*dot);
+      stage.figure(art[kind],art.atlas[kind].frames[state.poses[kind]],sx,ground+dot-lift);
+      stage.text(text[kind],sx,Math.max(20,ground-tall-lift-10),{colour:kind===role?'#ffcc68':'#dce5df'});
     }
     // Mini route map keeps both actors and offscreen roadblocks observable.
-    const mapWidth=Math.min(260,width-40),mx=width-mapWidth-20,my=height-27;
-    ctx.fillStyle='#0c1425d9';ctx.fillRect(mx-8,my-13,mapWidth+16,27);
-    ctx.strokeStyle='#7a8eae';ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+mapWidth,my);ctx.stroke();
-    for(const n of puzzle.blocks){ctx.fillStyle='#cba764';ctx.fillRect(mx+n/puzzle.finish*mapWidth-2,my-4,4,8);}
-    for(const kind of ['police','thief']){ctx.fillStyle=kind==='police'?'#c8dcff':'#f0cf82';ctx.beginPath();ctx.arc(mx+state[kind]/puzzle.finish*mapWidth,my,4,0,Math.PI*2);ctx.fill();}
+    const mapWidth=Math.min(260,width-40),mx=width-mapWidth-20,my=height-24;
+    rect(mx-8,my-5*dot,mapWidth+16,11*dot,'#071722');rect(mx,my,mapWidth,dot,'#41686c');
+    for(const n of puzzle.blocks)rect(mx+n/puzzle.finish*mapWidth-dot,my-2*dot,2*dot,5*dot,'#d6782c');
+    for(const kind of ['police','thief'])rect(mx+state[kind]/puzzle.finish*mapWidth-dot,my-dot,3*dot,3*dot,kind===role?'#ffcc68':'#dce5df');
+    stage.present();
   }
   function cancel(){
     playVersion++;

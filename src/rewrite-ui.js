@@ -1,10 +1,10 @@
 import {pixelIcon} from './pixel-icons.js';
 import {rewriteTask,inspectRewrite} from './rewrite.js';
 import {mountLessonScene} from './lesson-scene-ui.js';
-import {mountJumpLab} from './jump.js';
+import {mountSnakeWalk} from './snake-walk.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /** An editor beside its result. By default it changes the lesson's program; `page` gives another task. */
-export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintText,jumpText,reduced,getSource,onChange,onIndependent,onDirect=onIndependent,page={}}){
+export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintText,walkText,reduced,getSource,onChange,onIndependent,onDirect=onIndependent,page={}}){
  const {title=t.title,goal=t.tasks[id].goal,hint:hintLine=t.tasks[id].hint,task=rewriteTask(id),inspect=inspectRewrite,ready=t.ready,success=t.success,next:nextLabel=t.next,direct=t.direct,example}=page;let checked=null,disposed=false,serial=0,hintSeen=false;
  root.innerHTML=`<section class="lesson-page-body rewrite-page"><h1 id="learning-title">${esc(title)}</h1><p class="dialog-note">${esc(goal)}</p><div class="lesson-columns"><form id="rewrite-form"><label class="field-label" for="rewrite-editor">${esc(ui.codeLabel)}</label><textarea id="rewrite-editor" class="editor" rows="${Math.max(5,getSource().split('\n').length+2)}" maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">${esc(getSource())}</textarea><div class="btn-row"><button class="btn btn-main" type="submit">${pixelIcon('run')}${esc(t.run)}</button><button class="btn btn-side" type="button" data-rewrite="hint">${esc(t.hint)}</button></div><p class="lesson-hint" data-rewrite-hint hidden tabindex="-1">${esc(hintLine)}</p></form><div class="lesson-verdict">${example?`<h2 class="field-label">${esc(example.label)}</h2><pre class="exercise-code" dir="ltr">${esc(example.source)}</pre>`:''}<p data-rewrite-status role="status" aria-live="polite">${esc(ready)}</p><div class="rewrite-outcome" data-rewrite-outcome hidden><dl><div><dt>${esc(sceneText.expected)}</dt><dd><pre dir="ltr">${esc(task.goal.logs.join(', '))}</pre></dd></div><div><dt>${esc(sceneText.fullOutput)}</dt><dd><pre dir="ltr" data-rewrite-actual></pre></dd></div></dl><div data-rewrite-missing hidden><p>${esc(assessmentText.labels.concepts)}</p><ul data-rewrite-missing-list></ul></div></div><p data-rewrite-save role="status"></p><div class="btn-row"><button class="btn btn-main" type="button" data-rewrite="continue" disabled>${esc(nextLabel)}</button><button class="btn btn-text" type="button" data-rewrite="direct">${esc(direct)}</button></div></div></div><div data-rewrite-scene></div></section>`;
  const status=root.querySelector('[data-rewrite-status]'),next=root.querySelector('[data-rewrite="continue"]');
@@ -20,8 +20,8 @@ export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintTex
   missing.hidden=!requirements.length;root.querySelector('[data-rewrite-missing-list]').innerHTML=requirements.map(item=>`<li>${esc(assessmentText.concepts[item.concept])}</li>`).join('');
  }
  const sceneRoot=root.querySelector('[data-rewrite-scene]');
- if(id==='leap')sceneRoot.innerHTML=`<section class="jump-section"><h2 class="field-label">${esc(jumpText.target.replace('{n}',task.goal.logs[0]))}</h2><div class="jump-lab" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite"></p></div></section>`;
- const scene=id==='leap'?mountJumpLab(sceneRoot.querySelector('.jump-lab'),{text:jumpText,target:Number(task.goal.logs[0]),reduced}):mountLessonScene(sceneRoot,{text:sceneText,errors:ui,expected:task.goal.logs,getSource,reduced});
+ if(id==='leap')sceneRoot.innerHTML=`<section class="walk-section"><h2 class="field-label">${esc(walkText.target.replace('{n}',task.goal.logs[0]))}</h2><div class="walk-board" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite"></p></div></section>`;
+ const scene=id==='leap'?mountSnakeWalk(sceneRoot.querySelector('.walk-board'),{text:walkText,target:Number(task.goal.logs[0]),reduced}):mountLessonScene(sceneRoot,{text:sceneText,errors:ui,expected:task.goal.logs,getSource,reduced});
  if(id!=='leap')sceneRoot.querySelector('[data-scene-action="run"]').hidden=true;
  function persist(source){
   const request=++serial;

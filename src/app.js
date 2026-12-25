@@ -2,8 +2,7 @@ import {pixelIcon} from './pixel-icons.js';
 import { course, locales } from './course.js';
 import { run } from './runner.js';
 import { assessTask as assess, gradeTask as grade } from './assessment.js';
-import { mountJumpLab } from './jump.js';
-import { mountHomePlane } from './home-plane.js';
+import { mountSnakeWalk } from './snake-walk.js';
 import {homeDestination} from './home.js';
 import {homeSections} from './home-ui.js';
 import {mountHandheld} from './handheld-ui.js';
@@ -25,7 +24,6 @@ import {dispatchIds} from './dispatch.js';
 import {lessonApplication,requestedDispatchMission,dispatchMissionUrl,diagnosticAreaUrl} from './learning-transfer.js';
 import {applicationPanel} from './learning-transfer-ui.js';
 import { rememberLesson, lessonWork, readSession } from './progress.js';
-import { arcadeArt } from './arcade-art.js';
 import { createAccountClient, mountAccount } from './account.js';
 import { mountPet } from './pet-ui.js';
 import { mountTvm } from './tvm-ui.js';
@@ -68,7 +66,7 @@ const validLocale=id=>locales.some(([key])=>key===id);
 let lang=selectedLocale(location.href,saved.lang,navigator.languages||[navigator.language]);
 if(!validLocale(lang))lang='en';
 let learningNavigation=null;
-let programScene=null,jumpLab=null,vaultGame=null,chaseGame=null,pursuitGame=null,heistGame=null,dispatchGame=null,accountPage=null,savesPage=null,guidePage=null,guideRoute=null;
+let programScene=null,snakeWalk=null,vaultGame=null,chaseGame=null,pursuitGame=null,heistGame=null,dispatchGame=null,accountPage=null,savesPage=null,guidePage=null,guideRoute=null;
 const savesModel={},diagnosticModel={};
 const guideModel={selected:saved.state?.guideSelected,drafts:readGuideWork(saved.state?.guideWork)};
 const pursuitModel={},heistModel={},tvmModel={},handheldModel={},districtModel={};
@@ -170,7 +168,6 @@ function applyStatic(){
   $('sound-toggle').setAttribute('aria-label',ui('sound'));$('sound-toggle').title=ui('sound');$('sound-toggle').setAttribute('aria-pressed',String(soundEnabled()));
   $('language-label').textContent=ui('language');$('language-select').setAttribute('aria-label',ui('language'));
   $('language-select').innerHTML=locales.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');$('language-select').value=lang;$('language-select').parentElement.dataset.name=locales.find(([id])=>id===lang)[1];
-  $('home-plane').setAttribute('aria-label',ui('movePlane'));$('home-plane').title=ui('movePlane');
   document.querySelector('.header-controls').setAttribute('aria-label',ui('navigation'));
   const navigation=$('page-navigation');
   navigation.hidden=false;navigation.setAttribute('aria-label',ui('navigation'));
@@ -235,7 +232,7 @@ function pageMeta(){
 }
 function render(){
   programScene?.dispose();programScene=null;
-  jumpLab?.dispose();jumpLab=null;
+  snakeWalk?.dispose();snakeWalk=null;
   vaultGame?.dispose();vaultGame=null;
   chaseGame?.dispose();chaseGame=null;
   pursuitGame?.dispose();pursuitGame=null;
@@ -253,8 +250,6 @@ function render(){
   document.body.dataset.phase=phase;
   $('universe').hidden=page;$('learning-page').hidden=!page;
   $('universe').dataset.phase=phase;$('welcome').hidden=phase!=='welcome';$('welcome-foot').hidden=phase!=='welcome';
-  $('home-plane').hidden=true;
-  $('home-flight-field').hidden=true;
   $('home-content').hidden=phase!=='welcome';
   if(phase==='welcome'){
    const homeUrls=Object.fromEntries(['start','advance','play','vault','chase','dispatch','map','compare','tvm'].map(view=>[view,routeUrl(location.href,lang,view).pathname]));
@@ -267,7 +262,6 @@ function render(){
   const pathReturn=new URL(location.href).searchParams.get('path');
   if(['start','advance'].includes(pathReturn)&&['lesson','result','check','compare','dispatch'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-${pathReturn}" href="${routeUrl(location.href,lang,pathReturn).pathname}">${pixelIcon('previous')} ${escape(messages.learningPaths.backPath)}</a></p>`);
   if(diagnosticReturn&&['lesson','result'].includes(view))$('learning-content').insertAdjacentHTML('afterbegin',`<p class="diagnostic-return"><a data-action="open-check" href="${learningRouteUrl(location.href,lang,'check')}">${pixelIcon('previous')} ${escape(messages.diagnosticFeedback.returnToDiagnostic)}</a></p>`);
-  requestAnimationFrame(()=>homePlane.refresh());
 }
 function assessmentPanel(){
   const a=messages.assessment;
@@ -330,12 +324,12 @@ function renderDialog(){
   if(phase==='typing'){
    $('learning-page').dataset.stage='write';$('learning-content').innerHTML=`${trail}<div id="rewrite-page"></div>`;
    state.typed=writtenSource(lesson(),state);state.fragment=0;
-   guidePage=mountRewrite($('rewrite-page'),{id:lesson().id,text:messages.rewrite,ui:messages.ui,sceneText:messages.lessonScene,assessmentText:messages.assessment,hintText:messages.diagnosticFeedback,jumpText:messages.jump,reduced,getSource:()=>state.typed,onChange:value=>{state.typed=value;return save();},onIndependent:()=>move('explain'),onDirect:()=>move('brief'),
+   guidePage=mountRewrite($('rewrite-page'),{id:lesson().id,text:messages.rewrite,ui:messages.ui,sceneText:messages.lessonScene,assessmentText:messages.assessment,hintText:messages.diagnosticFeedback,walkText:messages.snakeWalk,reduced,getSource:()=>state.typed,onChange:value=>{state.typed=value;return save();},onIndependent:()=>move('explain'),onDirect:()=>move('brief'),
     page:{title:ui('independent'),goal:c.write,hint:c.writeHint,task:writeTask(lesson().id),inspect:inspectWrite,ready:ui('writeReady'),success:ui('writeDone'),next:ui('why'),direct:ui('writeBack'),example:{label:messages.arcadeLearning.exampleTitle,source:lesson().source}}});return;
   }
   if(phase==='rewrite'){
    $('learning-page').dataset.stage=phase;$('learning-content').innerHTML=`${trail}<div id="rewrite-page"></div>`;
-   guidePage=mountRewrite($('rewrite-page'),{id:lesson().id,text:messages.rewrite,ui:messages.ui,sceneText:messages.lessonScene,assessmentText:messages.assessment,hintText:messages.diagnosticFeedback,jumpText:messages.jump,reduced,getSource:()=>state.rewriteDraft,onChange:value=>{state.rewriteDraft=value;return save();},onIndependent:()=>{move('independent');$('program-editor')?.focus();}});return;
+   guidePage=mountRewrite($('rewrite-page'),{id:lesson().id,text:messages.rewrite,ui:messages.ui,sceneText:messages.lessonScene,assessmentText:messages.assessment,hintText:messages.diagnosticFeedback,walkText:messages.snakeWalk,reduced,getSource:()=>state.rewriteDraft,onChange:value=>{state.rewriteDraft=value;return save();},onIndependent:()=>{move('independent');$('program-editor')?.focus();}});return;
   }
   if(phase==='heist'){
    $('learning-page').dataset.stage=phase;
@@ -407,26 +401,26 @@ function renderDialog(){
   $('learning-content').innerHTML=trail+(phase==='result'?assessmentPanel():`<div class="lesson-page-body${phase==='complete'&&lessonApplication(lesson().id)?' has-application':''}"><h1 id="learning-title">${escape(title)}</h1>${body}<p class="feedback" id="feedback" role="status" aria-live="polite">${prose(notice)}</p><div id="practice-output" class="practice-output" ${lastResult?'':'hidden'}>${lastResult?escape(ui('output'))+codeBlock(lastResult.logs.join('\n')||ui('noOutput')):''}</div></div>`);
 }
 function observedSource(){return state.phase==='remix'?lesson().remix.template.replace('___',state.draft.trim()):state.phase==='result'?state.assessedSource:state.phase==='independent'?state.draft:lesson().source;}
-/** Where the program plays: its steps, or the jumping aircraft in the lessons that have one. */
+/** Where the program plays: its steps, or the snake in the lesson that has one. */
 function attachLessonScene(){
   const phase=state.phase,root=$('lesson-observation');
   if(!root||phase==='result'&&(state.assessedSource===null||state.assessedSource!==state.draft))return;
   const expected=phase==='remix'?lesson().remix.logs:['independent','result'].includes(phase)?lesson().independent.logs:lesson().logs;
-  if(lesson().world){attachJumpScene(root,Number(expected[0]));return;}
+  if(lesson().world){attachSnakeWalk(root,Number(expected[0]));return;}
   programScene=mountLessonScene(root,{text:messages.lessonScene,errors:messages.ui,expected,getSource:observedSource,reduced});
   if(['output','result'].includes(phase))programScene.run({end:phase==='result',autoplay:phase==='output'});
 }
-function attachJumpScene(slot,target){
-  const j=messages.jump,phase=state.phase;
-  slot.innerHTML=`<section class="jump-section" aria-labelledby="jump-title"><h2 id="jump-title" class="field-label">${escape(j.target.replace('{n}',target))}</h2><div class="jump-lab" id="jump-lab" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite" dir="${lang==='ar'?'rtl':'ltr'}"></p></div></section>`;
-  jumpLab=mountJumpLab($('jump-lab'),{target,text:j,reduced});
-  if(phase==='output')jumpLab.play(run(lesson().source).logs);
-  if(phase==='result'){const report=grade(state.draft,lesson().independent);if(report.result)jumpLab.play(report.result.logs);else jumpLab.error();}
-  if(['independent','remix'].includes(phase))slot.insertAdjacentHTML('beforeend',`<button type="button" class="btn btn-side" data-action="try-jump">${pixelIcon('run')}${escape(j.try)}</button>`);
+function attachSnakeWalk(slot,target){
+  const j=messages.snakeWalk,phase=state.phase;
+  slot.innerHTML=`<section class="walk-section" aria-labelledby="walk-title"><h2 id="walk-title" class="field-label">${escape(j.target.replace('{n}',target))}</h2><div class="walk-board" id="walk-board" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite" dir="${lang==='ar'?'rtl':'ltr'}"></p></div></section>`;
+  snakeWalk=mountSnakeWalk($('walk-board'),{target,text:j,reduced});
+  if(phase==='output')snakeWalk.play(run(lesson().source).logs);
+  if(phase==='result'){const report=grade(state.draft,lesson().independent);if(report.result)snakeWalk.play(report.result.logs);else snakeWalk.error();}
+  if(['independent','remix'].includes(phase))slot.insertAdjacentHTML('beforeend',`<button type="button" class="btn btn-side" data-action="try-walk">${pixelIcon('run')}${escape(j.try)}</button>`);
 }
-function tryJump(){
-  try{const source=state.phase==='remix'?lesson().remix.template.replace('___',state.draft.trim()):state.draft;const result=run(source);jumpLab?.play(result.logs);}
-  catch{jumpLab?.error();}
+function tryWalk(){
+  try{const source=state.phase==='remix'?lesson().remix.template.replace('___',state.draft.trim()):state.draft;const result=run(source);snakeWalk?.play(result.logs);}
+  catch{snakeWalk?.error();}
 }
 function feedback(key,fromLesson=false,suffix=''){
   feedbackState={key,lesson:fromLesson,suffix};notice=(fromLesson?copy()[key]:ui(key))+suffix;
@@ -477,7 +471,7 @@ function enterDistrict(id){
 document.addEventListener('change',event=>{if(event.target.matches('[data-language],#language-select'))changeLanguage(event.target.value);});
 document.addEventListener('input',event=>{if(event.target.id==='program-editor'){
   state.draft=event.target.value;
-  jumpLab?.reset();programScene?.reset();
+  snakeWalk?.reset();programScene?.reset();
   if(state.phase==='independent'&&state.assessedSource!==null){state.assessedSource=null;$('assessment-status').textContent=messages.assessment.changed;document.querySelector('[data-action="view-result"]')?.remove();}
   save();
 }});
@@ -496,7 +490,7 @@ document.addEventListener('click',event=>{
   if(target.dataset.lesson!==undefined){diagnosticReturn=target.dataset.diagnosticReturn==='true';const guideSource=guideModel.drafts[course[Number(target.dataset.lesson)].id];enterLesson(Number(target.dataset.lesson));if(target.dataset.practice==='rewrite')openRewrite(guideSource);else if(target.dataset.practice==='true')move('independent');return;}
   const action=target.dataset.action;
   if(action==='observe-program'){move('predict');return;}
-  if(action==='try-jump'){tryJump();return;}
+  if(action==='try-walk'){tryWalk();return;}
   if(action==='open-account'){move('account');return;}
   if(action==='open-leaderboard'){move('leaderboard');return;}
   if(action==='open-saves'){move('saves');return;}
@@ -532,8 +526,6 @@ $('play-button').onclick=()=>move('play');
 document.querySelector('.brand').onclick=event=>{event.preventDefault();move('welcome');};
 window.addEventListener('popstate',()=>{readRoute();notice='';feedbackState=null;lastResult=null;const locale=parseRoute(location.pathname)?.locale;if(locale&&locale!==lang)changeLanguage(locale);else{render();save();}window.scrollTo(0,0);});
 
-const homePlane=mountHomePlane($('home-flight-field'),$('home-plane'),$('home-plane-slot'));
-new ResizeObserver(()=>homePlane.refresh()).observe($('universe'));
 
 await changeLanguage(lang);
 account.load();

@@ -25,7 +25,7 @@ export const course = [
     prediction:['3','5','23'],predictionAnswer:1,
     remix:{template:'(2 + ___).log()',solution:'5',source:'(2 + 5).log()',logs:['7']},
     independent:{logs:['6'],require:['add'],example:'(2 + 4).log()'},
-    world:{kind:'jump',maximum:12}
+    world:{kind:'snake',maximum:12}
   },
   {
     "id": "comparison",
