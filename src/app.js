@@ -27,6 +27,8 @@ import { rememberLesson, lessonWork, readSession } from './progress.js';
 import { createAccountClient, mountAccount } from './account.js';
 import { mountPet } from './pet-ui.js';
 import { mountTvm } from './tvm-ui.js';
+import { mountFirstNote } from './first-note-ui.js';
+import { mountSigns } from './signs-ui.js';
 import { progressStorage, browserStorage, unavailableStorage } from './save-data.js';
 import { renderHub } from './learning-hub.js';
 import { mountSaves } from './saves-ui.js';
@@ -69,7 +71,7 @@ let learningNavigation=null;
 let programScene=null,snakeWalk=null,vaultGame=null,chaseGame=null,pursuitGame=null,heistGame=null,dispatchGame=null,accountPage=null,savesPage=null,guidePage=null,guideRoute=null;
 const savesModel={},diagnosticModel={};
 const guideModel={selected:saved.state?.guideSelected,drafts:readGuideWork(saved.state?.guideWork)};
-const pursuitModel={},heistModel={},tvmModel={},handheldModel={},districtModel={};
+const pursuitModel={},heistModel={},tvmModel={},firstModel={},handheldModel={},districtModel={};
 let handheldGame=null,districtGame=null,rankedGame=null,leaderboardPage=null,rewardView=null;
 const arcadeModel={};let openStreet=false;let accountIdentity=null;
 const arcade=createArcadeClient({url:location.href});
@@ -102,7 +104,7 @@ function readRoute(){
   if(['play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(route?.view))state.phase=route.view;
   else if(route?.view==='result')state.phase='result';
   else if(route?.view==='levels'){state.phase='play';const target=routeUrl(location.href,lang,'play');target.hash='missions';history.replaceState(null,'',target);}
-  else if(['guide','start','advance','compare','map','build','arena','pet','tvm','check'].includes(route?.view)){if(!['guide','welcome'].includes(state.phase))state.resumePhase=state.phase;state.phase='guide';guideView=route.view;}
+  else if(['guide','start','advance','compare','map','build','arena','pet','tvm','note','signs','check'].includes(route?.view)){if(!['guide','welcome'].includes(state.phase))state.resumePhase=state.phase;state.phase='guide';guideView=route.view;}
   else if(route?.view==='lesson'){
     if(previousLesson!==state.lesson){if(state.phase==='result')state.phase='independent';}
     else if(state.phase==='result')state.phase='independent';
@@ -225,7 +227,7 @@ function choices(items,action){return `<div class="choices">${items.map((text,in
 /** Title, canonical address and indexing of the address now showing. */
 function pageMeta(){
   const view=parseRoute(location.pathname)?.view||'home';
-  document.title=`${ui('name')} · ${view==='start'?messages.arcadeLearning.steps[startStep()]?.title||messages.learningPaths.beginnerTitle:view==='advance'?messages.learningPaths.advancedTitle:view==='check'?messages.diagnostic.title:view==='map'?messages.academy.map.title:view==='build'?messages.academy.title:view==='arena'?messages.academy.arena.title:view==='pet'?messages.pet.title:view==='tvm'?messages.tvm.title:view==='compare'?messages.guideStudio.compareTitle:view==='leaderboard'?messages.leaderboard.title:view==='saves'?messages.saves.title:view==='heist'?messages.heist.title:view==='dispatch'?messages.dispatch.title:view==='chase'?messages.chase.title:view==='account'?messages.account.entry:view==='vault'?messages.vault.title:view==='play'?messages.vault.arcade:view==='result'?messages.assessment.title:view==='levels'?ui('navCourse'):view==='guide'?ui('guide'):view==='lesson'?copy().title:ui('tagline')}`;
+  document.title=`${ui('name')} · ${view==='start'?messages.arcadeLearning.steps[startStep()]?.title||messages.learningPaths.beginnerTitle:view==='advance'?messages.learningPaths.advancedTitle:view==='check'?messages.diagnostic.title:view==='map'?messages.academy.map.title:view==='build'?messages.academy.title:view==='arena'?messages.academy.arena.title:view==='pet'?messages.pet.title:['note','signs'].includes(view)?messages.firstSteps[view].title:view==='tvm'?messages.tvm.title:view==='compare'?messages.guideStudio.compareTitle:view==='leaderboard'?messages.leaderboard.title:view==='saves'?messages.saves.title:view==='heist'?messages.heist.title:view==='dispatch'?messages.dispatch.title:view==='chase'?messages.chase.title:view==='account'?messages.account.entry:view==='vault'?messages.vault.title:view==='play'?messages.vault.arcade:view==='result'?messages.assessment.title:view==='levels'?ui('navCourse'):view==='guide'?ui('guide'):view==='lesson'?copy().title:ui('tagline')}`;
   document.querySelector('link[rel="canonical"]').href=canonicalUrl();
   let robots=document.querySelector('meta[name="robots"]');
   if(view==='result'){if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.append(robots);}robots.content='noindex,follow';}else robots?.remove();
@@ -294,7 +296,9 @@ function renderDialog(){
      return;
     }
     if(guideView==='check'){guidePage=mountDiagnostic($('guide-studio'),{text:messages.diagnostic,feedbackText:messages.diagnosticFeedback,applicationText:messages.learningTransfer,applicationTitles:messages.dispatch.missions.map(m=>m.title),onSelect:area=>{const url=diagnosticAreaUrl(location.href,lang,area);if(location.href!==url.href)history.replaceState(null,'',url);},ui:messages.ui,errors:messages.ui,concepts:messages.assessment.concepts,statuses:messages.assessment,lessons:Object.fromEntries(course.map((l,i)=>[l.id,messages.lessons[i]])),initial:state.diagnostic,model:diagnosticModel,onPassed:(id,source)=>showReward('diagnostic:'+id,source),reduced,urls:{home:routeUrl(location.href,lang,'home').pathname,guide:routeUrl(location.href,lang,'guide').pathname,map:routeUrl(location.href,lang,'map').pathname,saves:routeUrl(location.href,lang,'saves').pathname,lesson:id=>learningRouteUrl(location.href,lang,'lesson',id),application:mission=>dispatchMissionUrl(location.href,lang,mission).href},onChange:value=>{state.diagnostic=value;return save();}});return;}
-    if(['pet','tvm','map'].includes(guideView))$('guide-studio').insertAdjacentHTML('beforebegin',`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(guideView==='pet'?messages.pet.title:guideView==='tvm'?messages.tvm.title:messages.academy.map.title)}</span></nav>`);
+    if(['pet','tvm','map','note','signs'].includes(guideView))$('guide-studio').insertAdjacentHTML('beforebegin',`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(guideView==='pet'?messages.pet.title:guideView==='tvm'?messages.tvm.title:messages.firstSteps?.[guideView]?.title??messages.academy.map.title)}</span></nav>`);
+    if(guideView==='note'){guidePage=mountFirstNote($('guide-studio'),{text:messages.firstSteps.note,model:firstModel,common:messages.arcadeLearning,reduced,next:{href:routeUrl(location.href,lang,'signs').pathname}});return;}
+    if(guideView==='signs'){guidePage=mountSigns($('guide-studio'),{text:messages.firstSteps.signs,model:firstModel,reduced,links:[{href:routeUrl(location.href,lang,'start').pathname,label:messages.learningPaths.beginnerTitle},{href:routeUrl(location.href,lang,'note').pathname,label:messages.firstSteps.note.title}]});return;}
     if(guideView==='tvm'){guidePage=mountTvm($('guide-studio'),{text:messages.tvm,model:tvmModel,common:messages.arcadeLearning,errors:messages.ui,reduced,links:[{action:'open-pet',label:messages.pet.title,href:routeUrl(location.href,lang,'pet').pathname}],lesson:{label:messages.lessons[course.findIndex(item=>item.id==='message')].title,href:learningRouteUrl(location.href,lang,'lesson','message')}});return;}
     if(guideView==='pet'){guidePage=mountPet($('guide-studio'),{text:messages.pet,uiErrors:messages.ui});return;}
     if(['map','build','arena'].includes(guideView)){

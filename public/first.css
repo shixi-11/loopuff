@@ -1,0 +1,77 @@
+/* The first two pages: one picture, one thing to do beside it. */
+.first-page{color:var(--ui-ink)}
+.first-page :is(h1,h2,p,ol,pre){margin:0}
+.learning-page .first-head h1{margin:0 0 8px;font-size:36px;line-height:1.4}
+.first-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:28px 0 0}
+.first-picks .pick{font:16px/1.5 var(--sans);color:var(--ui-muted)}
+.first-picks .pick[aria-pressed=true]{color:#fff0be}
+.first-picks .pick[data-done]::after{width:16px;height:16px;margin-top:-8px;background:var(--ui-positive);box-shadow:none;-webkit-mask:var(--icon-done) center/16px no-repeat;mask:var(--icon-done) center/16px no-repeat}
+.first-bench{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;margin-top:24px;background:#071722;scroll-margin-top:16px}
+.first-picture{display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
+.first-picture canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;background:#030a12}
+.first-caption{display:flex;align-items:center;flex:1;box-sizing:border-box;min-height:84px;padding:14px 24px;font-size:18px;line-height:1.65;text-wrap:pretty}
+.first-caption{display:block;align-content:center}
+.first-caption:focus{outline:0}
+.first-page code{font:.95em/1 var(--mono);color:#ffdf9a;unicode-bidi:isolate;white-space:nowrap}
+.first-caption[data-tone=right]{color:var(--ui-positive)}
+.first-caption[data-tone=wrong]{color:var(--ui-warning)}
+.first-work{display:flex;flex-direction:column;gap:18px;min-width:0;padding:24px 28px 28px;box-sizing:border-box}
+.learning-page .first-work h2{font:400 24px/1.45 var(--display);color:var(--ui-ink);text-wrap:balance}
+.first-work [hidden]{display:none!important}
+
+/* The note is the one light thing on the page. */
+.note-paper{flex:1;min-height:212px;padding:12px 18px;box-sizing:border-box;background:#e6d3a3;color:#2a1d0a;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.note-paper:focus-within{background:#f0dfb2}
+.note-lines{list-style:none;padding:0;counter-reset:line;columns:1}
+.note-lines li[data-line]{counter-increment:line;display:flex;align-items:center;gap:12px;min-height:36px;padding-inline-start:4px;border-bottom:2px solid #cbb581;font-size:17px;line-height:1.4}
+.note-lines li[data-line]::before{content:counter(line);min-width:22px;font:400 18px/1 var(--display);color:#8a6a33}
+.note-lines li>span{flex:1}
+.note-lines li[data-on]{background:#ffcc68;border-color:#c98a2b}
+.note-lines button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:36px;margin:0;padding:0;border:0;background:none;color:#a58647;cursor:pointer}
+.note-lines button:hover{color:#5c3b0c}
+.note-lines button:focus-visible{outline:2px solid #5c3b0c;outline-offset:-4px}
+.note-empty{padding:4px;color:#7a5d2c;font-size:16px;line-height:1.7}
+.note-code{position:relative;overflow:hidden}
+.note-code :is(pre,textarea){box-sizing:border-box;width:100%;padding:4px;border:0;background:none;font:20px/1.75 var(--mono);white-space:pre;tab-size:2}
+.note-code pre{position:absolute;inset:0;color:transparent;pointer-events:none}
+.note-code mark{background:#ffcc68;color:transparent;box-shadow:0 0 0 3px #ffcc68}
+.learning-page .note-code textarea{position:relative;display:block;resize:none;min-height:0;margin:0;color:#2a1d0a;caret-color:#2a1d0a;overflow:auto;outline:0;box-shadow:none}
+.note-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.note-keys .btn{width:100%}
+
+/* Signs as keys. */
+.sign-board{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:28px}
+.sign-board p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--ui-muted)}
+.sign-board>div>div,.hole-keys{display:flex;flex-wrap:wrap;gap:8px}
+.sign-key{position:relative;isolation:isolate;min-width:48px;min-height:48px;margin:0;padding:0 12px 6px;border:0;background:none;color:#dce5df;font:600 18px/1 var(--mono);cursor:pointer}
+.sign-key::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#41686c 0 2px,#1b3a44 2px calc(100% - 6px),#10262f calc(100% - 6px));clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
+.sign-key:hover::before{background:linear-gradient(#688c89 0 2px,#25505b 2px calc(100% - 6px),#17343e calc(100% - 6px))}
+.sign-key[aria-pressed=true]{color:#1f1708;padding-bottom:2px}
+.sign-key[aria-pressed=true]::before{inset-block-start:3px;background:linear-gradient(#ffdf9a 0 2px,#e8b85c 2px calc(100% - 3px),#9a6227 calc(100% - 3px))}
+.sign-key:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
+.learning-page .sign-code{padding:14px 18px;border:0;background:#0d222c;color:#a9bfba;font:20px/1.8 var(--mono);white-space:pre;overflow-x:auto;text-align:left;tab-size:2}
+.sign-own{padding:3px 0;background:#4a3516;color:#ffdf9a;box-shadow:3px 0 #4a3516,-3px 0 #4a3516}
+.sign-code [data-out]{background:none;box-shadow:inset 0 0 0 2px #4a5c5e;color:transparent}
+.sign-why{font-size:17px;line-height:1.75;color:#c5d3ce;text-wrap:pretty}
+.first-work>.btn-row{margin-top:auto}
+.sign-hole{display:inline-block;min-width:1.4em;height:1.5em;padding:0 5px;box-sizing:border-box;vertical-align:middle;line-height:1.5;text-align:center;background:#030a12;box-shadow:inset 0 0 0 2px #688c89}
+.sign-hole[data-filled]{background:#4a3516;box-shadow:inset 0 0 0 2px #e8b85c;color:#ffdf9a}
+.hole-lamps{list-style:none;display:flex;gap:4px;padding:0;margin-inline-start:-12px!important}
+.hole-lamps button{display:flex;align-items:center;justify-content:center;width:40px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.hole-lamps button::before{content:"";width:16px;height:16px;background:#284b53;clip-path:polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%)}
+.hole-lamps button[aria-current]::before{background:#dce5df}
+.hole-lamps button[data-right]::before{background:#ffcc68}
+.hole-lamps button:focus-visible{outline:2px solid #fff0be;outline-offset:-4px}
+.hole-want{font-size:17px;color:var(--ui-muted)}
+.hole-want b{margin-inline-start:8px;font:400 26px/1 var(--display);color:var(--ui-ink);unicode-bidi:isolate}
+@media(max-width:850px){
+ .learning-page .first-head h1{font-size:28px}
+ .first-bench{grid-template-columns:minmax(0,1fr);margin-inline:-16px}
+ .first-picks{gap:4px;margin-top:20px}
+ .first-picks .pick{padding:8px 6px 10px;font-size:15px;align-items:center;text-align:center}
+ .first-picks .pick::after{display:none}
+ .first-picks .pick[data-done]{color:var(--ui-positive)}
+ .first-caption{min-height:76px;padding:12px 16px;font-size:17px}
+ .first-work{padding:20px 16px 24px}
+ .sign-board{gap:14px 20px}
+}
