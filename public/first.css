@@ -8,7 +8,7 @@
 .first-picks .pick[data-done]::after{width:16px;height:16px;margin-top:-8px;background:var(--ui-positive);box-shadow:none;-webkit-mask:var(--icon-done) center/16px no-repeat;mask:var(--icon-done) center/16px no-repeat}
 .first-bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;margin-top:24px;background:#071722;scroll-margin-top:16px}
 .first-picture{display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
-.first-picture canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;background:#030a12}
+.first-picture canvas{display:block;scroll-margin-top:12px;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;background:#030a12}
 .first-caption{display:flex;align-items:center;flex:1;box-sizing:border-box;min-height:96px;padding:14px 24px;font-size:20px;line-height:1.65;text-wrap:pretty}
 .first-caption{display:block;align-content:center}
 .first-caption:focus{outline:0}
@@ -66,12 +66,12 @@
 .hole-want b{margin-inline-start:8px;font:400 26px/1 var(--display);color:var(--ui-ink);unicode-bidi:isolate}
 @media(max-width:850px){
  .learning-page .first-head h1{font-size:28px}
- .first-bench{grid-template-columns:minmax(0,1fr);margin-inline:-16px}
+ .first-bench{grid-template-columns:minmax(0,1fr);margin-inline:-20px}
  .first-picks{gap:4px;margin-top:20px}
  .first-picks .pick{padding:8px 6px 10px;font-size:15px;align-items:center;text-align:center}
  .first-picks .pick::after{display:none}
  .first-picks .pick[data-done]{color:var(--ui-positive)}
- .first-caption{min-height:76px;padding:12px 16px;font-size:17px}
- .first-work{padding:20px 16px 24px}
+ .first-caption{min-height:76px;padding:12px 20px;font-size:18px}
+ .first-work{padding:20px 20px 24px}
  .sign-board{gap:14px 20px}
 }

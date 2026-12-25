@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {noteLevels,followNote,noteFromCode,orders,mostOrders} from '../src/first-note.js';
+import {signs,signPieces,withoutSign,trySource,holes,tryHole} from '../src/signs.js';
+
+const text=JSON.parse(readFileSync(new URL('../public/locales/zh.json',import.meta.url),'utf8')).firstSteps;
+test('a note is followed to the letter, also where it goes wrong',()=>{
+ const [carry,fetch]=noteLevels,said=(level,note)=>followNote(level,note).steps.map(step=>step.said);
+ assert.deepEqual(said(carry,['take','right','put']),['take','right','post']);
+ assert.deepEqual(said(carry,['right','put']),['right','empty']);
+ assert.deepEqual(said(carry,['take','put','take','right','right']),['take','drop','take','right','blocked']);
+ assert.deepEqual(said(fetch,['take','left','left','left','take','take']),['nothing','left','left','edge','take','already']);
+ assert.equal(followNote(fetch,['left','left','take','right','right','right','put']).posted,true);
+ assert.equal(followNote(carry,['take','right']).posted,false);
+});
+test('the same note written as code gives the same orders, loops included',()=>{
+ const level=noteLevels[2],whole=level.source+'\nright()\nput()';
+ assert.equal(followNote(level,noteFromCode(level.source).note).posted,false);
+ for(const source of [whole,'take()\nfor n in [1, 2] { right() }\nput()'])assert.equal(followNote(level,noteFromCode(source).note).posted,true,source);
+ const {marks}=noteFromCode(whole);assert.deepEqual(marks.map(([from,to])=>whole.slice(from,to)),['take()','right()','right()','put()']);
+ assert.deepEqual(noteFromCode('take').note,[]);
+ assert.deepEqual([noteFromCode('take()\njump()').code,noteFromCode('take(').code,noteFromCode('7.log()').code],['name','syntax','order']);
+ assert.equal(noteFromCode('right()\n'.repeat(mostOrders+1)).code,'long');
+});
+test('every sign works in its line, and taking it out does what the page says',()=>{
+ for(const sign of signs){
+  assert.equal(signPieces(sign).map(piece=>piece.text).join(''),sign.code);assert.ok(signPieces(sign).some(piece=>piece.own),sign.id);
+  const whole=trySource(sign.code);assert.ok(!whole.failed&&!whole.waiting&&whole.values.length,sign.id);
+  const out=trySource(withoutSign(sign));
+  if(sign.id==='choice')assert.deepEqual(out.values,['1','0']);
+  else if(sign.id==='send')assert.ok(out.waiting);
+  else if(sign.id==='receive')assert.ok(!out.failed&&!out.values.length);
+  else assert.ok(out.failed,sign.id);
+  assert.ok(text.signs.signs[sign.id].without,sign.id);
+ }
+});
+test('each hole has one key that fits',()=>{for(const hole of holes)assert.deepEqual(hole.keys.filter(key=>tryHole(hole,key).right),[hole.answer]);});
+test('every answer of the note has its words',()=>{
+ for(const order of orders)assert.ok(text.note.orders[order]);
+ for(const said of ['take','already','nothing','drop','post','empty','left','right','edge','blocked'])assert.ok(text.note.said[said],said);
+});
