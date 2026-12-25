@@ -422,8 +422,8 @@
     "ready": "Le fruit est à {n} cases.",
     "running": "Sortie {n}. Le serpent avance.",
     "landed": "{n} cases parcourues, fruit mangé.",
-    "short": "{n} cases : trop court. Modifiez le code et réessayez.",
-    "long": "{n} cases : trop loin. Modifiez le code et réessayez.",
+    "short": "{n} ne suffit pas. Modifiez le code et réessayez.",
+    "long": "{n}, c’est trop. Modifiez le code et réessayez.",
     "invalid": "Affichez exactement un entier compris entre 0 et 12.",
     "codeError": "Le code ne s’est pas exécuté. Vérifiez d’abord le programme."
   },

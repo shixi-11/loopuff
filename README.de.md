@@ -20,7 +20,7 @@ Dreizehn Missionen behandeln die Grundlagen der Programmierung sowie Bedingungen
 
 Eigenständige Aufgaben werden mit bis zu 100 Punkten für Ausführung, Ausgabe und Aufgabenbedingungen bewertet. Überarbeiten und erneut einreichen ist möglich; Tipptempo und Übereinstimmung mit dem Beispiel zählen nicht.
 
-In der vierten Mission bestimmt die Programmausgabe die Sprungweite eines Fliegers. Führe den Code aus, beobachte die Landung und ändere die Rechnung, um die schwebende Insel zu erreichen.
+In der vierten Mission bestimmt die Programmausgabe, wie viele Felder die Schlange kriecht. Führe den Code aus, sieh nach, wo sie anhält, und ändere die Rechnung, bis sie die Frucht erreicht.
 
 ## Entwicklung
 

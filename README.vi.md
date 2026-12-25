@@ -20,7 +20,7 @@ Mười ba nhiệm vụ bao quát kiến thức lập trình nền tảng, đi�
 
 Bài tự viết được chấm trên thang 100 điểm theo khả năng chạy, kết quả và yêu cầu của bài. Có thể sửa rồi nộp lại; tốc độ gõ hay việc giống mã mẫu không ảnh hưởng đến điểm.
 
-Ở nhiệm vụ thứ tư, kết quả chương trình quyết định khoảng cách nhảy của plane. Chạy mã, quan sát điểm đáp rồi sửa phép tính để đến hòn đảo nổi.
+Ở nhiệm vụ thứ tư, kết quả chương trình quyết định rắn bò mấy ô. Chạy mã, xem rắn dừng ở đâu rồi sửa phép tính để rắn tới được trái cây.
 
 ## Phát triển
 

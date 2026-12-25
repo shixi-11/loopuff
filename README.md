@@ -24,7 +24,7 @@ The game workshop (`guide/build/`) rebuilds the six handheld games one Tolang ru
 
 Independent challenges include a 100-point code assessment with execution, output and requirement feedback. Revise and resubmit; typing speed and matching an example do not affect the grade.
 
-The fourth mission turns program output into a plane’s flight distance. Run a program, watch where the plane lands, then change the calculation.
+In the fourth mission, the number your program displays is how many spaces the snake moves. Run the code, see where it stops, then change the calculation until it reaches the fruit.
 
 ## Development
 

@@ -142,10 +142,10 @@
     {
       "title": "Füttere die Schlange",
       "intro": "Die Schlange kriecht so viele Felder vorwärts, wie dein Programm anzeigt.",
-      "goal": "Geh fünf Felder weit.",
+      "goal": "Kriech fünf Felder weit.",
       "result": "Angezeigt wurde 5, also kroch die Schlange fünf Felder.",
       "question": "Warum ist die Ausgabe 5?",
-      "remix": "Füll die Lücke und geh sieben Felder weit.",
+      "remix": "Füll die Lücke und kriech sieben Felder weit.",
       "remixHint": "2 plus die fehlende Zahl muss 7 ergeben.",
       "independent": "Rechne mit einer Addition 6 aus und erreiche die Frucht sechs Felder weiter.",
       "independentHint": "Wähle zwei Zahlen mit der Summe 6. Du kannst auch einen benannten Wert verwenden.",
@@ -156,7 +156,7 @@
         "Es verbindet die Ziffern zu 23.",
         "Die Klammern addieren einen weiteren Punkt."
       ],
-      "write": "Berechne 4 mit einer Addition und geh vier Felder weit.",
+      "write": "Berechne 4 mit einer Addition und kriech vier Felder weit.",
       "writeHint": "Nimm zwei Zahlen, die zusammen 4 ergeben."
     },
     {
@@ -422,8 +422,8 @@
     "ready": "Die Frucht ist {n} Felder entfernt.",
     "running": "Ausgabe {n}. Die Schlange kriecht los.",
     "landed": "{n} Felder weit, Frucht gefressen.",
-    "short": "{n} Felder sind zu kurz. Ändere den Code und versuche es erneut.",
-    "long": "{n} Felder sind zu weit. Ändere den Code und versuche es erneut.",
+    "short": "{n} ist zu wenig. Ändere den Code und versuche es erneut.",
+    "long": "{n} ist zu viel. Ändere den Code und versuche es erneut.",
     "invalid": "Gib genau eine ganze Zahl von 0 bis 12 aus.",
     "codeError": "Der Code lief nicht. Prüfe zuerst das Programm."
   },
@@ -1371,7 +1371,7 @@
         "hint": "Du kannst denselben Namen zweimal verwenden und jedes Mal eine andere Zahl dazuzählen."
       },
       "leap": {
-        "goal": "Rechne mit einer Addition 9 aus und geh neun Felder weit.",
+        "goal": "Rechne mit einer Addition 9 aus und kriech neun Felder weit.",
         "hint": "Wähl zwei Zahlen, die zusammen 9 ergeben."
       },
       "comparison": {

@@ -422,8 +422,8 @@
     "ready": "The fruit is {n} spaces away.",
     "running": "Output {n}. The snake sets off.",
     "landed": "Moved {n} spaces and ate the fruit.",
-    "short": "Moved {n} spaces, not far enough. Change the code and try again.",
-    "long": "Moved {n} spaces, too far. Change the code and try again.",
+    "short": "{n} is not enough. Change the code and try again.",
+    "long": "{n} is too many. Change the code and try again.",
     "invalid": "Display exactly one whole number from 0 to 12.",
     "codeError": "The code did not run. Check the program first."
   },
