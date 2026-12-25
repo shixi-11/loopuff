@@ -10,7 +10,7 @@ export function walkOutcome(logs,target,maximum=12){
 /** The snake after some steps: head first, three cells long, one longer once it has eaten. */
 export function snakeCells(steps,ate=false){return Array.from({length:ate?4:3},(_,i)=>steps-i);}
 
-const cells=16,rows=5,lane=2,stepMs=170;
+const cells=16,rows=3,lane=1,stepMs=170;
 
 export function mountSnakeWalk(root,{target,text,reduced}){
   const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),status=root.querySelector('[role=status]');
@@ -25,15 +25,23 @@ export function mountSnakeWalk(root,{target,text,reduced}){
     const x=at(target)+Math.floor((cell-8)/2),y=top+lane*cell+Math.floor((cell-10)/2);
     paint(x+1,y+2,6,8,'#ffcc68');paint(x,y+4,8,4,'#ffcc68');paint(x+2,y+3,2,2,'#ffe2a0');paint(x+4,y,3,2,'#8fd4a4');paint(x+1,y+9,6,1,'#d6782c');
   }
+  // One body cell: corners cut by a dot, lit along the top, shaded below.
+  function lump(x,y,size,[light,main,shade]){
+    paint(x+1,y,size-2,size,main);paint(x,y+1,size,size-2,main);
+    paint(x+1,y,size-2,1,light);paint(x+1,y+size-2,size-2,1,shade);paint(x+2,y+size-1,size-4,1,shade);
+  }
   function snake(steps,ate){
-    const y=top+lane*cell,body=snakeCells(steps,ate);
-    for(let i=body.length-1;i>=0;i--){
-      const x=at(body[i]),tail=i===body.length-1,inset=tail?Math.round(cell*.3):Math.max(1,Math.round(cell*.14)),colour=i===0?'#b3fff4':i%2?'#6ad8d2':'#63bcbf';
-      if(i)paint(x+(cell>>1),y+(cell>>1)-2,cell,4,colour);
-      paint(x+inset,y+inset,cell-2*inset,cell-2*inset,colour);
+    const y=top+lane*cell,body=snakeCells(steps,ate),skins=[['#e4fffb','#b3fff4','#6ad8d2'],['#9fe9e4','#6ad8d2','#3f979b'],['#8fd4d2','#63bcbf','#38868b']];
+    for(let i=body.length-1;i>0;i--){
+      const x=at(body[i]),inset=i===body.length-1?Math.round(cell*.28):Math.max(1,Math.round(cell*.12)),skin=skins[i%2?1:2];
+      paint(x+(cell>>1),y+(cell>>1)-2,cell,4,skin[1]);paint(x+(cell>>1),y+(cell>>1)+1,cell,1,skin[2]);
+      lump(x+inset,y+inset,cell-2*inset,skin);
+      if(inset<cell*.2)for(const row of [.38,.58])paint(x+(cell>>1)-1,y+Math.round(cell*row),2,1,skin[2]);
     }
-    const x=at(steps),eye=Math.max(1,Math.round(cell/7));
-    paint(x+cell-2*eye-1,y+eye+1,eye,eye,'#102c35');paint(x+cell-2*eye-1,y+cell-2*eye-1,eye,eye,'#102c35');
+    const x=at(steps),eye=Math.max(1,Math.round(cell/7)),inset=Math.max(1,Math.round(cell*.08));
+    lump(x+inset,y+inset,cell-2*inset,skins[0]);
+    for(const line of [y+inset+eye,y+cell-inset-2*eye-1])paint(x+cell-inset-2*eye-1,line,eye,eye,'#102c35');
+    if(!ate){paint(x+cell-inset,y+(cell>>1),3,1,'#d6782c');paint(x+cell-inset+3,y+(cell>>1)-1,1,1,'#d6782c');paint(x+cell-inset+3,y+(cell>>1)+1,1,1,'#d6782c');}
   }
   function draw(steps=0){
     if(disposed)return;
@@ -66,7 +74,7 @@ export function mountSnakeWalk(root,{target,text,reduced}){
   const halt=()=>{clearTimeout(timer);timer=0;};
   function resize(){
     width=Math.max(1,root.clientWidth);scale=Math.max(1,Math.round(devicePixelRatio||1));
-    dot=width<460?2:Math.max(2,Math.min(4,Math.floor(width/(cells*14+4))));cell=Math.min(14,Math.floor((width/dot-4)/cells));
+    dot=width<460?2:Math.max(2,Math.min(4,Math.floor(width/(cells*14+4))));cell=Math.min(18,Math.floor((width/dot-4)/cells));
     height=(top+rows*cell+6)*dot+26;small.width=Math.ceil(width/dot);small.height=Math.ceil(height/dot);
     canvas.width=width*scale;canvas.height=height*scale;canvas.style.height=height+'px';draw(shown);
   }
