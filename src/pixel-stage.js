@@ -1,10 +1,7 @@
 import {drawPixelIcon} from './pixel-icons.js';
 
-/** The street picture and the figures are this many dots tall or wide at their own size. */
-export const streetDots={width:420,height:236,ground:.7};
-
 /** How many CSS pixels one dot takes: enough to fill the stage, while a jumping figure (94 dots) still fits. */
-export function stageDot(width,height){return Math.max(2,Math.min(Math.floor(height/94),Math.ceil(Math.max(width/streetDots.width,height/214))));}
+export function stageDot(width,height){return Math.max(2,Math.min(Math.floor(height/94),Math.ceil(Math.max(width/420,height/214))));}
 
 /** Screen pixels per CSS pixel, rounded up so the browser never has to enlarge the drawing. */
 export const screenRatio=()=>Math.max(1,Math.min(3,Math.ceil(globalThis.devicePixelRatio||1)));
@@ -37,12 +34,10 @@ export function createPixelStage(canvas){
       pen.fillStyle=colour;const left=Math.max(0,snap(x)),right=Math.min(small.width,snap(x+w)),bottom=Math.min(small.height,snap(y+h));
       for(let j=Math.max(0,snap(y));j<bottom;j++)for(let i=left+((left+j)&1);i<right;i+=2)pen.fillRect(i,j,1,1);
     },
-    /** The street, scrolled by `pan` from 0 to 1; past its end it goes on in the mirror. */
-    street(image,pan,y,width){
-      const wide=streetDots.width,start=Math.round(pan*Math.max(wide*.12,wide-width/dot));
-      for(let n=0;n*wide-start<small.width;n++){
-        pen.save();pen.translate(n*wide-start+(n%2?wide:0),snap(y));if(n%2)pen.scale(-1,1);pen.drawImage(image,0,0);pen.restore();
-      }
+    /** One layer of scenery, repeated to both sides. `offset` is how far it has scrolled; its foot stands on `ground`. */
+    strip(image,offset,ground){
+      const wide=image.width,start=((snap(offset)%wide)+wide)%wide;
+      for(let x=-start;x<small.width;x+=wide)pen.drawImage(image,x,snap(ground)-image.height);
     },
     clip(x,y,w,h,paint){pen.save();pen.beginPath();pen.rect(snap(x),snap(y),snap(x+w)-snap(x),snap(y+h)-snap(y));pen.clip();paint();pen.restore();},
     /** One figure at its own size, feet at y. `rows` keeps only the upper part. */

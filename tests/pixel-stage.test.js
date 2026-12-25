@@ -11,19 +11,17 @@ test('the drawing is never enlarged by the browser',t=>{
   t.after(()=>{if(old)Object.defineProperty(globalThis,'devicePixelRatio',old);else delete globalThis.devicePixelRatio;});
   for(const [real,used] of [[1,1],[1.25,2],[2,2],[3,3],[.8,1]]){Object.defineProperty(globalThis,'devicePixelRatio',{value:real,configurable:true});assert.equal(screenRatio(),used);}
 });
-test('the street covers the whole stage wherever it is scrolled, and a name keeps its limit',t=>{
+test('scenery covers the whole stage wherever it has scrolled, and a name keeps its limit',t=>{
   const old=Object.getOwnPropertyDescriptor(globalThis,'document'),pictures=[],labels=[];
   t.after(()=>{if(old)Object.defineProperty(globalThis,'document',old);else delete globalThis.document;});
-  let origin=0;
-  const spy={translate:x=>{origin=x;},drawImage:image=>{if(image==='street')pictures.push(origin);},measureText:()=>({width:60}),fillText:(v,x)=>labels.push(x)};
+  const spy={drawImage:(image,x)=>{if(image.name==='hills')pictures.push(x);},measureText:()=>({width:60}),fillText:(v,x)=>labels.push(x)};
   const context=()=>new Proxy({}, {get:(o,k)=>spy[k]||(()=>{}),set:()=>true});
   Object.defineProperty(globalThis,'document',{value:{createElement:()=>({getContext:context})},configurable:true});
   const stage=createPixelStage({style:{},getContext:context});
-  for(const width of [340,840,1260,1700])for(const pan of [0,.5,1]){
-    pictures.length=0;stage.resize(width,300,2);stage.begin('#000');stage.street('street',pan,0,width);
-    assert.ok(pictures[0]<=0);
-    // Mirrored copies are placed by their right edge, the others by their left.
-    assert.ok(Math.max(...pictures.map((x,i)=>i%2?x:x+420))>=Math.ceil(width/2),`${width} ${pan}`);
+  for(const width of [340,840,1260,1700])for(const offset of [-731,0,95,40000]){
+    pictures.length=0;stage.resize(width,300,2);stage.begin('#000');stage.strip({name:'hills',width:160,height:90},offset,200);
+    assert.ok(pictures[0]<=0&&pictures[0]>-160);assert.ok(pictures.at(-1)+160>=Math.ceil(width/2),`${width} ${offset}`);
+    for(let i=1;i<pictures.length;i++)assert.equal(pictures[i]-pictures[i-1],160);
   }
   stage.text('Police',300,20,{limit:310});stage.present();assert.equal(labels.at(-1),275);
 });
