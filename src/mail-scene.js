@@ -24,6 +24,8 @@ export function mailPlan(report,least=1){
   if(event.type==='channel'){open(event.channel,event.name);step.kind='open';step.length=times.open;}
   if(event.type==='call'&&event.replyChannel){open(event.replyChannel,event.name+'()');step.kind='open';}
   if(event.type==='send'){
+   // A number that has been shown is done with once a new letter is on its way.
+   held=held.filter(light=>!light.shown||light.value===event.value);
    const target=box(event.channel),carried=held.findIndex(light=>light.value===event.value);if(carried>=0)held.splice(carried,1);
    target.letters.push(event.value);at=target.x-SIT;
    Object.assign(step,{kind:'send',box:boxes.indexOf(target),value:event.value,walk:walk(target.x-PUT-from)});step.length=step.walk+times.put;
