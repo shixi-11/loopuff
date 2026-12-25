@@ -10,7 +10,7 @@
 .first-picture{display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
 .first-picture canvas{display:block;scroll-margin-top:12px;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;background:#030a12}
 .first-says{display:flex;align-items:center;flex:1;gap:24px;box-sizing:border-box;min-height:104px;padding:14px 24px}
-.first-caption{flex:1;font-size:20px;line-height:1.6;text-wrap:balance}
+.first-caption{flex:1;font-size:20px;line-height:1.6;text-wrap:pretty}
 .first-says .btn{flex:none}
 .first-says [hidden]{display:none}
 .first-caption:focus{outline:0}
