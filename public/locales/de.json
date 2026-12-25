@@ -10,7 +10,6 @@
     "map": "Reiseroute",
     "language": "Sprache",
     "sound": "Ton",
-    "movePlane": "Ziehen zum Fliegen. Mit Pfeiltasten bewegen; Home oder Enter setzt zurück.",
     "firstSignal": "Deine erste Anweisung",
     "welcomeFoot": "Neugier genügt. Vorkenntnisse brauchst du nicht.",
     "learningLoop": "Beispiel lesen, eigenen Code schreiben, erklären, warum er läuft",
@@ -141,14 +140,14 @@
       "writeHint": "In der ersten Zeile steht let, in der zweiten benutzt du den Namen."
     },
     {
-      "title": "Flug zur nächsten Insel",
-      "intro": "Der Flieger fliegt so viele Felder vorwärts, wie dein Programm anzeigt.",
-      "goal": "Flieg fünf Felder weit.",
-      "result": "Angezeigt wurde 5, also flog der Flieger fünf Felder.",
+      "title": "Füttere die Schlange",
+      "intro": "Die Schlange kriecht so viele Felder vorwärts, wie dein Programm anzeigt.",
+      "goal": "Kriech fünf Felder weit.",
+      "result": "Angezeigt wurde 5, also kroch die Schlange fünf Felder.",
       "question": "Warum ist die Ausgabe 5?",
-      "remix": "Füll die Lücke und flieg sieben Felder weit.",
+      "remix": "Füll die Lücke und kriech sieben Felder weit.",
       "remixHint": "2 plus die fehlende Zahl muss 7 ergeben.",
-      "independent": "Rechne mit einer Addition 6 aus und flieg zur Insel sechs Felder weiter.",
+      "independent": "Rechne mit einer Addition 6 aus und erreiche die Frucht sechs Felder weiter.",
       "independentHint": "Wähle zwei Zahlen mit der Summe 6. Du kannst auch einen benannten Wert verwenden.",
       "learned": "Du hast mit einer Programmausgabe eine Bewegung gesteuert und das Ergebnis überprüft.",
       "answerHint": "+ addiert die Zahlen. Die Klammern erhöhen den Wert nicht.",
@@ -157,7 +156,7 @@
         "Es verbindet die Ziffern zu 23.",
         "Die Klammern addieren einen weiteren Punkt."
       ],
-      "write": "Berechne 4 mit einer Addition und flieg vier Felder.",
+      "write": "Berechne 4 mit einer Addition und kriech vier Felder weit.",
       "writeHint": "Nimm zwei Zahlen, die zusammen 4 ergeben."
     },
     {
@@ -417,16 +416,16 @@
     "noReportHint": "Schreibe ein Programm für diese Aufgabe und reiche es ein. Das Ergebnis wird in diesem Browser gespeichert.",
     "viewResult": "Ergebnis ansehen"
   },
-  "jump": {
+  "snakeWalk": {
     "target": "Ziel: {n} Felder",
-    "try": "Probeflug",
-    "ready": "Bereit. Die Insel ist {n} Felder entfernt.",
-    "running": "Ausgabe {n}, Start läuft…",
-    "landed": "{n} Felder geflogen und gelandet.",
-    "short": "{n} Felder sind zu kurz. Ändere den Code und versuche es erneut.",
-    "long": "{n} Felder sind zu weit. Ändere den Code und versuche es erneut.",
+    "try": "Ausprobieren",
+    "ready": "Die Frucht ist {n} Felder entfernt.",
+    "running": "Ausgabe {n}. Die Schlange kriecht los.",
+    "landed": "{n} Felder weit, Frucht gefressen.",
+    "short": "{n} ist zu wenig. Ändere den Code und versuche es erneut.",
+    "long": "{n} ist zu viel. Ändere den Code und versuche es erneut.",
     "invalid": "Gib genau eine ganze Zahl von 0 bis 12 aus.",
-    "codeError": "Der Code lief nicht. Prüfe das Programm vor dem Flug."
+    "codeError": "Der Code lief nicht. Prüfe zuerst das Programm."
   },
   "vault": {
     "arcade": "Spieleviertel",
@@ -459,7 +458,6 @@
     "changed": "Code geändert. Starte ihn zum Prüfen.",
     "noSave": "Dieser Browser konnte deinen Fortschritt nicht speichern.",
     "puzzleTag": "RÄTSEL · 3 MECHANISMEN",
-    "jumpTag": "FLUG · CODE UND DISTANZ",
     "enter": "Spielen",
     "stages": [
       {
@@ -1373,7 +1371,7 @@
         "hint": "Du kannst denselben Namen zweimal verwenden und jedes Mal eine andere Zahl dazuzählen."
       },
       "leap": {
-        "goal": "Rechne mit einer Addition 9 aus und flieg neun Felder weit.",
+        "goal": "Rechne mit einer Addition 9 aus und kriech neun Felder weit.",
         "hint": "Wähl zwei Zahlen, die zusammen 9 ergeben."
       },
       "comparison": {
@@ -1481,9 +1479,9 @@
         "read": "let n = 5 gibt der Zahl 5 den Namen n. Später bedeutet n + 2 also 5 + 2. Du kannst einen anderen Namen wählen, musst ihn aber überall gleich schreiben."
       },
       "leap": {
-        "term": "Entfernung: einen Flug mit einer Rechnung steuern",
-        "meaning": "Ein Spiel kann eine Zahl aus deinem Programm lesen und sie als Entfernung für einen Flug verwenden.",
-        "read": "Berechne die Entfernung und zeige sie dann mit .log() an. Das Fliegen ist das, was dieses Spiel mit der Zahl macht; .log() selbst hält die Zahl nur fest."
+        "term": "Entfernung: ausrechnen, wie weit die Schlange kriecht",
+        "meaning": "Ein Spiel kann eine Zahl aus deinem Programm lesen und die Schlange so viele Felder bewegen.",
+        "read": "Berechne die Entfernung und zeige sie dann mit .log() an. Das Spiel bewegt die Schlange; .log() selbst hält die Zahl nur fest."
       },
       "comparison": {
         "term": "Vergleich: prüfen, ob es genug ist",
@@ -1493,7 +1491,7 @@
       "branch": {
         "term": "Bedingungen: je nach Lage wählen",
         "meaning": "Wie „bei genug Treibstoff losfliegen, sonst Vorräte auffüllen“: Eine Bedingung lässt den Computer wählen, was er tut.",
-        "read": "let fuel = 6 hält den Treibstoff als 6 fest. if prüft fuel > 4. Stimmt das, wird ausgeführt, was nach then steht, sonst das, was nach else steht. Dieses Beispiel zeigt 1 oder 2 an; das Flugzeug bewegt es nicht."
+        "read": "let fuel = 6 hält den Treibstoff als 6 fest. if prüft fuel > 4. Stimmt das, wird ausgeführt, was nach then steht, sonst das, was nach else steht. Dieses Beispiel zeigt 1 oder 2 an."
       },
       "repeat": {
         "term": "Wiederholung: dasselbe mehrmals tun",
@@ -1769,7 +1767,7 @@
       "signal": ".log() zeigt die Zahl vor dem Punkt an.",
       "addition": "Die Addition in den Klammern wird zuerst gerechnet.\nDas Ergebnis geht an .log() und wird angezeigt.",
       "names": "Die erste Zeile gibt der 5 den Namen n.\nDie zweite Zeile rechnet mit der Zahl, für die n steht, plus und zeigt das Ergebnis an.",
-      "leap": "Die Addition in den Klammern wird zuerst gerechnet, dann angezeigt.\nIn dieser Lektion fliegt der Flieger so viele Felder, wie angezeigt werden.",
+      "leap": "Die Addition in den Klammern wird zuerst gerechnet, dann angezeigt.\nIn dieser Lektion kriecht die Schlange so viele Felder, wie angezeigt werden.",
       "comparison": "fuel ist der Name für die 6.\n> vergleicht die Größe, die Antwort ist true (stimmt) oder false (stimmt nicht).",
       "branch": "if vergleicht zuerst.\nStimmt es, wird gemacht, was nach then steht, sonst das nach else, immer nur eins von beiden.",
       "repeat": "for nimmt die Zahlen der Reihe nach aus der Liste, immer eine, und nennt sie dock.\nWas in den geschweiften Klammern steht, wird für jede Zahl einmal gemacht.",

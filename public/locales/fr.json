@@ -10,7 +10,6 @@
     "map": "Votre parcours",
     "language": "Langue",
     "sound": "Son",
-    "movePlane": "Faites glisser l’avion pour voler. Les flèches le déplacent ; Début ou Entrée le replace au départ.",
     "firstSignal": "Votre première instruction",
     "welcomeFoot": "Laissez-vous guider par la curiosité. Aucune expérience nécessaire.",
     "learningLoop": "Lire un exemple, écrire son propre code, expliquer pourquoi",
@@ -141,14 +140,14 @@
       "writeHint": "Utilisez let sur la première ligne, puis le nom sur la deuxième."
     },
     {
-      "title": "Voler jusqu’à l’île suivante",
-      "intro": "L’avion avance d’autant de cases que le nombre affiché par le programme.",
-      "goal": "Volez de cinq cases.",
-      "result": "Le programme a affiché 5, et l’avion a volé de cinq cases.",
+      "title": "Nourrir le serpent",
+      "intro": "Le serpent avance d’autant de cases que le nombre affiché par le programme.",
+      "goal": "Avancez de cinq cases.",
+      "result": "Le programme a affiché 5, et le serpent a avancé de cinq cases.",
       "question": "Pourquoi la sortie vaut-elle 5 ?",
-      "remix": "Complétez le blanc pour voler de sept cases.",
+      "remix": "Complétez le blanc pour avancer de sept cases.",
       "remixHint": "2 plus le nombre manquant doit être égal à 7.",
-      "independent": "Obtenez 6 avec une addition et volez jusqu’à l’île située à six cases.",
+      "independent": "Obtenez 6 avec une addition et rejoignez le fruit situé à six cases.",
       "independentHint": "Choisissez deux nombres dont la somme vaut 6. Vous pouvez aussi réutiliser une valeur nommée.",
       "learned": "Vous avez utilisé la sortie d’un programme pour commander une action et vérifié le résultat.",
       "answerHint": "+ additionne les nombres ; les parenthèses n’ajoutent aucune valeur.",
@@ -157,7 +156,7 @@
         "Il assemble les chiffres pour former 23.",
         "Les parenthèses ajoutent un point supplémentaire."
       ],
-      "write": "Obtenez 4 avec une addition et volez de quatre cases.",
+      "write": "Obtenez 4 avec une addition et avancez de quatre cases.",
       "writeHint": "Choisissez deux nombres dont la somme est 4."
     },
     {
@@ -417,16 +416,16 @@
     "noReportHint": "Écrivez et soumettez un programme pour cet exercice. Votre résultat sera enregistré dans ce navigateur.",
     "viewResult": "Voir le résultat"
   },
-  "jump": {
+  "snakeWalk": {
     "target": "Objectif : {n} cases",
-    "try": "Vol d’essai",
-    "ready": "Prêt. L’île est à {n} cases.",
-    "running": "Sortie {n}, décollage…",
-    "landed": "Vol de {n} cases terminé. Atterrissage réussi.",
-    "short": "Vol de {n} cases : trop court. Modifiez le code et réessayez.",
-    "long": "Vol de {n} cases : trop loin. Modifiez le code et réessayez.",
+    "try": "Essayer",
+    "ready": "Le fruit est à {n} cases.",
+    "running": "Sortie {n}. Le serpent avance.",
+    "landed": "{n} cases parcourues, fruit mangé.",
+    "short": "{n} ne suffit pas. Modifiez le code et réessayez.",
+    "long": "{n}, c’est trop. Modifiez le code et réessayez.",
     "invalid": "Affichez exactement un entier compris entre 0 et 12.",
-    "codeError": "Le code ne s’est pas exécuté. Vérifiez le programme avant de décoller."
+    "codeError": "Le code ne s’est pas exécuté. Vérifiez d’abord le programme."
   },
   "vault": {
     "arcade": "Quartier des jeux",
@@ -459,7 +458,6 @@
     "changed": "Le code a changé. Exécutez-le pour le tester.",
     "noSave": "Ce navigateur n’a pas pu enregistrer votre progression.",
     "puzzleTag": "ÉNIGME · 3 MÉCANISMES",
-    "jumpTag": "VOL · CODE ET DISTANCE",
     "enter": "Jouer",
     "stages": [
       {
@@ -1373,7 +1371,7 @@
         "hint": "Le même nom peut servir deux fois, avec un nombre différent à ajouter chaque fois."
       },
       "leap": {
-        "goal": "Obtiens 9 avec une addition et vole de neuf cases.",
+        "goal": "Obtenez 9 avec une addition et avancez de neuf cases.",
         "hint": "Choisissez deux nombres dont la somme fait 9."
       },
       "comparison": {
@@ -1481,9 +1479,9 @@
         "read": "let n = 5 donne au nombre 5 le nom n. Ensuite, n + 2 signifie 5 + 2. Vous pouvez choisir un autre nom, mais utilisez-le de façon cohérente."
       },
       "leap": {
-        "term": "Distance : piloter un vol avec un calcul",
-        "meaning": "Un jeu peut lire un nombre produit par votre programme et l’utiliser comme distance de vol.",
-        "read": "Calculez la distance, puis affichez-la avec .log(). C’est le jeu qui fait voler l’avion à partir du nombre ; .log() se contente de l’enregistrer."
+        "term": "Distance : calculer de combien le serpent avance",
+        "meaning": "Un jeu peut lire un nombre produit par votre programme et faire avancer le serpent d’autant de cases.",
+        "read": "Calculez la distance, puis affichez-la avec .log(). C’est le jeu qui déplace le serpent ; .log() se contente d’enregistrer le nombre."
       },
       "comparison": {
         "term": "Comparaison : vérifier s’il y en a assez",
@@ -1493,7 +1491,7 @@
       "branch": {
         "term": "Conditions : choisir selon la situation",
         "meaning": "Partir si le carburant suffit, sinon se ravitailler : une condition permet à l’ordinateur de choisir quoi faire.",
-        "read": "let fuel = 6 donne la valeur 6 à fuel. if vérifie fuel > 4. Si c’est vrai, le code après then s’exécute ; sinon, c’est celui après else. Cet exemple affiche 1 ou 2 ; il ne déplace pas l’avion."
+        "read": "let fuel = 6 donne la valeur 6 à fuel. if vérifie fuel > 4. Si c’est vrai, le code après then s’exécute ; sinon, c’est celui après else. Cet exemple affiche 1 ou 2."
       },
       "repeat": {
         "term": "Répétition : refaire la même chose plusieurs fois",
@@ -1769,7 +1767,7 @@
       "signal": ".log() affiche le nombre placé avant le point.",
       "addition": "L’addition entre parenthèses se calcule d’abord.\nLe nombre obtenu est donné à .log(), qui l’affiche.",
       "names": "La première ligne donne à 5 le nom n.\nLa deuxième fait une addition avec le nombre que représente n, puis l’affiche.",
-      "leap": "L’addition entre parenthèses se calcule d’abord, puis s’affiche.\nDans cette leçon, l’avion vole d’autant de cases que le nombre affiché.",
+      "leap": "L’addition entre parenthèses se calcule d’abord, puis s’affiche.\nDans cette leçon, le serpent avance d’autant de cases que le nombre affiché.",
       "comparison": "fuel est le nom donné à 6.\n> compare les nombres, la réponse est true (vrai) ou false (faux).",
       "branch": "if compare d’abord.\nSi c’est vrai, il fait ce qui suit then, sinon ce qui suit else, et un seul des deux côtés est exécuté.",
       "repeat": "for prend les nombres de la liste dans l’ordre, un à la fois, et l’appelle dock.\nCe qui est entre accolades se fait une fois pour chaque nombre.",

@@ -1,13 +1,12 @@
 # Learning workbench
 
-The home remains an illustrated flight scene. Reading, arcade missions, games and assessment share the approved dark navy and cold white palette. Code editors and execution scenes use inset dark surfaces; this work does not change the approved aircraft, artwork, global font size or browser zoom.
+Reading, arcade missions, games and assessment share the approved dark navy and cold white palette. Code editors and execution scenes use inset dark surfaces; font size and browser zoom stay as the visitor set them.
 
-`public/ui.css` is applied after the base and vault styles in the bundled stylesheet. It owns the learning-page palette and the compact illustrated arcade layout. `src/arcade-art.js` contains the original decorative SVG signs; the real games retain their existing execution rules.
+`public/ui.css` is applied after the base and vault styles in the bundled stylesheet. It owns the learning-page palette and the compact illustrated arcade layout.
 
 The level page highlights the first unfinished lesson while keeping every existing lesson available. Completed lessons retain their status. The recommendation uses the existing localized start/next labels and does not create a new completion or grading rule.
 
 Verification covers the rendered home, levels, playground, guide, lesson brief, prediction, result and vault error/success states. The playground was checked in all 11 locales at a narrow emulated browser width, including right-to-left Arabic. These checks do not claim physical phone or software-keyboard testing. Contrast calculations cover solid reading surfaces; artwork and gradients also require visual inspection.
-
 
 ## Navigation
 
@@ -15,17 +14,11 @@ The header has three destinations: Home, Arcade and Programming guide. The 13 le
 
 At narrow widths the navigation uses four equal columns, a minimum 44px target and localized short labels for the introduction. Verification at a 320px CSS viewport covered all eleven locales, including Arabic RTL, with no horizontal overflow or clipped navigation labels. A real first-lesson run covered pause/resume, prediction, explanation, editing, assessment and completion; the 1/4 progress persisted through an English switch and reload. This was browser emulation, not physical-phone or software-keyboard testing.
 
-## Home aircraft and language picker
-
-The home aircraft has a reserved space beside the first instruction, wrapping below it on narrow screens. The hero and footer follow document flow so longer translations do not collide with the aircraft. The original world image, centered headline and accent are retained.
-
-The transparent aircraft control supports pointer capture, touch dragging and arrow-key movement. Home or Enter restores the default position; a double click does the same. Release clamps the full footprint to the scene and finds the nearest clear position away from reading and navigation. Its position is transient and does not modify learning progress. The typing-game aircraft retains its existing behavior.
+## Language picker
 
 The language picker remains a native select with a consistent chevron, text padding and a 44px target. Arabic mirrors the chevron and spacing.
 
-The home aircraft renders the user's approved transparent PNG, `public/assets/aircraft-2d.png`, rather than the simplified canvas paths. The source is copied byte for byte (SHA-256 `4387e91ea4a75568716daaedf05dcf891435e4c95913551c4ad27b4e7e9901e4`), preserving its eyes, colors and alpha. Hovering and dragging do not draw an enclosing circle. Keyboard focus uses a small underline; pointer capture, movement and reset behavior are retained.
-
-Validation: 28 automated checks, real desktop mouse drag/drop over controls, keyboard movement/reset, all eleven locales at 320 CSS pixels. Browser emulation does not substitute for a physical touch-device test.
+The draggable aircraft that once sat on the home page is gone; its picture is kept in `art/home/`.
 
 ## 编程入门首页(2026-12)
 
@@ -43,5 +36,5 @@ Validation: 28 automated checks, real desktop mouse drag/drop over controls, key
 - 图标全部是点阵，一格等于 2 个 CSS 像素。原图在 `src/icon-bitmaps.js`，页面用 `pixelIcon(name)`，画布用 `drawPixelIcon()`，样式表用 `--icon-*`。文字里不写箭头、勾叉或表情符号，`tests/pixel-icons.test.js` 会检查。
 - 有方向的图标带 `data-directional`，在从右到左的语言里自动翻转。
 - 学习页共用 `public/page.css` 里的 `.bench`（左边写，右边看结果）、`.page-section`、`.editor` 和 `.field-label`。新页面先用这些，不另写一套。关卡进度用 `.step-path`（在 `public/vault.css`）。
-- 保险库（`src/vault-ui.js`）和飞行课（`src/jump.js`）的画面由代码按格画出，放大后每格仍是整块，不用渐变和圆角。
+- 保险库（`src/vault-ui.js`）、第 4 课的贪吃蛇（`src/snake-walk.js`）和银行潜入（`src/heist-scene.js`，用 `src/pixel-stage.js`）都由代码按格画出。放大后每格仍是整块，不用渐变和圆角。
 - 每页一个大标题，下面最多一句话。课程执行画面在运行之前只留一个运行按钮。

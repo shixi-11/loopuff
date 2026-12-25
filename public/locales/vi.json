@@ -10,7 +10,6 @@
     "map": "Hành trình",
     "language": "Ngôn ngữ",
     "sound": "Âm thanh",
-    "movePlane": "Kéo để bay. Phím mũi tên để di chuyển; Home hoặc Enter để về vị trí ban đầu.",
     "firstSignal": "Lệnh đầu tiên của bạn",
     "welcomeFoot": "Chỉ cần tò mò, không cần kinh nghiệm.",
     "learningLoop": "Đọc ví dụ, tự viết mã, giải thích vì sao",
@@ -141,14 +140,14 @@
       "writeHint": "Dòng đầu dùng let, dòng sau dùng tên vừa đặt."
     },
     {
-      "title": "Bay sang đảo tiếp theo",
-      "intro": "Chương trình hiển thị số mấy thì máy bay bay tới bấy nhiêu ô.",
-      "goal": "Bay năm ô.",
-      "result": "Hiển thị 5, thế là máy bay bay năm ô.",
+      "title": "Cho rắn ăn",
+      "intro": "Chương trình hiển thị số mấy thì rắn bò tới bấy nhiêu ô.",
+      "goal": "Bò năm ô.",
+      "result": "Hiển thị 5, thế là rắn bò năm ô.",
       "question": "Vì sao đầu ra là 5?",
-      "remix": "Điền vào chỗ trống để bay bảy ô.",
+      "remix": "Điền vào chỗ trống để bò bảy ô.",
       "remixHint": "2 cộng với số còn thiếu phải bằng 7.",
-      "independent": "Dùng phép cộng để tính ra 6, bay tới hòn đảo cách sáu ô.",
+      "independent": "Dùng phép cộng để tính ra 6, bò tới trái cây cách sáu ô.",
       "independentHint": "Chọn hai số có tổng bằng 6. Bạn cũng có thể dùng lại giá trị đã đặt tên.",
       "learned": "Bạn đã dùng đầu ra của chương trình để điều khiển hành động và kiểm tra kết quả.",
       "answerHint": "+ cộng hai số; dấu ngoặc không cộng thêm giá trị.",
@@ -157,7 +156,7 @@
         "Vì ghép các chữ số thành 23.",
         "Vì dấu ngoặc tự cộng thêm 1."
       ],
-      "write": "Dùng phép cộng để được 4 và bay bốn ô.",
+      "write": "Dùng phép cộng để được 4 và bò bốn ô.",
       "writeHint": "Chọn hai số cộng lại bằng 4."
     },
     {
@@ -417,16 +416,16 @@
     "noReportHint": "Viết và nộp chương trình cho bài này. Kết quả sẽ được lưu trong trình duyệt này.",
     "viewResult": "Xem kết quả"
   },
-  "jump": {
+  "snakeWalk": {
     "target": "Mục tiêu: {n} ô",
-    "try": "Bay thử",
-    "ready": "Sẵn sàng. Đảo cách {n} ô.",
-    "running": "Đầu ra {n}, đang cất cánh…",
-    "landed": "Đã bay {n} ô và đáp xuống đảo.",
-    "short": "Bay {n} ô chưa tới. Hãy sửa mã và thử lại.",
-    "long": "Bay {n} ô quá xa. Hãy sửa mã và thử lại.",
+    "try": "Đi thử",
+    "ready": "Trái cây cách {n} ô.",
+    "running": "Đầu ra {n}, rắn bắt đầu bò.",
+    "landed": "Đã bò {n} ô và ăn được trái cây.",
+    "short": "Bò {n} ô chưa tới. Hãy sửa mã và thử lại.",
+    "long": "Bò {n} ô quá xa. Hãy sửa mã và thử lại.",
     "invalid": "Hãy chỉ hiển thị một số nguyên từ 0 đến 12.",
-    "codeError": "Mã chưa chạy được. Hãy kiểm tra chương trình trước khi bay."
+    "codeError": "Mã chưa chạy được. Hãy kiểm tra chương trình trước."
   },
   "vault": {
     "arcade": "Phố trò chơi",
@@ -459,7 +458,6 @@
     "changed": "Mã đã thay đổi. Chạy để kiểm tra.",
     "noSave": "Trình duyệt này không lưu được tiến trình.",
     "puzzleTag": "GIẢI ĐỐ · 3 CƠ CHẾ",
-    "jumpTag": "BAY · MÃ VÀ KHOẢNG CÁCH",
     "enter": "Bắt đầu",
     "stages": [
       {
@@ -1373,7 +1371,7 @@
         "hint": "Một tên dùng được hai lần, mỗi lần cộng một số khác."
       },
       "leap": {
-        "goal": "Dùng phép cộng để tính ra 9, bay chín ô.",
+        "goal": "Dùng phép cộng để tính ra 9, bò chín ô.",
         "hint": "Chọn hai số cộng lại bằng 9."
       },
       "comparison": {
@@ -1481,9 +1479,9 @@
         "read": "let n = 5 đặt tên n cho con số 5. Về sau, n + 2 nghĩa là 5 + 2. Bạn có thể chọn tên khác, nhưng phải dùng thống nhất."
       },
       "leap": {
-        "term": "Khoảng cách: điều khiển chuyến bay bằng phép tính",
-        "meaning": "Trò chơi có thể đọc một con số từ chương trình của bạn và dùng nó làm khoảng cách cho một lần bay.",
-        "read": "Hãy tính khoảng cách, rồi hiển thị nó bằng .log(). Bay là việc trò chơi này làm với con số đó; bản thân .log() chỉ ghi lại con số."
+        "term": "Khoảng cách: tính xem rắn bò mấy ô",
+        "meaning": "Trò chơi có thể đọc một con số từ chương trình của bạn và cho rắn bò bấy nhiêu ô.",
+        "read": "Hãy tính khoảng cách, rồi hiển thị nó bằng .log(). Trò chơi làm rắn bò; bản thân .log() chỉ ghi lại con số."
       },
       "comparison": {
         "term": "So sánh: kiểm tra xem có đủ không",
@@ -1493,7 +1491,7 @@
       "branch": {
         "term": "Điều kiện: lựa chọn theo tình huống",
         "meaning": "Giống như đủ nhiên liệu thì xuất phát, không đủ thì tiếp tế, điều kiện giúp máy tính chọn việc cần làm theo tình hình thực tế.",
-        "read": "let fuel = 6 ghi nhiên liệu là 6. if kiểm tra fuel > 4. Nếu đúng, nó làm việc viết sau then; nếu không, làm việc viết sau else. Ví dụ này chỉ hiển thị 1 hoặc 2, chứ không làm phi cơ di chuyển."
+        "read": "let fuel = 6 ghi nhiên liệu là 6. if kiểm tra fuel > 4. Nếu đúng, nó làm việc viết sau then; nếu không, làm việc viết sau else. Ví dụ này hiển thị 1 hoặc 2."
       },
       "repeat": {
         "term": "Lặp lại: làm cùng một việc nhiều lần",
@@ -1769,7 +1767,7 @@
       "signal": ".log() hiển thị số đứng trước dấu chấm.",
       "addition": "Phép cộng trong ngoặc được tính trước.\nSố tính ra được giao cho .log() hiển thị.",
       "names": "Dòng đầu đặt tên n cho 5.\nDòng hai lấy số mà n đại diện để cộng, rồi hiển thị.",
-      "leap": "Phép cộng trong ngoặc được tính trước, rồi hiển thị.\nTrong bài này, hiển thị số mấy thì máy bay bay bấy nhiêu ô.",
+      "leap": "Phép cộng trong ngoặc được tính trước, rồi hiển thị.\nTrong bài này, hiển thị số mấy thì rắn bò bấy nhiêu ô.",
       "comparison": "fuel là tên đặt cho 6.\n> so sánh lớn nhỏ, câu trả lời là true (đúng) hoặc false (sai).",
       "branch": "if so sánh trước.\nĐúng thì làm phần sau then, sai thì làm phần sau else, chỉ làm một trong hai bên.",
       "repeat": "for lấy số trong danh sách theo thứ tự, mỗi lần một số, gọi nó là dock.\nCâu lệnh trong ngoặc nhọn được làm một lượt mỗi khi lấy ra một số.",

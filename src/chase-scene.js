@@ -1,7 +1,6 @@
-import {chaseAssets,chaseAtlas,chaseLoadTimeoutMs} from './chase-assets.js';
+import {chaseAssets,chaseAtlas,chaseLoadTimeoutMs,pixelActors,pixelAtlas} from './chase-assets.js';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const ease=t=>t*t*(3-2*t);
-const assets=chaseAssets;
 const assetPromises=new Map(),resources=new Map();
 function resource(file,image){
  const url=new URL('../assets/'+file,import.meta.url).href;
@@ -28,7 +27,7 @@ export function loadChaseAssets(){return loadArt(false);}
 export function loadChaseActors(){return loadArt(true);}
 function loadArt(actorsOnly){
  if(assetPromises.has(actorsOnly))return assetPromises.get(actorsOnly);
- const requested=actorsOnly?['police','thief']:Object.keys(assets),entries=[resource(chaseAtlas,false),...requested.map(kind=>resource(assets[kind],true))];
+ const assets=actorsOnly?pixelActors:chaseAssets,requested=Object.keys(assets),entries=[resource(actorsOnly?pixelAtlas:chaseAtlas,false),...requested.map(kind=>resource(assets[kind],true))];
  for(const entry of entries)entry.users++;
  let timer,integrityFailure=false;
  const pending=Promise.all(entries.map(entry=>entry.promise)).then(([atlas,...loaded])=>{
