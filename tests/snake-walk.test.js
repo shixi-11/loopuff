@@ -14,9 +14,13 @@ test('ambiguous or unsupported outputs never become a successful movement',()=>{
   assert.equal(walkOutcome(['0'],6).direction,'short');
 });
 test('the snake stays in one piece and grows by one cell after eating',()=>{
-  assert.deepEqual(snakeCells(0),[0,-1,-2]);
-  assert.deepEqual(snakeCells(6),[6,5,4]);
-  assert.deepEqual(snakeCells(6,true),[6,5,4,3]);
+  for(let steps=0;steps<=12;steps++)for(const ate of [false,true]){
+    if(ate&&!steps)continue; // there is always at least one step to the fruit
+    const body=snakeCells(steps,ate);
+    assert.equal(body.length,ate?6:5);assert.deepEqual(body[0],[steps,0]);
+    for(let i=1;i<body.length;i++)assert.equal(Math.abs(body[i][0]-body[i-1][0])+Math.abs(body[i][1]-body[i-1][1]),1);
+    assert.ok(body.every(([x,y])=>x>=-3&&(y===0||y===1)));
+  }
 });
 test('the walk ends on the exact cell, reports it, and stops when the page closes',t=>{
   const saved=new Map(),timers=new Map();let id=0;

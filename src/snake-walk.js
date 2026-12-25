@@ -9,8 +9,11 @@ export function walkOutcome(logs,target,maximum=12){
   return {valid:true,distance,target,landed:distance===target,
     direction:distance<target?'short':distance>target?'long':'landed'};
 }
-/** The snake after some steps: head first, three cells long, one longer once it has eaten. */
-export function snakeCells(steps,ate=false){return Array.from({length:ate?4:3},(_,i)=>steps-i);}
+/** The snake after some steps as [column, rows below the lane], head first: five cells, one more once it has eaten. */
+export function snakeCells(steps,ate=false){
+  // It comes in from the lower left, turns up at column -2 and then follows the lane.
+  return Array.from({length:ate?6:5},(_,i)=>{const n=steps-i;return n>=-2?[n,0]:[n+1,1];});
+}
 
 const cells=16,rows=3,lane=1,stepMs=170;
 
@@ -33,19 +36,26 @@ export function mountSnakeWalk(root,{target,text,reduced}){
     paint(x+1,y,size-2,1,light);paint(x+1,y+size-2,size-2,1,shade);paint(x+2,y+size-1,size-4,1,shade);
   }
   function snake(steps,ate){
-    const y=top+lane*cell,body=snakeCells(steps,ate),skins=[['#e4fffb','#b3fff4','#6ad8d2'],['#9fe9e4','#6ad8d2','#3f979b'],['#8fd4d2','#63bcbf','#38868b']];
-    // One unbroken body from the tail to the neck, with a seam and two scales per cell.
-    const inset=Math.max(1,Math.round(cell*.14)),size=cell-2*inset,tail=at(body.at(-1)),point=Math.round(cell*.45);
-    paint(tail+Math.round(cell*.15),y+(cell>>1)-1,point,3,skins[2][1]);paint(tail+Math.round(cell*.35),y+inset+2,point,size-4,skins[2][1]);
+    const y=top+lane*cell,body=snakeCells(steps,ate),inset=Math.max(1,Math.round(cell*.14)),size=cell-2*inset;
+    const main=['#6ad8d2','#63bcbf'],spot=(i,j=0,k=0)=>[at(body[i][0])+j,y+body[i][1]*cell+k];
+    // Link every cell to the one before it, tail first, so the body is unbroken even at the corner.
     for(let i=body.length-1;i>0;i--){
-      const x=at(body[i])+(i===body.length-1?Math.round(cell*.55):0),end=at(body[i])+cell,skin=skins[i%2?1:2];
-      paint(x,y+inset,end-x,size,skin[1]);paint(x,y+inset,end-x,1,skin[0]);paint(x,y+inset+size-2,end-x,2,skin[2]);
-      if(i<body.length-1)for(const row of [.36,.58])paint(x+(cell>>1)-1,y+Math.round(cell*row),2,1,skin[2]);
+      const last=i===body.length-1,slim=last?Math.round(cell*.3):inset,wide=cell-2*slim,[x,line]=spot(i,slim,slim),dx=body[i-1][0]-body[i][0],dy=body[i-1][1]-body[i][1];
+      paint(x,line,wide,wide,main[i%2]);
+      if(dx)paint(x+wide,line,cell-wide,wide,main[i%2]);else if(dy)paint(x,line-(cell-wide),wide,cell-wide,main[i%2]);
     }
-    const x=at(steps),eye=Math.max(1,Math.round(cell/7)),edge=Math.max(1,Math.round(cell*.1));
-    lump(x,y+edge,cell-edge,skins[0]);
-    for(const line of [y+edge+eye,y+cell-edge-2*eye])paint(x+cell-2*eye-2*edge,line,eye,eye,'#102c35');
-    if(!ate&&steps<12){const front=x+cell-edge,middle=y+(cell>>1);paint(front,middle,3,1,'#d6782c');paint(front+3,middle-1,1,1,'#d6782c');paint(front+3,middle+1,1,1,'#d6782c');}
+    // Light along the top edge and shade along the lower one, left out where two cells meet.
+    for(let i=body.length-1;i>0;i--){
+      const last=i===body.length-1,slim=last?Math.round(cell*.3):inset,wide=cell-2*slim,[x,line]=spot(i,slim,slim);
+      const up=body[i-1][1]!==body[i][1],below=!last&&body[i+1][1]!==body[i][1],reach=up?wide:last?cell-slim+inset:cell,skip=below?wide:0;
+      paint(x+skip,line+wide-2,reach-skip,2,'#3f979b');
+      if(up)paint(x+wide-1,line-(cell-wide),1,cell-2,'#3f979b');else paint(x,line,reach,1,'#9fe9e4');
+      if(!last)for(const row of [.36,.56]){const [sx,sy]=spot(i,(cell>>1)-1,Math.round(cell*row));paint(sx,sy,2,1,'#3f979b');}
+    }
+    const x=at(steps),eye=Math.max(1,Math.round(cell/7)),edge=Math.max(1,Math.round(cell*.08));
+    lump(x,y+edge,cell-2*edge,['#e4fffb','#b3fff4','#6ad8d2']);
+    for(const line of [y+edge+eye,y+cell-edge-2*eye-1])paint(x+cell-2*eye-3*edge,line,eye,eye,'#102c35');
+    if(!ate&&steps<12){const front=x+cell-2*edge,middle=y+(cell>>1)-1;paint(front,middle,3,1,'#d6782c');paint(front+3,middle-1,1,1,'#d6782c');paint(front+3,middle+1,1,1,'#d6782c');}
   }
   function draw(steps=0){
     if(disposed)return;
