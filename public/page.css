@@ -131,6 +131,8 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .lesson-columns .program-scene[data-ran=false][data-mail=true] .program-stage{display:grid}
 .rewrite-page .program-scene[data-mail=true][data-ran=false] .program-controls,.rewrite-page .program-scene[data-mail=true] :is(.program-status,.program-records,.program-scope){display:none}
 .lesson-verdict>[data-rewrite-scene]{margin-bottom:20px}
+/* The picture already shows what came out. */
+.lesson-page-body:has(.program-scene[data-mail=true]) .practice-output{display:none}
 .rewrite-outcome dl[hidden]{display:none}
 /* The code is already beside it; it comes back to show where a program stopped. */
 .lesson-columns .program-scene[data-mail=true]:not(:has([data-error=true])) .program-code{display:none}
