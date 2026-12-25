@@ -6,10 +6,10 @@
 .first-picks .pick{font:16px/1.5 var(--sans);color:var(--ui-muted)}
 .first-picks .pick[aria-pressed=true]{color:#fff0be}
 .first-picks .pick[data-done]::after{width:16px;height:16px;margin-top:-8px;background:var(--ui-positive);box-shadow:none;-webkit-mask:var(--icon-done) center/16px no-repeat;mask:var(--icon-done) center/16px no-repeat}
-.first-bench{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;margin-top:24px;background:#071722;scroll-margin-top:16px}
+.first-bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;margin-top:24px;background:#071722;scroll-margin-top:16px}
 .first-picture{display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
 .first-picture canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;background:#030a12}
-.first-caption{display:flex;align-items:center;flex:1;box-sizing:border-box;min-height:84px;padding:14px 24px;font-size:18px;line-height:1.65;text-wrap:pretty}
+.first-caption{display:flex;align-items:center;flex:1;box-sizing:border-box;min-height:96px;padding:14px 24px;font-size:20px;line-height:1.65;text-wrap:pretty}
 .first-caption{display:block;align-content:center}
 .first-caption:focus{outline:0}
 .first-page code{font:.95em/1 var(--mono);color:#ffdf9a;unicode-bidi:isolate;white-space:nowrap}
@@ -20,7 +20,7 @@
 .first-work [hidden]{display:none!important}
 
 /* The note is the one light thing on the page. */
-.note-paper{flex:1;min-height:212px;padding:12px 18px;box-sizing:border-box;background:#e6d3a3;color:#2a1d0a;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.note-paper{flex:1;min-height:176px;padding:12px 18px;box-sizing:border-box;background:#e6d3a3;color:#2a1d0a;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
 .note-paper:focus-within{background:#f0dfb2}
 .note-lines{list-style:none;padding:0;counter-reset:line;columns:1}
 .note-lines li[data-line]{counter-increment:line;display:flex;align-items:center;gap:12px;min-height:36px;padding-inline-start:4px;border-bottom:2px solid #cbb581;font-size:17px;line-height:1.4}
@@ -47,10 +47,10 @@
 .sign-key::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#41686c 0 2px,#1b3a44 2px calc(100% - 6px),#10262f calc(100% - 6px));clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
 .sign-key:hover::before{background:linear-gradient(#688c89 0 2px,#25505b 2px calc(100% - 6px),#17343e calc(100% - 6px))}
 .sign-key[aria-pressed=true]{color:#1f1708;padding-bottom:2px}
-.sign-key[aria-pressed=true]::before{inset-block-start:3px;background:linear-gradient(#ffdf9a 0 2px,#e8b85c 2px calc(100% - 3px),#9a6227 calc(100% - 3px))}
+.sign-key[aria-pressed=true]::before{inset-block-start:3px;background:linear-gradient(#fff6dc 0 2px,#e6d3a3 2px calc(100% - 3px),#8a6a33 calc(100% - 3px))}
 .sign-key:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .learning-page .sign-code{padding:14px 18px;border:0;background:#0d222c;color:#a9bfba;font:20px/1.8 var(--mono);white-space:pre;overflow-x:auto;text-align:left;tab-size:2}
-.sign-own{padding:3px 0;background:#4a3516;color:#ffdf9a;box-shadow:3px 0 #4a3516,-3px 0 #4a3516}
+.sign-own{margin:0 1px;padding:3px 3px;background:#4a3516;color:#ffdf9a}
 .sign-code [data-out]{background:none;box-shadow:inset 0 0 0 2px #4a5c5e;color:transparent}
 .sign-why{font-size:17px;line-height:1.75;color:#c5d3ce;text-wrap:pretty}
 .first-work>.btn-row{margin-top:auto}
