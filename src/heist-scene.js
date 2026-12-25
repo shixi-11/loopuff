@@ -20,7 +20,7 @@ export function mountHeistScene(root,{getState,text:t,onError=()=>{}}){
    for(let y=0,row=0;y<ground;y+=10*dot,row++){rect(a,y,bay,dot,'#0a1a22');for(let i=0;i<3;i++)rect(a+(i+(row&1?.5:0))*bay/3,y,dot,10*dot,'#0a1a22');}
    box(a+6*dot+12,ground-tall-22*dot,bay-12*dot-24,tall+4*dot,'#132b34','#1b3a44');
    rect(a+bay/2-9*dot,ground-tall-28*dot,18*dot,2*dot,'#ffcc68');rect(a+bay/2-11*dot,ground-tall-30*dot,22*dot,2*dot,'#41686c');
-   stage.mesh(a+bay/2-12*dot,ground-tall-26*dot,24*dot,7*dot,'#3a2018');
+   for(let i=1;i<5;i++)stage.mesh(a+bay/2-(9+i)*dot,ground-tall-(27-i)*dot,(18+2*i)*dot,dot,'#41686c');
    rect(a,0,6*dot,ground,'#1b3a44');rect(a,0,dot,ground,'#41686c');rect(a+5*dot,0,dot,ground,'#0a1a22');
    rect(a-dot,ground-5*dot,8*dot,5*dot,'#284b53');
   }
