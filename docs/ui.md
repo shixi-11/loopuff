@@ -1,8 +1,8 @@
 # Learning workbench
 
-The home remains an illustrated flight scene. Reading, arcade missions, games and assessment share the approved dark navy and cold white palette. Code editors and execution scenes use inset dark surfaces; this work does not change the approved aircraft, artwork, global font size or browser zoom.
+Reading, arcade missions, games and assessment share the approved dark navy and cold white palette. Code editors and execution scenes use inset dark surfaces; font size and browser zoom stay as the visitor set them.
 
-`public/ui.css` is applied after the base and vault styles in the bundled stylesheet. It owns the learning-page palette and the compact illustrated arcade layout. `src/arcade-art.js` contains the original decorative SVG signs; the real games retain their existing execution rules.
+`public/ui.css` is applied after the base and vault styles in the bundled stylesheet. It owns the learning-page palette and the compact illustrated arcade layout.
 
 The level page highlights the first unfinished lesson while keeping every existing lesson available. Completed lessons retain their status. The recommendation uses the existing localized start/next labels and does not create a new completion or grading rule.
 

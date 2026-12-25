@@ -422,8 +422,8 @@
     "ready": "La fruta está a {n} casillas.",
     "running": "Salida {n}. La serpiente avanza.",
     "landed": "Avanzó {n} casillas y se comió la fruta.",
-    "short": "{n} casillas no bastan. Cambia el código e inténtalo de nuevo.",
-    "long": "{n} casillas es demasiado. Cambia el código e inténtalo de nuevo.",
+    "short": "{n} no basta. Cambia el código e inténtalo de nuevo.",
+    "long": "{n} es demasiado. Cambia el código e inténtalo de nuevo.",
     "invalid": "Muestra exactamente un entero entre 0 y 12.",
     "codeError": "El código no se ejecutó. Revisa primero el programa."
   },

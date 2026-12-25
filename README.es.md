@@ -20,7 +20,7 @@ Trece misiones abarcan los fundamentos de programación, las condiciones, los bu
 
 Los retos de programación se evalúan sobre 100 puntos según la ejecución, la salida y los requisitos. Puedes corregir y reenviar; la velocidad al escribir y la coincidencia con el ejemplo no cuentan.
 
-En la cuarta misión, la salida del programa determina cuánto salta un plane. Ejecuta el código, observa dónde aterriza y cambia el cálculo para llegar a la isla flotante.
+En la cuarta misión, la salida del programa decide cuántas casillas avanza la serpiente. Ejecuta el código, mira dónde se detiene y cambia el cálculo hasta que llegue a la fruta.
 
 ## Desarrollo
 

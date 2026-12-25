@@ -78,9 +78,9 @@ export function mountChaseScene(root,{role,puzzle,reduced,text,onError=()=>{}}){
     const followWeight=clamp((Math.abs(state.police-state.thief)*unit-width*.7)/(width*.2),0,1);
     const camera=clamp(middle*(1-followWeight)+follow*followWeight-width*.45,0,Math.max(0,world-width));
     const x=n=>margin+n*unit-camera,ground=Math.round(height*.735/dot)*dot;
-    const bw=streetDots.width*dot,bh=streetDots.height*dot,pan=(camera/Math.max(1,world-width))*Math.max(0,bw-width);
+    const top=ground-streetDots.height*dot*streetDots.ground,pan=clamp(camera/Math.max(1,world-width),0,1);
     // The sidewalk's walking line is 70% down the street picture; feet stay on it.
-    stage.begin('#071722');stage.picture(art.street,-pan,ground-bh*streetDots.ground);
+    stage.begin('#071722');stage.street(art.street,pan,top,width);
     // Paving marks and numbered route stones stay in world space as the camera follows.
     for(let n=0;n<=puzzle.finish;n++){
       const sx=x(n);if(sx<-30||sx>width+30)continue;

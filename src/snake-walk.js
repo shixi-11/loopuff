@@ -1,3 +1,5 @@
+import {screenRatio} from './pixel-stage.js';
+
 // The game reads one displayed integer as the number of cells the snake moves.
 // It is not a Tolang built-in and never changes the runner's language semantics.
 export function walkOutcome(logs,target,maximum=12){
@@ -43,7 +45,7 @@ export function mountSnakeWalk(root,{target,text,reduced}){
     const x=at(steps),eye=Math.max(1,Math.round(cell/7)),edge=Math.max(1,Math.round(cell*.1));
     lump(x,y+edge,cell-edge,skins[0]);
     for(const line of [y+edge+eye,y+cell-edge-2*eye])paint(x+cell-2*eye-2*edge,line,eye,eye,'#102c35');
-    if(!ate){const front=x+cell-edge,middle=y+(cell>>1);paint(front,middle,3,1,'#d6782c');paint(front+3,middle-1,1,1,'#d6782c');paint(front+3,middle+1,1,1,'#d6782c');}
+    if(!ate&&steps<12){const front=x+cell-edge,middle=y+(cell>>1);paint(front,middle,3,1,'#d6782c');paint(front+3,middle-1,1,1,'#d6782c');paint(front+3,middle+1,1,1,'#d6782c');}
   }
   function draw(steps=0){
     if(disposed)return;
@@ -62,7 +64,10 @@ export function mountSnakeWalk(root,{target,text,reduced}){
     ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(small,0,0,small.width*dot*scale,small.height*dot*scale);
     ctx.textAlign='center';
+    // Where cells are narrow only every other number fits, with room left around the target.
+    const tight=cell*dot<20;
     for(let n=0;n<=12;n++){
+      if(tight&&n!==target&&(n%2||Math.abs(n-target)===1))continue;
       ctx.fillStyle=n===target?'#ffcc68':'#9fb5b1';ctx.font=`${n===target?'700 ':''}${(cell*dot<26?12:15)*scale}px monospace`;
       ctx.fillText(String(n),(at(n)+cell/2)*dot*scale,((top+high+6)*dot+16)*scale);
     }
@@ -75,7 +80,7 @@ export function mountSnakeWalk(root,{target,text,reduced}){
   }
   const halt=()=>{clearTimeout(timer);timer=0;};
   function resize(){
-    width=Math.max(1,root.clientWidth);scale=Math.max(1,Math.round(devicePixelRatio||1));
+    width=Math.max(1,root.clientWidth);scale=screenRatio();
     dot=width<460?2:Math.max(2,Math.min(4,Math.floor(width/(cells*14+4))));cell=Math.min(18,Math.floor((width/dot-4)/cells));
     height=(top+rows*cell+6)*dot+26;small.width=Math.ceil(width/dot);small.height=Math.ceil(height/dot);
     canvas.width=width*scale;canvas.height=height*scale;canvas.style.height=height+'px';draw(shown);
