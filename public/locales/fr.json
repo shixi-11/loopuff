@@ -250,39 +250,39 @@
       ]
     },
     {
-      "title": "Attendre la réponse d’une fonction",
+      "title": "Attendre que la fonction réponde",
       "intro": "La fonction vous renvoie son résultat dans une lettre de réponse.",
       "goal": "Appelez boost et affichez sa réponse.",
       "result": "On lui donne 5, sa réponse est 7.",
-      "question": "Qu’est-ce qui permet à result.log() d’afficher 7 ?",
+      "question": "Pourquoi result.log() affiche-t-il 7 ?",
       "remix": "Complétez le blanc pour afficher 10.",
-      "remixHint": "La fonction ajoute 2 à la valeur reçue.",
+      "remixHint": "La fonction ajoute 2 au nombre qu’elle reçoit.",
       "independent": "Écrivez une fonction qui répond avec return !, appelez-la et affichez 12.",
-      "independentHint": "Utilisez return ! pour répondre, puis utilisez le résultat de l’appel à cette fonction.",
-      "learned": "Vous avez utilisé la réponse d’une fonction comme donnée pour l’appelant.",
-      "answerHint": "Le corps d’une fonction ne renvoie pas automatiquement sa dernière expression. Cette fonction répond explicitement.",
+      "independentHint": "Renvoyez le résultat avec return !, puis affichez-le.",
+      "learned": "Vous avez fait répondre une fonction et utilisé le nombre de sa lettre.",
+      "answerHint": "Une fonction ne donne pas son résultat toute seule. Elle le renvoie avec return !.",
       "answers": [
-        "boost répond avec 5 sans le modifier.",
-        "return ! répond avec 5 + 2 ; l’appelant utilise cette valeur.",
-        "L’appelant remplace toujours une réponse absente par 0."
+        "boost renvoie 5 tel quel.",
+        "return ! renvoie 5 plus 2.",
+        "Sans réponse, on compte 0."
       ]
     },
     {
-      "title": "Transmettre un message de cargaison",
+      "title": "Envoyer une lettre",
       "intro": "Envoyez un nombre dans une boîte aux lettres, puis récupérez-le.",
       "goal": "Envoyez 7 et affichez-le à l’arrivée.",
       "result": "Le 7 envoyé a été récupéré et porte le nom value.",
-      "question": "D’où vient le nombre de value ?",
+      "question": "D’où vient le nombre dans value ?",
       "remix": "Complétez le blanc pour afficher 9.",
-      "remixHint": "Modifiez la valeur après !, pas le nom de réception.",
+      "remixHint": "Changez le nombre après !.",
       "independent": "Envoyez un nombre dans une boîte aux lettres et, à l’arrivée, affichez 11, avec un calcul avant si vous voulez.",
-      "independentHint": "Envoyez directement 11, ou transformez un autre nombre reçu pour obtenir 11.",
-      "learned": "Vous avez transmis une valeur d’un émetteur à un récepteur.",
-      "answerHint": "Le nom de réception est associé au message qui arrive. Ce n’est pas un compteur automatique.",
+      "independentHint": "Envoyez 11 directement, ou un autre nombre que vous transformez en 11 à l’arrivée.",
+      "learned": "Vous avez envoyé un nombre, puis vous l’avez repris.",
+      "answerHint": "Le nombre dans la lettre est le nombre dans value.",
       "answers": [
-        "Il est associé au message reçu depuis parcel.",
-        "Il vaut toujours 7, quel que soit le message envoyé.",
-        "Le nom du canal est converti en nombre."
+        "Il a été pris dans la boîte parcel.",
+        "C’est toujours 7, quoi que vous envoyiez.",
+        "C’est le nom de la boîte changé en nombre."
       ]
     },
     {
@@ -290,35 +290,35 @@
       "intro": "Avec &, on attend deux lettres à la fois, et on ne continue que lorsque les deux sont arrivées.",
       "goal": "Recevez les deux nombres et affichez le total.",
       "result": "Les deux lettres contiennent 4 et 6, ce qui fait 10.",
-      "question": "Que se passe-t-il si east n’a pas encore reçu de message ?",
+      "question": "Que se passe-t-il si east n’a pas encore de lettre ?",
       "remix": "Complétez le blanc pour que le total soit 12.",
-      "remixHint": "Le rapport west reste à 4. Choisissez l’autre partie du total.",
+      "remixHint": "west vaut 4. Combien manque-t-il pour 12 ?",
       "independent": "Attendez deux lettres à la fois, additionnez les deux nombres reçus et affichez 15.",
-      "independentHint": "Choisissez deux valeurs à envoyer ; vous pouvez aussi ajouter un ajustement fixe après les avoir reçues.",
-      "learned": "Vous avez coordonné deux entrées avant de calculer un résultat.",
-      "answerHint": "& exige les deux messages. Il ne choisit pas simplement le premier arrivé.",
+      "independentHint": "Envoyez un nombre dans chaque boîte pour obtenir 15 au total.",
+      "learned": "Votre programme a attendu les deux lettres avant d’additionner.",
+      "answerHint": "& a besoin des deux lettres. Il ne prend pas la première arrivée.",
       "answers": [
-        "Le récepteur attend ; son corps ne s’exécute pas encore.",
-        "Le corps utilise 0 pour le message manquant.",
-        "Le premier message est additionné deux fois."
+        "Il attend toujours, la suite n’est pas encore faite.",
+        "La lettre qui manque compte pour 0.",
+        "La première lettre est comptée deux fois."
       ]
     },
     {
-      "title": "Coordonner un rapport de lancement",
+      "title": "Réunir, puis décider",
       "intro": "Recevez les deux nombres, calculez le total avec une fonction, puis décidez s’il faut ajouter 5.",
       "goal": "Recevez les deux nombres et ajoutez 5 seulement si le total est supérieur à 12.",
       "result": "Le total est 13, plus grand que 12, donc on ajoute 5 et 18 s’affiche.",
-      "question": "Quel chemin produit le résultat final de 18 ?",
+      "question": "D’où vient le 18 final ?",
       "remix": "Complétez le blanc pour afficher 19.",
-      "remixHint": "Remontez le calcul depuis l’ajustement final de 5, en gardant la condition vraie.",
+      "remixHint": "Retirez d’abord de 19 le 5 ajouté à la fin.",
       "independent": "Attendez deux lettres à la fois, calculez le total avec sync fn, décidez avec if quoi afficher, et affichez 18 à la fin.",
-      "independentHint": "Choisissez les valeurs des rapports, un seuil et un ajustement. Les deux messages doivent influer sur le résultat de la fonction, et la branche choisie doit effectuer son calcul à partir de ce résultat.",
-      "learned": "Vous avez relié communication, calcul réutilisable et décision conditionnelle dans un seul programme.",
-      "answerHint": "Suivez le chemin des valeurs : rapports reçus, résultat de la fonction, condition, calcul choisi.",
+      "independentHint": "Vous choisissez les nombres, celui de la comparaison et ce qu’on ajoute. Les deux lettres doivent compter, et le nombre affiché doit être calculé à partir du total.",
+      "learned": "Vous avez utilisé des lettres, une fonction et if dans un même programme.",
+      "answerHint": "Suivez les nombres : les deux lettres, le total, la comparaison, le dernier calcul.",
       "answers": [
-        "Les deux rapports donnent 13 ; la branche vraie ajoute 5.",
-        "Le récepteur affiche toujours 18, quels que soient ses messages.",
-        "Les deux émetteurs affichent chacun 9."
+        "Les lettres font 13, plus que 12, alors on ajoute 5.",
+        "On affiche 18 quoi qu’il arrive.",
+        "Chaque boîte affiche 9."
       ]
     }
   ],

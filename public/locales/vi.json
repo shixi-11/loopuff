@@ -250,39 +250,39 @@
       ]
     },
     {
-      "title": "Chờ phản hồi từ hàm",
+      "title": "Chờ hàm hồi âm",
       "intro": "Cho hàm gửi kết quả về bằng một lá thư hồi âm.",
       "goal": "Gọi boost và hiển thị hồi âm.",
       "result": "Đưa vào 5, hồi âm là 7.",
-      "question": "Điều gì giúp result.log() hiển thị 7?",
+      "question": "Vì sao result.log() hiện 7?",
       "remix": "Điền vào chỗ trống để hiển thị 10.",
-      "remixHint": "Hàm cộng thêm 2 vào đầu vào.",
+      "remixHint": "Hàm cộng thêm 2 vào số nhận được.",
       "independent": "Viết một hàm hồi âm bằng return !, gọi nó và hiển thị 12.",
-      "independentHint": "Dùng return ! để phản hồi, rồi dùng kết quả gọi hàm đó.",
-      "learned": "Bạn đã dùng phản hồi của hàm làm dữ liệu cho nơi gọi hàm.",
-      "answerHint": "Thân hàm không tự động trả về biểu thức cuối cùng. Hàm này phản hồi tường minh.",
+      "independentHint": "Dùng return ! gửi kết quả về, rồi hiển thị nó.",
+      "learned": "Bạn đã để hàm hồi âm và dùng số trong thư.",
+      "answerHint": "Hàm tính xong không tự đưa ra kết quả, phải gửi về bằng return !.",
       "answers": [
-        "boost phản hồi bằng 5 mà không thay đổi giá trị.",
-        "return ! phản hồi bằng 5 + 2; nơi gọi dùng giá trị đó.",
-        "Nơi gọi luôn thay phản hồi bị thiếu bằng 0."
+        "boost không tính gì, gửi lại nguyên số 5.",
+        "return ! gửi về kết quả của 5 cộng 2.",
+        "Không có hồi âm thì tự coi là 0."
       ]
     },
     {
-      "title": "Chuyển thông điệp hàng hóa",
+      "title": "Gửi một lá thư",
       "intro": "Gửi một số vào hộp thư, rồi lấy nó ra.",
       "goal": "Gửi 7, nhận được thì hiển thị.",
       "result": "Số 7 đã gửi được lấy ra và gọi là value.",
-      "question": "value lấy số của mình từ đâu?",
+      "question": "Số trong value từ đâu ra?",
       "remix": "Điền vào chỗ trống để hiển thị 9.",
-      "remixHint": "Đổi giá trị sau !, không đổi tên trong mẫu nhận.",
+      "remixHint": "Đổi số đứng sau !.",
       "independent": "Gửi một số vào hộp thư, nhận được thì hiển thị 11, cũng có thể tính trước rồi mới hiển thị.",
-      "independentHint": "Gửi thẳng 11, hoặc biến đổi một số khác nhận được thành 11.",
-      "learned": "Bạn đã truyền một giá trị từ bên gửi đến bên nhận.",
-      "answerHint": "Tên trong mẫu nhận được gắn với thông điệp đến. Nó không phải bộ đếm tự động.",
+      "independentHint": "Gửi thẳng 11, hoặc gửi số khác rồi tính thành 11 khi nhận được.",
+      "learned": "Bạn đã gửi một số rồi lấy nó ra.",
+      "answerHint": "Trong thư là số nào thì value là số đó.",
       "answers": [
-        "Nó được gắn với thông điệp nhận từ parcel.",
-        "Nó luôn là 7, bất kể giá trị được gửi.",
-        "Tên kênh được chuyển thành một số."
+        "Lấy ra từ hộp thư parcel.",
+        "Gửi gì đi nữa nó vẫn là 7.",
+        "Là tên hộp thư đổi thành số."
       ]
     },
     {
@@ -290,35 +290,35 @@
       "intro": "Dùng & để chờ hai lá thư cùng lúc, đủ cả hai mới làm tiếp.",
       "goal": "Nhận đủ hai số rồi hiển thị tổng.",
       "result": "Hai lá thư là 4 và 6, cộng lại là 10.",
-      "question": "Nếu east chưa nhận được thông điệp thì sao?",
+      "question": "Nếu east chưa có thư thì sao?",
       "remix": "Điền vào chỗ trống để tổng là 12.",
-      "remixHint": "Báo cáo west vẫn là 4. Hãy chọn phần còn lại của tổng.",
+      "remixHint": "west là 4, còn thiếu bao nhiêu để được 12?",
       "independent": "Chờ hai lá thư cùng lúc, cộng hai số nhận được để hiển thị 15.",
-      "independentHint": "Chọn hai giá trị gửi đi; bạn cũng có thể cộng thêm một mức điều chỉnh cố định sau khi nhận cả hai.",
-      "learned": "Bạn đã phối hợp hai đầu vào trước khi tính kết quả.",
-      "answerHint": "& cần cả hai thông điệp. Nó không chọn thông điệp đến trước.",
+      "independentHint": "Gửi vào mỗi hộp thư một số sao cho tổng là 15.",
+      "learned": "Bạn đã cho chương trình chờ đủ hai lá thư rồi mới tính.",
+      "answerHint": "& cần cả hai lá thư, không phải thư nào đến trước thì dùng.",
       "answers": [
-        "Bên nhận tiếp tục chờ; phần thân chưa chạy.",
-        "Phần thân dùng 0 thay cho thông điệp còn thiếu.",
-        "Thông điệp đầu tiên được cộng hai lần."
+        "Chờ tiếp, phần sau chưa làm.",
+        "Coi lá thư chưa đến là 0.",
+        "Cộng lá thư đầu hai lần."
       ]
     },
     {
-      "title": "Phối hợp báo cáo phóng",
+      "title": "Nhận đủ rồi quyết định",
       "intro": "Nhận đủ hai số, dùng hàm tính tổng, rồi quyết định có cộng thêm 5 không.",
       "goal": "Nhận đủ hai số, tổng lớn hơn 12 mới cộng thêm 5.",
       "result": "Tổng là 13, lớn hơn 12, nên cộng thêm 5 và hiển thị 18.",
-      "question": "Luồng thực hiện nào cho ra kết quả cuối cùng là 18?",
+      "question": "Số 18 cuối cùng từ đâu ra?",
       "remix": "Điền vào chỗ trống để hiển thị 19.",
-      "remixHint": "Tính ngược từ bước cộng thêm 5 ở cuối, đồng thời giữ điều kiện là true.",
+      "remixHint": "Lấy 19 trừ đi số 5 được cộng sau cùng trước đã.",
       "independent": "Chờ hai lá thư cùng lúc, dùng sync fn tính tổng, rồi dùng if quyết định hiển thị gì, cuối cùng hiển thị 18.",
-      "independentHint": "Chọn giá trị báo cáo, ngưỡng và mức điều chỉnh. Cả hai thông điệp phải ảnh hưởng đến kết quả hàm, và nhánh được chọn phải tính toán từ kết quả đó.",
-      "learned": "Bạn đã kết nối việc trao đổi thông điệp, phép tính dùng lại và quyết định theo điều kiện trong một chương trình.",
-      "answerHint": "Kiểm tra theo đường đi của giá trị: báo cáo nhận được, kết quả của hàm, điều kiện, phép tính được chọn.",
+      "independentHint": "Gửi số nào, so với số nào, cuối cùng cộng bao nhiêu là tùy bạn. Phải dùng cả hai lá thư, và số hiển thị phải tính từ tổng.",
+      "learned": "Bạn đã dùng thư, hàm và if trong cùng một chương trình.",
+      "answerHint": "Lần theo các số: hai lá thư, tổng, phép so sánh, phép tính cuối.",
       "answers": [
-        "Tổng hai báo cáo là 13; nhánh khi điều kiện true cộng thêm 5.",
-        "Bên nhận luôn hiển thị 18 bất kể thông điệp.",
-        "Mỗi bên trong hai bên gửi đều hiển thị 9."
+        "Hai lá thư cộng lại là 13, lớn hơn 12, nên cộng thêm 5.",
+        "Nhận gì cũng hiện 18.",
+        "Mỗi hộp thư hiện 9."
       ]
     }
   ],

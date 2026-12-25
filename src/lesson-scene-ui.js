@@ -62,7 +62,7 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
   if(mailboxes)paintMailbox(frame,event);
   root.querySelector('[data-scene-operation-title]').textContent=title(event);root.querySelector('[data-scene-operation]').textContent=detail(event,frame);
   root.querySelector('[data-scene-output]').innerHTML=frame.outputs.length?frame.outputs.map(value=>`<span>${code(value)}</span>`).join(''):`<span class="program-empty">${esc(report?t.noOutput:t.notRun)}</span>`;
-  let status=locked?t.locked:!report?t.ready:ended&&report.truncated?t.truncated:ended&&!report.ok?t.error:ended&&report.result.waiting?t.waiting.replace('{number}',report.result.waiting):ended?t.finished:'';
+  let status=locked?t.locked:!report?mailboxes?'':t.ready:ended&&report.truncated?t.truncated:ended&&!report.ok?t.error:ended&&report.result.waiting?t.waiting.replace('{number}',report.result.waiting):ended?t.finished:'';
   if(!ended&&frame.waiting.length)status+=' '+t.waiting.replace('{number}',frame.waiting.length);
   const errorKey=report?.code==='name'?'nameError':report?.code,error=errors[errorKey]||errors.limit;
   if(ended&&report&&!report.ok&&!report.truncated)status+=' '+error;

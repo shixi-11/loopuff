@@ -250,39 +250,39 @@
       ]
     },
     {
-      "title": "Wait for a function reply",
+      "title": "Wait for a function to write back",
       "intro": "Let a function send its result back as a reply.",
       "goal": "Call boost and show the reply.",
       "result": "You hand in 5, and the reply is 7.",
-      "question": "What allows result.log() to display 7?",
+      "question": "Why does result.log() show 7?",
       "remix": "Fill in the blank to show 10.",
-      "remixHint": "The function adds 2 to its input.",
+      "remixHint": "The function adds 2 to the number it gets.",
       "independent": "Write a function that replies with return !, call it, and show 12.",
-      "independentHint": "Use return ! for the reply, then use the result of calling that function.",
-      "learned": "You used a function reply as data for the caller.",
-      "answerHint": "A function body does not automatically return its last expression. This function replies explicitly.",
+      "independentHint": "Send the result back with return !, then show it.",
+      "learned": "You had a function write back and used the number in its letter.",
+      "answerHint": "A function does not hand over its result by itself. It sends it back with return !.",
       "answers": [
-        "boost replies with 5 without changing it.",
-        "return ! replies with 5 + 2; the caller uses that value.",
-        "The caller always substitutes 0 for a missing reply."
+        "boost sends 5 back as it is.",
+        "return ! sends back 5 plus 2.",
+        "With no letter back, it counts as 0."
       ]
     },
     {
-      "title": "Deliver a cargo message",
+      "title": "Send a letter",
       "intro": "Send a number to a mailbox, then take it out.",
       "goal": "Send 7, then show it when it arrives.",
       "result": "The 7 you sent was taken out and named value.",
-      "question": "Where does value get its number?",
+      "question": "Where does the number in value come from?",
       "remix": "Fill in the blank to show 9.",
-      "remixHint": "Change the value after !, not the receive name.",
+      "remixHint": "Change the number after !.",
       "independent": "Send a number to a mailbox and show 11 when it arrives, with or without a calculation first.",
-      "independentHint": "Send 11 directly, or transform another received number into 11.",
-      "learned": "You passed a value between a sender and a receiver.",
-      "answerHint": "The receive name is bound by the arriving message. It is not an automatic counter.",
+      "independentHint": "Send 11 itself, or send another number and turn it into 11 when it arrives.",
+      "learned": "You sent a number and took it out again.",
+      "answerHint": "Whatever number the letter holds, value is that number.",
       "answers": [
-        "It is bound to the message received from parcel.",
-        "It is always 7, whatever is sent.",
-        "The channel name is converted into a number."
+        "It was taken out of the parcel mailbox.",
+        "It is always 7, whatever you send.",
+        "It is the mailbox name turned into a number."
       ]
     },
     {
@@ -290,35 +290,35 @@
       "intro": "Use & to wait for two letters at once, and go on only when both are here.",
       "goal": "Collect both numbers and show the total.",
       "result": "The two letters are 4 and 6, which add up to 10.",
-      "question": "What if east has not received a message yet?",
+      "question": "What happens if east has no letter yet?",
       "remix": "Fill in the blank for a total of 12.",
-      "remixHint": "The west report stays 4. Choose the other part of the total.",
+      "remixHint": "west is 4. How much is missing to reach 12?",
       "independent": "Wait for two letters at once, add the two numbers you get, and show 15.",
-      "independentHint": "Choose two sent values; you may also add a fixed adjustment after receiving both.",
-      "learned": "You coordinated two inputs before computing a result.",
-      "answerHint": "& requires both messages. It does not choose whichever one arrives first.",
+      "independentHint": "Send one number to each mailbox so that they add up to 15.",
+      "learned": "You made the program wait for both letters before adding.",
+      "answerHint": "& needs both letters. It does not take whichever comes first.",
       "answers": [
-        "The receiver waits; its body does not run yet.",
-        "The body uses 0 for the missing message.",
-        "The first message is added twice."
+        "It keeps waiting, and the rest is not done yet.",
+        "It counts the missing letter as 0.",
+        "It adds the first letter twice."
       ]
     },
     {
-      "title": "Coordinate a launch report",
+      "title": "Collect, then decide",
       "intro": "Collect two numbers, total them with a function, then decide whether to add 5.",
       "goal": "Collect both numbers, and add 5 only if the total is greater than 12.",
       "result": "The total is 13, which is greater than 12, so it adds 5 and shows 18.",
-      "question": "Which path produces the final 18?",
+      "question": "Where does the final 18 come from?",
       "remix": "Fill in the blank to show 19.",
-      "remixHint": "Work backward from the final adjustment of 5, keeping the condition true.",
+      "remixHint": "Start from 19 and take away the 5 added at the end.",
       "independent": "Wait for two letters at once, total them with a sync fn, let if decide what to show, and end up with 18.",
-      "independentHint": "Choose report values, a threshold, and an adjustment. Both messages must affect the function result, and the selected branch must calculate from that result.",
-      "learned": "You connected communication, reusable calculation, and a conditional decision in one program.",
-      "answerHint": "Follow the values: the letters received, the function result, the condition, the chosen calculation.",
+      "independentHint": "You choose the numbers to send, the number to compare with, and what to add. Both letters must count, and the number you show must be worked out from the total.",
+      "learned": "You used letters, a function and if in one program.",
+      "answerHint": "Follow the numbers: the two letters, the total, the comparison, the last sum.",
       "answers": [
-        "Both reports total 13; the true branch adds 5.",
-        "The receiver always displays 18 regardless of its messages.",
-        "The two senders each display 9."
+        "The letters add up to 13, which is more than 12, so 5 is added.",
+        "It shows 18 whatever arrives.",
+        "Each mailbox shows 9."
       ]
     }
   ],
