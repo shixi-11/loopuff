@@ -57,10 +57,12 @@ export function mountSigns(root,{text:t,model={},reduced={matches:false},links=[
  }
  function click(event){
   const button=event.target.closest('button');if(!button)return;const {sign:id,act,hole:index,key}=button.dataset;
-  if(id){work.id=id;work.out=false;showSign();if(matchMedia('(max-width:850px)').matches)el('.first-bench').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});}
-  if(act==='cut'){work.out=!work.out;showSign();}
+  // On a phone the picture stands above the keys: bring it back into view when it starts to move.
+  const look=name=>{if(matchMedia('(max-width:850px)').matches)el(`[data-canvas=${name}]`).scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});};
+  if(id){work.id=id;work.out=false;showSign();look('sign');}
+  if(act==='cut'){work.out=!work.out;showSign();look('sign');}
   if(index!==undefined)openHole(Number(index));
-  if(key)answer(key);
+  if(key){answer(key);look('hole');}
   if(act==='next'){const left=holes.map((_,i)=>(work.hole+1+i)%holes.length).find(i=>!work.right.includes(i));openHole(left??0);}
  }
  root.addEventListener('click',click);showSign();openHole(work.hole);
