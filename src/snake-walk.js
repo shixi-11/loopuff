@@ -25,23 +25,25 @@ export function mountSnakeWalk(root,{target,text,reduced}){
     const x=at(target)+Math.floor((cell-8)/2),y=top+lane*cell+Math.floor((cell-10)/2);
     paint(x+1,y+2,6,8,'#ffcc68');paint(x,y+4,8,4,'#ffcc68');paint(x+2,y+3,2,2,'#ffe2a0');paint(x+4,y,3,2,'#8fd4a4');paint(x+1,y+9,6,1,'#d6782c');
   }
-  // One body cell: corners cut by a dot, lit along the top, shaded below.
+  // The head: corners cut by a dot, lit along the top, shaded below.
   function lump(x,y,size,[light,main,shade]){
     paint(x+1,y,size-2,size,main);paint(x,y+1,size,size-2,main);
     paint(x+1,y,size-2,1,light);paint(x+1,y+size-2,size-2,1,shade);paint(x+2,y+size-1,size-4,1,shade);
   }
   function snake(steps,ate){
     const y=top+lane*cell,body=snakeCells(steps,ate),skins=[['#e4fffb','#b3fff4','#6ad8d2'],['#9fe9e4','#6ad8d2','#3f979b'],['#8fd4d2','#63bcbf','#38868b']];
+    // One unbroken body from the tail to the neck, with a seam and two scales per cell.
+    const inset=Math.max(1,Math.round(cell*.16)),size=cell-2*inset,tail=at(body.at(-1)),point=Math.round(cell*.45);
+    paint(tail+Math.round(cell*.15),y+(cell>>1)-1,point,3,skins[2][1]);paint(tail+Math.round(cell*.35),y+inset+2,point,size-4,skins[2][1]);
     for(let i=body.length-1;i>0;i--){
-      const x=at(body[i]),inset=i===body.length-1?Math.round(cell*.28):Math.max(1,Math.round(cell*.12)),skin=skins[i%2?1:2];
-      paint(x+(cell>>1),y+(cell>>1)-2,cell,4,skin[1]);paint(x+(cell>>1),y+(cell>>1)+1,cell,1,skin[2]);
-      lump(x+inset,y+inset,cell-2*inset,skin);
-      if(inset<cell*.2)for(const row of [.38,.58])paint(x+(cell>>1)-1,y+Math.round(cell*row),2,1,skin[2]);
+      const x=at(body[i])+(i===body.length-1?Math.round(cell*.55):0),end=at(body[i])+cell,skin=skins[i%2?1:2];
+      paint(x,y+inset,end-x,size,skin[1]);paint(x,y+inset,end-x,1,skin[0]);paint(x,y+inset+size-2,end-x,2,skin[2]);
+      if(i<body.length-1)for(const row of [.36,.58])paint(x+(cell>>1)-1,y+Math.round(cell*row),2,1,skin[2]);
     }
-    const x=at(steps),eye=Math.max(1,Math.round(cell/7)),inset=Math.max(1,Math.round(cell*.08));
-    lump(x+inset,y+inset,cell-2*inset,skins[0]);
-    for(const line of [y+inset+eye,y+cell-inset-2*eye-1])paint(x+cell-inset-2*eye-1,line,eye,eye,'#102c35');
-    if(!ate){paint(x+cell-inset,y+(cell>>1),3,1,'#d6782c');paint(x+cell-inset+3,y+(cell>>1)-1,1,1,'#d6782c');paint(x+cell-inset+3,y+(cell>>1)+1,1,1,'#d6782c');}
+    const x=at(steps),eye=Math.max(1,Math.round(cell/7)),edge=Math.max(1,Math.round(cell*.08));
+    lump(x,y+edge,cell-edge,skins[0]);
+    for(const line of [y+edge+eye,y+cell-edge-2*eye])paint(x+cell-2*eye-2*edge,line,eye,eye,'#102c35');
+    if(!ate){const front=x+cell-edge,middle=y+(cell>>1);paint(front,middle,3,1,'#d6782c');paint(front+3,middle-1,1,1,'#d6782c');paint(front+3,middle+1,1,1,'#d6782c');}
   }
   function draw(steps=0){
     if(disposed)return;
