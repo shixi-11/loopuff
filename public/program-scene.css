@@ -56,10 +56,10 @@
 .mail-names small{color:#ffcc68;font-size:14px}
 .mail-output{position:absolute;inset-block-start:10px;inset-inline-start:14px;display:flex;align-items:baseline;gap:10px;color:var(--ui-muted);font-size:14px}
 .mail-output output{color:var(--ui-ink);font:600 24px/1.2 var(--mono)}
-.mail-caption{min-height:56px;margin-top:14px!important;font-size:17px;line-height:1.65;color:var(--ui-ink);text-wrap:pretty}
+.mail-caption{min-height:42px;margin-top:14px!important;font-size:17px;line-height:1.65;color:var(--ui-ink);text-wrap:pretty}
 .mail-caption code{color:#ffdf9a}
 @container(max-width:659px){.program-stage:has(.mail-world){gap:20px}.mail-world{order:-1}}
-@container(min-width:660px){.program-scene[data-mail=true] .program-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+@container(min-width:660px){.program-scene[data-mail=true] .program-stage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 @container(min-width:660px){.program-stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:28px 32px;min-height:340px;box-sizing:border-box}}
 @container(max-width:560px){.program-position{flex-basis:100%;margin-inline-start:0}.program-stage{padding:20px 16px}.program-scene .program-code{font-size:15px}.program-records button{grid-template-columns:24px minmax(0,1fr)}.program-records button>code{display:none}}
 
