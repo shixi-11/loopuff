@@ -28,7 +28,7 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
  // One sentence for a step about letters; the other steps keep their name and their code.
  const words=(event,frame)=>{
   const say=(line,values)=>esc(line).replace(/\{(\w+)\}/g,(_,key)=>code(values[key])),name=id=>frame.channels.find(port=>port.id===id)?.label[0]||'?';
-  if(!event)return esc(t.mail.ready);
+  if(!event)return esc(report&&!report.ok&&!report.events.length?t.error:t.mail.ready);
   if(event.type==='channel')return say(t.mail.open,{name:event.name});
   if(event.type==='send')return say(t.mail.send,{name:name(event.channel),value:event.value});
   if(event.type==='wait')return esc(event.channels.length>1?t.mail.waitAll:t.mail.wait);
@@ -65,7 +65,7 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
   let status=locked?t.locked:!report?mailboxes?'':t.ready:ended&&report.truncated?t.truncated:ended&&!report.ok?t.error:ended&&report.result.waiting?t.waiting.replace('{number}',report.result.waiting):ended?t.finished:'';
   if(!ended&&frame.waiting.length)status+=' '+t.waiting.replace('{number}',frame.waiting.length);
   const errorKey=report?.code==='name'?'nameError':report?.code,error=errors[errorKey]||errors.limit;
-  if(ended&&report&&!report.ok&&!report.truncated)status+=' '+error;
+  if(ended&&report&&!report.ok&&!report.truncated)status+=' '+error+(report.code==='syntax'?' '+(report.position+1):'');
   root.querySelector('[data-scene-status]').textContent=status;
   root.querySelector('[data-scene-status]').dataset.error=String(ended&&report?.ok===false);
   root.querySelector('[data-scene-context]').textContent=frame.context?t.inCall.replace('{name}',frame.context.name+'('+frame.context.args.join(', ')+')'):t.main;
