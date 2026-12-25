@@ -4,7 +4,6 @@ import {readFile} from 'node:fs/promises';
 import {chaseMotion,mountChaseScene,validateChaseArt} from '../src/chase-scene.js';
 import {inspectChase,chasePuzzle} from '../src/chase.js';
 
-const sizeOf=(url,atlas)=>{const kind=url.match(/chase-(police|thief|props|street)\.webp/)?.[1];return atlas[kind]?{width:atlas[kind].width,height:atlas[kind].height}:{width:420,height:236};};
 test('the rendered move obeys player-before-rival order and reaches exact rule endpoints',()=>{
   for(const role of ['police','thief']){
     const from={police:0,thief:4};
@@ -32,7 +31,7 @@ test('all registered animation poses stay within their native RGBA PNG source bo
   const root=new URL('../public/assets/',import.meta.url);
   const atlas=JSON.parse(await readFile(new URL('chase-sprites.json',root),'utf8'));
   for(const name of ['police','thief','props']){
-    const bytes=await readFile(new URL(`../art/chase/pixel/${name}.png`,import.meta.url)),data=atlas[name];
+    const bytes=await readFile(new URL(`../art/chase/${name}.png`,import.meta.url)),data=atlas[name];
     assert.equal(bytes.toString('ascii',1,4),'PNG');
     assert.equal(bytes.readUInt32BE(16),data.width);assert.equal(bytes.readUInt32BE(20),data.height);
     assert.equal(bytes[25],6,'RGBA PNG');assert.equal(data.frames.length,name==='props'?2:8);
@@ -45,7 +44,7 @@ test('the complete scene draws registered assets and cancels paused or disposed 
   const saved=new Map(),frames=new Map(),draws=[],placements=[];let id=0,disconnected=false;
   function set(name,value){saved.set(name,Object.getOwnPropertyDescriptor(globalThis,name));Object.defineProperty(globalThis,name,{value,writable:true,configurable:true});}
   t.after(()=>{for(const [name,descriptor] of saved){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}});
-  set('Image',class{set src(url){this.source=url;Object.assign(this,sizeOf(url,atlas));queueMicrotask(()=>this.onload?.());}});
+  set('Image',class{set src(url){this.source=url;this.width=url.includes('chase-street.webp')?1672:1774;this.height=url.includes('chase-street.webp')?940:887;queueMicrotask(()=>this.onload?.());}});
   let release;
   const catalog=new Promise(resolve=>{release=resolve;});
   set('fetch',async()=>catalog);
@@ -54,8 +53,7 @@ test('the complete scene draws registered assets and cancels paused or disposed 
   set('requestAnimationFrame',cb=>{frames.set(++id,cb);return id;});
   set('cancelAnimationFrame',i=>frames.delete(i));
   const ctx=new Proxy({drawImage(...args){draws.push(args);},translate(...args){placements.push(args);}}, {get(target,name){return target[name]||(()=>{});}});
-  const canvas={style:{},getContext:()=>ctx};set('document',{createElement:()=>({getContext:()=>ctx})});
-  const root={clientWidth:960,dataset:{},querySelector:()=>canvas};
+  const canvas={style:{},getContext:()=>ctx},root={clientWidth:960,dataset:{},querySelector:()=>canvas};
   const motion={matches:false},errors=[],scene=mountChaseScene(root,{role:'police',puzzle:chasePuzzle(1),reduced:motion,text:{police:'Police',thief:'Thief'},onError:()=>errors.push('draw failed')});
   const from={police:0,thief:4},to=inspectChase('police',1,'2.log()').frames[0];
   const waiting=scene.play(from,to);scene.pause(true);
@@ -64,7 +62,7 @@ test('the complete scene draws registered assets and cancels paused or disposed 
   await Promise.resolve();assert.equal(frames.size,0,'pause during resource loading stays paused');
   scene.pause(false);assert.equal(frames.size,1);scene.reset();assert.equal(await waiting,false);
   assert.ok(draws.length>=7,'street, gate, barricades and both actors were drawn');
-  for(const file of ['chase-police.webp','chase-thief.webp','chase-props.webp','chase-street.webp'])assert.ok(draws.some(args=>args[0].source?.split('?')[0].endsWith(file)),file);
+  for(const file of ['chase-police.webp','chase-thief.webp','chase-props.webp','chase-street.webp'])assert.ok(draws.some(args=>args[0].source.split('?')[0].endsWith(file)),file);
   const cancelledBeforeStart=scene.play(from,to);scene.reset();assert.equal(await cancelledBeforeStart,false);assert.equal(frames.size,0);
   const pending=scene.play(from,to);await Promise.resolve();assert.equal(frames.size,1);
   scene.pause(true);assert.equal(frames.size,0);
@@ -85,7 +83,7 @@ test('the complete scene draws registered assets and cancels paused or disposed 
 
 test('missing pose contracts fail early instead of becoming a later draw error',async()=>{
   const atlas=JSON.parse(await readFile(new URL('../public/assets/chase-sprites.json',import.meta.url),'utf8'));
-  const art={atlas,...Object.fromEntries(['police','thief','props'].map(kind=>[kind,sizeOf(`chase-${kind}.webp`,atlas)]))};
+  const art={atlas,police:{width:1774,height:887},thief:{width:1774,height:887},props:{width:1774,height:887}};
   assert.equal(validateChaseArt(art),art);
   atlas.police.frames.pop();assert.throws(()=>validateChaseArt(art),/atlas/);
 });
@@ -96,13 +94,13 @@ test('a hanging asset request times out, exposes the error and can load successf
   const saved=new Map(),timers=new Map();let successful=false,id=0;
   const set=(name,value)=>{saved.set(name,Object.getOwnPropertyDescriptor(globalThis,name));Object.defineProperty(globalThis,name,{value,writable:true,configurable:true});};
   t.after(()=>{for(const [name,d] of saved){if(d)Object.defineProperty(globalThis,name,d);else delete globalThis[name];}});
-  set('Image',class{set src(url){Object.assign(this,sizeOf(url,atlas));if(successful&&url)queueMicrotask(()=>this.onload?.());}});
+  set('Image',class{set src(url){this.width=url.includes('chase-street.webp')?1672:1774;this.height=url.includes('chase-street.webp')?940:887;if(successful&&url)queueMicrotask(()=>this.onload?.());}});
   set('fetch',async()=>successful?{ok:true,json:async()=>atlas}:new Promise(()=>{}));
   set('devicePixelRatio',1);set('ResizeObserver',class{observe(){}disconnect(){}});
   // A stalled street now returns control within twenty seconds, rather than forty-five.
   set('setTimeout',(cb,ms)=>{assert.ok(ms>0&&ms<=20000);timers.set(++id,cb);return id;});set('clearTimeout',n=>timers.delete(n));
   set('cancelAnimationFrame',()=>{});
-  const ctx=new Proxy({}, {get(target,name){return target[name]||(()=>{});}}),canvas={style:{},getContext:()=>ctx};set('document',{createElement:()=>canvas});
+  const ctx=new Proxy({}, {get(target,name){return target[name]||(()=>{});}}),canvas={style:{},getContext:()=>ctx};
   const create=()=>({clientWidth:960,dataset:{},querySelector:()=>canvas});
   const errors=[],firstRoot=create(),first=mount(firstRoot,{role:'police',puzzle:chasePuzzle(0),reduced:{matches:true},text:{},onError:()=>errors.push('failed')});
   assert.equal(timers.size,1);[...timers.values()][0]();assert.equal(await first.ready,false);assert.equal(firstRoot.dataset.scene,'error');assert.deepEqual(errors,['failed']);assert.equal(timers.size,0);first.dispose();

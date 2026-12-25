@@ -1,18 +1,9 @@
 {
-  "ignoreCommand": "exit 1",
+  "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ]",
   "framework": null,
-  "buildCommand": "node scripts/build.mjs && cp -r dist /tmp/loopuff-copy && mkdir -p dist/t && mv /tmp/loopuff-copy dist/t/loopuff",
+  "buildCommand": "node scripts/build.mjs",
   "installCommand": "npm ci --include=dev --no-audit --no-fund",
   "outputDirectory": "dist",
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        }
-      ]
-    }
-  ]
+  "trailingSlash": true,
+  "headers": [{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"}]}]
 }

@@ -36,5 +36,5 @@ The draggable aircraft that once sat on the home page is gone; its picture is ke
 - 图标全部是点阵，一格等于 2 个 CSS 像素。原图在 `src/icon-bitmaps.js`，页面用 `pixelIcon(name)`，画布用 `drawPixelIcon()`，样式表用 `--icon-*`。文字里不写箭头、勾叉或表情符号，`tests/pixel-icons.test.js` 会检查。
 - 有方向的图标带 `data-directional`，在从右到左的语言里自动翻转。
 - 学习页共用 `public/page.css` 里的 `.bench`（左边写，右边看结果）、`.page-section`、`.editor` 和 `.field-label`。新页面先用这些，不另写一套。关卡进度用 `.step-path`（在 `public/vault.css`）。
-- 保险库（`src/vault-ui.js`）和第 4 课的贪吃蛇（`src/snake-walk.js`）由代码按格画出；银行潜入和两款追逐共用 `src/pixel-stage.js`。放大后每格仍是整块，不用渐变和圆角。
+- 保险库（`src/vault-ui.js`）、第 4 课的贪吃蛇（`src/snake-walk.js`）和银行潜入（`src/heist-scene.js`，用 `src/pixel-stage.js`）都由代码按格画出。放大后每格仍是整块，不用渐变和圆角。
 - 每页一个大标题，下面最多一句话。课程执行画面在运行之前只留一个运行按钮。
