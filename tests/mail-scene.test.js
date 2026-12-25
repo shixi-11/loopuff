@@ -34,6 +34,10 @@ test('a reply is a letter too, and more mailboxes than fit are left to the plain
 test('before a run the lesson’s mailboxes stand there, dark and without names',()=>{
  for(const id of ['reply','message','join','coordination']){const plan=mailPlan(null,lesson(id).mailboxes);assert.equal(plan.steps.length,1);assert.equal(plan.steps[0].boxes.length,lesson(id).mailboxes);assert.ok(plan.steps[0].boxes.every(box=>!box.name&&!box.letters.length));}
 });
+test('a number already shown does not come back beside the next letter',()=>{
+ const plan=planOf('fn boost(load) { return ! (load + 3) }\nboost(8).log()\nboost(12).log()',1),sends=plan.steps.filter(step=>step.kind==='send');
+ assert.equal(sends.length,2);assert.deepEqual(sends[1].held,[]);assert.deepEqual(plan.steps.at(-1).held.map(light=>light.value),['15']);
+});
 test('a program that cannot be read leaves the mailboxes as they stood',()=>{
  const plan=planOf('let parcel\nparcel ! 11\n?(value <- parcel value.log()',1);assert.equal(plan.steps.length,1);assert.deepEqual(plan.steps[0].boxes,mailPlan(null,1).steps[0].boxes);
 });
