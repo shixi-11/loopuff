@@ -2,6 +2,7 @@ import {pixelIcon} from './pixel-icons.js';
 import {rewriteTask,inspectRewrite} from './rewrite.js';
 import {mountLessonScene} from './lesson-scene-ui.js';
 import {mountSnakeWalk} from './snake-walk.js';
+import {course} from './course.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /** An editor beside its result. By default it changes the lesson's program; `page` gives another task. */
 export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintText,walkText,reduced,getSource,onChange,onIndependent,onDirect=onIndependent,page={}}){
@@ -21,7 +22,7 @@ export function mountRewrite(root,{id,text:t,ui,sceneText,assessmentText,hintTex
  }
  const sceneRoot=root.querySelector('[data-rewrite-scene]');
  if(id==='leap')sceneRoot.innerHTML=`<section class="walk-section"><h2 class="field-label">${esc(walkText.target.replace('{n}',task.goal.logs[0]))}</h2><div class="walk-board" dir="ltr"><canvas aria-hidden="true"></canvas><p role="status" aria-live="polite" dir="auto"></p></div></section>`;
- const scene=id==='leap'?mountSnakeWalk(sceneRoot.querySelector('.walk-board'),{text:walkText,target:Number(task.goal.logs[0]),reduced}):mountLessonScene(sceneRoot,{text:sceneText,errors:ui,expected:task.goal.logs,getSource,reduced});
+ const scene=id==='leap'?mountSnakeWalk(sceneRoot.querySelector('.walk-board'),{text:walkText,target:Number(task.goal.logs[0]),reduced}):mountLessonScene(sceneRoot,{text:sceneText,errors:ui,expected:task.goal.logs,getSource,mailboxes:course.find(lesson=>lesson.id===id)?.mailboxes,reduced});
  if(id!=='leap')sceneRoot.querySelector('[data-scene-action="run"]').hidden=true;
  function persist(source){
   const request=++serial;

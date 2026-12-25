@@ -1242,6 +1242,16 @@
       "wait": "Attendre des messages",
       "received-names": "Nommer les valeurs reçues",
       "log": "Enregistrer la sortie"
+    },
+    "mail": {
+      "open": "{name} est une nouvelle boîte aux lettres.",
+      "send": "{value} entre dans {name}.",
+      "receive": "La lettre est là, {value} en sort.",
+      "join": "Toutes les lettres sont là, {value} sortent ensemble.",
+      "wait": "La lettre n’est pas encore là, alors il attend.",
+      "waitAll": "Il manque encore une lettre, alors il attend.",
+      "log": "{value} s’affiche.",
+      "ready": "Loopy attend. Lancez le programme."
     }
   },
   "heist": {

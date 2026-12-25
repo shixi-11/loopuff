@@ -407,7 +407,7 @@ function attachLessonScene(){
   if(!root||phase==='result'&&(state.assessedSource===null||state.assessedSource!==state.draft))return;
   const expected=phase==='remix'?lesson().remix.logs:['independent','result'].includes(phase)?lesson().independent.logs:lesson().logs;
   if(lesson().world){attachSnakeWalk(root,Number(expected[0]));return;}
-  programScene=mountLessonScene(root,{text:messages.lessonScene,errors:messages.ui,expected,getSource:observedSource,reduced});
+  programScene=mountLessonScene(root,{text:messages.lessonScene,errors:messages.ui,expected,getSource:observedSource,mailboxes:lesson().mailboxes,reduced});
   if(['output','result'].includes(phase))programScene.run({end:phase==='result',autoplay:phase==='output'});
 }
 function attachSnakeWalk(slot,target){

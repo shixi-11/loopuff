@@ -46,6 +46,20 @@
 .program-records button:focus-visible{outline:2px solid #fff0be;outline-offset:-2px}
 .program-scope{font-size:14px;line-height:1.75;color:#7f9a99}
 .program-scene[data-locked=true] :is(.program-controls,.program-records,.program-scope){display:none}
+/* Lessons about letters: the picture tells the step, the code beside it lights the line. */
+.program-scene[data-mail=true] .program-world,.program-scene[data-mail=false] .mail-world{display:none}
+.mail-world{display:grid;align-content:start;min-width:0}
+.mail-stage{position:relative}
+.mail-stage canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated}
+.mail-names{position:absolute;inset-inline:0;bottom:0;height:13%;margin:0;padding:0;list-style:none}
+.mail-names li{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-size:16px;line-height:1.4;color:var(--ui-ink)}
+.mail-names small{color:#ffcc68;font-size:14px}
+.mail-output{position:absolute;inset-block-start:10px;inset-inline-start:14px;display:flex;align-items:baseline;gap:10px;color:var(--ui-muted);font-size:14px}
+.mail-output output{color:var(--ui-ink);font:600 24px/1.2 var(--mono)}
+.mail-caption{min-height:56px;margin-top:14px!important;font-size:17px;line-height:1.65;color:var(--ui-ink);text-wrap:pretty}
+.mail-caption code{color:#ffdf9a}
+@container(max-width:659px){.program-stage:has(.mail-world){gap:20px}.mail-world{order:-1}}
+@container(min-width:660px){.program-scene[data-mail=true] .program-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
 @container(min-width:660px){.program-stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:28px 32px;min-height:340px;box-sizing:border-box}}
 @container(max-width:560px){.program-position{flex-basis:100%;margin-inline-start:0}.program-stage{padding:20px 16px}.program-scene .program-code{font-size:15px}.program-records button{grid-template-columns:24px minmax(0,1fr)}.program-records button>code{display:none}}
 

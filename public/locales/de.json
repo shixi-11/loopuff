@@ -1242,6 +1242,16 @@
       "wait": "Auf Nachrichten warten",
       "received-names": "Empfangene Werte benennen",
       "log": "Ausgabe aufzeichnen"
+    },
+    "mail": {
+      "open": "{name} ist ein neuer Briefkasten.",
+      "send": "{value} kommt in {name}.",
+      "receive": "Der Brief ist da, {value} wird herausgeholt.",
+      "join": "Alle Briefe sind da, {value} werden zusammen herausgeholt.",
+      "wait": "Der Brief ist noch nicht da, also wird gewartet.",
+      "waitAll": "Es fehlt noch ein Brief, also wird gewartet.",
+      "log": "{value} wird angezeigt.",
+      "ready": "Loopy wartet. Starte das Programm."
     }
   },
   "heist": {
