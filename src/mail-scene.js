@@ -14,7 +14,7 @@ export function mailPlan(report,least=1){
  for(const event of events)if(event.type==='call'&&event.replyChannel)ids.push(event.replyChannel);
  if(ids.length>mostBoxes)return null;
  const count=Math.max(1,least,ids.length),xs=places[count-1],home=xs[0]-SIT;
- let boxes=xs.map((x,index)=>({x,name:'',letters:[],open:!report,id:ids[index]})),held=[],at=Math.max(46,Math.min(62,home-30));
+ let boxes=xs.map((x,index)=>({x,name:'',letters:[],open:!events.length,id:ids[index]})),held=[],at=Math.max(46,Math.min(62,home-30));
  const steps=[{boxes,held,at,kind:'rest',length:300}];
  for(const event of events){
   const from=at,step={kind:'other',from,length:times.other,event};
