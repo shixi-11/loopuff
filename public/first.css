@@ -10,7 +10,7 @@
 .first-picture{display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
 .first-picture canvas{display:block;scroll-margin-top:12px;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;background:#030a12}
 .first-says{display:flex;align-items:center;flex:1;gap:24px;box-sizing:border-box;min-height:104px;padding:14px 24px}
-.first-caption{flex:1;font-size:20px;line-height:1.6;text-wrap:pretty}
+.first-caption{flex:1;font-size:20px;line-height:1.6;text-wrap:balance}
 .first-says .btn{flex:none}
 .first-says [hidden]{display:none}
 .first-caption:focus{outline:0}
@@ -22,7 +22,7 @@
 .first-work [hidden]{display:none!important}
 
 /* The note is the one light thing on the page. */
-.note-paper{flex:none;height:244px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a58647 transparent;padding:12px 18px;box-sizing:border-box;background:#e6d3a3;color:#2a1d0a;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.note-paper{flex:none;height:256px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a58647 transparent;padding:12px 18px;box-sizing:border-box;background:#e6d3a3;color:#2a1d0a;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
 .note-paper:focus-within{background:#f0dfb2}
 .note-lines{list-style:none;padding:0;counter-reset:line;columns:1}
 .note-lines li[data-line]{counter-increment:line;display:flex;align-items:center;gap:12px;min-height:36px;padding-inline-start:6px;border-bottom:2px solid #cbb581;font-size:17px;line-height:1.4}
@@ -32,7 +32,7 @@
 .note-lines li[data-wrong]{background:#d98a5e;border-color:#8c4a26}
 .note-lines li[data-wrong]::before,.note-lines li[data-wrong] button{color:#4a210b}
 .note-lines li>button+button{margin-inline-start:-8px}
-.note-lines button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;margin:0;padding:0;border:0;background:none;color:#a58647;cursor:pointer}
+.note-lines button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;min-height:0;margin:0;padding:0;border:0;background:none;color:#a58647;cursor:pointer}
 .note-lines button:hover{color:#5c3b0c}
 .note-lines button:focus-visible{outline:2px solid #5c3b0c;outline-offset:-4px}
 .note-empty{padding:4px;color:#7a5d2c;font-size:16px;line-height:1.7}
