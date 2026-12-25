@@ -33,14 +33,14 @@ export function mountSnakeWalk(root,{target,text,reduced}){
   function snake(steps,ate){
     const y=top+lane*cell,body=snakeCells(steps,ate),skins=[['#e4fffb','#b3fff4','#6ad8d2'],['#9fe9e4','#6ad8d2','#3f979b'],['#8fd4d2','#63bcbf','#38868b']];
     // One unbroken body from the tail to the neck, with a seam and two scales per cell.
-    const inset=Math.max(1,Math.round(cell*.16)),size=cell-2*inset,tail=at(body.at(-1)),point=Math.round(cell*.45);
+    const inset=Math.max(1,Math.round(cell*.14)),size=cell-2*inset,tail=at(body.at(-1)),point=Math.round(cell*.45);
     paint(tail+Math.round(cell*.15),y+(cell>>1)-1,point,3,skins[2][1]);paint(tail+Math.round(cell*.35),y+inset+2,point,size-4,skins[2][1]);
     for(let i=body.length-1;i>0;i--){
       const x=at(body[i])+(i===body.length-1?Math.round(cell*.55):0),end=at(body[i])+cell,skin=skins[i%2?1:2];
       paint(x,y+inset,end-x,size,skin[1]);paint(x,y+inset,end-x,1,skin[0]);paint(x,y+inset+size-2,end-x,2,skin[2]);
       if(i<body.length-1)for(const row of [.36,.58])paint(x+(cell>>1)-1,y+Math.round(cell*row),2,1,skin[2]);
     }
-    const x=at(steps),eye=Math.max(1,Math.round(cell/7)),edge=Math.max(1,Math.round(cell*.08));
+    const x=at(steps),eye=Math.max(1,Math.round(cell/7)),edge=Math.max(1,Math.round(cell*.1));
     lump(x,y+edge,cell-edge,skins[0]);
     for(const line of [y+edge+eye,y+cell-edge-2*eye])paint(x+cell-2*eye-2*edge,line,eye,eye,'#102c35');
     if(!ate){const front=x+cell-edge,middle=y+(cell>>1);paint(front,middle,3,1,'#d6782c');paint(front+3,middle-1,1,1,'#d6782c');paint(front+3,middle+1,1,1,'#d6782c');}
