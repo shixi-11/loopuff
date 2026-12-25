@@ -59,7 +59,7 @@
 .mail-caption{min-height:42px;margin-top:14px!important;font-size:17px;line-height:1.65;color:var(--ui-ink);text-wrap:pretty}
 .mail-caption code{color:#ffdf9a}
 @container(max-width:659px){.program-stage:has(.mail-world){gap:20px}}
-@container(max-width:560px){.mail-stage{margin:-20px -16px 0}}
+@container(max-width:560px){.mail-stage{margin:-20px -16px 0}.mail-caption{min-height:57px}}
 @container(min-width:660px){.program-scene[data-mail=true] .program-stage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 @container(min-width:660px){.program-stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:28px 32px;min-height:340px;box-sizing:border-box}}
 @container(max-width:560px){.program-position{flex-basis:100%;margin-inline-start:0}.program-stage{padding:20px 16px}.program-scene .program-code{font-size:15px}.program-records button{grid-template-columns:24px minmax(0,1fr)}.program-records button>code{display:none}}
