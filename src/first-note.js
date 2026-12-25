@@ -50,8 +50,8 @@ export function noteFromCode(source){
  }catch(error){
   if(!error?.code)throw error;
   let position=Math.max(0,Math.min(source.length,(error.position??0)-helpers.length));
-  // An open bracket is noticed only at the next word; the line to mend is the one it stands on.
-  const before=source.slice(0,position).trimEnd();if(error.code==='syntax'&&before.endsWith('('))position=before.length-1;
+  // An open bracket is noticed only further on; the line to mend is the one it stands on.
+  if(error.code==='syntax'){const open=[];[...source].forEach((mark,index)=>{if('([{'.includes(mark))open.push(index);else if(')]}'.includes(mark))open.pop();});if(open.length)position=open.at(-1);}
   return {ok:false,code:error.code,position};
  }
 }
