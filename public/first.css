@@ -79,7 +79,7 @@
 .hole-lamps button[data-right]::before{background:#ffcc68}
 .hole-lamps button:focus-visible{outline:2px solid #fff0be;outline-offset:-4px}
 .hole-want{font-size:17px;color:var(--ui-muted)}
-.hole-want b{margin-inline-start:8px;font:400 26px/1 var(--display);color:var(--ui-ink);unicode-bidi:isolate}
+.hole-want b{margin-inline-start:8px;font:400 24px/1 var(--display);color:var(--ui-ink);unicode-bidi:isolate}
 @media(max-width:1000px){.first-bench{grid-template-columns:minmax(0,1fr)}.first-picture{order:0}}
 @media(max-width:850px){
  .first-bench{margin-inline:-20px}
