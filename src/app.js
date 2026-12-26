@@ -485,7 +485,7 @@ async function rankStrategy(game,source,say){
 }
 function showHandheld(index,mode){
  const root=$('handheld-machine');if(!root||!handheldGame)return;$('handheld-area').hidden=false;$('arcade-street').hidden=true;$('learning-page').setAttribute('aria-labelledby','handheld-title');handheldGame.select(index);if(mode)handheldGame.mode(mode);rankedGame?.refresh();
- if(!root.querySelector('[data-handheld-back]')){const advanced=new URL(location.href).searchParams.get('path')==='advance';root.insertAdjacentHTML('afterbegin',`<button type="button" class="btn btn-text district-back" data-handheld-back data-action="${advanced?'open-advance':'open-district'}">${pixelIcon('previous')} ${escape(advanced?messages.learningPaths.backPath:messages.district.title)}</button>`);}
+ if(!root.querySelector('[data-handheld-back]')&&new URL(location.href).searchParams.get('path')==='advance')root.insertAdjacentHTML('afterbegin',`<button type="button" class="btn btn-text district-back" data-handheld-back data-action="open-advance">${pixelIcon('previous')} ${escape(messages.learningPaths.backPath)}</button>`);
  const url=new URL(location.href);url.searchParams.set('game',arcadeGameIds[index]);history.replaceState(null,'',url);
  requestAnimationFrame(()=>{$('handheld-area').scrollIntoView({block:'start',behavior:'instant'});root.querySelector(handheldModel.mode==='hand'?'canvas':'#handheld-title').focus({preventScroll:true});});
 }
