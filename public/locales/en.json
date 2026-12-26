@@ -2554,7 +2554,7 @@
       "rival": "Choose a rival",
       "rivals": {
         "rookie": "Rookie program",
-        "coach": "Coach program"
+        "coach": "Expert program"
       },
       "rivalNotes": {
         "rookie": "Knows only the simplest move.",
@@ -2639,7 +2639,7 @@
         },
         "arena": {
           "title": "Strategy Arena",
-          "summary": "Write auto strategies so your program plays by itself, then compete against the rookie and coach programs."
+          "summary": "Write auto strategies so your program plays by itself, then compete against the rookie and expert programs."
         },
         "deep": {
           "title": "Deeper into Tolang",
@@ -2755,7 +2755,7 @@
     "rival": "Rival",
     "rivals": {
       "rookie": "Rookie pet",
-      "coach": "Coach pet"
+      "coach": "Expert pet"
     },
     "beaten": "Beaten",
     "yourHpNote": "Loopy's health now: {hp} (set by stamina)",

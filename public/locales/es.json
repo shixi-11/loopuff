@@ -2554,7 +2554,7 @@
       "rival": "Elegir rival",
       "rivals": {
         "rookie": "Programa novato",
-        "coach": "Programa entrenador"
+        "coach": "Programa experto"
       },
       "rivalNotes": {
         "rookie": "Solo sabe un truco muy sencillo.",
@@ -2639,7 +2639,7 @@
         },
         "arena": {
           "title": "Arena de estrategias",
-          "summary": "Escribe estrategias automáticas, deja que el programa juegue solo y compite contra el programa novato y el programa entrenador."
+          "summary": "Escribe estrategias automáticas, deja que el programa juegue solo y compite contra el programa novato y el programa experto."
         },
         "deep": {
           "title": "Más a fondo con Tolang",
@@ -2755,7 +2755,7 @@
     "rival": "Rival",
     "rivals": {
       "rookie": "Mascota novata",
-      "coach": "Mascota entrenadora"
+      "coach": "Mascota experta"
     },
     "beaten": "Vencida",
     "yourHpNote": "Vida actual de Loopy: {hp} (depende del aguante)",
