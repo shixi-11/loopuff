@@ -3171,7 +3171,7 @@
           "服务器把结果带回来。",
           "页面显示 {value}。"
         ],
-        "tolangDone": "程序显示 {value}。",
+        "tolangDone": "“最高分”信箱里现在是 {value}。",
         "range": "填 0 到 999 的整数。",
         "names": [
           "页面",
