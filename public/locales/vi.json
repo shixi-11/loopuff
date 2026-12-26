@@ -769,9 +769,6 @@
     "intro": "Dự đoán trước, rồi chạy. Mỗi giá trị chương trình ghi vào nhật ký sẽ hiện trên một đèn hiệu trước mắt bạn.",
     "beginner": "Bắt đầu từ đầu",
     "experienced": "Tôi biết lập trình · So sánh ngôn ngữ",
-    "compareTag": "Bản đồ khái niệm · Chuyển đổi ngôn ngữ",
-    "compareTitle": "So sánh Tolang với ngôn ngữ khác",
-    "compareIntro": "Chạy Tolang trước, rồi xem ngôn ngữ khác viết cùng việc đó thế nào.",
     "map": "Chọn một khái niệm lập trình",
     "scene": "Cửa sổ quan sát",
     "sceneRule": "Mỗi mục nhật ký thắp sáng một đèn hiệu",
@@ -790,139 +787,54 @@
     "sourceStep": "Đoạn mã nào tạo ra đầu ra này?",
     "practice": "Tự viết một đoạn",
     "background": "Về Tolang và TVM",
-    "sameIdea": "Ngôn ngữ khác viết thế nào",
-    "comparisonScope": "Các ví dụ này cho cùng những kết quả số đơn giản. Ở đây chỉ Tolang chạy được. Kết quả giống nhau không có nghĩa là kiểu dữ liệu, cách lập lịch hay mô hình thực thi giống hệt nhau.",
-    "stack": {
-      "title": "Cùng một tính năng, ít lớp hơn hẳn",
-      "intro": "Trang web thông thường phải viết cơ sở dữ liệu, máy chủ và API, rồi triển khai từng phần. Tolang viết trạng thái và thông điệp ngay trong chương trình, còn lưu trữ và đồng bộ thì giao cho mạng ALUX.",
-      "web2Title": "Web2 truyền thống",
-      "tolangTitle": "Tolang trên ALUX",
-      "web2Layers": [
-        [
-          "Trang và thành phần giao diện",
-          "Biểu mẫu, quản lý trạng thái, lớp bọc yêu cầu"
-        ],
-        [
-          "Lớp API",
-          "Định tuyến, kiểm tra dữ liệu đầu vào, xác thực đăng nhập"
-        ],
-        [
-          "Máy chủ ứng dụng",
-          "Logic đọc và ghi, xử lý đồng thời, giao dịch"
-        ],
-        [
-          "Cơ sở dữ liệu",
-          "Bảng, di chuyển cấu trúc dữ liệu, sao lưu"
-        ],
-        [
-          "Đồng bộ thời gian thực",
-          "Hàng đợi thông điệp, thông báo đẩy, bộ nhớ đệm"
-        ],
-        [
-          "Phát hành và vận hành",
-          "Chuyển mã, đóng gói, tạo image, triển khai, giám sát"
-        ]
-      ],
-      "tolangLayers": [
-        [
-          "Trang",
-          "Chỉ hiển thị và tiếp nhận dữ liệu đầu vào"
-        ],
-        [
-          "Chương trình Tolang",
-          "Kênh lưu giữ trạng thái; gửi thông điệp chính là thực hiện lời gọi"
-        ],
-        [
-          "Mạng ALUX",
-          "Lưu trữ thông qua đồng thuận, đồng bộ các nút, có thể tái hiện và kiểm chứng quá trình thực thi"
-        ]
-      ],
-      "exampleTitle": "Ví dụ: điểm cao nhất dùng chung cho nhiều người chơi",
-      "exampleIntro": "Người chơi gửi điểm số mới. Nếu điểm này cao hơn điểm cao nhất hiện tại, kỷ lục sẽ được cập nhật. Cả hai cách triển khai đều thực hiện cùng một công việc và xuất ra điểm cao nhất mới là 120.",
-      "web2Files": [
-        "Bảng cơ sở dữ liệu",
-        "Endpoint của máy chủ",
-        "Lời gọi từ phía máy khách"
-      ],
-      "tolangFile": "Chương trình Tolang",
-      "tolangNote": "best và submit là hai kênh. Gửi điểm số nghĩa là gửi một thông điệp đến submit. Thao tác nhận kết hợp lấy đồng thời điểm vừa gửi và điểm cao nhất hiện tại, so sánh rồi đưa giá trị lớn hơn trở lại best. Hãy thay đổi giá trị 120 và chạy lại.",
-      "run": "Chạy đoạn mã Tolang này",
-      "output": "Đầu ra",
-      "error": "Đoạn mã này chưa chạy được. Hãy kiểm tra các dấu ngoặc và tên kênh.",
-      "buildTitle": "Từ mã nguồn hoàn chỉnh đến khi đưa vào hoạt động",
-      "web2Build": [
-        "Chuyển mã TypeScript sang JavaScript",
-        "Đóng gói tài nguyên frontend",
-        "Tạo image máy chủ",
-        "Triển khai máy chủ và thực hiện migration cơ sở dữ liệu",
-        "Cấu hình tên miền, chứng chỉ và hệ thống giám sát"
-      ],
-      "tolangBuild": [
-        "Dùng toc build để biên dịch thành mã byte TVM",
-        "Gửi mã byte trong một giao dịch để mạng ALUX thực thi"
-      ],
-      "scope": "Phía trang web thông thường là cách viết rút gọn. Bấm chạy ở đây là dùng trình thông dịch dạy học của trang này, không kết nối với mạng ALUX."
-    },
-    "reference": "Tài liệu chính thức của ngôn ngữ",
-    "difference": "Chỗ khác nhau",
-    "messageDifference": "Thông điệp và hồi âm là cách viết có sẵn của Tolang, trong Python, JavaScript và Rust không có câu nào khớp từng chữ.",
-    "transfer": "Sang bãi hàng luyện với dữ liệu khác",
     "stations": [
       {
         "title": "Đầu ra",
         "prompt": "Gửi một số đến đài. Dự đoán 7.log() sẽ tạo ra gì.",
         "try": "Thay 7 bằng một số do bạn chọn, rồi chạy lại. Điều gì thay đổi?",
-        "meaning": ".log() ghi giá trị này vào nhật ký. Ở đây đèn hiệu hiển thị nhật ký; việc ghi nhật ký không tự động làm nhân vật di chuyển.",
-        "difference": "Python dùng print, JavaScript thường dùng console.log, còn Rust thường dùng println!. Kết quả giống nhau không biến chúng thành cùng một cơ chế gọi."
+        "meaning": ".log() ghi giá trị này vào nhật ký. Ở đây đèn hiệu hiển thị nhật ký; việc ghi nhật ký không tự động làm nhân vật di chuyển."
       },
       {
         "title": "Tính toán",
         "prompt": "Hai kiện tiếp tế có 2 và 3 đơn vị. Hãy cộng chúng lại trước khi gửi tổng.",
         "try": "Chỉ đổi một số để tổng thành 9.",
-        "meaning": "Biểu thức trong dấu ngoặc được tính trước, rồi kết quả của nó mới được ghi vào nhật ký.",
-        "difference": "Các phép cộng số nguyên nhỏ này cho cùng kết quả. Số lớn, chuyển đổi kiểu và tràn số có quy tắc riêng trong mỗi ngôn ngữ."
+        "meaning": "Biểu thức trong dấu ngoặc được tính trước, rồi kết quả của nó mới được ghi vào nhật ký."
       },
       {
         "title": "Tên",
         "prompt": "Đặt tên n cho một kiện tiếp tế, rồi tính tổng sau khi thêm hai đơn vị.",
         "try": "Đổi giá trị gắn với n và quan sát đầu ra mới.",
-        "meaning": "Tên cho phép các biểu thức phía sau tham chiếu đến một giá trị. Khi sửa mã, đầu ra cũ không còn hiệu lực; hãy chạy lại để xem kết quả mới.",
-        "difference": "Python gán trực tiếp; các ví dụ JavaScript và Tolang ở đây dùng let. Liên kết let trong Rust mặc định là bất biến. Cách viết giống nhau không có nghĩa là quy tắc liên kết giống hệt nhau."
+        "meaning": "Tên cho phép các biểu thức phía sau tham chiếu đến một giá trị. Khi sửa mã, đầu ra cũ không còn hiệu lực; hãy chạy lại để xem kết quả mới."
       },
       {
         "title": "Lựa chọn",
         "prompt": "Khi fuel lớn hơn 4, gửi tín hiệu đến đèn hiệu 1. Nếu không, gửi đến đèn hiệu 2.",
         "try": "Đặt fuel bằng 4, rồi bằng 5. Ở ranh giới, nhánh nào chạy?",
-        "meaning": "if chọn một nhánh dựa trên điều kiện. Ở đây chỉ nhánh được chọn mới ghi giá trị vào nhật ký.",
-        "difference": "Ví dụ Tolang bắt buộc có then. Python dùng thụt lề; JavaScript và Rust dùng dấu ngoặc nhọn. Rust yêu cầu điều kiện phải là giá trị boolean."
+        "meaning": "if chọn một nhánh dựa trên điều kiện. Ở đây chỉ nhánh được chọn mới ghi giá trị vào nhật ký."
       },
       {
         "title": "Lặp lại",
         "prompt": "Lần lượt gửi tín hiệu đến đèn hiệu 2, 4 và 6. Dự đoán sẽ có một hay ba đầu ra.",
         "try": "Thêm một số vào danh sách, rồi dùng các mũi tên để xem từng đầu ra.",
-        "meaning": "for lần lượt lấy từng giá trị trong danh sách. Cùng một biểu thức đầu ra được thực thi nhiều lần, nên phần tô sáng chỉ vào cùng một đoạn mã.",
-        "difference": "Cả ba ví dụ đều duyệt qua danh sách số nguyên. for...of trong JavaScript duyệt qua các giá trị, khác với for...in. Quy tắc về tập hợp và quyền sở hữu vẫn khác nhau."
+        "meaning": "for lần lượt lấy từng giá trị trong danh sách. Cùng một biểu thức đầu ra được thực thi nhiều lần, nên phần tô sáng chỉ vào cùng một đoạn mã."
       },
       {
         "title": "Hàm",
         "prompt": "Đặt tên cho một cách gộp hai kiện hàng, rồi gọi nó với 3 và 4.",
         "try": "Đổi một đối số để kết quả thành 10.",
-        "meaning": "Ví dụ này dùng sync fn và return thông thường để trao giá trị đã tính cho nơi gọi, rồi mới ghi vào nhật ký.",
-        "difference": "Hàm Tolang này là hàm đồng bộ. Rust khai báo kiểu tham số và kiểu trả về, và có thể dùng biểu thức cuối. Ở đây Python và JavaScript dùng return thông thường. Còn return ! của Tolang thì khác."
+        "meaning": "Ví dụ này dùng sync fn và return thông thường để trao giá trị đã tính cho nơi gọi, rồi mới ghi vào nhật ký."
       },
       {
         "title": "Phản hồi",
         "prompt": "So sánh với trạm trước: return ! gửi một phản hồi, và các câu lệnh phía sau vẫn có thể thực thi.",
         "try": "Đổi giá trị phản hồi và xem nhật ký, rồi phân biệt phản hồi với đầu ra trong nhiệm vụ độc lập.",
-        "meaning": "Trả về từ một hàm và gửi phản hồi là hai hành động khác nhau. Thay phản hồi bằng return thông thường sẽ làm thay đổi ý nghĩa.",
-        "difference": "Trong Tolang, return ! có thể tiếp tục chạy sau khi gửi phản hồi; return thông thường thoát khỏi hàm. Promise của JavaScript hay Future của Rust không phải là thứ tương đương trực tiếp."
+        "meaning": "Trả về từ một hàm và gửi phản hồi là hai hành động khác nhau. Thay phản hồi bằng return thông thường sẽ làm thay đổi ý nghĩa."
       },
       {
         "title": "Phối hợp",
         "prompt": "Hai báo cáo đến trên hai kênh riêng. Nhận kết hợp chờ cả hai giá trị đến rồi mới gộp chúng.",
         "try": "Đổi giá trị trong một thông điệp và kiểm tra rằng nó được tính vào tổng.",
-        "meaning": "Thao tác gộp cần dữ liệu từ cả hai lần nhận. Thứ tự hiển thị ở đây không đại diện cho mọi lịch chạy đồng thời có thể xảy ra.",
-        "difference": "Đồng thời bằng thông điệp khác với các lời gọi tuần tự thông thường. Kênh, hàng đợi, luồng và lập lịch bất đồng bộ cần được xem xét riêng. Cùng một tổng không chứng minh hành vi đồng thời là tương đương."
+        "meaning": "Thao tác gộp cần dữ liệu từ cả hai lần nhận. Thứ tự hiển thị ở đây không đại diện cho mọi lịch chạy đồng thời có thể xảy ra."
       }
     ],
     "prediction": {
@@ -2554,7 +2466,7 @@
       "rival": "Chọn đối thủ",
       "rivals": {
         "rookie": "Chương trình tân binh",
-        "coach": "Chương trình huấn luyện viên"
+        "coach": "Chương trình cao thủ"
       },
       "rivalNotes": {
         "rookie": "Chỉ biết một chiêu đơn giản nhất.",
@@ -2622,9 +2534,17 @@
     },
     "map": {
       "title": "Lộ trình học",
-      "intro": "Có năm trạm, học theo thứ tự hoặc vào thẳng trạm nào cũng được.",
+      "intro": "Học theo thứ tự, hoặc vào thẳng trạm nào cũng được.",
       "stage": "Trạm {n}",
       "stages": {
+        "note": {
+          "title": "Lập trình là gì",
+          "summary": "Viết cho Loopy một mẩu giấy rồi xem nó làm theo từng dòng."
+        },
+        "signs": {
+          "title": "Các dấu trong mã để làm gì",
+          "summary": "Dấu chấm, dấu ngoặc, dấu bằng, mỗi dấu lo một việc. Bỏ thử một dấu là biết ngay."
+        },
         "start": {
           "title": "Dòng mã đầu tiên",
           "summary": "Hiển thị số, tính toán, đặt tên, xét điểm, rồi dùng mã để chọn băng game, di chuyển và bắn."
@@ -2639,7 +2559,7 @@
         },
         "arena": {
           "title": "Đấu trường chiến thuật",
-          "summary": "Viết chiến thuật tự động để chương trình tự chơi, rồi so điểm với chương trình tân binh và chương trình huấn luyện viên."
+          "summary": "Viết chiến thuật tự động để chương trình tự chơi, rồi so điểm với chương trình tân binh và chương trình cao thủ."
         },
         "deep": {
           "title": "Tìm hiểu sâu Tolang",
@@ -2755,7 +2675,7 @@
     "rival": "Đối thủ",
     "rivals": {
       "rookie": "Thú tập sự",
-      "coach": "Thú huấn luyện viên"
+      "coach": "Thú cao thủ"
     },
     "beaten": "Đã thắng",
     "yourHpNote": "Máu hiện tại của Loopy: {hp} (do bền bỉ quyết định)",
@@ -2778,7 +2698,7 @@
   },
   "learningHub": {
     "title": "Viết vài dòng mã, xem máy tính làm theo.",
-    "route": "Năm trạm, từ dòng mã đầu tiên đến thông điệp",
+    "route": "Từ một mẩu giấy đến gửi thư và chờ thư",
     "can": "Học xong bạn có thể",
     "beginnerPoints": [
       "Hiểu chương trình đã làm gì và tự tìm ra lỗi",
@@ -2796,7 +2716,8 @@
       "build": "Hiểu luật của một trò chơi và dựng lại bằng mã, từng luật một.",
       "arena": "Điều chỉnh chiến lược tự động theo tình huống và so sánh hai cách viết bằng điểm số.",
       "deep": "Viết chương trình mà các hàm và thông điệp phối hợp với nhau."
-    }
+    },
+    "begin": "Viết mẩu giấy đầu tiên"
   },
   "tvm": {
     "title": "TVM chạy chương trình thế nào",
@@ -2866,6 +2787,348 @@
       "runner": "Trang này chạy mã bằng trình thông dịch dạy học của riêng mình, không phải TVM. Tháng 12 năm 2026, chúng tôi cũng chạy một số chương trình của trang trên TVM chính thức và không thấy khác biệt.",
       "pet": "chương trình chăm thú cho cùng kết quả",
       "site": "chương trình lấy từ bài học và trò chơi cho cùng kết quả in ra. 4 chương trình còn lại báo lỗi ở cả hai bên"
+    }
+  },
+  "firstSteps": {
+    "note": {
+      "title": "Lập trình là gì",
+      "lead": "Lập trình là viết rõ từng việc cần làm, mỗi việc một dòng, để máy tính làm theo. Bạn hãy viết thử một mẩu giấy cho Loopy trước nhé.",
+      "picture": "Loopy làm theo mẩu giấy",
+      "scene": "Loopy, một chiếc đèn và một hộp thư",
+      "keys": "Những lệnh viết được",
+      "run": "Làm theo",
+      "clear": "Xóa hết",
+      "remove": "Bỏ dòng",
+      "next": "Mẩu tiếp theo",
+      "onward": "Mấy dấu ngoặc này là gì?",
+      "empty": "Nhấn các lệnh bên dưới để viết vào đây.",
+      "orders": {
+        "take": "Nhặt đèn lên",
+        "put": "Đặt đèn xuống",
+        "left": "Sang trái",
+        "right": "Sang phải"
+      },
+      "levels": {
+        "carry": {
+          "name": "Viết một mẩu giấy",
+          "goal": "Đưa đèn vào hộp thư",
+          "ready": "Đèn nằm ngay dưới chân Loopy. Hộp thư ở bên phải, cách một bước.",
+          "done": "Đèn đã vào hộp thư. Bạn viết {count} dòng, Loopy làm theo {count} dòng."
+        },
+        "fetch": {
+          "name": "Đèn ở xa",
+          "goal": "Tìm đèn trước, rồi đưa vào hộp thư",
+          "ready": "Đèn ở tận cùng bên trái. Các vạch trên đất là chỗ Loopy đứng được, mỗi bước đi tới vạch kế bên.",
+          "done": "Đèn đã vào hộp thư. Việc nào trước, việc nào sau đều do bạn quyết định."
+        },
+        "code": {
+          "name": "Viết bằng mã",
+          "goal": "Vẫn mẩu giấy ấy, viết bằng mã",
+          "ready": "Mẩu giấy cho máy tính đọc trông như thế này, mỗi lệnh một dòng. Bạn tự gõ hoặc nhấn các từ bên dưới để viết nốt.",
+          "done": "Đèn đã vào hộp thư. Lập trình là thế đấy: bạn viết, máy tính làm theo."
+        }
+      },
+      "said": {
+        "take": "Dòng {line}: nhặt đèn lên.",
+        "already": "Dòng {line}: nhặt đèn lên. Nhưng đèn đã ở trên đuôi rồi.",
+        "nothing": "Dòng {line}: nhặt đèn lên. Nhưng ở đây không có đèn nên chẳng nhặt được gì.",
+        "drop": "Dòng {line}: đặt đèn xuống. Đèn nằm lại ở đây.",
+        "post": "Dòng {line}: đặt đèn xuống. Vào đúng hộp thư.",
+        "empty": "Dòng {line}: đặt đèn xuống. Nhưng trên đuôi không có đèn nên chẳng đặt được gì.",
+        "left": "Dòng {line}: sang trái một bước.",
+        "right": "Dòng {line}: sang phải một bước.",
+        "edge": "Dòng {line}: sang trái. Bên trái hết đường, Loopy đứng yên.",
+        "blocked": "Dòng {line}: sang phải. Vướng hộp thư, Loopy đứng yên."
+      },
+      "ends": {
+        "hold": "Làm xong rồi mà đèn vẫn ở trên đuôi. Loopy đã đứng cạnh hộp thư, chỉ còn thiếu bước đặt đèn xuống.",
+        "far": "Làm xong rồi mà đèn vẫn ở trên đuôi, còn một quãng nữa mới tới hộp thư.",
+        "early": "Dòng {line} đặt đèn xuống đất khi chưa tới hộp thư. Loopy không đoán được ý bạn.",
+        "missed": "Dòng {line} bảo nhặt đèn, nhưng chỗ đó không có đèn. Xem đèn nằm ở vạch nào rồi hãy chọn hướng đi.",
+        "bare": "Dòng {line} bảo đặt đèn xuống, nhưng Loopy chưa nhặt đèn. Bạn thử đổi thứ tự xem.",
+        "untouched": "Làm xong rồi mà đèn vẫn nằm chỗ cũ. Mẩu giấy không bảo Loopy nhặt đèn.",
+        "over": "Đến dòng {line} là đèn đã vào hộp thư. Các dòng sau không cần dùng tới."
+      },
+      "problems": {
+        "empty": "Mẩu giấy còn trống. Loopy không biết phải làm gì.",
+        "long": "Viết tối đa {most} dòng thôi.",
+        "syntax": "Dòng {line} không đọc được nên Loopy chưa bắt đầu. Xem lại các dấu ngoặc đã đủ cặp chưa.",
+        "wide": "Dòng {line} có dấu gõ bằng bàn phím tiếng Trung. Đổi sang dấu thường `( )` rồi thử lại.",
+        "name": "Dòng {line} có một từ Loopy chưa biết nên nó chưa bắt đầu. Các từ nó biết đều ở bên dưới.",
+        "nameless": "Dòng {line} chỉ có tên, không có ngoặc, nên Loopy không làm gì. Thêm `()` thì mới là bảo nó làm.",
+        "order": "Các từ Loopy biết đều ở bên dưới, hãy viết bằng những từ đó.",
+        "subset": "Dòng {line} có chỗ Loopy không đọc được nên nó chưa bắt đầu. Các từ nó biết đều ở bên dưới.",
+        "type": "Dòng {line} đọc được, nhưng mẩu giấy này không làm được việc đó.",
+        "limit": "Dài quá. Rút ngắn lại rồi thử nhé.",
+        "arity": "Dòng {line} không cần viết gì trong ngoặc. Muốn đi hai bước thì viết hai dòng."
+      },
+      "raise": "Chuyển lên trên"
+    },
+    "signs": {
+      "title": "Các dấu trong mã để làm gì",
+      "lead": "Nhấn vào một dấu hoặc một từ trong mã để xem nó lo việc gì. Rồi đoán thử, thiếu nó thì sao.",
+      "picture": "Cảnh mã đang chạy",
+      "scene": "Loopy có chiếc đèn trên đuôi, trên đèn có một con số",
+      "back": "Trả lại chỗ cũ",
+      "trying": "Đang chạy.",
+      "groups": {
+        "show": "Hiện ra",
+        "sum": "Tính toán",
+        "name": "Đặt tên",
+        "ask": "Quyết định",
+        "loop": "Lặp lại",
+        "post": "Gửi thư"
+      },
+      "signs": {
+        "dot": {
+          "is": "Dấu chấm nối con số với việc cần làm",
+          "why": "Bên trái là ai, bên phải là làm gì. `7.log()` nghĩa là: 7, hiện ra đi. Khi không cần nói là ai, như `take()`, thì không có dấu chấm.",
+          "without": "7 và log dính vào nhau, máy tính không biết đâu là số, đâu là việc cần làm."
+        },
+        "log": {
+          "is": "log là hiện ra",
+          "why": "Từ này vốn chỉ cuốn nhật ký trên tàu biển, trên tàu có chuyện gì thì ghi một dòng. Trong lập trình, hiện ra một dòng kết quả cũng gọi là log.",
+          "without": "Sau dấu chấm chẳng có gì, máy tính không biết phải làm gì với số 7."
+        },
+        "call": {
+          "is": "Cặp ngoặc trống bảo máy làm thật",
+          "why": "Có ngoặc thì máy tính mới bắt tay vào làm. Việc đó cần gì thì viết vào trong ngoặc. Hiện số 7 thì không cần thêm gì, nên để trống.",
+          "without": "Chỉ có tên mà không bảo làm, phần sau dấu chấm bị bỏ dở. Máy tính đọc tới đây thì dừng."
+        },
+        "sum": {
+          "is": "Dấu ngoặc: tính bên trong trước",
+          "why": "Dấu chấm chỉ lo cho con số ngay sát nó. Có ngoặc bao lại thì 2 + 3 mới thành một khối.",
+          "without": "Dấu chấm chỉ nắm được số 3 bên cạnh, còn `2 +` bị bỏ lại một mình nên không tính được."
+        },
+        "let": {
+          "is": "let đặt một cái tên mới",
+          "why": "Máy tính chỉ biết những tên bạn đã nói cho nó. Dòng này nói: từ đây trở đi, n là 5.",
+          "without": "Máy tính chưa từng nghe tới n nên dừng ngay ở dòng đầu."
+        },
+        "equal": {
+          "is": "Dấu bằng trao bên phải cho bên trái",
+          "why": "Nó không hỏi hai bên có giống nhau không. Muốn hỏi thì viết hai dấu: `==`.",
+          "without": "Giữa n và 5 không có gì nối lại, máy tính không biết trao 5 cho ai."
+        },
+        "more": {
+          "is": "Dấu lớn hơn hỏi bên trái có lớn hơn không",
+          "why": "Giống hệt trong môn toán. Đúng thì hiện 1, không đúng thì hiện 0.",
+          "without": "n và 4 chỉ đứng cạnh nhau. Không có câu hỏi thì cũng không chọn được gì."
+        },
+        "choice": {
+          "is": "if then else: nếu, thì, nếu không",
+          "why": "Đọc liền lại thành một câu: nếu n lớn hơn 4 thì hiện 1, nếu không thì hiện 0.",
+          "without": "Thiếu else, dòng thứ ba không còn là “nếu không” nữa. Cả hai dòng đều chạy, hiện cả 1 lẫn 0.",
+          "ask": "Bỏ `else` đi thì sao?"
+        },
+        "list": {
+          "is": "Ngoặc vuông gom các số lại một chỗ",
+          "why": "`for n in` lấy từng số trong đó ra, số nào vừa lấy ra thì gọi là n. Có mấy số thì lặp mấy lần.",
+          "without": "Ba số nằm rời ra, máy tính không biết lấy từ đâu."
+        },
+        "block": {
+          "is": "Ngoặc nhọn khoanh phần cần lặp lại",
+          "why": "Phần cần lặp có khi nhiều hơn một dòng. Khoanh lại thì máy tính mới biết từ đâu đến đâu.",
+          "without": "Không khoanh lại, máy tính không biết phải lặp những dòng nào."
+        },
+        "send": {
+          "is": "Dấu chấm than gửi thư đi",
+          "why": "`let box` mở một hộp thư mới, bên trong còn trống. `box ! 7` gửi số 7 vào đó.",
+          "without": "Không có thư đến nên Loopy cứ chờ mãi. Như vậy không tính là lỗi.",
+          "ask": "Bỏ dòng gửi thư đi thì sao?"
+        },
+        "receive": {
+          "is": "Dấu chấm hỏi chờ thư đến",
+          "why": "`n <- box` lấy một số trong box ra và gọi nó là n. Thư đến rồi thì phần sau mới chạy.",
+          "without": "Thư đã đến mà không ai lấy, nên cứ nằm trong hộp thư, không hiện ra gì cả.",
+          "ask": "Bỏ dòng nhận thư đi thì sao?"
+        }
+      },
+      "game": {
+        "title": "Thiếu cái nào",
+        "lead": "Mỗi đoạn mã thiếu một chỗ. Chọn một cái điền vào, Loopy sẽ chạy ngay cho bạn xem.",
+        "progress": "Sáu đoạn mã",
+        "want": "Cần hiện",
+        "ready": "Chọn một cái để điền vào chỗ trống.",
+        "right": "Đúng rồi, hiện {value}.",
+        "all": "Bạn đã điền xong cả sáu đoạn. Giờ hãy tự viết dòng mã đầu tiên.",
+        "next": "Đoạn tiếp theo",
+        "wrong": [
+          [
+            "`let` dùng để đặt tên. Ở đây cần “hiện ra”.",
+            "`if` dùng để quyết định. Ở đây cần “hiện ra”."
+          ],
+          [
+            "Lại mở thêm một dấu ngoặc, vẫn chưa đóng.",
+            "Mở bằng `(` thì không đóng bằng `]` được."
+          ],
+          [
+            "`log` là hiện ra. Ở đây chưa có tên n, phải đặt tên trước đã.",
+            "`for` là lặp lại. Ở đây chỉ cần đặt một cái tên."
+          ],
+          [
+            "`then` đã dùng ở trên rồi. Ở đây cần “nếu không”.",
+            "`let` dùng để đặt tên. Ở đây cần “nếu không”."
+          ],
+          [
+            "Mở bằng `[` thì không đóng bằng `)` được.",
+            "Mở bằng `[` thì không đóng bằng `}` được."
+          ],
+          [
+            "`=` là đổi số cho một cái tên. Còn box là hộp thư, muốn gửi vào phải dùng dấu khác.",
+            "`?` là chờ thư. Ở đây cần gửi số 8 đi."
+          ]
+        ]
+      },
+      "ask": "Bỏ nó đi thì sao?",
+      "guesses": {
+        "stops": "Máy tính không đọc được",
+        "runs": "Vẫn chạy, kết quả khác đi"
+      },
+      "hit": "Bạn đoán đúng rồi.",
+      "miss": "Chưa đúng.",
+      "shown": "Đây là kết quả khi chạy.",
+      "answer": "{verdict} {reason}",
+      "marks": {
+        "(": "mở ngoặc tròn",
+        ")": "đóng ngoặc tròn",
+        "]": "đóng ngoặc vuông",
+        "}": "đóng ngoặc nhọn",
+        "=": "dấu bằng",
+        "!": "dấu chấm than",
+        "?": "dấu chấm hỏi"
+      }
+    },
+    "compare": {
+      "title": "Tolang bên cạnh các ngôn ngữ khác",
+      "lead": "Sửa số trong đoạn Tolang, đoạn kia sẽ đổi theo. Sáu việc đầu chỉ khác cách viết, hai việc cuối mới là chỗ Tolang đặc biệt.",
+      "pick": "Chọn một việc",
+      "programs": {
+        "show": "Hiện ra",
+        "sum": "Tính toán",
+        "name": "Đặt tên",
+        "ask": "Quyết định",
+        "loop": "Lặp lại",
+        "fn": "Hàm",
+        "reply": "Chờ hồi âm",
+        "mail": "Chờ hai thư"
+      },
+      "languages": "Đổi ngôn ngữ khác",
+      "reset": "Khôi phục",
+      "run": "Chạy",
+      "picture": "Cảnh mã đang chạy",
+      "scene": "Loopy có chiếc đèn trên đuôi, trên đèn có một con số",
+      "ready": "Nhấn “Chạy” để xem Tolang hiện ra gì.",
+      "trying": "Đang chạy.",
+      "shown": "Hiện {value}. Đoạn {language} cũng cho kết quả như vậy.",
+      "alone": "Hiện {value}.",
+      "wrong": "Đoạn Tolang này không đọc được. Xem lại dấu ngoặc và chính tả nhé.",
+      "waiting": "Có một lá thư chưa đến nên Loopy sẽ chờ mãi. Thêm thư vào rồi chạy lại.",
+      "kept": "Sửa thế này thì đoạn kia không đổi theo được. Bạn vẫn chạy tiếp được, hoặc nhấn “Khôi phục” để quay lại.",
+      "same": "Cùng màu là cùng một việc",
+      "none": "{language} không có",
+      "only": "Ở đây chỉ chạy đoạn Tolang.",
+      "near": "Kết quả giống nhau, cách làm khác nhau.",
+      "roles": {
+        "show": "Hiện ra",
+        "sum": "Tính trước",
+        "name": "Đặt tên",
+        "ask": "Hỏi một câu",
+        "else": "Nếu không",
+        "loop": "Lặp lại",
+        "make": "Tạo một hàm",
+        "back": "Đưa ra kết quả",
+        "call": "Dùng hàm này",
+        "wait": "Chờ thư",
+        "box": "Mở hộp thư",
+        "send": "Gửi thư"
+      },
+      "notes": {
+        "show": {
+          "python": "Tolang viết số trước rồi mới bảo nó hiện ra. Python đặt số vào trong print.",
+          "javascript": "Tolang viết số trước rồi mới bảo nó hiện ra. JavaScript đặt số vào trong console.log.",
+          "rust": "Rust bắt đầu từ main. Dấu chấm than trong `println!` là một phần của tên, không phải gửi thư. `{}` là chỗ trống để điền số vào."
+        },
+        "sum": {
+          "python": "Dấu ngoặc của print đã bao quanh phép tính rồi, còn Tolang phải tự thêm một cặp.",
+          "javascript": "Dấu ngoặc của console.log đã bao quanh phép tính rồi, còn Tolang phải tự thêm một cặp.",
+          "rust": "`{}` trong `println!` là chỗ trống, tính xong thì điền kết quả vào."
+        },
+        "name": {
+          "python": "Python đặt tên không cần let, viết luôn dấu bằng.",
+          "javascript": "Cách đặt tên giống nhau, JavaScript thường thêm dấu chấm phẩy ở cuối dòng.",
+          "rust": "Cách đặt tên giống nhau, Rust phải có dấu chấm phẩy ở cuối dòng."
+        },
+        "ask": {
+          "python": "Python dùng dấu hai chấm và thụt đầu dòng, Tolang dùng then.",
+          "javascript": "JavaScript đặt câu hỏi trong ngoặc tròn, việc cần làm trong ngoặc nhọn.",
+          "rust": "Rust đặt mọi việc cần làm trong ngoặc nhọn. Tolang chỉ làm một việc thì không cần."
+        },
+        "loop": {
+          "python": "Python nhìn chỗ thụt đầu dòng để biết phải lặp những dòng nào, Tolang thì dùng ngoặc nhọn.",
+          "javascript": "JavaScript viết of thay cho in, phía trước còn có const.",
+          "rust": "Gần như giống hệt."
+        },
+        "fn": {
+          "python": "`sync fn` tương đương với `def` của Python. Tolang dùng ngoặc nhọn, Python thụt đầu dòng.",
+          "javascript": "`sync fn` tương đương với `function` của JavaScript, còn lại gần như giống hệt.",
+          "rust": "Hàm trong Rust phải ghi rõ nhận vào gì và trả về gì. i32 là một loại số nguyên."
+        },
+        "reply": {
+          "python": "Sau `return` có thêm `!`, nên kết quả được bỏ vào thư gửi về. Python dùng `await` để chờ kết quả.",
+          "javascript": "Sau `return` có thêm `!`, nên kết quả được bỏ vào thư gửi về. JavaScript dùng `await` để chờ kết quả.",
+          "rust": "Tolang có sẵn thư hồi âm. Đoạn Rust này tự mở một đường riêng để chuyển kết quả, cũng có những cách viết khác."
+        },
+        "mail": {
+          "python": "`&` nghĩa là cần cả hai lá thư, đến đủ rồi mới lấy ra cùng lúc. Queue giống hộp thư xếp hàng, lấy ra từng lá một.",
+          "javascript": "`&` nghĩa là cần cả hai lá thư, đến đủ rồi mới lấy ra cùng lúc. Promise.all cũng chờ cho đủ, nhưng thứ nó chờ là hai kết quả, không có hộp thư.",
+          "rust": "`&` nghĩa là cần cả hai lá thư, đến đủ rồi mới lấy ra cùng lúc. Rust nhận xong lá này rồi mới nhận lá kia."
+        }
+      },
+      "board": {
+        "title": "Làm bảng điểm cao nhất",
+        "lead": "Gửi một số điểm lên, cao hơn {best} thì được thay vào. Lần nào cũng so lại từ {best}.",
+        "score": "Điểm gửi lên",
+        "send": "Gửi điểm",
+        "web": "Trang web thường gặp",
+        "tolang": "Tolang",
+        "webScene": "Trang web, máy chủ và cơ sở dữ liệu, chiếc đèn mang điểm đi qua rồi quay về",
+        "tolangScene": "Loopy bỏ điểm vào hộp thư, rồi lấy ra so",
+        "webReady": "Điểm phải đi qua ba nơi, mỗi nơi viết một đoạn mã riêng.",
+        "tolangReady": "Điểm được gửi vào hộp thư, việc lưu và việc so viết chung trong một đoạn.",
+        "webStops": [
+          "Trang web gửi điểm đi.",
+          "Máy chủ nhận được, hỏi cơ sở dữ liệu.",
+          "Cơ sở dữ liệu so hai số, giữ lại số cao hơn.",
+          "Máy chủ mang kết quả về.",
+          "Trang web hiện {value}."
+        ],
+        "tolangDone": "Trong hộp thư “Cao nhất” bây giờ là {value}.",
+        "range": "Nhập một số nguyên từ 0 đến 999.",
+        "names": [
+          "Trang web",
+          "Máy chủ",
+          "Cơ sở dữ liệu"
+        ],
+        "code": "Xem mã của hai bên",
+        "files": [
+          "Cơ sở dữ liệu",
+          "Máy chủ",
+          "Trang web"
+        ],
+        "program": "Chương trình Tolang",
+        "after": "Sau khi viết xong",
+        "webAfter": "Tạo cơ sở dữ liệu trước, rồi đưa máy chủ lên mạng.",
+        "tolangAfter": "Dùng `toc build` để dịch sang mã mà TVM đọc được, rồi giao cho mạng ALUX chạy.",
+        "scope": "Cả hai bên đều không nối mạng. Phần trang web chỉ là hình vẽ, còn đoạn Tolang chạy thật ngay trên trang này, nhận điểm một lần rồi kết thúc. Trang để nhập điểm thì với Tolang cũng phải viết riêng.",
+        "boxes": [
+          "Cao nhất",
+          "Điểm mới"
+        ]
+      },
+      "practice": "Tự viết một đoạn",
+      "back": "Các dấu trong mã để làm gì",
+      "comma": ", "
     }
   }
 }

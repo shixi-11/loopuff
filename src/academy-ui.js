@@ -1,5 +1,7 @@
 // Workshop, arena and learning-route pages. Pure page wiring: rules, grading
 // and simulations live in academy.js and arena.js.
+import {noteLevels} from './first-note.js';
+import {holes} from './signs.js';
 import {pixelIcon} from './pixel-icons.js';
 import {pixelPicture} from './pixel-pictures.js';
 import {ladderError, ladderReceipt, ladderReset} from './ladder-text.js';
@@ -313,21 +315,25 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
 }
 
 /** /guide/map/: the whole route, from the first line of code to messages. */
-export function mountRoadmap(root, {text, handheld, mapText, arcadeText, startIds, startPassed, completed, urls, onNavigate, hub = null, embedded = false}) {
+export function mountRoadmap(root, {text, handheld, mapText, arcadeText, startIds, startPassed, completed, urls, onNavigate, first, hub = null, embedded = false}) {
   const t = text.map, work = loadAcademy();
   const title = id => id === 'controller' ? text.tracks.controller.title : handheld.games[gameIndex(id)];
   const deepIds = learningLanes.flat();
   const buildTracks = academyTracks.filter(track => track.id !== 'controller');
   const stage = (id, done, total, nodes, href) => ({id, done, total, nodes, href});
   const stages = [
+    stage('note', first.note.done.length, noteLevels.length, [], urls.note),
+    stage('signs', first.signs.right.length, holes.length, [], urls.signs),
     stage('start', startPassed.length, startIds.length, startIds.map(id => ({label: arcadeText.steps[id]?.title || id, href: urls.start(id), done: startPassed.includes(id)})), urls.start()),
     stage('controller', passedCount(work, 'controller', academyTrack('controller').steps), academyTrack('controller').steps.length, academyTrack('controller').steps.map(step => ({label: text.steps[`controller.${step.id}`].title, href: urls.build('controller', step.id), done: typeof work.passed[`controller.${step.id}`] === 'string'})), urls.build('controller')),
     stage('build', buildTracks.reduce((sum, track) => sum + passedCount(work, track.id, track.steps.filter(step => step.kind === 'rule')), 0), buildTracks.reduce((sum, track) => sum + track.steps.filter(step => step.kind === 'rule').length, 0), buildTracks.map(track => ({label: title(track.id), href: urls.build(track.id), art: track.id, done: track.steps.filter(step => step.kind === 'rule').every(step => typeof work.passed[`${track.id}.${step.id}`] === 'string'), pips: track.steps.filter(step => step.kind === 'rule').map(step => typeof work.passed[`${track.id}.${step.id}`] === 'string')})), urls.build()),
     stage('arena', arcadeGameIds.filter(id => typeof work.passed[`${id}.auto`] === 'string').length + arcadeGameIds.filter(id => work.arena[id]?.coach).length, arcadeGameIds.length * 2, buildTracks.map(track => track.id).map(id => ({label: title(id), href: urls.build(id, 'auto'), art: id, done: !!work.arena[id]?.coach, pips: [typeof work.passed[`${id}.auto`] === 'string', !!work.arena[id]?.rookie, !!work.arena[id]?.coach]})), urls.arena()),
     stage('deep', deepIds.filter(id => completed.includes(id)).length, deepIds.length, [], urls.lesson(deepIds.find(id => !completed.includes(id)) || deepIds[0]))
   ];
-  const nextIndex = stages.findIndex(item => item.done < item.total);
-  const nodes = item => item.id === 'deep'
+  // Whoever has gone further is not sent back to the first two pages.
+  const further = stages.slice(2).some(item => item.done > 0);
+  const nextIndex = stages.findIndex((item, index) => item.done < item.total && !(further && index < 2));
+  const nodes = item => ['note', 'signs'].includes(item.id) ? '' : item.id === 'deep'
     ? `<div class="route-lanes">${learningLanes.map((lane, index) => `<section><h3>${esc(mapText.lanes[index])}</h3><ul class="route-nodes">${lane.map(id => `<li><a href="${esc(urls.lesson(id))}" data-done="${completed.includes(id)}"><span>${esc(mapText.nodes[id])}</span><code dir="ltr">${esc(learningSyntax[id])}</code>${completed.includes(id) ? pixelIcon('done') : ''}</a></li>`).join('')}</ul></section>`).join('')}</div>`
     : `<ul class="route-nodes${item.nodes.some(node => node.art) ? ' route-games' : ''}">${item.nodes.map(node => `<li><a href="${esc(node.href)}" data-done="${node.done}"${academyLink(node.href)}>${node.art ? pixelPicture(node.art, {lit: node.done}) : ''}<span>${esc(node.label)}</span>${node.pips ? `<span class="academy-pips" aria-hidden="true">${node.pips.map(done => `<i data-done="${done}"></i>`).join('')}</span>` : node.done ? pixelIcon('done') : ''}</a></li>`).join('')}</ul>`;
   const academyLink = href => href.includes('/guide/build/') || href.includes('/guide/arena/') ? ' data-academy-link' : '';

@@ -1,11 +1,13 @@
 /**
- * Small coloured pictures, 16 dots square and shown at 32 CSS pixels: the five
+ * Small coloured pictures, 16 dots square and shown at 32 CSS pixels: the seven
  * learning stations, the six games and a few states. Each holds one light; with
  * the light out the same picture stands for what has not been reached yet.
  */
 const colors = {b: '#2a525b', d: '#17323c', g: '#f4c970', h: '#fff0be', k: '#08161d', l: '#86aba6', m: '#467175', o: '#a8692a', q: '#a5594b', r: '#e29a88', w: '#dce5df'};
 const unlit = {...colors, h: '#5b8184', g: '#3d666c', o: '#234751'};
 const pictures = {
+  note: ['..lllllllllll...', '..wwwwwwwwwwl...', '..wwwwwwwwwwwl..', '..wddddddddwwl..', '..wwwwwwwwwwwl..', '..wdddddwwwwwl..', '..wwwwwwwwwwwl..', '..wdddddddwwwl..', '..wwwwwwwwwwwl..', '..wddddwwwwwhh..', '..wwwwwwwwwhggh.', '..wwwwwwwwwggggg', '..wwwwwwwwwogggo', '..mmmmmmmmmmoo..', '................', '................'],
+  signs: ['................', '...lll....lll...', '..lbb......bbl..', '..mb........bl..', '.lbb........bbl.', '.mb..........bl.', '.mb...hh.....bl.', '.mb..hggh....bl.', '.mb..gggg....bl.', '.mb...oo.....bl.', '.mb..........bl.', '.dbb........bbd.', '..mb........bl..', '..dbb......bbd..', '...ddd....ddd...', '................'],
   start: ['................', '.llllllllllllll.', 'mbbbbbbbbbbbbbbl', 'mbkkkkkkkkkkkkbl', 'mbkwwkkkkkkkkkbl', 'mbkkwwkkhhhkkkbl', 'mbkkkwwkgggkkkbl', 'mbkkwwkkgggkkkbl', 'mbkwwkkkgggkkkbl', 'mbkkkkkkoookkkbl', 'mbkkkkkkkkkkkkbl', 'mbbbbbbbbbbbbbbl', '.dddddddddddddd.', '......dbbl......', '...llllllllll...', '...dddddddddd...'],
   controller: ['...llllllllll...', '..mbbbbbbbbbbl..', '..mbkkkkkkkkbl..', '..mbkwwkkkkkbl..', '..mbkwwkkkkkbl..', '..mbkkkkkwwkbl..', '..mbkkkkkwwkbl..', '..mbkkkkkkkkbl..', '..mbbbbbbbbbbl..', '..mbbwbbbbhgbl..', '..mbwwwbbbggbl..', '..mbbwbbbbbbbl..', '..mbbbbbbbbbbl..', '..mbbbbbdkdkbl..', '..dddddddddddd..', '................'],
   build: ['................', '..lllllllhhhhh..', '.mbbbbbbbggggghh', '.mbbbbbbbggggggh', '.mbbbbbbbggggggh', '.dbbbbbbbggggggh', '..dddddddooooo..', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......dmml......', '................'],

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {guideStations,executeGuide,comparisonPrograms,readGuideWork} from '../src/guide.js';
+import {guideStations,executeGuide,readGuideWork} from '../src/guide.js';
 import {course,locales} from '../src/course.js';
 import {parseRoute,routeUrl,languageUrl} from '../src/routing.js';
 
@@ -33,7 +33,4 @@ test('comparison routes remain a guide child in both hosts and across every lang
   assert.deepEqual(parseRoute(url.pathname),{locale,view:'compare'});
   assert.equal(languageUrl(url.href,'en').pathname,`${prefix}/en/guide/compare/`);
  }
- assert.deepEqual(Object.keys(comparisonPrograms),['signal','addition','names','branch','repeat','function']);
- // No fake cross-language equivalents are offered for replies and message joins.
- assert.equal(comparisonPrograms.reply,undefined);assert.equal(comparisonPrograms.join,undefined);
 });

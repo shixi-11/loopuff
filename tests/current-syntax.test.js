@@ -11,7 +11,7 @@ import {rewriteTask,inspectRewrite} from '../src/rewrite.js';
 import {diagnosticPuzzle,inspectDiagnostic} from '../src/diagnostic.js';
 import {diagnosticIds} from '../server/diagnostic-format.mjs';
 import {dispatchPuzzle,inspectDispatch,dispatchIds} from '../src/dispatch.js';
-import {stackBoardSource} from '../src/stack-compare.js';
+import {boardSource} from '../src/board-code.js';
 import {heistStarter,heistExample} from '../src/heist-strategies.js';
 import {experimentSource} from '../src/causal-experiments.js';
 import {careStarter,battleStarter,rivals} from '../src/pet.js';
@@ -28,7 +28,7 @@ const shown=[
  ...diagnosticIds.map(id=>diagnosticPuzzle(7,id)).flatMap(item=>[item.example,...item.cases.map(sample=>sample.inputCode)]),
  ...dispatchIds.map(id=>dispatchPuzzle(7,id)).flatMap(item=>[item.starter,item.example,...item.cases.map(sample=>sample.inputCode)]),
  ...[0,1,2].flatMap(stage=>[vaultPuzzle(7,stage),chasePuzzle(stage)]).flatMap(item=>[item.starter,item.example]),
- stackBoardSource,heistStarter,heistExample,careStarter,battleStarter,pursuitPracticeStarter,pursuitPracticeSource,
+ boardSource,heistStarter,heistExample,careStarter,battleStarter,pursuitPracticeStarter,pursuitPracticeSource,
  experimentSource('function',{a:'3',b:'4'}),experimentSource('join',{a:'3',b:'4',west:true,east:true})
 ].filter(Boolean);
 

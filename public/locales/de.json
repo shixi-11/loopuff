@@ -769,9 +769,6 @@
     "intro": "Erst vorhersagen, dann ausführen. Jeder Wert, den dein Programm protokolliert, erscheint auf einem Leuchtfeuer vor dir.",
     "beginner": "Von Anfang an beginnen",
     "experienced": "Ich kann programmieren · Sprachen vergleichen",
-    "compareTag": "Konzeptkarte · Sprachwechsel",
-    "compareTitle": "Tolang neben anderen Sprachen",
-    "compareIntro": "Führ zuerst Tolang aus und schau dann, wie andere Sprachen dasselbe schreiben.",
     "map": "Wähle ein Programmierkonzept",
     "scene": "Beobachtungsfenster",
     "sceneRule": "Jeder Logeintrag lässt ein Leuchtfeuer aufleuchten",
@@ -790,139 +787,54 @@
     "sourceStep": "Welcher Code hat diese Ausgabe erzeugt?",
     "practice": "Selbst schreiben",
     "background": "Über Tolang und die TVM",
-    "sameIdea": "So schreiben es andere Sprachen",
-    "comparisonScope": "Diese Beispiele liefern dieselben einfachen Zahlenergebnisse. Nur Tolang wird hier ausgeführt. Gleiche Ergebnisse bedeuten nicht, dass Typen, Ablaufplanung oder Ausführungsmodelle identisch sind.",
-    "stack": {
-      "title": "Gleiche Funktion, deutlich weniger Schichten",
-      "intro": "Für eine normale Website schreibt man Datenbank, Server und API und stellt alles einzeln bereit. Tolang schreibt Zustand und Nachrichten ins Programm und überlässt Speichern und Abgleichen dem ALUX-Netzwerk.",
-      "web2Title": "Klassisches Web2",
-      "tolangTitle": "Tolang auf ALUX",
-      "web2Layers": [
-        [
-          "Seiten und Komponenten",
-          "Formulare, Zustandsverwaltung, Kapselung von Anfragen"
-        ],
-        [
-          "API-Schicht",
-          "Routing, Eingabevalidierung, Authentifizierung"
-        ],
-        [
-          "Anwendungsserver",
-          "Lese- und Schreiblogik, Nebenläufigkeit, Transaktionen"
-        ],
-        [
-          "Datenbank",
-          "Tabellen, Migrationen, Backups"
-        ],
-        [
-          "Echtzeitsynchronisierung",
-          "Nachrichtenwarteschlangen, Push, Caching"
-        ],
-        [
-          "Bereitstellung und Betrieb",
-          "Transpilieren, Bündeln, Images, Deployment, Monitoring"
-        ]
-      ],
-      "tolangLayers": [
-        [
-          "Seite",
-          "Anzeige und Entgegennahme von Eingaben"
-        ],
-        [
-          "Tolang-Programm",
-          "Kanäle speichern den Zustand; das Senden einer Nachricht entspricht einem Aufruf"
-        ],
-        [
-          "ALUX-Netzwerk",
-          "Speicherung per Konsens, synchronisierte Knoten, reproduzierbare und überprüfbare Ausführungen"
-        ]
-      ],
-      "exampleTitle": "Beispiel: ein gemeinsamer Highscore",
-      "exampleIntro": "Ein Spieler übermittelt eine Punktzahl. Ist sie höher als der aktuelle Highscore, ersetzt sie diesen. Beide Implementierungen tun dasselbe und geben den neuen Highscore 120 aus.",
-      "web2Files": [
-        "Datenbanktabelle",
-        "Server-Endpunkt",
-        "Client-Aufruf"
-      ],
-      "tolangFile": "Tolang-Programm",
-      "tolangNote": "best und submit sind zwei Kanäle. Um eine Punktzahl zu übermitteln, wird eine Nachricht an submit gesendet. Der gemeinsame Empfang entnimmt die übermittelte Punktzahl und den aktuellen Highscore gleichzeitig, vergleicht sie und legt den größeren Wert zurück auf best. Ändere den Wert 120 und führe den Code erneut aus.",
-      "run": "Diesen Tolang-Code ausführen",
-      "output": "Ausgabe",
-      "error": "Dieser Code lässt sich noch nicht ausführen. Prüfe die Klammern und Kanalnamen.",
-      "buildTitle": "Vom fertigen Code zur Live-Anwendung",
-      "web2Build": [
-        "TypeScript in JavaScript transpilieren",
-        "Frontend bündeln",
-        "Server-Image erstellen",
-        "Server bereitstellen und Datenbank migrieren",
-        "Domain, Zertifikate und Monitoring einrichten"
-      ],
-      "tolangBuild": [
-        "Mit toc build zu TVM-Bytecode kompilieren",
-        "Als Transaktion zur Ausführung im ALUX-Netzwerk übermitteln"
-      ],
-      "scope": "Die Seite mit der normalen Website ist vereinfacht. Beim Ausführen läuft hier der Übungsinterpreter dieser Website, ohne Verbindung zum ALUX-Netzwerk."
-    },
-    "reference": "Offizielle Sprachdokumentation",
-    "difference": "Was anders ist",
-    "messageDifference": "Nachrichten und Antworten gehören fest zu Tolang, in Python, JavaScript und Rust gibt es keine Zeile, die ihnen Wort für Wort entspricht.",
-    "transfer": "Im Frachthof mit neuen Daten üben",
     "stations": [
       {
         "title": "Ausgabe",
         "prompt": "Sende eine Zahl an die Station. Sag voraus, was 7.log() ausgeben wird.",
         "try": "Ersetze 7 durch eine eigene Zahl und führe den Code erneut aus. Was ändert sich?",
-        "meaning": ".log() schreibt diesen Wert in das Log. Hier stellen Leuchtfeuer das Log dar; das Protokollieren bewegt keine Figur automatisch.",
-        "difference": "Python verwendet print, JavaScript oft console.log und Rust oft println!. Gleiche Ergebnisse machen daraus nicht denselben Aufrufmechanismus."
+        "meaning": ".log() schreibt diesen Wert in das Log. Hier stellen Leuchtfeuer das Log dar; das Protokollieren bewegt keine Figur automatisch."
       },
       {
         "title": "Berechnung",
         "prompt": "Zwei Versorgungsladungen enthalten 2 und 3 Einheiten. Addiere sie, bevor du die Summe sendest.",
         "try": "Ändere nur eine Zahl, sodass die Summe 9 ergibt.",
-        "meaning": "Der Ausdruck in den Klammern wird ausgewertet, bevor sein Ergebnis protokolliert wird.",
-        "difference": "Diese kleinen Ganzzahladditionen liefern dasselbe Ergebnis. Für große Zahlen, Typumwandlung und Überlauf gelten in jeder Sprache eigene Regeln."
+        "meaning": "Der Ausdruck in den Klammern wird ausgewertet, bevor sein Ergebnis protokolliert wird."
       },
       {
         "title": "Namen",
         "prompt": "Nenne eine Versorgungsladung n und berechne dann die Summe nach dem Hinzufügen von zwei Einheiten.",
         "try": "Ändere den an n gebundenen Wert und beobachte die neue Ausgabe.",
-        "meaning": "Mit einem Namen können spätere Ausdrücke auf einen Wert verweisen. Durch das Bearbeiten wird die alte Ausgabe ungültig; führe den Code erneut aus, um das neue Ergebnis zu sehen.",
-        "difference": "Python weist direkt zu; diese JavaScript- und Tolang-Beispiele verwenden let. In Rust sind let-Bindungen standardmäßig unveränderlich. Eine ähnliche Schreibweise bedeutet keine identischen Bindungsregeln."
+        "meaning": "Mit einem Namen können spätere Ausdrücke auf einen Wert verweisen. Durch das Bearbeiten wird die alte Ausgabe ungültig; führe den Code erneut aus, um das neue Ergebnis zu sehen."
       },
       {
         "title": "Auswahl",
         "prompt": "Liegt fuel über 4, sende ein Signal an Leuchtfeuer 1. Andernfalls an Leuchtfeuer 2.",
         "try": "Setze fuel auf 4, dann auf 5. Welcher Zweig läuft an der Grenze?",
-        "meaning": "if wählt anhand einer Bedingung einen Zweig aus. Hier protokolliert nur der ausgewählte Zweig einen Wert.",
-        "difference": "Das Tolang-Beispiel erfordert then. Python verwendet Einrückung; JavaScript und Rust verwenden geschweifte Klammern. Rust verlangt eine boolesche Bedingung."
+        "meaning": "if wählt anhand einer Bedingung einen Zweig aus. Hier protokolliert nur der ausgewählte Zweig einen Wert."
       },
       {
         "title": "Wiederholung",
         "prompt": "Sende nacheinander Signale an die Leuchtfeuer 2, 4 und 6. Sag voraus, ob es eine Ausgabe oder drei gibt.",
         "try": "Füge der Liste eine Zahl hinzu und sieh dir dann mit den Pfeilen jede Ausgabe an.",
-        "meaning": "for nimmt nacheinander Werte aus der Liste. Derselbe Ausgabeausdruck wird mehrmals ausgeführt, daher zeigt die Hervorhebung auf denselben Code.",
-        "difference": "Alle drei Beispiele durchlaufen Listen aus Ganzzahlen. In JavaScript durchläuft for...of Werte, anders als for...in. Die Regeln für Sammlungen und Eigentümerschaft unterscheiden sich trotzdem."
+        "meaning": "for nimmt nacheinander Werte aus der Liste. Derselbe Ausgabeausdruck wird mehrmals ausgeführt, daher zeigt die Hervorhebung auf denselben Code."
       },
       {
         "title": "Funktionen",
         "prompt": "Benenne eine Vorgehensweise zum Kombinieren zweier Ladungen und rufe sie dann mit 3 und 4 auf.",
         "try": "Ändere ein Argument so, dass das Ergebnis 10 wird.",
-        "meaning": "Dieses Beispiel verwendet sync fn und ein gewöhnliches return, um einen berechneten Wert an den Aufrufer zu übergeben, bevor er protokolliert wird.",
-        "difference": "Diese Tolang-Funktion ist synchron. Rust deklariert Parameter- und Rückgabetypen und kann einen abschließenden Ausdruck verwenden. Python und JavaScript verwenden hier ein gewöhnliches return. Tolang return ! ist etwas anderes."
+        "meaning": "Dieses Beispiel verwendet sync fn und ein gewöhnliches return, um einen berechneten Wert an den Aufrufer zu übergeben, bevor er protokolliert wird."
       },
       {
         "title": "Antworten",
         "prompt": "Vergleiche dies mit der vorherigen Station: return ! sendet eine Antwort, und spätere Anweisungen können trotzdem ausgeführt werden.",
         "try": "Ändere den Antwortwert und prüfe das Log. Unterscheide dann in der eigenständigen Aufgabe zwischen Antworten und Ausgabe.",
-        "meaning": "Aus einer Funktion zurückzukehren und eine Antwort zu senden sind unterschiedliche Aktionen. Wer eine Antwort durch ein gewöhnliches return ersetzt, ändert die Bedeutung.",
-        "difference": "Tolang return ! kann nach dem Senden einer Antwort weiterlaufen; ein gewöhnliches return verlässt die Funktion. Ein JavaScript-Promise oder ein Rust-Future ist keine direkte Entsprechung."
+        "meaning": "Aus einer Funktion zurückzukehren und eine Antwort zu senden sind unterschiedliche Aktionen. Wer eine Antwort durch ein gewöhnliches return ersetzt, ändert die Bedeutung."
       },
       {
         "title": "Koordination",
         "prompt": "Zwei Berichte treffen über getrennte Kanäle ein. Das gemeinsame Empfangen wartet auf beide Werte, bevor sie kombiniert werden.",
         "try": "Ändere den Wert in einer Nachricht und prüfe, ob er in die Summe eingeht.",
-        "meaning": "Das Kombinieren benötigt Daten aus beiden Empfängen. Die hier gezeigte Reihenfolge steht nicht für jeden möglichen nebenläufigen Ablauf.",
-        "difference": "Nebenläufigkeit über Nachrichten unterscheidet sich von gewöhnlichen sequenziellen Aufrufen. Kanäle, Warteschlangen, Threads und asynchrone Ablaufplanung müssen getrennt betrachtet werden. Dieselbe Summe beweist kein gleichwertiges nebenläufiges Verhalten."
+        "meaning": "Das Kombinieren benötigt Daten aus beiden Empfängen. Die hier gezeigte Reihenfolge steht nicht für jeden möglichen nebenläufigen Ablauf."
       }
     ],
     "prediction": {
@@ -2554,7 +2466,7 @@
       "rival": "Gegner wählen",
       "rivals": {
         "rookie": "Anfängerprogramm",
-        "coach": "Trainerprogramm"
+        "coach": "Profiprogramm"
       },
       "rivalNotes": {
         "rookie": "Kennt nur einen einfachen Trick.",
@@ -2622,9 +2534,17 @@
     },
     "map": {
       "title": "Lernroute",
-      "intro": "Es sind fünf Stationen, du kannst sie der Reihe nach machen oder direkt in jede einsteigen.",
+      "intro": "Geh der Reihe nach oder steig ein, wo du willst.",
       "stage": "Station {n}",
       "stages": {
+        "note": {
+          "title": "Was ist Programmieren?",
+          "summary": "Schreib Loopy einen Zettel und sieh zu, wie er jede Anweisung befolgt."
+        },
+        "signs": {
+          "title": "Wozu die Zeichen da sind",
+          "summary": "Punkt, Klammern, Gleichheitszeichen: Nimm eins weg, dann siehst du, was es tut."
+        },
         "start": {
           "title": "Die erste Codezeile",
           "summary": "Zahlen anzeigen, rechnen, Namen vergeben, Punkte prüfen und dann mit Code ein Spielmodul wählen, dich bewegen und feuern."
@@ -2639,7 +2559,7 @@
         },
         "arena": {
           "title": "Strategie-Arena",
-          "summary": "Schreib automatische Strategien, lass das Programm selbst spielen und tritt gegen das Anfänger- und das Trainerprogramm an."
+          "summary": "Schreib automatische Strategien, lass das Programm selbst spielen und tritt gegen das Anfänger- und das Profiprogramm an."
         },
         "deep": {
           "title": "Tolang vertiefen",
@@ -2755,7 +2675,7 @@
     "rival": "Gegner",
     "rivals": {
       "rookie": "Anfänger-Tier",
-      "coach": "Trainer-Tier"
+      "coach": "Profi-Tier"
     },
     "beaten": "Besiegt",
     "yourHpNote": "Loopys Lebenspunkte jetzt: {hp} (hängen von Ausdauer ab)",
@@ -2778,7 +2698,7 @@
   },
   "learningHub": {
     "title": "Schreib ein paar Zeilen. Sieh zu, wie der Computer sie befolgt.",
-    "route": "Fünf Stationen, von der ersten Codezeile bis zu Nachrichten",
+    "route": "Vom ersten Zettel bis zu Briefen, die ein Programm verschickt und erwartet",
     "can": "Danach kannst du",
     "beginnerPoints": [
       "Verstehen, was ein Programm getan hat, und eigene Fehler finden",
@@ -2796,7 +2716,8 @@
       "build": "Die Regeln eines Spiels verstehen und sie Regel für Regel im Code nachbauen.",
       "arena": "Eine automatische Strategie an die Lage anpassen und zwei Varianten am Punktestand vergleichen.",
       "deep": "Ein Programm schreiben, in dem Funktionen und Nachrichten zusammenarbeiten."
-    }
+    },
+    "begin": "Schreib den ersten Zettel"
   },
   "tvm": {
     "title": "Wie die TVM ein Programm ausführt",
@@ -2866,6 +2787,348 @@
       "runner": "Diese Website führt Code mit ihrem eigenen Übungsinterpreter aus, nicht mit der TVM. Im Dezember 2026 haben wir Programme der Website auch auf der offiziellen TVM ausgeführt und keine Unterschiede gefunden.",
       "pet": "Pflegeprogramme mit gleichem Ergebnis",
       "site": "Programme aus Lektionen und Spielen mit gleicher Ausgabe. Die übrigen 4 brechen auf beiden Seiten ab"
+    }
+  },
+  "firstSteps": {
+    "note": {
+      "title": "Was ist Programmieren?",
+      "lead": "Programmieren heißt: Du schreibst Schritt für Schritt auf, was zu tun ist, und der Computer macht genau das. Probier es zuerst mit einem Zettel für Loopy.",
+      "picture": "Loopy befolgt den Zettel",
+      "scene": "Loopy, eine Lampe und ein Briefkasten",
+      "keys": "Anweisungen zur Auswahl",
+      "run": "An Loopy geben",
+      "clear": "Alles löschen",
+      "remove": "Entfernen:",
+      "next": "Nächster Zettel",
+      "onward": "Wozu sind die Klammern da?",
+      "empty": "Tipp unten auf eine Anweisung, dann steht sie hier.",
+      "orders": {
+        "take": "Nimm die Lampe",
+        "put": "Leg die Lampe hin",
+        "left": "Geh nach links",
+        "right": "Geh nach rechts"
+      },
+      "levels": {
+        "carry": {
+          "name": "Dein erster Zettel",
+          "goal": "Bring die Lampe in den Briefkasten",
+          "ready": "Die Lampe liegt vor Loopys Pfoten. Der Briefkasten steht rechts, einen Schritt entfernt.",
+          "done": "Angekommen. Du hast {count} Anweisungen geschrieben, und Loopy hat alle {count} befolgt."
+        },
+        "fetch": {
+          "name": "Lampe weit weg",
+          "goal": "Hol die Lampe und bring sie zum Briefkasten",
+          "ready": "Die Lampe liegt ganz links. Auf jedem kurzen Strich am Boden kann Loopy stehen. Ein Schritt bringt ihn zum nächsten.",
+          "done": "Angekommen. Was zuerst kommt und was danach, hast du bestimmt."
+        },
+        "code": {
+          "name": "Jetzt als Code",
+          "goal": "Schreib so einen Zettel als Code",
+          "ready": "So sieht ein Zettel aus, den ein Computer lesen kann: eine Anweisung pro Zeile. Schreib ihn fertig. Du kannst tippen oder die Wörter unten nehmen.",
+          "done": "Angekommen. Das ist Programmieren: Du schreibst es auf, der Computer macht es."
+        }
+      },
+      "said": {
+        "take": "Anweisung {line}: Nimm die Lampe.",
+        "already": "Anweisung {line}: Nimm die Lampe. Die hängt aber schon am Schwanz.",
+        "nothing": "Anweisung {line}: Nimm die Lampe. Hier liegt aber keine.",
+        "drop": "Anweisung {line}: Leg die Lampe hin. Jetzt liegt sie hier.",
+        "post": "Anweisung {line}: Leg die Lampe hin. Sie landet im Briefkasten.",
+        "empty": "Anweisung {line}: Leg die Lampe hin. Am Schwanz hängt aber keine.",
+        "left": "Anweisung {line}: Ein Schritt nach links.",
+        "right": "Anweisung {line}: Ein Schritt nach rechts.",
+        "edge": "Anweisung {line}: Geh nach links. Dort ist der Weg zu Ende, Loopy bleibt stehen.",
+        "blocked": "Anweisung {line}: Geh nach rechts. Dort steht der Briefkasten, Loopy bleibt stehen."
+      },
+      "ends": {
+        "hold": "Fertig, aber die Lampe hängt noch am Schwanz. Loopy steht schon am Briefkasten, er muss sie nur noch hinlegen.",
+        "far": "Fertig, aber die Lampe hängt noch am Schwanz, und bis zum Briefkasten ist es noch ein Stück.",
+        "early": "Bei Anweisung {line} hat Loopy die Lampe auf den Boden gelegt, noch vor dem Briefkasten. Er errät nicht, was du meinst.",
+        "missed": "Bei Anweisung {line} wollte Loopy die Lampe nehmen, aber dort lag keine. Schau erst, an welchem Strich sie liegt, und schick ihn dann dorthin.",
+        "bare": "Bei Anweisung {line} sollte Loopy die Lampe hinlegen, aber er hatte sie noch gar nicht. Tausch die Reihenfolge.",
+        "untouched": "Fertig, aber die Lampe liegt noch da, wo sie war. Auf dem Zettel stand nicht, dass Loopy sie nehmen soll.",
+        "over": "Schon bei Anweisung {line} war die Lampe im Briefkasten. Den Rest hat es nicht gebraucht."
+      },
+      "problems": {
+        "empty": "Der Zettel ist leer. Loopy weiß nicht, was er tun soll.",
+        "long": "Mehr als {most} Anweisungen passen nicht auf den Zettel.",
+        "syntax": "Zeile {line} kann Loopy nicht lesen, deshalb ist er nicht losgegangen. Schau nach, ob jede Klammer ihr Gegenstück hat.",
+        "wide": "In Zeile {line} stehen Zeichen von einer chinesischen Tastatur. Nimm normale Klammern `( )` und versuch es noch einmal.",
+        "name": "In Zeile {line} steht ein Wort, das Loopy nicht kennt, deshalb ist er nicht losgegangen. Alle Wörter, die er kennt, stehen unten.",
+        "nameless": "In Zeile {line} steht nur der Name, ohne Klammern. Darum ist dort nichts passiert. Erst `()` sagt Loopy, dass er es tun soll.",
+        "order": "Loopy kennt nur die Wörter, die unten stehen. Schreib den Zettel damit.",
+        "subset": "In Zeile {line} steht etwas, das Loopy nicht lesen kann, deshalb ist er nicht losgegangen. Alle Wörter, die er kennt, stehen unten.",
+        "type": "Zeile {line} ist lesbar, aber auf diesem Zettel geht das nicht.",
+        "limit": "Das ist zu lang. Kürz es und versuch es noch einmal.",
+        "arity": "In Zeile {line} bleiben die Klammern leer. Für zwei Schritte schreibst du zwei Zeilen."
+      },
+      "raise": "Nach oben schieben:"
+    },
+    "signs": {
+      "title": "Wozu die Zeichen da sind",
+      "lead": "Tipp auf ein Zeichen oder ein Wort aus dem Code und sieh nach, was es tut. Dann rate, was ohne es passiert.",
+      "picture": "Das laufende Programm",
+      "scene": "Auf der Lampe an Loopys Schwanz steht eine Zahl",
+      "back": "Wieder einsetzen",
+      "trying": "Das Programm läuft.",
+      "groups": {
+        "show": "Anzeigen",
+        "sum": "Rechnen",
+        "name": "Benennen",
+        "ask": "Entscheiden",
+        "loop": "Wiederholen",
+        "post": "Briefe"
+      },
+      "signs": {
+        "dot": {
+          "is": "Der Punkt verbindet eine Zahl mit dem, was sie tun soll",
+          "why": "Links steht, wer etwas tun soll, rechts steht, was. `7.log()` heißt also: 7, zeig dich. Wenn klar ist, wer gemeint ist, wie bei `take()`, braucht es keinen Punkt.",
+          "without": "7 und log kleben aneinander. Der Computer sieht nicht mehr, wo die Zahl aufhört und wo der Auftrag anfängt."
+        },
+        "log": {
+          "is": "log zeigt etwas an",
+          "why": "Das Wort kommt vom Logbuch auf Schiffen: Ist etwas passiert, schreibt man eine Zeile hinein. Beim Programmieren heißt log, eine Zeile mit einem Ergebnis auszugeben.",
+          "without": "Hinter dem Punkt steht nichts mehr. Der Computer weiß nicht, was er mit der 7 machen soll."
+        },
+        "call": {
+          "is": "Leere Klammern heißen: Tu es jetzt",
+          "why": "Erst mit den Klammern legt der Computer los. In die Klammern kommt, was er dafür noch braucht. Um 7 anzuzeigen, fehlt nichts, also bleiben sie leer.",
+          "without": "Da steht nur ein Name, aber kein Auftrag. Nach dem Punkt fehlt noch etwas, und der Computer bleibt hier stehen."
+        },
+        "sum": {
+          "is": "Was in Klammern steht, wird zuerst gerechnet",
+          "why": "Der Punkt gilt nur für die Zahl direkt vor ihm. Erst die Klammern machen aus 2 + 3 ein Ganzes.",
+          "without": "Der Punkt gilt jetzt nur für die 3. Vorn bleibt `2 +` allein übrig, und das lässt sich nicht ausrechnen."
+        },
+        "let": {
+          "is": "let vergibt einen neuen Namen",
+          "why": "Der Computer kennt nur Namen, die du ihm gesagt hast. Diese Zeile sagt: Ab jetzt ist n die 5.",
+          "without": "Von n hat der Computer noch nie gehört. Er bleibt in der ersten Zeile stehen."
+        },
+        "equal": {
+          "is": "Das Gleichheitszeichen gibt dem Namen links den Wert von rechts",
+          "why": "Es fragt nicht, ob beide Seiten gleich sind. Zum Fragen schreibst du zwei: `==`.",
+          "without": "Zwischen n und 5 fehlt die Verbindung. Der Computer weiß nicht, wer die 5 bekommen soll."
+        },
+        "more": {
+          "is": "Das Größer-Zeichen fragt, ob die linke Zahl größer ist",
+          "why": "Wie in Mathe. Wenn ja, erscheint 1, wenn nein, erscheint 0.",
+          "without": "n und 4 stehen einfach nebeneinander. Es gibt keine Frage mehr, also kann der Computer sich nicht entscheiden."
+        },
+        "choice": {
+          "is": "if then else: wenn, dann, sonst",
+          "why": "Lies es wie einen Satz: Wenn n größer als 4 ist, dann zeig 1 an, sonst zeig 0 an.",
+          "without": "Ohne else gehört die dritte Zeile nicht mehr zum „Sonst“. Beide Zeilen laufen, und es erscheinen 1 und 0.",
+          "ask": "Was passiert ohne `else`?"
+        },
+        "list": {
+          "is": "Eckige Klammern halten mehrere Zahlen zusammen",
+          "why": "`for n in` holt eine Zahl nach der anderen heraus und nennt sie jedes Mal n. So viele Zahlen drin sind, so oft wird wiederholt.",
+          "without": "Die drei Zahlen liegen lose herum. Der Computer weiß nicht, woher er sie nehmen soll."
+        },
+        "block": {
+          "is": "Geschweifte Klammern umschließen, was wiederholt wird",
+          "why": "Das kann auch mehr als eine Zeile sein. An den Klammern sieht der Computer, wo es anfängt und wo es aufhört.",
+          "without": "Ohne Klammern weiß der Computer nicht, welche Zeilen er wiederholen soll."
+        },
+        "send": {
+          "is": "Das Ausrufezeichen schickt einen Brief ab",
+          "why": "`let box` stellt einen neuen, leeren Briefkasten auf. `box ! 7` schickt die 7 hinein.",
+          "without": "Es kommt kein Brief, also wartet Loopy immer weiter. Ein Fehler ist das nicht.",
+          "ask": "Was passiert ohne die Zeile, die den Brief abschickt?"
+        },
+        "receive": {
+          "is": "Das Fragezeichen wartet auf einen Brief",
+          "why": "`n <- box` holt eine Zahl aus box und nennt sie n. Was danach steht, läuft erst, wenn der Brief da ist.",
+          "without": "Der Brief ist angekommen, aber niemand holt ihn. Er bleibt im Briefkasten, und es wird nichts angezeigt.",
+          "ask": "Was passiert ohne die Zeile, die den Brief holt?"
+        }
+      },
+      "game": {
+        "title": "Was fehlt hier?",
+        "lead": "In jedem Stück Code ist eine Lücke. Such das passende Teil aus, und Loopy probiert es sofort.",
+        "progress": "Sechs Stücke Code",
+        "want": "Soll anzeigen:",
+        "ready": "Such dir ein Teil für die Lücke aus.",
+        "right": "Stimmt, es erscheint {value}.",
+        "all": "Alle sechs sind repariert. Jetzt schreibst du deine erste eigene Zeile Code.",
+        "next": "Nächste Lücke",
+        "wrong": [
+          [
+            "`let` vergibt einen Namen. Hier soll etwas angezeigt werden.",
+            "`if` stellt eine Frage. Hier soll etwas angezeigt werden."
+          ],
+          [
+            "Damit geht noch eine Klammer auf, und zu ist immer noch keine.",
+            "Am Anfang steht `(`, die kannst du nicht mit `]` schließen."
+          ],
+          [
+            "`log` zeigt etwas an. Aber n gibt es hier noch gar nicht, der Name muss erst vergeben werden.",
+            "`for` wiederholt etwas. Hier brauchst du nur einen Namen."
+          ],
+          [
+            "`then` steht weiter vorn schon. Hier fehlt das Wort für „sonst“.",
+            "`let` vergibt einen Namen. Hier fehlt das Wort für „sonst“."
+          ],
+          [
+            "Am Anfang steht `[`, die kannst du nicht mit `)` schließen.",
+            "Am Anfang steht `[`, die kannst du nicht mit `}` schließen."
+          ],
+          [
+            "`=` gibt einem Namen einen neuen Wert. box ist aber ein Briefkasten, zum Abschicken brauchst du ein anderes Zeichen.",
+            "`?` wartet auf einen Brief. Hier soll die 8 abgeschickt werden."
+          ]
+        ]
+      },
+      "ask": "Was passiert, wenn es fehlt?",
+      "guesses": {
+        "stops": "Der Computer versteht es nicht",
+        "runs": "Läuft, zeigt aber was anderes"
+      },
+      "hit": "Richtig geraten.",
+      "miss": "Diesmal nicht.",
+      "shown": "Das kommt heraus, wenn alles da ist.",
+      "answer": "{verdict} {reason}",
+      "marks": {
+        "(": "runde Klammer auf",
+        ")": "runde Klammer zu",
+        "]": "eckige Klammer zu",
+        "}": "geschweifte Klammer zu",
+        "=": "Gleichheitszeichen",
+        "!": "Ausrufezeichen",
+        "?": "Fragezeichen"
+      }
+    },
+    "compare": {
+      "title": "Tolang neben anderen Sprachen",
+      "lead": "Ändere eine Zahl im Tolang-Code, dann ändert sich der andere Code mit. Bei den ersten sechs Aufgaben ist nur die Schreibweise anders. Erst die letzten beiden zeigen, was an Tolang besonders ist.",
+      "pick": "Such dir eine Aufgabe aus",
+      "programs": {
+        "show": "Anzeigen",
+        "sum": "Rechnen",
+        "name": "Benennen",
+        "ask": "Entscheiden",
+        "loop": "Wiederholen",
+        "fn": "Funktion",
+        "reply": "Antwortbrief",
+        "mail": "Zwei Briefe"
+      },
+      "languages": "Andere Sprache wählen",
+      "reset": "Zurücksetzen",
+      "run": "Ausführen",
+      "picture": "Das laufende Programm",
+      "scene": "Auf der Lampe an Loopys Schwanz steht eine Zahl",
+      "ready": "Führ den Code aus und sieh, was Tolang anzeigt.",
+      "trying": "Das Programm läuft.",
+      "shown": "Es erscheint {value}. In {language} kommt dasselbe heraus.",
+      "alone": "Es erscheint {value}.",
+      "wrong": "Diesen Tolang-Code kann der Computer nicht lesen. Prüf zuerst die Klammern und die Schreibweise.",
+      "waiting": "Ein Brief fehlt, deshalb wartet Loopy immer weiter. Ergänze ihn und führ den Code noch einmal aus.",
+      "kept": "Bei dieser Änderung kommt der andere Code nicht mehr mit. Du kannst trotzdem weiter ausführen oder auf „Zurücksetzen“ klicken.",
+      "same": "Gleiche Farbe, gleiche Aufgabe",
+      "none": "gibt es in {language} nicht",
+      "only": "Ausgeführt wird hier nur der Tolang-Code.",
+      "near": "Gleiches Ergebnis, anderer Weg.",
+      "roles": {
+        "show": "Anzeigen",
+        "sum": "Zuerst rechnen",
+        "name": "Einen Namen geben",
+        "ask": "Eine Frage stellen",
+        "else": "Sonst",
+        "loop": "Wiederholen",
+        "make": "Eine Funktion bauen",
+        "back": "Das Ergebnis abgeben",
+        "call": "Die Funktion benutzen",
+        "wait": "Auf den Brief warten",
+        "box": "Briefkästen aufstellen",
+        "send": "Brief schicken"
+      },
+      "notes": {
+        "show": {
+          "python": "In Tolang kommt erst die Zahl, dann der Auftrag, sie anzuzeigen. In Python steckst du die Zahl in print hinein.",
+          "javascript": "In Tolang kommt erst die Zahl, dann der Auftrag, sie anzuzeigen. In JavaScript steckst du die Zahl in console.log hinein.",
+          "rust": "Rust fängt bei main an. Das Ausrufezeichen in `println!` gehört zum Namen und schickt keinen Brief. `{}` ist ein freier Platz, dort kommt die Zahl hin."
+        },
+        "sum": {
+          "python": "Bei print steht die Rechnung schon in Klammern. In Tolang setzt du sie selbst.",
+          "javascript": "Bei console.log steht die Rechnung schon in Klammern. In Tolang setzt du sie selbst.",
+          "rust": "`{}` in `println!` ist ein freier Platz. Dort kommt das Ergebnis hin."
+        },
+        "name": {
+          "python": "Python braucht für einen neuen Namen kein let. Das Gleichheitszeichen genügt.",
+          "javascript": "Namen vergibt man in beiden gleich. In JavaScript setzt man ans Ende meist ein Semikolon.",
+          "rust": "Namen vergibt man in beiden gleich. In Rust muss am Ende ein Semikolon stehen."
+        },
+        "ask": {
+          "python": "Python nimmt einen Doppelpunkt und rückt die Zeile ein. Tolang nimmt then.",
+          "javascript": "In JavaScript steht die Frage in runden Klammern und das, was zu tun ist, in geschweiften.",
+          "rust": "In Rust steht alles, was zu tun ist, in geschweiften Klammern. Tolang braucht sie nicht, wenn es nur eine Sache ist."
+        },
+        "loop": {
+          "python": "Python erkennt am Einrücken, welche Zeilen wiederholt werden. Tolang nimmt geschweifte Klammern.",
+          "javascript": "In JavaScript heißt es of statt in, und davor steht noch const.",
+          "rust": "Fast genau gleich."
+        },
+        "fn": {
+          "python": "`sync fn` ist das, was in Python `def` ist. Tolang nimmt geschweifte Klammern, Python rückt ein.",
+          "javascript": "`sync fn` ist das, was in JavaScript `function` ist. Der Rest ist fast gleich.",
+          "rust": "In Rust schreibst du dazu, was die Funktion bekommt und was sie zurückgibt. i32 ist eine Art von ganzen Zahlen."
+        },
+        "reply": {
+          "python": "Mit dem `!` hinter `return` kommt das Ergebnis in einen Brief und wird zurückgeschickt. Python wartet mit `await` auf das Ergebnis.",
+          "javascript": "Mit dem `!` hinter `return` kommt das Ergebnis in einen Brief und wird zurückgeschickt. JavaScript wartet mit `await` auf das Ergebnis.",
+          "rust": "In Tolang sind Antwortbriefe eingebaut. Dieser Rust-Code legt selbst einen Kanal an, durch den das Ergebnis kommt. Es ginge auch anders."
+        },
+        "mail": {
+          "python": "`&` heißt: Es müssen beide Briefe da sein, dann werden sie zusammen herausgeholt. Queue ist ein Briefkasten mit Warteschlange, da holst du einen nach dem anderen.",
+          "javascript": "`&` heißt: Es müssen beide Briefe da sein, dann werden sie zusammen herausgeholt. Auch Promise.all wartet, bis beides da ist, aber auf zwei Ergebnisse. Briefkästen gibt es da nicht.",
+          "rust": "`&` heißt: Es müssen beide Briefe da sein, dann werden sie zusammen herausgeholt. Rust holt erst den einen und dann den anderen."
+        }
+      },
+      "board": {
+        "title": "Den Highscore speichern",
+        "lead": "Schick eine Punktzahl ab. Ist sie höher als {best}, wird sie der neue Highscore. Verglichen wird jedes Mal wieder mit {best}.",
+        "score": "Deine Punktzahl",
+        "send": "Abschicken",
+        "web": "Eine gewöhnliche Website",
+        "tolang": "Tolang",
+        "webScene": "Seite, Server und Datenbank. Eine Lampe trägt die Punktzahl hin und wieder zurück",
+        "tolangScene": "Loopy legt die Punktzahl in den Briefkasten, holt sie wieder heraus und vergleicht",
+        "webReady": "Die Punktzahl kommt an drei Stellen vorbei, und jede braucht ihren eigenen Code.",
+        "tolangReady": "Die Punktzahl geht in einen Briefkasten. Speichern und Vergleichen stehen im selben Programm.",
+        "webStops": [
+          "Die Seite gibt die Punktzahl ab.",
+          "Der Server nimmt sie an und fragt die Datenbank.",
+          "Die Datenbank vergleicht und behält die höhere.",
+          "Der Server bringt das Ergebnis zurück.",
+          "Die Seite zeigt {value} an."
+        ],
+        "tolangDone": "Im Briefkasten „Highscore“ liegt jetzt {value}.",
+        "range": "Gib eine ganze Zahl von 0 bis 999 ein.",
+        "names": [
+          "Seite",
+          "Server",
+          "Datenbank"
+        ],
+        "code": "Beide Programme ansehen",
+        "files": [
+          "Datenbank",
+          "Server",
+          "Seite"
+        ],
+        "program": "Tolang-Programm",
+        "after": "Wenn der Code fertig ist",
+        "webAfter": "Erst richtest du die Datenbank ein, dann bringst du den Server ins Netz.",
+        "tolangAfter": "`toc build` übersetzt den Code in eine Form, die die TVM lesen kann. Dann führt ihn das ALUX-Netzwerk aus.",
+        "scope": "Hier geht nichts ins Netz. Die Website ist nur gezeichnet, der Tolang-Code läuft wirklich, gleich hier bei Loopuff. Er nimmt eine Punktzahl an, dann ist er fertig. Die Seite zum Eintippen der Punkte müsste man auch bei Tolang extra schreiben.",
+        "boxes": [
+          "Highscore",
+          "Neue Punkte"
+        ]
+      },
+      "practice": "Selbst etwas schreiben",
+      "back": "Wozu die Zeichen da sind",
+      "comma": ", "
     }
   }
 }

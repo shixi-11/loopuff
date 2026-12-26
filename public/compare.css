@@ -4,10 +4,10 @@
 .compare-both .first-picture{scroll-margin-block:16px}
 .pair-picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:28px}
 .pair-picks .pick::after{display:none}
-.pair-picks .pick{justify-content:center;text-align:center;font:16px/1.5 var(--sans)}
+.pair-picks .pick{justify-content:center;align-items:center;padding-inline:8px;text-align:center;font:16px/1.5 var(--sans)}
 .pair-code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
 .pair-code>section{display:flex;flex-direction:column;min-width:0;background:#071722}
-.pair-code header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 20px;background:#0f242d}
+.pair-code header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 20px;background:#0f242d}
 .pair-code label{font:400 22px/1 var(--display);color:var(--ui-ink)}
 .pair-languages{display:flex;gap:4px;margin-inline-start:-14px;align-self:stretch}
 .pair-languages button{position:relative;margin:0;padding:0 14px;border:0;background:none;color:var(--ui-muted);font:400 22px/1 var(--display);cursor:pointer}
@@ -15,6 +15,7 @@
 .pair-languages button[aria-pressed=true]{background:#071722;color:#fff0be}
 .pair-languages button[aria-pressed=true]::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:#ffcc68}
 .pair-languages button:focus-visible{outline:2px solid #fff0be;outline-offset:-4px}
+.pair-code header .btn-row{margin:0;gap:18px;flex-wrap:nowrap}
 .pair-pane{position:relative;flex:1;overflow:hidden}
 .learning-page .pair-pane :is(pre,textarea){box-sizing:border-box;width:100%;margin:0;padding:18px 20px;border:0;border-radius:0;background:none;box-shadow:none;font:18px/1.75 var(--mono);letter-spacing:0;white-space:pre;tab-size:2;text-align:left}
 .pair-light{position:absolute;inset:0;color:#dce5df;pointer-events:none}

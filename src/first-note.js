@@ -39,11 +39,11 @@ export function followNote(level,note){
 const helpers=orders.map((name,index)=>`sync fn ${name}() { ${index}.log() return 0 }`).join('\n')+'\n';
 /** Reads the note written as code. Each order remembers the piece of code that gave it. */
 export function noteFromCode(source){
- const wide=source.search(/[（）；，。｛｝]/);if(wide>=0)return {ok:false,code:'wide',position:wide};
+ const wide=source.search(/[（）；，。｛｝،؛]/);if(wide>=0)return {ok:false,code:'wide',position:wide};
  // A name on its own is no order: the program runs on and nothing happens there.
  const lines=source.split('\n'),nameless=lines.findIndex(line=>new RegExp(`^\\s*(${orders.join('|')})\\s*;?\\s*$`).test(line))+1;
  try{
-  const result=run(helpers+source,{trace:true}),given=result.recording.events.filter(event=>event.type==='call'&&event.start>=helpers.length);
+  const result=run(helpers+source,{trace:true}),given=result.recording.events.filter(event=>event.type==='call'&&event.start>=helpers.length&&orders.includes(event.name));
   if(given.length!==result.logs.length)return {ok:false,code:'order',position:0};
   if(given.length>mostOrders)return {ok:false,code:'long',position:0};
   return {ok:true,nameless,note:given.map(event=>event.name),marks:given.map(event=>[event.start-helpers.length,event.end-helpers.length])};
