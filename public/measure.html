@@ -17,5 +17,5 @@ async function one(p){const f=document.createElement('iframe');f.setAttribute('a
  const gold=es.filter(e=>e.matches('.btn-main')).map(name);
  const wide=d.documentElement.scrollWidth>w?` OVERFLOW ${d.documentElement.scrollWidth}: `+es.filter(e=>e.getBoundingClientRect().right>w+1).slice(0,4).map(name):'';
  o.textContent+=`\n■ ${p} L${r(L)} R${r(R)} crumb:${c?box(c).x+','+box(c).y+'h'+box(c).h:'-'} h1:${h1?r(parseFloat(getComputedStyle(h1).fontSize))+'@'+b1.x+','+b1.y+'h'+b1.h:'-'} lead:${lead?r(parseFloat(getComputedStyle(lead).fontSize))+'@'+box(lead).y+'h'+box(lead).h:'-'}${wide}\n  h2: ${h2.join(' ')}\n  fonts: ${Object.entries(fs).map(x=>x.join('×')).join(' ')}  gold:${gold.join(' ')||'-'}  page:${d.documentElement.scrollHeight}\n  small: ${small.slice(0,8).join(' ')||'-'}${small.length>8?' +'+(small.length-8):''}`;f.remove()}
-o.textContent=`w=${w} ${l}`;for(let i=0;i<pages.length;i+=5)await Promise.all(pages.slice(i,i+5).map(one));o.textContent+='\nDONE';
+o.textContent=`w=${w} ${l}`;await new Promise(d=>setTimeout(d,1500));for(let i=0;i<pages.length;i+=5)await Promise.all(pages.slice(i,i+5).map(one));o.textContent+='\nDONE';
 </script>
