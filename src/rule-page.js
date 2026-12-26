@@ -160,4 +160,4 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
 const checked = {pet: '200 / 200', site: '523 / 527'};
 /** What the TVM page says about the official machine. */
 export const tvmFoot = t => `<h2>${esc(t.checked.title)}</h2><p>${esc(t.checked.runner)}</p><dl>${['pet', 'site'].map(key => `<div><dt>${esc(t.checked[key])}</dt><dd><bdi dir="ltr">${checked[key]}</bdi></dd></div>`).join('')}</dl><h2>${esc(t.where.title)}</h2><p>${esc(t.where.text)}</p>`;
-export const agentFoot = t => `<h2>${esc(t.source.title)}</h2><p>${esc(t.source.text)}</p>`;
+export const agentFoot = t => `<h2>${esc(t.source.title)}</h2><p>${esc(t.source.text)}</p><p>${esc(t.source.own)}</p>`;
