@@ -26,8 +26,6 @@
 .learning-page .handheld-facts h2{margin:20px 0 6px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
 .learning-page .handheld-moves{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;font:15px/1.8 var(--mono);color:var(--ui-ink)}
 .handheld-moves span{display:inline-flex;align-items:center;gap:8px}
-.handheld-facts pre{margin:0;padding:0;background:none;border:0;font:15px/1.8 var(--mono);color:var(--ui-ink);columns:2;column-gap:24px;white-space:pre-wrap}
-.learning-page .handheld-facts .scope-note{margin-top:12px}
 .handheld-facts dl{margin:0}
 .handheld-facts dl>div+div{margin-top:14px}
 .handheld-facts code{font:15px/1.7 var(--mono);color:var(--ui-ink);white-space:pre-wrap;overflow-wrap:anywhere}

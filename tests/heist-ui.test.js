@@ -29,7 +29,7 @@ replaceGlobal('window',{addEventListener:(key,value)=>windowHandlers[key]=value,
 replaceGlobal('requestAnimationFrame',callback=>(tick=callback,1));
 replaceGlobal('cancelAnimationFrame',()=>{});
 const handlers={},nodes=new Map();
-const root={innerHTML:'',querySelector(selector){
+const root={innerHTML:'',querySelectorAll:()=>[],querySelector(selector){
  if(!nodes.has(selector)){
   const classes=new Set(),action=selector.match(/data-heist="([^"]+)"/)?.[1];
   const node={textContent:'',innerHTML:'',value:selector==='[data-heist-seed]'?'1':selector==='[data-heist-mode]'?'practice':'',hidden:false,open:false,dataset:{heist:action},

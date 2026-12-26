@@ -183,3 +183,13 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
  .learning-page :is(.field,.editor):focus{outline:2px solid Highlight}
  :is(.tab,.pick,.arena-games button):is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false])),.step-path li[aria-current=step]{outline:2px solid Highlight;outline-offset:-4px}
 }
+
+/* What a program can read: the meaning first, then the name and its value now. */
+.value-list{display:grid;gap:10px;margin:0 0 12px}
+.value-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline}
+.value-list dt{color:var(--ui-muted);font-size:15px;line-height:1.6}
+.learning-page .value-list dd{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 16px;max-width:220px;margin:0}
+.value-list dd span{display:inline-flex;gap:8px;align-items:baseline}
+.value-list code{color:#ffdf9a;font:15px/1.6 var(--mono)}
+.value-list b{min-width:2ch;color:var(--ui-ink);font:600 15px/1.6 var(--mono);text-align:end}
+.value-list b:empty{display:none}

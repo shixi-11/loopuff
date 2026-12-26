@@ -1,4 +1,5 @@
 import {pixelIcon} from './pixel-icons.js';
+import {gameValues,showValues} from './value-list.js';
 import {playSound,gameCue,summarizeWorld} from './sfx.js';
 import {arcadeTickUs,arcadeActionCooldown} from './arcade-protocol.js';
 import {cartridges,gameCommands,newHandheld,handheldInput,compileHandheld,applyHandheld} from './handheld.js';
@@ -22,14 +23,14 @@ export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onSte
 <section data-panel="hand"><p class="handheld-line" data-game-help></p><div class="btn-row"><button type="button" class="btn btn-main" data-machine="start">${pixelIcon('run')}${esc(t.start)}</button><button type="button" class="btn btn-side" data-machine="pause">${pixelIcon('pause')}${esc(t.pause)}</button><button type="button" class="btn btn-text" data-machine="finish">${esc(t.finish)}</button></div><div id="ranked-game"></div></section>
 <p class="handheld-notice" data-handheld-notice role="status" aria-live="polite"></p>
 </section>
-<section data-panel="strategy" class="handheld-facts"><h2>${esc(t.moves)}</h2><p class="handheld-moves" dir="ltr" data-strategy-commands></p><h2>${esc(t.observations)}</h2><pre data-game-input dir="ltr"></pre><p class="scope-note" data-game-input-note></p></section>
+<section data-panel="strategy" class="handheld-facts"><h2>${esc(t.moves)}</h2><p class="handheld-moves" dir="ltr" data-strategy-commands></p><h2>${esc(t.observations)}</h2><div data-game-input></div></section>
 <section data-panel="steps" class="handheld-facts"><h2>${esc(t.commands)}</h2><dl><div><dt><code dir="ltr">choose(1)</code></dt><dd>${esc(t.chooseNote)}</dd></div><div><dt><code dir="ltr">start() / pause() / finish()</code></dt><dd>${esc(t.lifecycleNote)}</dd></div><div><dt><code dir="ltr" data-motion-commands></code></dt><dd>${esc(t.motionNote)}</dd></div></dl></section></div></section>`;
  const canvas=el('canvas'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
  function paint(){
   if(disposed)return;el('#handheld-title').textContent=t.games[session.selected];el('[data-game-time]').textContent=clock(session.activeMs);el('[data-game-score]').textContent=session.world.score;
   el('[data-game-state]').textContent=t[session.world.over?(session.world.won?'won':'over'):session.status]+(session.automatic?' · '+t.autopilot:'');
   el('[data-handheld-notice]').textContent=notice;
-  el('[data-game-input]').textContent=Object.entries(handheldInput(session)).map(([key,value])=>`${key} = ${value}`).join('\n');
+  showValues(root,handheldInput(session));
   cart().draw(ctx,session.world,320,240);dirty=false;
  }
  const strategy=()=>model.strategies[cart().id]||cart().starter;
@@ -39,7 +40,7 @@ export function mountHandheld(root,{text:t,errors,model={},onSelect=()=>{},onSte
   held.clear();pending=[];automaticActions=[];pulse=null;pulseTime=0;discreteQueue=[];if(resetCooldown)discreteCooldown=0;el('#handheld-game').value=String(session.selected);el('#handheld-strategy').value=strategy();
   el('[data-game-help]').innerHTML=drawn(t.help[session.selected]);
   el('[data-strategy-commands]').innerHTML=(cart().moves??cart().commands.split(/\s+/).map(name=>[name])).map(([name,icon])=>`<span>${esc(name)}${icon?pixelIcon(icon):''}</span>`).join('');
-  el('[data-game-input-note]').textContent=t.inputNotes[session.selected];
+  el('[data-game-input]').innerHTML=gameValues(t,cart().id);
   el('[data-motion-commands]').textContent=cart().commands;for(const button of root.querySelectorAll('[data-pad]')){const command=physical(button.dataset.pad);button.disabled=command===null||!Object.hasOwn(cart().actions,command);}dirty=true;
  }
  function commands(values){if(values.some(value=>value>=1001)){release();automaticActions=[];session.automatic=false;}const old=session.selected,previousWorld=session.world,actions=applyHandheld(session,values);if(previousWorld!==session.world){discreteQueue=[];discreteCooldown=0;onReset();}if(values.includes(2003))onEnd();if(old!==session.selected||values.some(v=>v>=1001&&v<1001+cartridges.length)){selection();onSelect(session.selected);}dirty=true;return actions;}

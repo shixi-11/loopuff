@@ -19,7 +19,7 @@ function fixture(game=2,existingModel=null,options={}){
  const documentMock={...events(),hidden:false},windowMock=events(),queue=new Map();let next=0,now=1000;
  const ctx=new Proxy({}, {get:(obj,key)=>obj[key]??(()=>{})});
  const pads=['up','right','down','left','a','b'].map(pad=>({dataset:{pad},disabled:false}));
- const nodes=new Map(),root={...events(),contains:()=>true,querySelectorAll(selector){assert.equal(selector,'[data-pad]');return pads;},querySelector(selector){
+ const nodes=new Map(),root={...events(),contains:()=>true,querySelectorAll(selector){assert.ok(['[data-pad]','[data-value]'].includes(selector));return selector==='[data-pad]'?pads:[];},querySelector(selector){
   if(!nodes.has(selector))nodes.set(selector,{value:'',textContent:'',dataset:{},attributes:{},tagName:selector==='canvas'?'CANVAS':'DIV',setAttribute(name,value){this.attributes[name]=value;},getContext:()=>ctx});
   return nodes.get(selector);
  }};
@@ -27,7 +27,7 @@ function fixture(game=2,existingModel=null,options={}){
  Object.assign(globalThis,{document:documentMock,window:windowMock,requestAnimationFrame:fn=>{queue.set(++next,fn);return next;},cancelAnimationFrame:id=>queue.delete(id)});
  const session=existingModel?.session??newHandheld(42);if(!existingModel)applyHandheld(session,[1001+game,2001]);
  const model=existingModel??{session,strategies:{flight:'right(); fire()',blocks:'right()',tanks:'right(); fire()'}};
- const text=new Proxy({modes:['Strategy','Steps','Hand'],games:['Blocks','Tanks','Flight','Snake','Breakout','Sokoban'],help:Array(6).fill(''),inputNotes:Array(6).fill('')},{get:(o,k)=>o[k]??String(k)});
+ const text=new Proxy({modes:['Strategy','Steps','Hand'],games:['Blocks','Tanks','Flight','Snake','Breakout','Sokoban'],help:Array(6).fill(''),values:{more:'More',all:{},...Object.fromEntries(['blocks','tanks','flight','snake','breakout','sokoban'].map(id=>[id,{main:{x:'X'},rest:{}}]))}},{get:(o,k)=>o[k]??String(k)});
  const selections=[],steps=[];let resets=0,ends=0;const view=mountHandheld(root,{text,errors:{},model,onSelect:index=>selections.push(index),onStep:(dt,actions)=>steps.push({dt,actions:[...actions],activeMs:session.activeMs}),onReset:()=>resets++,onEnd:()=>ends++,...options});
  const frame=(ms=20)=>{now+=ms;const callbacks=[...queue.values()];queue.clear();for(const fn of callbacks)fn(now);};
  const advance=ms=>{for(let elapsed=0;elapsed<ms;elapsed+=20)frame();};

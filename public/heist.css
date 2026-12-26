@@ -37,11 +37,8 @@
 .heist-code small{display:block;margin-top:12px;color:#ffdf9a;font-size:14px}
 .heist-code pre{margin:0 0 12px;padding:12px 16px;background:#071722;font:14px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .heist-page summary{display:inline-flex;align-items:center;min-height:44px;color:var(--ui-ink);font-size:15px;cursor:pointer}
-.heist-inputs dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 24px;margin:0 0 12px}
-.heist-inputs dl>div{display:flex;justify-content:space-between;gap:12px;font:15px/1.7 var(--mono);color:var(--ui-muted)}
-.heist-inputs dd{margin:0;color:var(--ui-ink)}
 .heist-history{margin-top:12px}
-.heist-help p{max-width:80ch}
+.heist-help ul{display:grid;gap:6px;max-width:62ch;margin:0;padding-inline-start:20px}
 .heist-history ol{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none;font-size:15px}
 .heist-history li{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:560px}
 .heist-history bdi{color:var(--ui-muted);font:15px var(--mono)}
