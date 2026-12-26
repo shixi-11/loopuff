@@ -3108,11 +3108,11 @@
         "names": [
           "Page",
           "Serveur",
-          "Base de données"
+          "Données"
         ],
         "code": "Voir les deux codes",
         "files": [
-          "Base de données",
+          "Données",
           "Serveur",
           "Page"
         ],
