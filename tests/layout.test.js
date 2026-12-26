@@ -21,3 +21,8 @@ test('the way back ends where the reader is and escapes names',()=>{
  const trail=pageTrail('nav',[{label:'Home',href:'/zh/',action:'home'},{label:'<b>'}]);
  assert.match(trail,/<a href="\/zh\/" data-action="home">Home<\/a><span aria-hidden="true">\/<\/span><span aria-current="page">&lt;b&gt;<\/span>/);
 });
+test('the next exercise opens at its title, above the number track',async()=>{
+ const page=await readFile(new URL('../src/arcade-learning-ui.js',import.meta.url),'utf8');
+ assert.match(page,/title=el\('#learning-title'\);title\.scrollIntoView/);
+ const title=page.indexOf('id="learning-title"');assert.ok(title>0&&page.indexOf('data-start-track',title)>title);
+});
