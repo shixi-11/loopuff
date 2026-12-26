@@ -807,23 +807,6 @@
       "route-tired": "Not enough energy; taking the main road"
     }
   },
-  "learningMap": {
-    "nodes": {
-      "signal": "Output and method calls",
-      "addition": "Integers and calculations",
-      "names": "Names and bindings",
-      "leap": "Apply: control actions with numbers",
-      "comparison": "Comparisons and booleans",
-      "branch": "Conditional branches",
-      "repeat": "Iterate over a list",
-      "counter": "Conditional loops",
-      "function": "Synchronous functions",
-      "reply": "Replies and returns",
-      "message": "Sending and receiving",
-      "join": "Joint receive",
-      "coordination": "Apply: combine messages and functions"
-    }
-  },
   "diagnostic": {
     "tag": "Try a program before you set off",
     "title": "See what you don't know yet",
@@ -2418,8 +2401,8 @@
         "summary": "Write Loopy a note and watch it do each line in turn."
       },
       "signs": {
-        "title": "What each symbol is for",
-        "summary": "Dots, parentheses, equals signs: take one out and see what it was doing."
+        "title": "@@认符号，写第一行代码",
+        "summary": "@@点、括号、等号各管什么，再自己写几行。"
       },
       "play": {
         "title": "@@边玩边用",

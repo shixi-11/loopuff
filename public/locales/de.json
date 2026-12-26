@@ -807,23 +807,6 @@
       "route-tired": "Nicht genug Energie; weiter über die Hauptstraße"
     }
   },
-  "learningMap": {
-    "nodes": {
-      "signal": "Ausgabe und Methodenaufrufe",
-      "addition": "Ganzzahlen und Berechnungen",
-      "names": "Namen und Bindungen",
-      "leap": "Anwendung: Aktionen mit Zahlen steuern",
-      "comparison": "Vergleiche und boolesche Werte",
-      "branch": "Bedingte Verzweigungen",
-      "repeat": "Eine Liste durchlaufen",
-      "counter": "Bedingte Schleifen",
-      "function": "Synchrone Funktionen",
-      "reply": "Antworten und Rückgaben",
-      "message": "Senden und Empfangen",
-      "join": "Gemeinsamer Empfang",
-      "coordination": "Anwendung: Nachrichten und Funktionen kombinieren"
-    }
-  },
   "diagnostic": {
     "tag": "Probiere vor dem Start ein Programm aus",
     "title": "Schau, was dir noch fehlt",
@@ -2418,8 +2401,8 @@
         "summary": "Schreib Loopy einen Zettel und sieh zu, wie er jede Anweisung befolgt."
       },
       "signs": {
-        "title": "Wozu die Zeichen da sind",
-        "summary": "Punkt, Klammern, Gleichheitszeichen: Nimm eins weg, dann siehst du, was es tut."
+        "title": "@@认符号，写第一行代码",
+        "summary": "@@点、括号、等号各管什么，再自己写几行。"
       },
       "play": {
         "title": "@@边玩边用",

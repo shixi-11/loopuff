@@ -807,23 +807,6 @@
       "route-tired": "Energía insuficiente; tomando la calle principal"
     }
   },
-  "learningMap": {
-    "nodes": {
-      "signal": "Salida y llamadas a métodos",
-      "addition": "Enteros y cálculos",
-      "names": "Nombres y vinculaciones",
-      "leap": "Aplicación: controlar acciones con números",
-      "comparison": "Comparaciones y booleanos",
-      "branch": "Ramas condicionales",
-      "repeat": "Recorrer una lista",
-      "counter": "Bucles condicionales",
-      "function": "Funciones síncronas",
-      "reply": "Respuestas y retornos",
-      "message": "Envío y recepción",
-      "join": "Recepción conjunta",
-      "coordination": "Aplicación: combinar mensajes y funciones"
-    }
-  },
   "diagnostic": {
     "tag": "Prueba un programa antes de empezar",
     "title": "Mira qué te falta por aprender",
@@ -2418,8 +2401,8 @@
         "summary": "Escríbele una nota a Loopy y mira cómo sigue cada instrucción."
       },
       "signs": {
-        "title": "Para qué sirve cada símbolo",
-        "summary": "El punto, los paréntesis, el signo igual: quita uno y verás qué hacía."
+        "title": "@@认符号，写第一行代码",
+        "summary": "@@点、括号、等号各管什么，再自己写几行。"
       },
       "play": {
         "title": "@@边玩边用",

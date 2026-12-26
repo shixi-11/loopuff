@@ -807,23 +807,6 @@
       "route-tired": "體力不足，改走大路"
     }
   },
-  "learningMap": {
-    "nodes": {
-      "signal": "輸出與方法呼叫",
-      "addition": "整數與計算",
-      "names": "名稱與繫結",
-      "leap": "應用：用數值控制動作",
-      "comparison": "比較與布林值",
-      "branch": "條件分支",
-      "repeat": "遍歷串列",
-      "counter": "條件迴圈",
-      "function": "同步函式",
-      "reply": "回覆與返回",
-      "message": "傳送與接收",
-      "join": "聯合接收",
-      "coordination": "應用：組合訊息與函式"
-    }
-  },
   "diagnostic": {
     "tag": "出發前，先試寫一段程式",
     "title": "看看哪裡還不會",
@@ -2418,8 +2401,8 @@
         "summary": "給小環寫一張紙條，看牠一句一句照著做。"
       },
       "signs": {
-        "title": "符號為什麼這樣寫",
-        "summary": "點、括號、等號各管什麼，拿掉一個就知道。"
+        "title": "@@认符号，写第一行代码",
+        "summary": "@@点、括号、等号各管什么，再自己写几行。"
       },
       "play": {
         "title": "@@边玩边用",
