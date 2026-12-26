@@ -27,7 +27,7 @@
 .learning-page .handheld-moves{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;font:15px/1.8 var(--mono);color:var(--ui-ink)}
 .handheld-moves span{display:inline-flex;align-items:center;gap:8px}
 .handheld-facts dl{margin:0}
-.handheld-facts dl>div+div{margin-top:14px}
+.handheld-facts dl:not(.value-list)>div+div{margin-top:14px}
 .handheld-facts code{font:15px/1.7 var(--mono);color:var(--ui-ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .handheld-facts dd{margin:2px 0 0;font-size:14px;line-height:1.75;color:var(--ui-muted)}
 .arcade-toolbar{margin-top:24px;font-size:15px;line-height:1.75;color:var(--ui-muted)}
