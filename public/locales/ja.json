@@ -1025,7 +1025,7 @@
     "restored": "保存した進行を復元し、一時停止しています。",
     "editor": "あなたの Tolang 戦略",
     "inspect": "この判断を確認",
-    "deploy": "デプロイして続ける",
+    "deploy": "作戦を実行",
     "example": "適応型の例を読み込む",
     "confirmExample": "この下書きを例で置き換えますか？",
     "newRun": "新しく始める",

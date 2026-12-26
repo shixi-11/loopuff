@@ -50,7 +50,7 @@ function hero(text, active, urls) {
 /** /guide/build/ with optional ?game=&step= */
 const saveNote = (root, text, ok) => { const note = root.querySelector('[data-save-note]'); if (note) { note.hidden = ok; note.textContent = ok ? '' : text.ui.saveFailed; } };
 
-export function mountWorkshop(root, {text, handheld, uiErrors, urls, onNavigate, onPassed = () => {}}) {
+export function mountWorkshop(root, {trail = () => '', text, handheld, uiErrors, urls, onNavigate, onPassed = () => {}}) {
   const {title, stepText} = context(text, handheld);
   let work = loadAcademy(), device = null, disposed = false, timer = 0;
   const persist = change => updateAcademy(change).then(ok => { if (!disposed) saveNote(root, text, ok); });
@@ -64,7 +64,7 @@ export function mountWorkshop(root, {text, handheld, uiErrors, urls, onNavigate,
     renderStep(track, academyStep(track.id, query.get('step')) || first);
   }
   function renderIndex() {
-    root.innerHTML = `<section class="academy">${hero(text, 'build', urls)}<ol class="academy-tracks">${academyTracks.map((track, index) => {
+    root.innerHTML = `<section class="academy">${trail(text.title)}${hero(text, 'build', urls)}<ol class="academy-tracks">${academyTracks.map((track, index) => {
       const done = passedCount(work, track.id, track.steps), total = track.steps.length;
       return `<li><a class="academy-track" href="${esc(href(track.id))}" data-academy-link data-complete="${done === total}"><span class="academy-track-art">${workshopScene(track.id)}</span><span class="academy-track-body"><strong>${esc(title(track.id))}</strong><span class="academy-track-summary">${esc(text.tracks[track.id].summary)}</span><span class="academy-pips" aria-hidden="true">${track.steps.map(step => `<i data-done="${typeof work.passed[`${track.id}.${step.id}`] === 'string'}"></i>`).join('')}</span><span class="academy-track-foot"><span>${esc(fill(text.ui.progress, {done, total}))}</span></span></span></a></li>`;
     }).join('')}</ol></section>`;
@@ -86,7 +86,7 @@ export function mountWorkshop(root, {text, handheld, uiErrors, urls, onNavigate,
     const stepper = track.steps.map((item, at) => { const state = typeof work.passed[`${track.id}.${item.id}`] === 'string' ? 'done' : ''; return `<li><a class="tab" href="${esc(href(track.id, item.id))}" data-academy-link data-state="${state}"${item === step ? ' aria-current="step"' : ''}><span dir="ltr">${at + 1}</span><span>${esc(stepText(track.id, item.id).title)}</span></a></li>`; }).join('');
     const prev = track.steps[index - 1], next = track.steps[index + 1];
     root.innerHTML = `<section class="academy academy-lesson">
-<nav class="page-trail" aria-label="${esc(text.title)}"><a href="${esc(urls.build)}" data-academy-link>${esc(text.title)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title(track.id))}</span></nav>
+${trail({label: text.title, href: urls.build, attribute: 'data-academy-link'}, title(track.id))}
 <header class="academy-lesson-head"><h1 id="learning-title">${esc(copy.title)}</h1><p class="page-lead">${esc(copy.story)}</p><ol class="academy-stepper">${stepper}</ol></header>
 <div class="academy-grid">
 <article class="academy-brief"><section class="academy-task"><h2>${esc(text.ui.task)}</h2><p>${esc(task)}</p></section>${strategy ? `<section><h2>${esc(text.ui.observations)}</h2>${varList}</section>` : vars.length || outputs ? `<section>${vars.length ? `<h2>${esc(text.ui.vars)}</h2>${varList}` : ''}${outputs}</section>` : ''}${commands}<details class="academy-hint"><summary>${esc(text.ui.hint)}</summary><p>${esc(copy.hint)}</p></details><details class="academy-reference" data-reference hidden><summary>${esc(text.ui.showReference)}</summary><pre dir="ltr">${esc(reference)}</pre><p>${esc(text.ui.referenceNote)}</p></details></article>
@@ -186,7 +186,7 @@ ${track.id === 'controller' && step.kind === 'signal' ? `<section class="academy
 }
 
 /** /guide/arena/ with optional ?game= */
-export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, client = null, account = null, accountUrl = ''}) {
+export function mountArena(root, {trail = () => '', text, handheld, uiErrors, urls, onNavigate, client = null, account = null, accountUrl = ''}) {
   const t = text.arena;
   let work = loadAcademy(), disposed = false, raf = 0;
   const persist = change => updateAcademy(change).then(ok => { if (!disposed) saveNote(root, text, ok); });
@@ -196,7 +196,7 @@ export function mountArena(root, {text, handheld, uiErrors, urls, onNavigate, cl
   let source = sourceFor(game);
   function render() {
     cancelAnimationFrame(raf); battle = null;
-    root.innerHTML = `<section class="academy academy-arena">${hero(text, 'arena', urls)}
+    root.innerHTML = `<section class="academy academy-arena">${trail(text.arena.title)}${hero(text, 'arena', urls)}
 <section class="arena-choice"><h2 class="field-label">${esc(t.game)}</h2><div class="arena-games" role="radiogroup" aria-label="${esc(t.game)}">${academyGames.map(({id}) => cartridgeOf(id)).map(cart => `<button type="button" role="radio" aria-checked="${cart.id === game}" data-game="${cart.id}"><span class="arena-game-art">${miniScene(cart.id)}</span><span>${esc(handheld.games[gameIndex(cart.id)])}${arenaRivalIds.every(id => work.arena[cart.id]?.[id]) ? `${pixelIcon('done')}<span class="sr-only">${esc(t.beaten)}</span>` : ''}</span></button>`).join('')}</div></section>
 <section class="arena-choice"><h2 class="field-label">${esc(t.rival)}</h2><div class="arena-rivals" role="radiogroup" aria-label="${esc(t.rival)}">${arenaRivalIds.map(id => `<button type="button" role="radio" aria-checked="${id === rival}" data-rival="${id}" class="pick"><strong>${esc(t.rivals[id])}${work.arena[game]?.[id] ? ` ${pixelIcon('done')}<span class="sr-only">${esc(t.beaten)}</span>` : ''}</strong><span>${esc(t.rivalNotes[id])}</span></button>`).join('')}</div></section>
 <div class="bench"><section class="arena-editor"><label class="field-label" for="arena-editor">${esc(t.strategy)}</label><textarea id="arena-editor" class="academy-editor editor" rows="7" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="4096">${esc(source)}</textarea><div class="btn-row"><button type="button" class="btn btn-main" data-arena="fight">${pixelIcon('run')}${esc(t.fight)}</button><button type="button" class="btn btn-text" data-arena="skip">${esc(t.skip)}</button></div><details open><summary>${esc(text.ui.observations)}</summary><p>${esc(handheld.inputNotes[gameIndex(game)])}</p></details><details class="arena-rival-code" open><summary>${esc(t.rivalCode)}</summary><pre dir="ltr">${esc(arenaRivals[game][rival])}</pre></details></section>

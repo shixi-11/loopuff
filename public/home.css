@@ -14,15 +14,15 @@ body[data-phase=welcome] .welcome-actions{margin:28px 0 0;gap:14px 22px;justify-
 .universe[data-phase=welcome] .welcome-foot{position:relative;inset:auto;flex:none;width:min(1120px,calc(100% - 64px));margin:0 auto;padding:0 0 32px;border:0;justify-content:center;color:var(--ui-muted);font-size:var(--home-small);letter-spacing:0}
 .universe[data-phase=welcome] .welcome-foot>span:first-child{display:none}
 .home-content{width:min(1120px,calc(100% - 64px));margin-inline:auto;padding-bottom:72px;color:var(--ui-muted)}
-body[data-phase=welcome] .page-foot{position:static;margin:0 auto;padding:20px 0;width:min(1120px,calc(100% - 64px));color:var(--ui-muted);border-top:1px solid var(--ui-line);font-size:12px}
+body[data-phase=welcome] .page-foot{position:static;margin:0 auto;padding:20px 0;width:min(1120px,calc(100% - 64px));color:var(--ui-muted);border-top:1px solid var(--ui-line);font-size:14px}
 @media(max-width:1000px){body[data-phase=welcome] .universe[data-phase=welcome] .welcome{gap:34px;grid-template-columns:minmax(0,1fr) minmax(300px,1fr)}body[data-phase=welcome] .welcome h1{font-size:44px}}
-@media(max-width:760px){.universe[data-phase=welcome]{padding-top:34px}body[data-phase=welcome] .universe[data-phase=welcome] .welcome{grid-template-columns:1fr;width:calc(100% - 40px);gap:30px}body[data-phase=welcome] .welcome h1{font-size:40px}body[data-phase=welcome] .welcome-copy{font-size:var(--home-body)}body[data-phase=welcome] #how-button{flex-basis:auto;padding-top:10px}.home-content,.universe[data-phase=welcome] .welcome-foot{width:calc(100% - 40px)}.universe[data-phase=welcome] .welcome-foot{font-size:12px;text-align:center}body[data-phase=welcome] .page-foot{width:calc(100% - 40px)}}
+@media(max-width:760px){.universe[data-phase=welcome]{padding-top:34px}body[data-phase=welcome] .universe[data-phase=welcome] .welcome{grid-template-columns:1fr;width:calc(100% - 40px);gap:30px}body[data-phase=welcome] .welcome h1{font-size:40px}body[data-phase=welcome] .welcome-copy{font-size:var(--home-body)}body[data-phase=welcome] #how-button{flex-basis:auto;padding-top:10px}.home-content,.universe[data-phase=welcome] .welcome-foot{width:calc(100% - 40px)}.universe[data-phase=welcome] .welcome-foot{font-size:14px;text-align:center}body[data-phase=welcome] .page-foot{width:calc(100% - 40px)}}
 @media(max-width:420px){body[data-phase=welcome] .welcome h1{font-size:36px}body[data-phase=welcome] .welcome-actions{gap:8px 18px}}
 
 /* Below the picture: the games, how a lesson goes, and where to look things up. */
 .home-content>section{padding-top:72px}
-.home-content h2{margin:0 0 8px;font-size:28px;line-height:1.5;color:var(--ui-ink)}
-.home-content h3{margin:0;font-size:20px;line-height:1.5;color:var(--ui-ink)}
+.home-content h2{margin:0 0 8px;font-size:36px;line-height:1.4;color:var(--ui-ink)}
+.home-content h3{margin:0;font-size:24px;line-height:1.5;color:var(--ui-ink)}
 .home-content p{max-width:62ch;margin:0;font-size:16px;line-height:1.8;color:var(--ui-muted)}
 .home-games>header,.home-help{display:flex;justify-content:space-between;align-items:end;gap:20px 40px}
 .home-games>header>.btn{flex:none}

@@ -1,7 +1,6 @@
 /* Workshop and arena: the rule on one side, the game it changes on the other. */
 .academy{color:var(--ui-ink)}
-.learning-page .academy h1{margin:0 0 12px;font:400 36px/1.4 var(--display);color:var(--ui-ink)}
-.learning-page .academy h2{margin:0 0 8px;font:400 20px/1.5 var(--display);color:var(--ui-ink)}
+.learning-page .academy h2{margin:0 0 8px}
 .learning-page .academy h2.field-label{margin:0 0 10px;font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
 .academy p{line-height:1.8}
 .academy code{font-family:var(--mono)}
@@ -21,7 +20,7 @@
 .academy-track-art{display:block}
 .academy-track-art :is(img,svg){display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;image-rendering:pixelated}
 .academy-track-body{display:grid;gap:4px;padding-top:16px}
-.academy-track strong{font:400 20px/1.5 var(--display);color:var(--ui-ink)}
+.academy-track strong{font:400 24px/1.5 var(--display);color:var(--ui-ink)}
 .academy-track-summary{color:var(--ui-muted);font-size:15px;line-height:1.7}
 .academy-track-foot{color:var(--ui-muted);font-size:14px}
 .academy-pips{display:flex;gap:4px;margin-top:8px}
@@ -163,13 +162,12 @@
 @media(max-height:860px){.academy-machine{position:static}}
 @media(max-width:1000px){.academy-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-games{grid-template-columns:repeat(3,minmax(0,1fr))}.arena-rivals{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-machine{top:16px}}
 @media(max-width:860px){.academy-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"brief" "work" "machine";grid-template-rows:none}.academy-machine{position:static}}
-@media(max-width:560px){.learning-page .academy h1{font-size:30px}.academy-tracks{grid-template-columns:minmax(0,1fr);gap:32px}.academy-tracks li:first-child .academy-track{display:block}.academy-tracks li:first-child .academy-track-body{padding-top:16px}.academy-stepper a:not([aria-current])>span:last-child{display:none}.academy-seeds{grid-template-columns:minmax(0,1fr)}.arena-games{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-games button>span:last-child{padding-inline:4px}.arena-rivals{grid-template-columns:minmax(0,1fr)}.arena-screens{gap:8px}.arena-ladder-table :is(th,td){padding-inline:6px}.arena-ladder-table :is(th,td):nth-child(4){display:none}.academy-machine .handheld-buttons{padding-inline:12px}}
+@media(max-width:560px){.academy-tracks{grid-template-columns:minmax(0,1fr);gap:32px}.academy-tracks li:first-child .academy-track{display:block}.academy-tracks li:first-child .academy-track-body{padding-top:16px}.academy-stepper a:not([aria-current])>span:last-child{display:none}.academy-seeds{grid-template-columns:minmax(0,1fr)}.arena-games{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-games button>span:last-child{padding-inline:4px}.arena-rivals{grid-template-columns:minmax(0,1fr)}.arena-screens{gap:8px}.arena-ladder-table :is(th,td){padding-inline:6px}.arena-ladder-table :is(th,td):nth-child(4){display:none}.academy-machine .handheld-buttons{padding-inline:12px}}
 
 /* Pet page: the pet and its numbers beside the program that changes them. */
 .pet-page :is(h1,h2,h3,p){margin:0}
 .learning-page .pet-head{margin-bottom:40px}
-.learning-page .pet-page h1{font-size:36px;line-height:1.4;margin:0 0 8px}
-.learning-page .pet-page h2{font:400 24px/1.5 var(--display);letter-spacing:0;margin:0 0 14px;color:var(--ui-ink)}
+.learning-page .pet-page h2{margin:0 0 14px}
 .learning-page .pet-page h2 label{cursor:text}
 .pet-head p{font-size:17px;line-height:1.75;color:var(--ui-muted);text-wrap:balance}
 .pet-columns{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:start}
@@ -183,7 +181,7 @@
 .pet-box{display:grid;gap:4px;margin:0 0 24px;font-size:15px;line-height:1.6}
 .pet-box div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:28px}
 .pet-box dt{white-space:nowrap}.pet-box dd{margin:0;text-align:end;color:var(--ui-muted)}
-.pet-box code{font:13px/1.6 var(--mono);color:var(--ui-muted)}.pet-box dd code{color:var(--ui-gold);margin-inline-start:8px}
+.pet-box code{font:14px/1.6 var(--mono);color:var(--ui-muted)}.pet-box dd code{color:var(--ui-gold);margin-inline-start:8px}
 .pet-turns{display:flex;gap:6px}.pet-turns i{width:8px;height:8px;background:#284b53}.pet-turns i[data-on]{background:#ffcc68}
 .pet-examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 /* The coloured copy lies under a see-through editor, line on line */
@@ -219,7 +217,7 @@
 .pet-rows+.pet-rows{margin-top:24px}
 .pet-row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3ch;gap:12px;align-items:center;font-size:15px;line-height:1.6;color:var(--ui-ink)}
 .pet-row-name{white-space:nowrap}
-.pet-row code{margin-inline-start:4px;font:13px/1 var(--mono);color:var(--ui-muted)}
+.pet-row code{margin-inline-start:4px;font:14px/1 var(--mono);color:var(--ui-muted)}
 .pet-row b{font:600 15px/1.6 var(--mono);font-variant-numeric:tabular-nums;text-align:end}
 .pet-bar{display:block;height:10px;background:#10242d}
 .pet-bar i{display:block;height:100%;background:linear-gradient(#8fb0ab 0 2px,#688c89 2px 8px,#41686c 8px)}
@@ -251,7 +249,7 @@
 .pet-rivals{display:grid;gap:8px}
 .pet-stats{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px}
 .pet-stats span{white-space:nowrap}
-.pet-beaten{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px;font-size:13px;color:var(--ui-positive);font-weight:400}
+.pet-beaten{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px;font-size:14px;color:var(--ui-positive);font-weight:400}
 .pet-log{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}
 .pet-log th,.pet-log td{padding:5px 12px 5px 0;text-align:start;font-weight:400;color:var(--ui-ink)}
 .pet-log th{color:var(--ui-muted)}
@@ -260,6 +258,6 @@
 [data-battle-result] .academy-verdict{margin-top:20px;padding:0;border:0;background:none;font-size:17px;color:#ffcc68}
 .pet-save{margin-top:56px!important}
 @media(max-width:860px){.pet-columns{grid-template-columns:minmax(0,1fr);gap:36px}.pet-lamp{width:144px;height:144px}}
-@media(max-width:560px){.learning-page .pet-head{margin-bottom:24px}.learning-page .pet-page h1{font-size:30px}.pet-row{grid-template-columns:8.8em minmax(0,1fr) 3ch;gap:10px}.pet-codes :is(td,th){padding-inline-end:14px;font-size:14px}.pet-codes code{font-size:14px}.pet-steps li{grid-template-columns:minmax(0,1fr) auto}.pet-steps small{grid-column:1/-1}.pet-log{font-size:12px}.pet-battle{margin-top:56px}}
+@media(max-width:560px){.learning-page .pet-head{margin-bottom:24px}.pet-row{grid-template-columns:8.8em minmax(0,1fr) 3ch;gap:10px}.pet-codes :is(td,th){padding-inline-end:14px;font-size:14px}.pet-codes code{font-size:14px}.pet-steps li{grid-template-columns:minmax(0,1fr) auto}.pet-steps small{grid-column:1/-1}.pet-log{font-size:14px}.pet-battle{margin-top:56px}}
 /* On phones a letter and its name share a line and what it changes goes below them. */
 @media(max-width:560px){.pet-codes,.pet-codes tbody{display:block}.pet-codes tr{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;margin-bottom:12px}.pet-page .pet-codes :is(td,th){padding:0}.pet-codes td:last-child{grid-column:1/-1}.pet-codes th{white-space:normal}}

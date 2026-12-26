@@ -14,7 +14,7 @@ const outlines={
  message:'?(value <- mailbox) (___ + 1).log()',join:'?(a <- west & b <- east) (___ + ___).log()',
  coordination:'sync fn total(a, b) { return ___ }\n?(a <- west & b <- east) {\n  let load = total(___, ___)\n  if load > ___ then (load + ___).log()\n  else load.log()\n}'
 };
-export function mountDiagnostic(root,{text:t,feedbackText:f,applicationText,applicationTitles,ui,errors,concepts,statuses,lessons,initial,model,urls,onChange=()=>true,onPassed=()=>{},onSelect=()=>{},reduced={matches:false}}){
+export function mountDiagnostic(root,{trail='',text:t,feedbackText:f,applicationText,applicationTitles,ui,errors,concepts,statuses,lessons,initial,model,urls,onChange=()=>true,onPassed=()=>{},onSelect=()=>{},reduced={matches:false}}){
  let disposed=false,timer=null,busy=null,caseIndex=0,outputIndex=0,resetArmed=false,saveSerial=0,saveFailed=false;
  if(!model.initialized||model.state!==initial){
   model.initialized=true;model.reports={};model.bad=false;
@@ -83,7 +83,6 @@ export function mountDiagnostic(root,{text:t,feedbackText:f,applicationText,appl
   for(const button of root.querySelectorAll('[data-diagnostic-case]')){const index=Number(button.dataset.diagnosticCase),current=cached(id())?.cases[index];button.dataset.state=current?current.ok?'pass':'fail':'idle';button.setAttribute('aria-pressed',String(index===caseIndex));button.setAttribute('aria-label',caseTitle(index)+' · '+(current?current.ok?t.passed:t.needsWork:t.pending));}
  }
  function render(){
-  const trail=`<nav class="page-trail" aria-label="${esc(ui.navigation)}"><a href="${urls.home}" data-action="home">${esc(ui.navHome)}</a><span aria-hidden="true">/</span><a href="${urls.guide}" data-action="open-guide">${esc(ui.navGuide)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(t.title)}</span></nav>`;
   if(model.bad){root.innerHTML=`${trail}<section class="hub diagnostic-page"><h1 id="learning-title">${esc(t.title)}</h1><p>${esc(t.badSave)}</p><div class="btn-row"><a class="btn btn-main" href="${urls.saves}" data-action="open-saves">${esc(t.saveTitle)}</a><button type="button" class="btn btn-text" data-diagnostic-action="reset-bad">${esc(resetArmed?t.confirmBad:t.resetBad)}</button></div></section>`;return;}
   const area=id(),copy=t.tasks[area],source=state().drafts[area];caseIndex=selectedCase(area);
   root.innerHTML=`${trail}<section class="hub diagnostic-page"><header class="check-head"><div><h1 id="learning-title">${esc(t.title)}</h1><p class="page-lead">${esc(t.intro)}</p></div><div class="check-count" data-diagnostic-progress>${progress()}</div></header>

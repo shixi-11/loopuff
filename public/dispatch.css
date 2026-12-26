@@ -1,7 +1,6 @@
 /* The cargo yard: one program, several batches. */
 .dispatch-page{color:var(--ui-ink)}
 .dispatch-hero{margin-bottom:28px}
-.learning-page .dispatch-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
 .dispatch-hero dl{margin:12px 0 0}
 .dispatch-hero dl div{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--ui-muted)}
 .dispatch-hero dd{margin:0;font:600 16px var(--mono);color:#ffdf9a}
@@ -9,7 +8,7 @@
 .dispatch-missions .tab{font:15px/1.4 var(--sans)}
 .dispatch-missions .tab>span{font-family:var(--mono)}
 .dispatch-missions .tab[aria-current]{background:#1b3a44;color:#fff0be;box-shadow:inset 0 -4px #ffcc68}
-.learning-page .dispatch-console h2{margin:0 0 8px;font:400 22px/1.5 var(--display)}
+.learning-page .dispatch-console h2{margin:0 0 8px}
 .dispatch-console>p{margin:0 0 24px;font-size:16px;line-height:1.8}
 .dispatch-status{min-height:1.8em;margin:16px 0 0;font-size:15px;color:var(--ui-muted)}
 .dispatch-status:focus{outline:0}
@@ -53,7 +52,7 @@
 .dispatch-workspace.bench{align-items:stretch}
 .dispatch-results{margin-top:48px}
 .dispatch-results:empty{display:none}
-.learning-page .dispatch-result-head h2{margin:0 0 4px;font:400 20px/1.5 var(--display);color:var(--ui-warning)}
+.learning-page .dispatch-result-head h2{margin:0 0 4px;color:var(--ui-warning)}
 .learning-page .dispatch-result-head[data-ok=true] h2{color:var(--ui-positive)}
 .dispatch-result-head strong{font-size:15px;font-weight:500}
 .dispatch-result-head p{margin:4px 0 0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
@@ -72,5 +71,4 @@
 @media(prefers-reduced-motion:reduce){.crane-motion{display:none!important}.crane-delivery,.crane-rest{visibility:visible!important}}
 @media(min-width:861px){.dispatch-editing[data-sticky=true]{position:sticky;top:var(--dispatch-sticky-top,104px);z-index:1;background:#0c1820}}
 @media(max-width:860px){.dispatch-missions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.learning-page .dispatch-page h1{font-size:30px}}
 #dispatch-editor{scroll-margin-top:var(--dispatch-sticky-top,104px);scroll-margin-bottom:16px}

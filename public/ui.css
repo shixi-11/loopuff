@@ -24,11 +24,8 @@ body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 }
 .learning-content{padding-top:30px}
 .learning-page h1,.learning-page h2{color:var(--work-ink)}
-.learning-page h1{font-weight:650;letter-spacing:0}
 .learning-page .eyebrow,.learning-page .levels-intro,.learning-page .scope-note{color:var(--work-muted)}
 .learning-page .dialog-note{color:var(--ui-muted)}
-.learning-page .page-trail{color:var(--ui-muted);margin-bottom:28px}
-.learning-page .page-trail a{color:var(--ui-muted)}
 .learning-page .editor-label{color:var(--ui-muted)}
 .learning-page .practice-editor{border-color:var(--ui-line);background:var(--ui-panel);color:#f2e9d9}
 .learning-page .exercise-code{max-height:none;padding:16px 18px;border:0;background:#071722;box-shadow:inset 0 2px #050f15;color:var(--ui-ink)}
@@ -58,7 +55,7 @@ body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 /* The next step is a visible invitation; every lesson remains available. */
 .course-track{margin-block:32px}
 .course-track>header{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:16px}
-.course-track h2{margin:0;font-size:22px;color:var(--ui-ink)}
+.course-track h2{margin:0}
 .course-track>header bdi{color:var(--ui-muted);font-size:14px}
 .level-card{min-height:154px;align-items:center;padding:26px;background:var(--ui-deep);color:var(--ui-muted);border-color:var(--ui-line);box-shadow:none}
 .level-card:hover{background:var(--ui-deep);border-color:var(--ui-line)}
@@ -73,7 +70,6 @@ body[data-view=learning] .page-foot code{color:var(--ui-muted);text-shadow:none}
 /* Compact, illustrated game invitations keep their action in the first view. */
 
 @media(max-width:560px){
- .learning-page h1{font-size:30px;line-height:1.4;letter-spacing:0}
  .learning-content{padding:22px 22px 40px}
  .level-card{padding:20px;min-height:130px;gap:15px}
  .level-number{width:38px;height:38px;font-size:16px}
@@ -153,7 +149,6 @@ body[data-view=learning] .learning-page{background:radial-gradient(ellipse at 10
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* Learning stations live inside the arcade, alongside their playable uses. */
-body[data-phase=play] #arcade-street>h1{font-size:36px;line-height:1.4;margin-block:0 12px}
 
 .learning-application{border-inline-start:2px solid var(--ui-muted);padding-inline-start:18px;margin-block:24px;text-align:start;max-width:760px}
 .learning-application h3{font-size:20px;line-height:1.5;margin:7px 0 10px}.learning-application p{font-size:15px;line-height:1.85;color:var(--ui-muted);margin:9px 0;overflow-wrap:anywhere}
@@ -161,7 +156,7 @@ body[data-phase=play] #arcade-street>h1{font-size:36px;line-height:1.4;margin-bl
 
 .lesson-page-body.has-application{max-width:1080px}.completion-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-block:24px}
 .completion-grid>.learning-application{margin:0}.completion-summary{min-width:0}.completion-summary .dialog-actions{gap:14px 20px}
-.learning-application h2{font-size:20px;line-height:1.5;margin:7px 0 10px}
+.learning-application h2{margin:7px 0 10px}
 @media(max-width:850px){.completion-grid{grid-template-columns:1fr;gap:24px}.completion-grid>.learning-application{margin-top:8px}}
 
 .sound-toggle{background:transparent;color:var(--ui-muted);border:1px solid var(--ui-line);border-radius:6px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}

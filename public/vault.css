@@ -1,11 +1,10 @@
 /* The strongroom: a program on one side, the lock that reads it on the other. */
-.learning-page .vault-mission h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
 .step-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:28px 0 40px;padding:0;list-style:none}
 .step-path li{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px 12px;box-sizing:border-box;background:#0d1f27;color:var(--ui-muted);font-size:15px;line-height:1.4}
 .step-path bdi{font-family:var(--mono)}
 .step-path li[data-cleared=true]{color:var(--ui-positive)}
 .step-path li[aria-current=step]{background:#1b3a44;color:#fff0be;box-shadow:inset 0 -4px #ffcc68}
-.learning-page .vault-console h2{margin:0 0 8px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+.learning-page .vault-console h2{margin:0 0 8px}
 .learning-page .vault-console p{margin:0;font-size:16px;line-height:1.8;color:var(--ui-ink)}
 .vault-clues{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}
 [dir=rtl] .vault-clues{justify-content:flex-end}
@@ -45,4 +44,4 @@
 .learning-page .vault-help pre{margin:8px 0 12px;padding:12px 16px;background:#071722;color:var(--ui-ink);font:15px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .vault-mission [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.vault-mission *{animation:none!important;transition:none!important}}
-@media(max-width:560px){.learning-page .vault-mission h1{font-size:30px}.step-path{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 28px}.step-path li{flex:1 1 auto}.vault-dial{font-size:20px}}
+@media(max-width:560px){.step-path{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 28px}.step-path li{flex:1 1 auto}.vault-dial{font-size:20px}}

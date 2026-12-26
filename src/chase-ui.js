@@ -7,7 +7,7 @@ const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const asset=name=>new URL(`../assets/pixel-${name}-idle.webp`,import.meta.url).href;
 const plan=moves=>moves.map(n=>`${n}.log()`).join('\n');
 export function loadChase(){try{return restoreChase(JSON.parse(browserStorage().getItem(key)));}catch{return newChase();}}
-export function mountChase(root,{text:t,errors,reduced}){
+export function mountChase(root,{modes='',text:t,errors,reduced}){
   const state=loadChase();let scene=null,generation=0,disposed=false,playing=false,paused=false,report=null,saveFailed=false,practiceMode=false,practiceMoves=[],debugMode=false,debugCursor=0;
   const work=()=>state.work[state.role];
   const el=selector=>root.querySelector(selector);
@@ -19,7 +19,7 @@ export function mountChase(root,{text:t,errors,reduced}){
     cancel();scene?.dispose();practiceMode=false;practiceMoves=[];debugMode=false;debugCursor=0;
     const w=work(),p=chasePuzzle(w.stage);
     report=w.submitted!==null&&w.submitted===w.drafts[w.stage]?inspectChase(state.role,w.stage,w.submitted):null;
-    root.innerHTML=`<section class="chase-page"><header class="chase-heading"><div><h1 id="learning-title">${html(t.title)}</h1><p class="page-lead">${html(t.intro)}</p></div><div class="chase-roles" role="group" aria-label="${html(t.choose)}">${chaseRoles.map(role=>`<button type="button" class="pick" data-chase-role="${role}" aria-pressed="${state.role===role}"><img src="${asset(role)}" alt="" aria-hidden="true"><strong>${html(t[role])}</strong><small><bdi dir="ltr">${state.work[role].cleared.length} / 3</bdi></small></button>`).join('')}</div></header>
+    root.innerHTML=`<section class="chase-page"><header class="chase-heading"><div><h1 id="learning-title">${html(t.title)}</h1><p class="page-lead">${html(t.intro)}</p></div><div class="chase-roles" role="group" aria-label="${html(t.choose)}">${chaseRoles.map(role=>`<button type="button" class="pick" data-chase-role="${role}" aria-pressed="${state.role===role}"><img src="${asset(role)}" alt="" aria-hidden="true"><strong>${html(t[role])}</strong><small><bdi dir="ltr">${state.work[role].cleared.length} / 3</bdi></small></button>`).join('')}</div></header>${modes}
     <ol class="step-path">${t.stages.map((s,i)=>`<li aria-current="${i===w.stage?'step':'false'}" data-cleared="${w.cleared.includes(i)}"><bdi dir="ltr">${w.cleared.includes(i)?pixelIcon('done'):i+1}</bdi><span>${html(s)}</span></li>`).join('')}</ol>
     <section class="chase-theatre"><header><h2>${html(t[state.role+'Goal'])}</h2><dl class="chase-legend">${chaseRoles.map(role=>`<div><dt>${html(t[role])}</dt><dd data-position="${role}" dir="ltr">${role==='police'?0:p.gap}</dd></div>`).join('')}<div><dt>${html(t.blocks)}</dt><dd dir="ltr">${p.blocks.join(', ')||'—'}</dd></div></dl></header>
     <div class="chase-scene" data-chase-scene data-scene="loading" tabindex="0" role="group" aria-label="${html(t.sceneControls)}" aria-describedby="chase-controls-note"><canvas aria-hidden="true"></canvas><p class="chase-scene-loading" data-scene-status>${html(t.loading)}</p></div>

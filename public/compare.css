@@ -8,9 +8,9 @@
 .pair-code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
 .pair-code>section{display:flex;flex-direction:column;min-width:0;background:#071722}
 .pair-code header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 20px;background:#0f242d}
-.pair-code label{font:400 22px/1 var(--display);color:var(--ui-ink)}
+.pair-code label{font:400 24px/1 var(--display);color:var(--ui-ink)}
 .pair-languages{display:flex;gap:4px;margin-inline-start:-14px;align-self:stretch}
-.pair-languages button{position:relative;margin:0;padding:0 14px;border:0;background:none;color:var(--ui-muted);font:400 22px/1 var(--display);cursor:pointer}
+.pair-languages button{position:relative;margin:0;padding:0 14px;border:0;background:none;color:var(--ui-muted);font:400 24px/1 var(--display);cursor:pointer}
 .pair-languages button:hover{color:var(--ui-ink)}
 .pair-languages button[aria-pressed=true]{background:#071722;color:#fff0be}
 .pair-languages button[aria-pressed=true]::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:#ffcc68}
@@ -40,11 +40,11 @@
 .compare-both .btn .pixel-icon{flex:none}
 .board-form{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:20px}
 .board-form label{font-size:17px}
-.learning-page .board-form input{box-sizing:border-box;width:92px;min-height:44px;margin:0;padding:4px 14px;border:0;border-radius:0;background:#e6d3a3;color:#2a1d0a;font:400 26px/1 var(--display);box-shadow:none;text-align:center}
+.learning-page .board-form input{box-sizing:border-box;width:92px;min-height:44px;margin:0;padding:4px 14px;border:0;border-radius:0;background:#e6d3a3;color:#2a1d0a;font:400 24px/1 var(--display);box-shadow:none;text-align:center}
 .learning-page .board-form input:focus{outline:2px solid #fff0be;outline-offset:2px}
 .board-pair{scroll-margin-block:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
 .board-pair .first-picture{position:relative;background:#071722}
-.learning-page .board-pair h3{margin:18px 24px 0;font:400 22px/1.4 var(--display);color:var(--ui-ink)}
+.learning-page .board-pair h3{margin:18px 24px 0;font:400 24px/1.4 var(--display);color:var(--ui-ink)}
 .board-pair .first-caption{flex:none;box-sizing:border-box;min-height:64px;padding:4px 24px 20px;font-size:18px}
 .board-names{position:absolute;inset:0 0 auto;aspect-ratio:2/1;list-style:none;margin:0!important;padding:0;pointer-events:none}
 .board-names li{position:absolute;bottom:2.5%;transform:translateX(-50%);font-size:15px;line-height:1.4;color:#a9bfba}
@@ -53,7 +53,7 @@
 .board-code{margin-top:20px}
 .board-code summary{width:fit-content;min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:16px;color:var(--ui-ink)}
 .board-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
-.learning-page .board-files h3{margin:0 0 8px;font:400 20px/1.5 var(--display)}
+.learning-page .board-files h3{margin:0 0 8px;font:600 16px/1.6 var(--sans)}
 .board-files figure{margin:0 0 14px}
 .board-files figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ui-muted)}
 .first-page .board-files figcaption code{color:#7f9a99}

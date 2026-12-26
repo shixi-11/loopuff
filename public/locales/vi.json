@@ -1025,7 +1025,7 @@
     "restored": "Đã khôi phục lượt chơi đã lưu và tạm dừng.",
     "editor": "Chiến lược Tolang của bạn",
     "inspect": "Kiểm tra quyết định này",
-    "deploy": "Triển khai và tiếp tục",
+    "deploy": "Chạy chiến thuật",
     "example": "Tải ví dụ thích ứng",
     "confirmExample": "Thay bản nháp này bằng ví dụ?",
     "newRun": "Lượt mới",

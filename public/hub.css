@@ -1,13 +1,12 @@
 /* 编程入门 landing page: the way in beside a real program, then the six stops. */
 .hub,#guide-route{max-width:1360px;margin-inline:auto;color:var(--ui-ink)}
-.learning-page .hub-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:12px 0}
-.learning-page .hub-hero h1{margin:0 0 12px;font-size:36px;line-height:1.4;color:var(--ui-ink);text-wrap:balance}
+.learning-page .hub-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start;padding-block:0}
 .learning-page .hub-hero-copy>p{margin:0 0 28px;font-size:17px;line-height:1.75;color:var(--ui-muted)}
 .hub-sample{margin:0;padding:24px 28px;background:#071722}
 .learning-page .hub-sample pre{margin:0;padding:0;border:0;border-radius:0;background:none;font:17px/1.95 var(--mono);color:var(--ui-ink);white-space:pre;overflow-x:auto;text-align:left}
 .hub-sample figcaption{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:14px;color:var(--ui-muted)}
 .hub-sample figcaption bdi{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;background:#ffcc68;color:#1f1708;font:600 16px/1 var(--mono)}
-.learning-page .hub-section-title{margin:0;font-size:28px;line-height:1.4;color:var(--ui-ink)}
+.learning-page .hub-section-title{margin:0}
 
 #guide-route{margin-top:72px}
 .hub-route-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin-bottom:12px}
@@ -17,7 +16,7 @@
 .hub-station[data-state=next] .hub-station-number{background:#ffcc68;color:#1f1708}
 .hub-station[data-state=done] .hub-station-number{color:var(--ui-positive)}
 .hub-station-copy{display:grid;grid-template-columns:160px minmax(0,1fr);gap:2px 24px;align-items:baseline}
-.hub-station-copy strong{font:400 20px/1.5 var(--display)}
+.hub-station-copy strong{font:600 17px/1.6 var(--sans)}
 .hub-station-copy>span{font-size:15px;line-height:1.7;color:var(--ui-muted)}
 .hub-station-count{font:15px/1 var(--mono);color:var(--ui-muted);font-variant-numeric:tabular-nums}
 .hub-station:hover{background:#10242d}
@@ -26,7 +25,7 @@
 /* Six stops: a picture, what it is about, the pages inside it and how far one has come. */
 .hub-stop{position:relative;display:grid;grid-template-columns:40px minmax(0,5fr) minmax(0,6fr) 88px;gap:8px 24px;align-items:center;min-height:84px;padding:14px 16px;box-sizing:border-box}
 .hub-stop:hover{background:#10242d}
-.hub-stop-link{font:400 20px/1.5 var(--display);color:var(--ui-ink);text-decoration:none}
+.hub-stop-link{font:400 24px/1.4 var(--display);color:var(--ui-ink);text-decoration:none}
 .hub-stop-link::after{content:"";position:absolute;inset:0}
 .hub-stop-link:focus-visible{outline:0}
 .hub-stop:has(.hub-stop-link:focus-visible){outline:2px solid #fff0be;outline-offset:-2px}
@@ -44,4 +43,4 @@
 .learning-page .hub-drafts h3{margin:0 0 8px;font:500 16px/1.6 var(--sans);color:var(--ui-ink)}
 .learning-page .hub-drafts pre{max-height:220px;margin:0 0 8px;padding:14px 16px;overflow:auto;border:0;border-radius:0;background:#071722;font:15px/1.85 var(--mono);color:var(--ui-ink);white-space:pre;text-align:left}
 @media(max-width:860px){.learning-page .hub-hero{grid-template-columns:minmax(0,1fr);gap:32px}.hub-station-copy{grid-template-columns:minmax(0,1fr)}.hub-stop{grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:start}.hub-stop .hub-station-art{padding-top:2px}.hub-stop .hub-station-count{grid-area:1/3;min-height:30px}.hub-stop-copy{display:contents}.hub-stop-link{grid-area:1/2}.learning-page .hub-stop-copy p{grid-area:2/2/3/4;margin:0}.hub-stop-parts{grid-area:3/2/4/4;gap:0 20px}}
-@media(max-width:560px){.learning-page .hub-hero h1{font-size:30px}.learning-page .hub-hero-copy>p{font-size:16px;margin-bottom:20px}.hub-hero .btn-main{width:100%}.hub-sample{padding:18px 16px}.learning-page .hub-sample pre{font-size:15px}.learning-page .hub-section-title{font-size:24px}#guide-route{margin-top:56px}.learning-page .hub-station{grid-template-columns:40px minmax(0,1fr) auto;gap:2px 14px}.hub-station :is(.hub-station-number,.hub-station-art){grid-row:1/3}.hub-station-copy{display:contents}.hub-station-copy>span{grid-area:2/2/3/4;text-wrap:pretty}.hub-station-count{grid-area:1/3}.hub-station .hub-station-go{display:none}}
+@media(max-width:560px){.learning-page .hub-hero-copy>p{font-size:16px;margin-bottom:20px}.hub-hero .btn-main{width:100%}.hub-sample{padding:18px 16px}.learning-page .hub-sample pre{font-size:15px}#guide-route{margin-top:56px}.learning-page .hub-station{grid-template-columns:40px minmax(0,1fr) auto;gap:2px 14px}.hub-station :is(.hub-station-number,.hub-station-art){grid-row:1/3}.hub-station-copy{display:contents}.hub-station-copy>span{grid-area:2/2/3/4;text-wrap:pretty}.hub-station-count{grid-area:1/3}.hub-station .hub-station-go{display:none}}
