@@ -23,23 +23,22 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
 <form class="pair-code"><section><header><label for="pair-source">Tolang</label><button type="button" class="btn btn-text" data-act="reset">${esc(t.reset)}</button></header><div class="pair-pane"><pre class="pair-light" dir="ltr" aria-hidden="true"></pre><textarea id="pair-source" dir="ltr" maxlength="600" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div></section>
 <section><header><div class="pair-languages" role="group" aria-label="${esc(t.languages)}">${Object.entries(pairLanguages).map(([id,name])=>`<button type="button" data-language="${id}">${name}</button>`).join('')}</div></header><div class="pair-pane"><pre class="pair-other" dir="ltr" tabindex="0"></pre></div></section></form>
 <div class="first-bench">${picture('pair',t.picture,`<div class="first-says"><p class="first-caption" data-says="pair" role="status" aria-live="polite"></p><button type="button" class="btn btn-main" data-act="run">${pixelIcon('run')}${esc(t.run)}</button></div>`)}
-<section class="first-work"><h2>${esc(t.same)}</h2><table class="pair-table"><thead class="sr-only"><tr><th></th><th>Tolang</th><th data-other></th></tr></thead><tbody></tbody></table><p class="pair-note"></p></section></div><p class="pair-only">${esc(t.only)}</p>
+<section class="first-work"><h2>${esc(t.same)}</h2><div class="pair-key"></div><p class="pair-note"></p></section></div><p class="pair-only">${esc(t.only)}</p>
 <section class="page-section" aria-labelledby="board-title"><h2 class="hub-section-title" id="board-title">${esc(b.title)}</h2><p class="page-lead">${prose(b.lead,{best:BEST})}</p>
 <form class="board-form"><label for="board-score">${esc(b.score)}</label><input id="board-score" type="text" inputmode="numeric" maxlength="3" value="120" dir="ltr" autocomplete="off"><button type="submit" class="btn btn-main">${pixelIcon('run')}${esc(b.send)}</button></form>
-<div class="board-pair">${picture('web',b.web,`<ol class="board-names">${b.names.map(name=>`<li>${esc(name)}</li>`).join('')}</ol><h3>${esc(b.web)}</h3><p class="first-caption" data-says="web" role="status" aria-live="polite"></p>`)}${picture('mail',b.tolang,`<h3>${esc(b.tolang)}</h3><p class="first-caption" data-says="mail" role="status" aria-live="polite"></p>`)}</div>
+<div class="board-pair">${picture('web',b.web,`<ol class="board-names">${b.names.map(name=>`<li>${esc(name)}</li>`).join('')}</ol><h3>${esc(b.web)}</h3><p class="first-caption" data-says="web" role="status" aria-live="polite"></p>`)}${picture('mail',b.tolang,`<ol class="board-names board-boxes">${b.boxes.map(name=>`<li>${esc(name)}</li>`).join('')}</ol><h3>${esc(b.tolang)}</h3><p class="first-caption" data-says="mail" role="status" aria-live="polite"></p>`)}</div>
 <details class="board-code"><summary>${esc(b.code)}</summary><div class="board-files"></div><dl><dt>${esc(b.after)}</dt><dd>${esc(b.webAfter)}</dd><dd>${esc(b.tolangAfter)}</dd></dl></details><p class="pair-only">${esc(b.scope)}</p></section>
 <div class="btn-row page-section">${links.map((link,index)=>`<a class="btn ${index?'btn-text':'btn-side'}" href="${esc(link.href)}">${esc(link.label)}${index?'':pixelIcon('next')}</a>`).join('')}</div></section>`;
  const players=Object.fromEntries(['pair','web','mail'].map(name=>[name,mountPlayer(el(`[data-canvas=${name}]`),{reduced})]));
  const say=(name,text,given,tone='')=>{const line=el(`[data-says=${name}]`);line.innerHTML=prose(text,given);line.dataset.tone=tone;};
  // At most five jobs in one program, so five colours are enough.
- const tones=()=>Object.fromEntries(pairRoles(pair,language,values).map((item,index)=>[item.role,index]));
+ const tones=()=>Object.fromEntries(pairRoles(pair,language).map((item,index)=>[item.role,index]));
  const span=(text,own,tone,extra='')=>own?`<span data-role="${own}" data-tone="${tone[own]}"${extra}>${esc(text)}</span>`:extra?`<span${extra}>${esc(text)}</span>`:esc(text);
  function light(next){role=next;for(const item of root.querySelectorAll('.compare-both [data-role]'))item.toggleAttribute('data-on',item.dataset.role===role);}
  function other(fresh=[]){
   const tone=tones();
   el('.pair-other').innerHTML=pairTokens(pair[language],spell(language,values)).map(token=>span(token.text,token.role,tone,fresh.includes(token.slot)?' data-fresh':'')).join('');
-  el('.pair-table tbody').innerHTML=pairRoles(pair,language,values).map(item=>`<tr data-role="${item.role}" data-tone="${tone[item.role]}"><th scope="row">${esc(t.roles[item.role])}</th><td><code dir="ltr">${esc(item.left)}</code></td><td>${item.right?`<code dir="ltr">${esc(item.right)}</code>`:esc(t.none)}</td></tr>`).join('');
-  el('[data-other]').textContent=pairLanguages[language];
+  el('.pair-key').innerHTML=pairRoles(pair,language).map(item=>`<button type="button" data-role="${item.role}" data-tone="${tone[item.role]}">${esc(t.roles[item.role])}${item.both?'':`<small>${prose(t.none,{language:pairLanguages[language]})}</small>`}</button>`).join('');
   el('.pair-note').innerHTML=(pair.near?`<b>${esc(t.near)}</b> `:'')+prose(t.notes[pair.id][language]);
   for(const button of root.querySelectorAll('[data-language]'))button.setAttribute('aria-pressed',String(button.dataset.language===language));
  }
@@ -81,7 +80,8 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
   players.mail.play(letters.paint,letters.length,{done:()=>say('mail',b.tolangDone,{value:best},'right')});
  }
  function click(event){
-  const button=event.target.closest('button');if(!button)return;const {pair:id,language:next,act}=button.dataset;
+  const button=event.target.closest('button');if(!button)return;const {pair:id,language:next,act,role:job}=button.dataset;
+  if(job)light(job);
   if(id){pair=languagePairs.find(item=>item.id===id);model.pair=id;show();}
   if(next){language=next;model.language=next;const now=mine();if(!now)other();light(role);}
   if(act==='reset'){delete drafts[pair.id];show();}
@@ -93,9 +93,10 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
  }
  function submit(event){event.preventDefault();if(event.target.matches('.board-form'))send();else run();}
  function caret(){const editor=el('#pair-source'),read=colourSource(pair,source());if(!read)return;const at=editor.selectionStart,part=read.parts.find(item=>at>=item.from&&at<item.from+item.text.length&&item.role)??read.parts.find(item=>item.role&&at===item.from+item.text.length);light(part?.role??'');}
- const over=event=>{const item=event.target.closest?.('.pair-other [data-role],.pair-table [data-role]');if(item)light(item.dataset.role);};
+ const over=event=>{const item=event.target.closest?.('.pair-other [data-role],.pair-key [data-role]');if(item)light(item.dataset.role);};
  const slide=event=>{if(event.target.id==='pair-source')el('.pair-light').style.transform=`translate(${-event.target.scrollLeft}px,${-event.target.scrollTop}px)`;};
- const listen={click,input,submit,keyup:event=>{if(event.target.id==='pair-source')caret();},pointerup:event=>{if(event.target.id==='pair-source')setTimeout(caret);},pointerover:over};
+ const focus=event=>{const item=event.target.closest?.('.pair-key [data-role]');if(item)light(item.dataset.role);};
+ const listen={click,input,submit,focusin:focus,keyup:event=>{if(event.target.id==='pair-source')caret();},pointerup:event=>{if(event.target.id==='pair-source')setTimeout(caret);},pointerover:over};
  for(const [name,handler] of Object.entries(listen))root.addEventListener(name,handler);root.addEventListener('scroll',slide,true);
  show();files();board();
  return {dispose(){for(const player of Object.values(players))player.dispose();for(const [name,handler] of Object.entries(listen))root.removeEventListener(name,handler);root.removeEventListener('scroll',slide,true);root.removeAttribute('data-apart');}};
