@@ -24,7 +24,7 @@
 .note-paper:focus-within{background:#f0dfb2}
 .note-lines{list-style:none;padding:0;counter-reset:line;columns:1}
 .note-lines li[data-line]{counter-increment:line;display:flex;align-items:center;gap:12px;min-height:36px;padding-inline-start:6px;border-bottom:2px solid #cbb581;font-size:17px;line-height:1.4}
-.note-lines li[data-line]::before{content:counter(line);min-width:22px;font:400 600 15px/1 var(--mono);color:#8a6a33}
+.note-lines li[data-line]::before{content:counter(line);min-width:22px;font:600 15px/1 var(--mono);color:#8a6a33}
 .note-lines li>span{flex:1}
 .note-lines li[data-on]{background:#ffcc68;border-color:#c98a2b}
 .note-lines li[data-wrong]{background:#d98a5e;border-color:#8c4a26}
