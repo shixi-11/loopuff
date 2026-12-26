@@ -101,7 +101,7 @@
 .game-list a:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
 .game-list .pixel-picture{justify-self:center}
 .game-list a>span{display:grid;gap:2px}
-.game-list b{font:400 19px/1.5 var(--display)}
+.game-list b{font:600 17px/1.6 var(--sans)}
 .game-list small{font-size:15px;line-height:1.6;color:var(--ui-muted);text-wrap:pretty}
 @media(max-width:850px){.game-list>section{grid-template-columns:minmax(0,1fr)}.learning-page .game-list h3{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}}
 @media(max-width:560px){.game-list ul{grid-template-columns:minmax(0,1fr)}.game-list ul,.game-list>section{margin-inline:0}.learning-page .game-list a{padding-inline:0}}
