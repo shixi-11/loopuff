@@ -10,7 +10,7 @@ Verification covers the rendered home, levels, playground, guide, lesson brief, 
 
 ## Navigation
 
-The header has three destinations: Home, Arcade and Programming guide. The 13 lesson missions and their completion counts live inside the Arcade. Guide, language comparison, concept map and diagnostic pages remain related learning routes, with direct independent practice available to experienced learners. Links retain real localized destinations and ordinary clicks retain the in-page transition.
+The header has three destinations: Home, Arcade and Programming guide. The Arcade lists its games by what one practises in them; the 13 lessons and their counts live on the learning route. Guide, language comparison, concept map and diagnostic pages remain related learning routes, with direct independent practice available to experienced learners. Links retain real localized destinations and ordinary clicks retain the in-page transition.
 
 At narrow widths the navigation uses four equal columns, a minimum 44px target and localized short labels for the introduction. Verification at a 320px CSS viewport covered all eleven locales, including Arabic RTL, with no horizontal overflow or clipped navigation labels. A real first-lesson run covered pause/resume, prediction, explanation, editing, assessment and completion; the 1/4 progress persisted through an English switch and reload. This was browser emulation, not physical-phone or software-keyboard testing.
 

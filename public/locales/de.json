@@ -2960,6 +2960,7 @@
     "run": "@@",
     "step": "@@",
     "next": "@@",
+    "forward": "@@",
     "picture": "@@",
     "ready": "@@",
     "programs": {

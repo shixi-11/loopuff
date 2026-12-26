@@ -16,6 +16,8 @@ Terrain, collisions, energy and route choices affect later movement. Supply poin
 
 ## Strategy execution
 
+The strategy editor stands right below the scene and its button starts the run. The controls by hand come after it. The exercise, the rules and the history start folded.
+
 The editor runs the bounded learning subset of Tolang, not the full compiler or TVM. Source is limited to 3,000 characters. A successful execution produces one to eight integer signals:
 
 - `1`: steady movement.

@@ -106,7 +106,8 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
     const failed = told.outcome === 'error';
     mark(failed ? told.line - 1 : -1, failed); if (failed) reveal(told.line - 1);
     say(ending());
-    tried = true; el('[data-rule-try]').hidden = false;
+    const won = !!kind.counts?.(told);
+    tried = !won; el('[data-rule-try]').hidden = won; if (kind.counts) el('[data-rule=forward]').hidden = !won || id === ids.at(-1);
     stepText(t.step);
     el('canvas').setAttribute('aria-label', kind.label(t, told, source()));
   }
@@ -135,7 +136,7 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
   function rest() {
     told = null; began = null; limit = Infinity; settled = false; mark(-1); rest0 = kind.rest?.(source(), rest0); people(rest0);
     say(prose(source() === programs[id] ? copy().predict : t.ready));
-    el('[data-rule-try]').hidden = !tried; stepText(t.step);
+    el('[data-rule-try]').hidden = !tried; if (kind.counts) el('[data-rule=forward]').hidden = true; stepText(t.step);
     el('[data-rule=reset]').hidden = source() === programs[id];
     el('canvas').setAttribute('aria-label', kind.label(t, null, source())); frame(performance.now());
   }
@@ -168,9 +169,9 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
 
   const flow = t.flow ? `<ol class="tvm-flow">${[['code', t.flow[0]], ['build', t.flow[1]], ['tvm', t.flow[2]]].map(([icon, label], index) => `<li><span>${pixelIcon(icon)}${esc(label)}</span>${index < 2 ? pixelIcon('next') : ''}</li>`).join('')}</ol>` : '';
   root.innerHTML = `<section class="start-lesson message-lesson rule-page"><header class="start-goal"><h1 id="learning-title" tabindex="-1">${esc(t.title)}</h1><p class="page-lead">${esc(t.lead)}</p>${flow}</header>
-<div class="first-picks rule-picks">${ids.map(item => `<button type="button" class="pick" data-program="${item}" aria-pressed="false">${esc(t.programs[item].name)}<span class="sr-only" hidden> ${esc(c.done)}</span></button>`).join('')}</div>
+<div class="first-picks rule-picks" data-count="${ids.length}">${ids.map(item => `<button type="button" class="pick" data-program="${item}" aria-pressed="false">${esc(t.programs[item].name)}<span class="sr-only" hidden> ${esc(c.done)}</span></button>`).join('')}</div>
 <div class="message-workbench"><section class="message-picture" aria-label="${esc(t.picture)}"><div class="message-stage"><canvas width="${sceneSize.width * sceneSize.scale}" height="${sceneSize.height * sceneSize.scale}" role="img"></canvas><p class="message-output" data-rule-output hidden><span>${esc(c.output)}</span><output dir="ltr"></output></p></div><ol class="rule-names" dir="ltr" hidden></ol>
-<div class="message-words"><p class="message-caption" data-rule-caption role="status" aria-live="polite" tabindex="-1"></p><p class="rule-try" data-rule-try hidden></p></div><div class="start-actions"><button type="button" class="btn btn-side" data-rule="step">${pixelIcon('step')}<span>${esc(t.step)}</span></button></div></section>
+<div class="message-words"><p class="message-caption" data-rule-caption role="status" aria-live="polite" tabindex="-1"></p><p class="rule-try" data-rule-try hidden></p></div><div class="start-actions"><button type="button" class="btn btn-side" data-rule="step">${pixelIcon('step')}<span>${esc(t.step)}</span></button>${kind.counts ? `<button type="button" class="btn btn-main" data-rule="forward" hidden>${esc(t.forward)}${pixelIcon('next')}</button>` : ''}</div></section>
 <form class="start-panel" id="rule-form"><h2 class="rule-title"></h2><label class="start-panel-title" for="rule-source">${pixelIcon('code')}${esc(c.editor)}</label><div class="message-editor"><textarea id="rule-source" maxlength="4096" dir="ltr" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div><div class="start-actions"><button class="btn btn-main" type="submit">${pixelIcon('run')}${esc(t.run)}</button><button class="start-quiet" type="button" data-rule="reset" hidden>${pixelIcon('reset')}${esc(c.reset)}</button></div></form></div>
 <section class="rule-foot">${foot}<div class="btn-row">${links.map((link, index) => `<a class="btn ${index ? 'btn-text' : 'btn-side'}"${link.action ? ` data-action="${esc(link.action)}"` : ''} href="${esc(link.href)}">${esc(link.label)}${index ? '' : pixelIcon('next')}</a>`).join('')}</div></section></section>`;
   show(); marks();
@@ -183,6 +184,7 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
     const program = event.target.closest('[data-program]')?.dataset.program, action = event.target.closest('[data-rule]')?.dataset.rule;
     if (program) { id = model.id = program; rest0 = null; save(); show(); }
     if (action === 'step') step();
+    if (action === 'forward') { id = model.id = ids[ids.indexOf(id) + 1]; rest0 = null; save(); show(); root.querySelector(`[data-program=${id}]`)?.focus({preventScroll: true}); }
     if (action === 'reset') { delete drafts[id]; save(); show(); el('#rule-source').focus({preventScroll: true}); }
   };
   root.addEventListener('scroll', slide, true); root.addEventListener('input', input); root.addEventListener('submit', submit); root.addEventListener('click', click);
