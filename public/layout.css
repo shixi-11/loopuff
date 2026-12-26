@@ -1,6 +1,12 @@
 /* One layout for every page: trail, title, one line, then the work. Read last, so the measures live here only.
    The pixel letters are drawn on twelve dots and stay even at 24, 36 and 48px; every other size bends them. */
 html{scrollbar-gutter:stable}
+/* The bar on top, the page and the foot share one left and one right edge. */
+:root{--edge:max(40px,calc(50% - 580px))}
+body .masthead,body[data-view=learning] .masthead,body[data-phase=welcome] .masthead{padding-inline:var(--edge)}
+body[data-phase=welcome] .home-intro{margin-inline-start:var(--edge)}
+body .learning-content,body[data-view=learning] .page-foot,body[data-phase=welcome] .page-foot,body[data-phase=welcome] .home-content{box-sizing:border-box;width:100%;max-width:none;padding-inline:var(--edge)}
+body[data-view=learning] .page-foot,body[data-phase=welcome] .page-foot{border-top:1px solid #6c8b8938}
 .learning-page .page-trail{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin:0 0 28px;color:var(--ui-muted);font-size:14px;line-height:1.6}
 .learning-page .page-trail a{display:inline-flex;align-items:center;min-height:36px;color:inherit;text-decoration:none}
 .learning-page .page-trail a:hover{color:var(--ui-ink);text-decoration:underline;text-decoration-color:#ffcc68;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -11,7 +17,14 @@ html{scrollbar-gutter:stable}
 .learning-page .page-lead{max-width:62ch;font-size:17px;line-height:1.75}
 /* Levels of one game or one page. */
 :is(.step-path li,.dispatch-missions .tab){justify-content:flex-start;gap:10px;min-height:44px;padding:8px 14px 12px;font:15px/1.4 var(--sans);text-align:start}
+/* Code on the left, what it does on the right. */
+@media(min-width:861px){
+ .pet-columns{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+ .pet-columns>*{grid-column:1;grid-row:1}
+ .pet-columns>aside{grid-column:2}
+}
 @media(max-width:850px){
+ :root{--edge:22px}
  .learning-page .page-trail{gap:0 8px;margin-bottom:20px}
  .learning-page .page-trail a{min-height:44px}
  .learning-page .page-lead{font-size:16px}
