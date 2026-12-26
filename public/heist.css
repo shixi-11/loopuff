@@ -7,7 +7,7 @@
 .heist-code{grid-area:code}
 .heist-more{grid-area:more}
 .heist-workspace>*{min-width:0}
-.heist-hud{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;margin-bottom:16px}
+.heist-hud{display:flex;flex-wrap:wrap;align-items:start;gap:12px 28px;margin-bottom:16px}
 .heist-hud>div>span{display:block;margin-bottom:2px;color:var(--ui-muted);font-size:14px}
 .heist-hud bdi{font:600 22px/1.4 var(--mono);font-variant-numeric:tabular-nums}
 .heist-objective{flex:1}
@@ -21,7 +21,7 @@
 .heist-resources bdi{min-width:28px;color:var(--ui-ink);font:15px var(--mono)}
 .heist-resources>span{margin-inline-start:auto;color:#ffdf9a}
 .learning-page meter{appearance:none;display:inline-block;width:96px;height:12px;border:0;background:none}
-.learning-page meter::-webkit-meter-inner-element{display:block;height:100%}
+.learning-page meter::-webkit-meter-inner-element{display:block;height:100%;margin:0;padding:0}
 .learning-page meter::-webkit-meter-bar{display:block;height:12px;min-height:12px;max-height:none;margin:0;border:0;border-radius:0;background:#1b3a44}
 .learning-page meter::-webkit-meter-optimum-value{height:12px;background:#ffcc68}
 .learning-page meter::-moz-meter-bar{background:#ffcc68}

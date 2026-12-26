@@ -137,7 +137,7 @@ body[data-view=learning] .course-progress{color:var(--ui-muted);border-color:var
 .account-entry:hover{background:var(--ui-deep)}
 .account-entry[aria-current=page]{background:var(--ui-deep);border-color:var(--ui-line)}
 
-@media(max-width:560px){.header-controls{gap:8px}.account-entry{font-size:11px;padding:7px 9px;max-width:120px}body[data-phase=welcome] .masthead .brand>span,body[data-view=learning] .masthead .brand>span{font-size:18px;letter-spacing:1px}body[data-phase=welcome] .masthead .brand .orbit-mark,body[data-view=learning] .masthead .brand .orbit-mark{width:30px;height:30px}}
+@media(max-width:560px){.header-controls{gap:8px}.account-entry{font-size:12px;padding:7px 9px;max-width:108px}body[data-phase=welcome] .masthead .brand>span,body[data-view=learning] .masthead .brand>span{font-size:18px;letter-spacing:1px}body[data-phase=welcome] .masthead .brand .orbit-mark,body[data-view=learning] .masthead .brand .orbit-mark{width:30px;height:30px}}
 @media(max-width:380px){.account-entry{max-width:88px;padding-inline:6px}.masthead,.masthead:has(.account-entry){column-gap:8px}}
 
 /* One restrained action colour, with a darker code surface inside each panel. */
