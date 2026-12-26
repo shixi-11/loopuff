@@ -2568,9 +2568,9 @@
       "log": "{who}说：{value}。"
     },
     "ends": {
-      "done": "做完了，最后{who}说：{value}。",
+      "done": "最后{who}说：{value}。",
       "idle": "{who}没有等到信，还在等。",
-      "left": "信箱里还有 {value}，没有人收。",
+      "left": "信箱里还有 {value}，还没人收走。",
       "waiting": "{who}还在等。这不是出错，信到齐了它就接着做。",
       "unread": "{value} 还在信箱里，没有人收。",
       "nothing": "没有人寄信，也没有人等信。",

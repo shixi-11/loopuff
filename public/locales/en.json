@@ -1377,8 +1377,8 @@
         "Write your own program for new inputs and check whether your approach still works."
       ]
     ],
-    "helpTitle": "@@从零学起，或对照着看",
-    "help": "@@没写过代码，就照学习路线一站一站走。会别的语言，可以对照着看 Tolang 怎么写。"
+    "helpTitle": "Start from zero, or compare languages",
+    "help": "Never written code? Follow the learning path, one stop at a time. If you know another language, see how the same things are written in Tolang."
   },
   "teaching": {
     "title": "Display a number",
@@ -2390,56 +2390,56 @@
     "title": "Write a few lines. Watch the computer follow them.",
     "lead": "You write programs in Tolang and run them right here on the page.",
     "begin": "Write your first note",
-    "route": "@@六站，从写一张纸条开始",
+    "route": "Six stops, starting with a note",
     "intro": "Take the stops in order, or jump into any of them.",
     "enter": "Enter",
-    "kept": "@@以前在这一页写的代码",
+    "kept": "Code you wrote on this page before",
     "stops": {
       "note": {
         "title": "What is programming?",
         "summary": "Write Loopy a note and watch it do each line in turn."
       },
       "signs": {
-        "title": "@@认符号，写第一行代码",
-        "summary": "@@点、括号、等号各管什么，再自己写几行。"
+        "title": "Symbols and a first line of code",
+        "summary": "See what dots, parentheses and equals signs do, then write a few lines yourself."
       },
       "play": {
-        "title": "@@边玩边用",
-        "summary": "@@学过的写法，马上拿去做游戏、比策略。"
+        "title": "Use it while you play",
+        "summary": "Take what you’ve learned straight into making games and testing strategies."
       },
       "special": {
-        "title": "@@Tolang 特别在哪",
-        "summary": "@@寄信、等信，再和别的语言比一比。"
+        "title": "What’s special about Tolang",
+        "summary": "Send letters, wait for letters, then compare Tolang with other languages."
       },
       "tvm": {
         "title": "How the TVM runs a program",
-        "summary": "@@写好的代码交给谁执行，一步一步停下来看。"
+        "summary": "See what runs the code you wrote, and stop after each step to look."
       },
       "agent": {
-        "title": "@@Tolang 为什么适合 agent",
-        "summary": "@@agent 是替你办事的程序，看几个 agent 怎么分工。"
+        "title": "Why Tolang suits agents",
+        "summary": "An agent is a program that does things for you. See how a few of them share the work."
       }
     },
     "parts": {
       "start": "Your first line of code",
-      "lessons": "@@五节小课",
-      "again": "@@想再练一遍",
-      "letters": "@@四节寄信的课"
+      "lessons": "Five short lessons",
+      "again": "Practice again",
+      "letters": "Four lessons about letters"
     }
   },
   "tvm": {
     "title": "How the TVM runs a program",
-    "lead": "@@TVM 是专门运行 Tolang 的程序。挑一段代码运行，看看它守什么规则。",
+    "lead": "The TVM is a program made for running Tolang. Pick a piece of code, run it, and see which rules it follows.",
     "flow": [
       "You write Tolang",
-      "@@翻译成 TVM 的指令",
+      "It turns into TVM instructions",
       "The TVM runs it"
     ],
     "run": "Run",
-    "step": "@@一步一步看",
-    "next": "@@下一步",
+    "step": "Step by step",
+    "next": "Next step",
     "picture": "The program running",
-    "ready": "@@改完了，就点“运行”。",
+    "ready": "When you’ve made your change, press “Run”.",
     "programs": {
       "keep": {
         "name": "Only send",
@@ -2476,7 +2476,7 @@
       "received": "The letter arrived, so the waiting line ran. It took out {value}.",
       "waiting": "No letter yet, so this line waits while the other lines run. That is not an error. It runs as soon as a letter arrives.",
       "elsewhere": "The mailbox it waits at is empty. {value} is in another mailbox, where nobody collects it.",
-      "unread": "@@{value} 还在信箱里。没人来收，它就留在那里。",
+      "unread": "{value} is still in the mailbox. Nobody collects it, so it stays there.",
       "nothing": "Nothing was sent and nothing is waiting.",
       "missing": "Line {line} uses `{name}`, but that name does not exist there, so the program did not start.",
       "unmatched": "The letters it waits for are not all here, or they do not match. {value} stays in the mailbox for now.",
@@ -2494,98 +2494,98 @@
     },
     "checked": {
       "title": "Compared with the official TVM",
-      "runner": "@@你在这里点运行，用的是我们自己做的小解释器，不是 TVM。2026 年 12 月，我们挑了一批站里的代码，放到官方 TVM 上也跑了一遍，结果一样。一步一步看到的先后是本站排的，在官方 TVM 上，谁先谁后不一定。",
+      "runner": "When you press Run here, the code runs in a small interpreter we made ourselves, not in the TVM. In December 2026 we picked a set of programs from this site and ran them on the official TVM too. The results were the same. The order you see step by step is the one this site uses. On the official TVM, things may happen in a different order.",
       "pet": "pet care programs with the same result",
-      "site": "@@课程和游戏里的程序，输出相同。另外 4 段，两边都报错"
+      "site": "programs from the lessons and games with the same output. The other 4 give an error on both sides"
     },
     "where": {
-      "title": "@@Tolang 用在哪里",
-      "text": "@@ALUX 是一个区块链网络，那里的 Tolang 程序由 TVM 运行。你在这里只是练习，不会发出交易，也不花钱。"
+      "title": "Where Tolang is used",
+      "text": "ALUX is a blockchain network, and the TVM runs the Tolang programs there. Here you are only practicing. Nothing you do sends a transaction or costs money."
     }
   },
   "agent": {
-    "title": "@@Tolang 为什么适合 agent",
-    "lead": "@@agent 是替你办事的程序，像个帮手：你说要什么，它自己一步步去做。几个帮手一起干活，就得分工、等人、不抢活、不乱花钱。看看 Tolang 里怎么写。",
-    "run": "@@运行",
-    "step": "@@一步一步看",
-    "next": "@@下一步",
-    "picture": "@@几个帮手干活的画面",
-    "ready": "@@改完了，就点“运行”。",
-    "other": "@@另一个帮手",
-    "and": "@@ 和 ",
+    "title": "Why Tolang suits agents",
+    "lead": "An agent is a program that does things for you, like a helper. You say what you want, and it works through the steps by itself. When several helpers work together, they have to split the work, wait for each other, keep off each other’s jobs and be careful with money. See how you write that in Tolang.",
+    "run": "Run",
+    "step": "Step by step",
+    "next": "Next step",
+    "picture": "The helpers at work",
+    "ready": "When you’ve made your change, press “Run”.",
+    "other": "Another helper",
+    "and": " and ",
     "programs": {
       "share": {
-        "name": "@@分工",
+        "name": "Split the work",
         "who": {
-          "left": "@@车票员",
-          "mid": "@@小环",
-          "right": "@@住宿员"
+          "left": "Ticket helper",
+          "mid": "Loopy",
+          "right": "Room helper"
         },
-        "rule": "@@各做各的，做完寄信",
-        "predict": "@@两个帮手各寄来一个价，`&` 让小环等齐两封再算。猜猜总数是多少。",
-        "try": "@@把 80 改成 60 再运行。只动了车票员那一行，别人的代码不用改。"
+        "rule": "Do your own part, then send a letter",
+        "predict": "Two helpers each send a price, and `&` makes Loopy wait for both letters before adding. Guess the total.",
+        "try": "Change 80 to 60 and run it again. You only touched the ticket helper’s line. Nobody else’s code has to change."
       },
       "wait": {
-        "name": "@@等人",
+        "name": "Wait for others",
         "who": {
-          "left": "@@车票员",
-          "mid": "@@小环",
-          "right": "@@住宿员"
+          "left": "Ticket helper",
+          "mid": "Loopy",
+          "right": "Room helper"
         },
-        "rule": "@@信没到齐，就先等着",
-        "predict": "@@住宿的价还没寄来，只到了一封信。猜猜小环会不会先算。",
-        "try": "@@在最后加一行 `room ! 120`，信一到齐，小环就算出来了。"
+        "rule": "A letter is missing? It waits",
+        "predict": "The price of the room hasn’t been sent yet, so only one letter is here. Guess whether Loopy adds anyway.",
+        "try": "Add `room ! 120` as the last line. Once both letters are here, Loopy works out the total."
       },
       "once": {
-        "name": "@@不抢活",
+        "name": "No double work",
         "who": {
-          "left": "@@派活员",
-          "mid": "@@帮手甲",
-          "right": "@@帮手乙"
+          "left": "Dispatcher",
+          "mid": "Helper A",
+          "right": "Helper B"
         },
-        "rule": "@@一封信只归一个帮手",
-        "predict": "@@7 号活只有一件，两个帮手都在等。猜猜会不会两个都去做。",
-        "try": "@@在最后加一行 `job ! 8`，帮手乙也有活了。在官方 TVM 上，谁拿到 7 号不一定。"
+        "rule": "Each letter goes to only one helper",
+        "predict": "Job number 7 is a single job, and two helpers are waiting for it. Guess whether they both do it.",
+        "try": "Add `job ! 8` as the last line and Helper B gets a job too. On the official TVM, either of them could get job 7."
       },
       "limit": {
-        "name": "@@管住钱",
+        "name": "Guard the money",
         "who": {
-          "left": "@@帮手",
-          "mid": "@@小环"
+          "left": "Helper",
+          "mid": "Loopy"
         },
-        "rule": "@@safe 只在花括号里有，外面用不了",
-        "predict": "@@小环把 500 存进信箱 `safe`。帮手只能写信来要，一次最多 100。这次要 80，猜猜还剩多少。",
-        "try": "@@把 80 改成 300 再运行，小环不给，还是 500。再把第 2 行换成 `?(x <- safe) x.log()`，看帮手能不能自己去拿。"
+        "rule": "Only code inside the braces can use safe",
+        "predict": "Loopy keeps 500 in the mailbox `safe`. The helper has to write and ask, and can get at most 100 at a time. This time it asks for 80. Guess how much is left.",
+        "try": "Change 80 to 300 and run it again. Loopy says no, so it’s still 500. Then replace line 2 with `?(x <- safe) x.log()` and see if the helper can take the money itself."
       }
     },
     "beats": {
-      "send": "@@{who}寄出一封信：{value}。",
-      "receive": "@@{who}收到 {value}。",
-      "wait": "@@{who}等的信还没到齐。",
-      "waitOne": "@@{who}还没等到信。",
-      "merge": "@@{who}算出 {value}。",
-      "branch": "@@{who}先比一比，再决定。",
-      "log": "@@{who}说：{value}。"
+      "send": "{who} sends a letter: {value}.",
+      "receive": "{who} gets {value}.",
+      "wait": "{who} is waiting. Not all the letters are here yet.",
+      "waitOne": "{who} is waiting. No letter has come yet.",
+      "merge": "{who} works out {value}.",
+      "branch": "{who} compares first, then decides.",
+      "log": "{who} says {value}."
     },
     "ends": {
-      "done": "@@做完了，最后{who}说：{value}。",
-      "idle": "@@{who}没有等到信，还在等。",
-      "left": "@@信箱里还有 {value}，没有人收。",
-      "waiting": "@@{who}还在等。这不是出错，信到齐了它就接着做。",
-      "unread": "@@{value} 还在信箱里，没有人收。",
-      "nothing": "@@没有人寄信，也没有人等信。",
-      "missing": "@@第 {line} 行写了 `{name}`，可是在这里找不到这个名字，所以程序没有开始运行。",
-      "plain": "@@这段没有画面，结果是 {value}。",
-      "plainWaiting": "@@这段没有画面，它还在等信。"
+      "done": "All done. {who} says {value} at the end.",
+      "idle": "{who} got no letter and is still waiting.",
+      "left": "The mailbox still holds {value}, and nobody has collected that.",
+      "waiting": "{who} is still waiting. That is not an error. The work goes on once all the letters are here.",
+      "unread": "The mailbox still holds {value}. Nobody collects it.",
+      "nothing": "Nobody sends a letter, and nobody waits for one.",
+      "missing": "Line {line} uses `{name}`, but that name does not exist there, so the program did not start.",
+      "plain": "This program has no picture. The result is {value}.",
+      "plainWaiting": "This program has no picture. It is still waiting for a letter."
     },
     "scene": {
-      "team": "@@几只小兽坐在信箱旁边，尾巴上的灯是要寄的信",
-      "error": "@@小兽都坐着没有动，程序没有运行"
+      "team": "A few small beasts sit by the mailboxes. The lamps on their tails are letters to send",
+      "error": "The small beasts sit still. The program did not run"
     },
     "source": {
-      "title": "@@这几条规则从哪来",
-      "text": "@@用 `!` 寄、用 `?` 收的信只归一个人，没到齐就等着，没有名字就用不了。这些 Tolang 自己就管，不用另外写，官方手册里都有。一次最多给 100，是程序里那行 `if` 定的。",
-      "own": "@@手册没有提到 agent，说它适合分工，是我们的看法。画面里的帮手只是几行代码，背后没有 AI。"
+      "title": "Where these rules come from",
+      "text": "A letter sent with `!` and collected with `?` goes to only one receiver. If a letter is missing, the program waits. Without its name, you can’t use a mailbox. Tolang takes care of all this by itself, with nothing extra to write, and the official manual covers it. The limit of 100 at a time is set by the `if` line in the program.",
+      "own": "The manual doesn’t mention agents. That Tolang is good for sharing work between them is our own view. The helpers in the picture are only a few lines of code, with no AI behind them."
     }
   },
   "firstSteps": {
