@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {noteLevels,followNote,noteFromCode,orders,mostOrders} from '../src/first-note.js';
 import {loadFirstWork} from '../src/first-work.js';
+import {runPicture} from '../src/lamp-player.js';
 import {signs,signPieces,withoutSign,trySource,holes,tryHole} from '../src/signs.js';
 
 const text=JSON.parse(readFileSync(new URL('../public/locales/zh.json',import.meta.url),'utf8')).firstSteps;
@@ -26,6 +27,7 @@ test('the same note written as code gives the same orders, loops included',()=>{
  assert.deepEqual([noteFromCode('take()\nright（）').code,noteFromCode('take(\nput()').position],['wide',4]);
  assert.deepEqual([noteFromCode('take()\njump()').code,noteFromCode('take(').code,noteFromCode('7.log()').code],['name','syntax','order']);
  assert.equal(noteFromCode('right()\n'.repeat(mostOrders+1)).code,'long');
+ assert.equal(noteFromCode('take()\nright(2)').code,'arity');
 });
 test('every sign works in its line, and taking it out does what the page says',()=>{
  for(const sign of signs){
@@ -40,9 +42,14 @@ test('every sign works in its line, and taking it out does what the page says',(
  }
 });
 test('each hole has one key that fits',()=>{for(const hole of holes)assert.deepEqual(hole.keys.filter(key=>tryHole(hole,key).right),[hole.answer]);assert.deepEqual(text.signs.game.wrong.map(lines=>lines.length),holes.map(hole=>hole.keys.length-1));});
+test('mailboxes are drawn for letters, not for a mark in the text',()=>{
+ for(const source of ['let n = 5\nif n != 4 then 1.log()\nelse 0.log()','7.log() // wow!','let box\nbox ! 1\n3.log()'])assert.equal(runPicture(trySource(source)),null,source);
+ for(const sign of signs.filter(sign=>sign.group==='post'))assert.ok(runPicture(trySource(sign.code)),sign.id);
+});
 test('unreadable saved work is an empty start',()=>{
  const read=value=>loadFirstWork({getItem:()=>value});
  assert.deepEqual(read('{'),read(null));assert.deepEqual(read(JSON.stringify({note:{level:9,notes:[['jump','take'],3],done:[1,1,7]},signs:{id:'x',right:[2,'a']}})).note,{...read(null).note,notes:[['take'],[]],done:[1]});
+ assert.deepEqual(read(JSON.stringify({compare:{pair:'fn',language:'toString',drafts:{fn:'1.log()',x:'2',show:3}}})).compare,{pair:'fn',language:'python',drafts:{fn:'1.log()'}});
 });
 test('every answer of the note has its words',()=>{
  for(const order of orders)assert.ok(text.note.orders[order]);

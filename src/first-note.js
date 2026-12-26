@@ -43,7 +43,7 @@ export function noteFromCode(source){
  // A name on its own is no order: the program runs on and nothing happens there.
  const lines=source.split('\n'),nameless=lines.findIndex(line=>new RegExp(`^\\s*(${orders.join('|')})\\s*;?\\s*$`).test(line))+1;
  try{
-  const result=run(helpers+source,{trace:true}),given=result.recording.events.filter(event=>event.type==='call'&&event.start>=helpers.length);
+  const result=run(helpers+source,{trace:true}),given=result.recording.events.filter(event=>event.type==='call'&&event.start>=helpers.length&&orders.includes(event.name));
   if(given.length!==result.logs.length)return {ok:false,code:'order',position:0};
   if(given.length>mostOrders)return {ok:false,code:'long',position:0};
   return {ok:true,nameless,note:given.map(event=>event.name),marks:given.map(event=>[event.start-helpers.length,event.end-helpers.length])};

@@ -330,7 +330,9 @@ export function mountRoadmap(root, {text, handheld, mapText, arcadeText, startId
     stage('arena', arcadeGameIds.filter(id => typeof work.passed[`${id}.auto`] === 'string').length + arcadeGameIds.filter(id => work.arena[id]?.coach).length, arcadeGameIds.length * 2, buildTracks.map(track => track.id).map(id => ({label: title(id), href: urls.build(id, 'auto'), art: id, done: !!work.arena[id]?.coach, pips: [typeof work.passed[`${id}.auto`] === 'string', !!work.arena[id]?.rookie, !!work.arena[id]?.coach]})), urls.arena()),
     stage('deep', deepIds.filter(id => completed.includes(id)).length, deepIds.length, [], urls.lesson(deepIds.find(id => !completed.includes(id)) || deepIds[0]))
   ];
-  const nextIndex = stages.findIndex(item => item.done < item.total);
+  // Whoever has gone further is not sent back to the first two pages.
+  const further = stages.slice(2).some(item => item.done > 0);
+  const nextIndex = stages.findIndex((item, index) => item.done < item.total && !(further && index < 2));
   const nodes = item => ['note', 'signs'].includes(item.id) ? '' : item.id === 'deep'
     ? `<div class="route-lanes">${learningLanes.map((lane, index) => `<section><h3>${esc(mapText.lanes[index])}</h3><ul class="route-nodes">${lane.map(id => `<li><a href="${esc(urls.lesson(id))}" data-done="${completed.includes(id)}"><span>${esc(mapText.nodes[id])}</span><code dir="ltr">${esc(learningSyntax[id])}</code>${completed.includes(id) ? pixelIcon('done') : ''}</a></li>`).join('')}</ul></section>`).join('')}</div>`
     : `<ul class="route-nodes${item.nodes.some(node => node.art) ? ' route-games' : ''}">${item.nodes.map(node => `<li><a href="${esc(node.href)}" data-done="${node.done}"${academyLink(node.href)}>${node.art ? pixelPicture(node.art, {lit: node.done}) : ''}<span>${esc(node.label)}</span>${node.pips ? `<span class="academy-pips" aria-hidden="true">${node.pips.map(done => `<i data-done="${done}"></i>`).join('')}</span>` : node.done ? pixelIcon('done') : ''}</a></li>`).join('')}</ul>`;

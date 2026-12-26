@@ -2534,7 +2534,7 @@
     },
     "map": {
       "title": "学习路线",
-      "intro": "一共五站，按顺序学，也可以直接进任何一站。",
+      "intro": "按顺序学，也可以直接进任何一站。",
       "stage": "第 {n} 站",
       "stages": {
         "note": {
@@ -2858,8 +2858,9 @@
         "nameless": "第 {line} 行只写了名字，没有括号，小环就没有动。加上 `()` 才是叫它去做。",
         "order": "小环会的词都在下面，用它们来写。",
         "subset": "第 {line} 行有它读不懂的字，所以先没有开始。它会的词都在下面。",
-        "type": "第 {line} 行读得懂，可是做不了。",
-        "limit": "写得太长了，短一点再试。"
+        "type": "第 {line} 行读得懂，可是这张纸条上做不了。",
+        "limit": "写得太长了，短一点再试。",
+        "arity": "第 {line} 行的括号里不用写东西。想走两步，就写两行。"
       },
       "raise": "往上挪"
     },
@@ -2986,11 +2987,21 @@
       },
       "hit": "猜对了。",
       "miss": "没猜对。",
-      "shown": "这是它运行的结果。"
+      "shown": "这是它运行的结果。",
+      "answer": "{verdict}{reason}",
+      "marks": {
+        "(": "左圆括号",
+        ")": "右圆括号",
+        "]": "右方括号",
+        "}": "右花括号",
+        "=": "等号",
+        "!": "感叹号",
+        "?": "问号"
+      }
     },
     "compare": {
       "title": "Tolang 和其他语言对照",
-      "lead": "同一件事，两种写法。改左边的数，右边跟着变。",
+      "lead": "改 Tolang 里的数，另一段跟着变。前六件只是写法不同，后两件才是 Tolang 特别的地方。",
       "pick": "挑一件事",
       "programs": {
         "show": "显示",
@@ -3007,17 +3018,17 @@
       "run": "运行",
       "picture": "运行的画面",
       "scene": "小环尾巴上的灯写着数字",
-      "ready": "点运行，看看左边显示什么。",
+      "ready": "点运行，看看 Tolang 显示什么。",
       "trying": "正在运行。",
-      "shown": "显示 {value}。右边那段也会显示 {value}。",
+      "shown": "显示 {value}。{language} 那段也一样。",
       "alone": "显示 {value}。",
-      "wrong": "左边这段读不懂，先看看括号和拼写。",
-      "waiting": "还有信没到，先等着。",
-      "kept": "左边改了写法，右边先停在这里。",
-      "same": "同一件事，同一个颜色",
-      "none": "{language} 不用写",
-      "only": "只有左边在这里运行。",
-      "near": "最接近的写法，不是一回事。",
+      "wrong": "Tolang 这段读不懂，先看看括号和拼写。",
+      "waiting": "有一封信没到，小环会一直等。补上再运行。",
+      "kept": "这样改，另一段跟不上了。可以接着运行，也可以点“恢复”回去。",
+      "same": "颜色一样，做的事一样",
+      "none": "{language} 里没有",
+      "only": "这里只运行 Tolang 这一段。",
+      "near": "结果一样，做法不同。",
       "roles": {
         "show": "显示",
         "sum": "先算",
@@ -3034,14 +3045,14 @@
       },
       "notes": {
         "show": {
-          "python": "Tolang 先写 7，再叫它显示。Python 把 7 放进 print 里。",
-          "javascript": "Tolang 先写 7，再叫它显示。JavaScript 把 7 放进 console.log 里。",
-          "rust": "Rust 的程序从 main 开始，句尾要加分号。"
+          "python": "Tolang 先写数，再叫它显示。Python 把数放进 print 里。",
+          "javascript": "Tolang 先写数，再叫它显示。JavaScript 把数放进 console.log 里。",
+          "rust": "Rust 从 main 开始。`println!` 的感叹号是名字的一部分，不是寄信。`{}` 是空位，数填进去。"
         },
         "sum": {
           "python": "print 的括号已经把算式包住了，Tolang 要自己加一对。",
           "javascript": "console.log 的括号已经把算式包住了，Tolang 要自己加一对。",
-          "rust": "println! 里的 {} 是空位，算好的数填进去。"
+          "rust": "`println!` 里的 `{}` 是空位，算好的数填进去。"
         },
         "name": {
           "python": "Python 起名字不写 let，直接写等号。",
@@ -3059,24 +3070,24 @@
           "rust": "几乎一样。"
         },
         "fn": {
-          "python": "写法很像。Tolang 用花括号，Python 用缩进。",
-          "javascript": "写法很像，开头的词不同。",
-          "rust": "Rust 还要写明每个数是什么类型。i32 是整数。"
+          "python": "`sync fn` 相当于 Python 的 `def`。Tolang 用花括号，Python 用缩进。",
+          "javascript": "`sync fn` 相当于 JavaScript 的 `function`，其余几乎一样。",
+          "rust": "Rust 的函数要写明收什么、交回什么。i32 是一种整数。"
         },
         "reply": {
-          "python": "Tolang 把结果当成一封信寄回来。Python 用 await 等结果。",
-          "javascript": "Tolang 把结果当成一封信寄回来。JavaScript 用 await 等结果。",
-          "rust": "Tolang 自带回信。Rust 要自己开一条通道，把结果送回来。"
+          "python": "`return` 后面多了 `!`，结果就装进信里寄回来。Python 用 `await` 等结果。",
+          "javascript": "`return` 后面多了 `!`，结果就装进信里寄回来。JavaScript 用 `await` 等结果。",
+          "rust": "Tolang 自带回信。这段 Rust 自己开了一条通道送结果，也有别的写法。"
         },
         "mail": {
-          "python": "Tolang 等两封信都到了才一起取。Queue 是先取一封，再取另一封。",
-          "javascript": "两边都等到齐。Promise.all 等的是两个结果，没有信箱。",
-          "rust": "Tolang 等两封信都到了才一起取。Rust 先收一封，再收另一封。"
+          "python": "`&` 是两封都要，到齐了才一起取。Queue 是排队的信箱，一封一封取。",
+          "javascript": "`&` 是两封都要，到齐了才一起取。Promise.all 也等到齐，不过等的是两个结果，没有信箱。",
+          "rust": "`&` 是两封都要，到齐了才一起取。Rust 先收一封，再收另一封。"
         }
       },
       "board": {
         "title": "做一个最高分榜",
-        "lead": "玩家交一个分数，比现在的高就换上。现在是 {best}。",
+        "lead": "交一个分数，比 {best} 高就换上。每次都从 {best} 重新比。",
         "score": "交上去的分数",
         "send": "交上去",
         "web": "常见的网站",
@@ -3084,7 +3095,7 @@
         "webScene": "页面、服务器和数据库，灯带着分数走过去再回来",
         "tolangScene": "小环把分数放进信箱，再取出来比一比",
         "webReady": "分数要经过三处，每处各写一段代码。",
-        "tolangReady": "分数寄进信箱，一段程序就够。",
+        "tolangReady": "分数寄进信箱，存和比写在同一段里。",
         "webStops": [
           "页面把分数交出去。",
           "服务器收到，去问数据库。",
@@ -3107,9 +3118,9 @@
         ],
         "program": "Tolang 程序",
         "after": "写完以后",
-        "webAfter": "部署服务器，再建好数据库。",
-        "tolangAfter": "用 toc build 编译成 TVM 字节码，再提交到 ALUX 网络。",
-        "scope": "左边画的是简化过的过程，没有真的联网。右边在本站的教学解释器里运行，没有连接 ALUX 网络。Tolang 也需要一个页面来填分数，这里没画。",
+        "webAfter": "先建好数据库，再把服务器放到网上。",
+        "tolangAfter": "用 `toc build` 翻译成 TVM 能读的代码，再交给 ALUX 网络去跑。",
+        "scope": "两边都没有联网。网站那边是画出来的，Tolang 这段真的在本站里运行，收一次分数就结束。填分数的页面，Tolang 也要另外写。",
         "boxes": [
           "最高分",
           "新分数"

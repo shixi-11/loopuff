@@ -1,6 +1,6 @@
 # Learning route
 
-`/guide/map/` shows the whole route in five stages, from the first line of code to message coordination. It replaced the earlier four-column concept map in 2026-12. Course data stays in `learning-map.js` (lanes, prerequisites, syntax labels), which the start path and transfer tasks still use.
+`/guide/map/` shows the whole route in seven stages, from a first note to message coordination, through the first line of code. It replaced the earlier four-column concept map in 2026-12. Course data stays in `learning-map.js` (lanes, prerequisites, syntax labels), which the start path and transfer tasks still use.
 
 | Stage | Content | Progress source |
 | --- | --- | --- |

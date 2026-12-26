@@ -26,7 +26,6 @@ export function signPieces(sign){
  return edges.slice(0,-1).map((from,index)=>({text:sign.code.slice(from,edges[index+1]),own:within(own,from),gone:within(gone,from)}));
 }
 export const withoutSign=sign=>signPieces(sign).filter(piece=>!piece.gone).map(piece=>piece.text).join('');
-export const hasLetters=source=>/[!?]/.test(source);
 /** How a run ended, for the picture and for the words under it. */
 export function trySource(source){
  const report=observeProgram(source),values=report.result.logs;

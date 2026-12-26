@@ -27,7 +27,7 @@ export const languagePairs=Object.freeze([
     ‹name:let {n} = {a}›;
     ‹show:println!("{}", ›‹sum:{n} {op} {b}›‹show:)›;
 }`},
- {id:'ask',slots:{n:'fuel',a:6,cmp:'>',b:4,c:1,d:2},tolang:T`‹name:let {n} = {a}›
+ {id:'ask',slots:{n:'n',a:6,cmp:'>',b:4,c:1,d:2},tolang:T`‹name:let {n} = {a}›
 ‹ask:if {n} {cmp} {b} then› {c}‹show:.log()›
 ‹else:else› {d}‹show:.log()›`,
   python:T`‹name:{n} = {a}›
@@ -49,7 +49,7 @@ export const languagePairs=Object.freeze([
         ‹show:println!("{}", ›{d}‹show:)›;
     }
 }`},
- {id:'loop',slots:{n:'dock',list:'2, 4, 6'},tolang:T`‹loop:for {n} in [{list}] {›
+ {id:'loop',slots:{n:'n',list:'2, 4, 6'},tolang:T`‹loop:for {n} in [{list}] {›
   {n}‹show:.log()›
 ‹loop:}›`,
   python:T`‹loop:for {n} in [{list}]:›
@@ -62,7 +62,7 @@ export const languagePairs=Object.freeze([
         ‹show:println!("{}", ›{n}‹show:)›;
     ‹loop:}›
 }`},
- {id:'fn',slots:{f:'combine',p:'a',q:'b',op:'+',r:'load',x:3,y:4},tolang:T`‹make:sync fn {f}({p}, {q}) {›
+ {id:'fn',slots:{f:'add',p:'a',q:'b',op:'+',r:'total',x:3,y:4},tolang:T`‹make:sync fn {f}({p}, {q}) {›
   ‹back:return {p} {op} {q}›
 ‹make:}›
 ‹name:let {r} =› ‹call:{f}({x}, {y})›
@@ -85,7 +85,7 @@ fn main() {
     ‹name:let {r} =› ‹call:{f}({x}, {y})›;
     ‹show:println!("{}", ›{r}‹show:)›;
 }`},
- {id:'reply',near:true,slots:{f:'boost',p:'load',op:'+',b:2,r:'result',x:5},tolang:T`‹make:fn {f}({p}) {›
+ {id:'reply',near:true,slots:{f:'addTwo',p:'n',op:'+',b:2,r:'result',x:5},tolang:T`‹make:fn {f}({p}) {›
   ‹back:return ! ({p} {op} {b})›
 ‹make:}›
 ‹wait:let {r} = {f}({x})›
@@ -130,8 +130,8 @@ fn main() {
 ‹wait:a = west.get()›
 ‹wait:b = east.get()›
 ‹show:print(›a {op} b‹show:)›`,
-  javascript:T`‹send:let west = Promise.resolve({x})›;
-‹send:let east = Promise.resolve({y})›;
+  javascript:T`let west = Promise.resolve({x});
+let east = Promise.resolve({y});
 ‹wait:let [a, b] = await Promise.all([west, east])›;
 ‹show:console.log(›a {op} b‹show:)›;`,
   rust:T`use std::sync::mpsc::channel;
@@ -148,9 +148,9 @@ fn main() {
 ]);
 const kinds={a:'number',b:'number',c:'number',d:'number',x:'number',y:'number',op:'op',cmp:'cmp',list:'list'};
 const kindOf=slot=>kinds[slot]??'word';
-const shapes={number:'\\d{1,3}',op:'[+*-]',cmp:'>=|<=|==|!=|>|<',list:'\\d{1,3}(?:\\s*,\\s*\\d{1,3}){0,5}',word:'[a-z][A-Za-z0-9]*'};
+const shapes={number:'(?:0|[1-9]\\d{0,2})',op:'[+*-]',cmp:'>=|<=|==|!=|>|<',list:'(?:0|[1-9]\\d{0,2})(?:\\s*,\\s*(?:0|[1-9]\\d{0,2})){0,5}',word:'[a-z][A-Za-z0-9]*'};
 // Words that mean something else in one of the four languages stay on the Tolang side.
-const taken=new Set('and as async await box break class const continue def del else enum except false finally fn for from function global if impl import in inbox is lambda let loop main match mod move mut new none nonlocal not null or pass print println pub raise ref reply return self static struct super switch sync then this throw trait true try type undefined unsafe use var void where while with yield i32 thread channel console asyncio'.split(' '));
+const taken=new Set('and as async await box break class const continue def del else enum except false finally fn for from function global if impl import in inbox is lambda let loop main match mod move mut new none nonlocal not null or pass print println pub raise ref reply return self static struct super switch sync then this throw trait true try type undefined unsafe use var void where while with yield i32 thread channel console asyncio do delete default debugger case catch export extends extern typeof instanceof eval arguments package interface private public protected abstract final priv virtual override macro unsized become crate dyn gen elif assert'.split(' '));
 
 /** Pieces of a template: text, the slot it came from and the role it plays. */
 export function pairTokens(template,values){

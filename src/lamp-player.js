@@ -50,6 +50,12 @@ export function paintShelf(values,{failed=false,rest=''}={}){
   paintLayers(ctx,images,list);labels.forEach(item=>number(ctx,item));
  };
 }
+/** The mailbox picture of a run, or null when it has no mailboxes or shows a number that was never in one. */
+export function runPicture({report,failed}){
+ if(failed||!report.events.some(event=>event.type==='channel'||event.replyChannel))return null;
+ const plan=mailPlan(report);
+ return plan&&plan.steps.every(step=>step.event?.type!=='log'||step.held.some(light=>light.value===step.event.value))?letterPicture(report):null;
+}
 /** A run with letters, or null when the picture cannot hold it. */
 export function letterPicture(report,least=1){
  const plan=mailPlan(report,least);if(!plan)return null;
