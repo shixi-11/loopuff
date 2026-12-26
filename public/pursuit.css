@@ -1,9 +1,8 @@
 /* The long chase: twenty streets, played by hand or by a program. */
-.chase-modes{display:flex;gap:8px;margin:0 0 32px}
+.chase-modes{display:flex;gap:8px;margin:0 0 28px}
 .chase-modes .tab{font:15px/1.35 var(--sans)}
 .pursuit-page{color:var(--ui-ink)}
 .pursuit-heading{display:flex;justify-content:space-between;align-items:start;gap:28px;margin-bottom:28px}
-.learning-page .pursuit-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
 .pursuit-current{display:flex;gap:16px;margin-top:8px;font-size:15px;color:var(--ui-muted)}
 .pursuit-current strong{font-weight:600;color:#ffdf9a}
 .pursuit-theatre{scroll-margin-top:100px}
@@ -29,7 +28,7 @@
 .pursuit-route .tab:disabled{opacity:.5;cursor:default}
 .pursuit-status{margin:0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
 .pursuit-page details>summary{display:flex;align-items:center;min-height:44px;color:var(--ui-ink);cursor:pointer}
-.learning-page .pursuit-page :is(.pursuit-strategy>h2,.pursuit-hand>h2,.pursuit-help>summary,.pursuit-history>summary){margin:0;color:var(--ui-ink);font:400 22px/1.5 var(--display)}
+.learning-page .pursuit-page :is(.pursuit-strategy>h2,.pursuit-hand>h2,.pursuit-help>summary,.pursuit-history>summary){margin:0}
 .pursuit-page details p,.pursuit-reading p,.pursuit-hand p{margin:0 0 12px;font-size:15px;line-height:1.8;color:var(--ui-muted)}
 .pursuit-strategy{margin-top:48px}
 .pursuit-strategy>.bench{margin-top:12px}
@@ -48,7 +47,7 @@
 .pursuit-code-trace mark{background:#e8b85c;color:#1f1708}
 .pursuit-history ol{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none;color:var(--ui-muted);font-size:15px}
 .pursuit-result{margin:32px 0}
-.learning-page .pursuit-result h2{margin:0 0 8px;font:400 24px/1.5 var(--display);color:#ffdf9a}
+.learning-page .pursuit-result h2{margin:0 0 8px;color:#ffdf9a}
 .pursuit-result p{margin:4px 0;font-size:16px}
 .pursuit-result dl{display:flex;gap:28px;margin:12px 0 0;font-size:15px}
 .pursuit-result dl>div{display:flex;gap:12px}
@@ -75,7 +74,7 @@
 .pursuit-practice-workbench:has([data-pursuit-practice-result]:not(:empty)){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
 .pursuit-practice-workbench [data-pursuit-practice-result]{min-width:0}
 @media(max-width:860px){.pursuit-practice-workbench:has([data-pursuit-practice-result]:not(:empty)){display:block}.pursuit-energy{margin:0}}
-@media(max-width:560px){.learning-page .pursuit-page h1{font-size:30px}.pursuit-energy{gap:8px 16px}.pursuit-energy label{grid-template-columns:72px 28px}.pursuit-actions{width:100%}.pursuit-actions .btn{flex:1;padding-inline:8px}.pursuit-actions .btn-main{flex:1 0 100%}.pursuit-controls kbd{display:none}.pursuit-theatre{scroll-margin-top:122px}}
+@media(max-width:560px){.pursuit-energy{gap:8px 16px}.pursuit-energy label{grid-template-columns:72px 28px}.pursuit-actions{width:100%}.pursuit-actions .btn{flex:1;padding-inline:8px}.pursuit-actions .btn-main{flex:1 0 100%}.pursuit-controls kbd{display:none}.pursuit-theatre{scroll-margin-top:122px}}
 .learning-page .pursuit-controls [data-pursuit=start]{flex:none;padding-inline:16px}
 .pursuit-actions .pursuit-status{flex:1 1 180px}
 .pursuit-controls>.pursuit-actions:first-child{flex:1 1 320px}

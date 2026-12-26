@@ -1025,7 +1025,7 @@
     "restored": "La partie sauvegardée a été restaurée et mise en pause.",
     "editor": "Votre stratégie en Tolang",
     "inspect": "Vérifier cette décision",
-    "deploy": "Activer et continuer",
+    "deploy": "Lancer la stratégie",
     "example": "Charger un exemple qui s’adapte",
     "confirmExample": "Remplacer ce brouillon par l’exemple ?",
     "newRun": "Nouvelle partie",

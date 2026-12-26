@@ -1,0 +1,17 @@
+/* One layout for every page: trail, title, one line, then the work. Read last, so the measures live here only.
+   The pixel letters are drawn on twelve dots and stay even at 24, 36 and 48px; every other size bends them. */
+html{scrollbar-gutter:stable}
+.learning-page .page-trail{gap:12px;margin:0 0 28px;font-size:14px}
+.learning-page .page-trail a{min-height:36px;font-size:14px}
+.learning-page :is(#learning-title,#handheld-title){margin:0 0 8px;color:var(--ui-ink);font:400 36px/1.4 var(--display);text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.learning-page :is(#learning-title,#handheld-title):focus{outline:0}
+.learning-page h2,.learning-page .pursuit-page :is(.pursuit-help,.pursuit-history)>summary{color:var(--ui-ink);font:400 24px/1.5 var(--display);text-wrap:balance}
+.learning-page .page-lead{max-width:62ch;font-size:17px;line-height:1.75}
+.hub-station-copy strong,.hub-stop-link,.academy-track-title{font:600 17px/1.6 var(--sans)}
+/* Levels of one game or one page. */
+:is(.step-path li,.dispatch-missions .tab){justify-content:flex-start;gap:10px;min-height:44px;padding:8px 14px 12px;font:15px/1.4 var(--sans);text-align:start}
+@media(max-width:850px){
+ .learning-page .page-trail{gap:8px;margin-bottom:20px}
+ .learning-page .page-trail a{min-height:44px}
+ .learning-page .page-lead{font-size:16px}
+}

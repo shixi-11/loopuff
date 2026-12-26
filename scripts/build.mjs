@@ -24,7 +24,7 @@ const bundled=await build({entryPoints:[resolve(root,'src/app.js')],bundle:true,
 const script=bundled.outputFiles[0].text;
 const scriptName=`app-${createHash('sha256').update(script).digest('hex').slice(0,12)}.js`;
 await writeFile(resolve(out,'src',scriptName),script);
-const cssFiles=['theme.css','style.css','vault.css','ui.css','home.css','chase.css','dispatch.css','saves.css','guide.css','pursuit.css','program-scene.css','heist.css','pixel.css','arcade.css','academy.css','hub.css','start.css','controls.css','lesson.css','page.css','first.css','compare.css','responsive.css'];
+const cssFiles=['theme.css','style.css','vault.css','ui.css','home.css','chase.css','dispatch.css','saves.css','guide.css','pursuit.css','program-scene.css','heist.css','pixel.css','arcade.css','academy.css','hub.css','start.css','controls.css','lesson.css','page.css','first.css','compare.css','responsive.css','layout.css'];
 const css=(await transform(iconStyles(['done','plus','minus'],{'down-light':['down','#dce5df'],'box-off':['box-off','#688c89'],'box-on':['box-on','#ffcc68'],'dot-off':['dot-off','#688c89'],'dot-on':['dot-on','#ffcc68'],thumb:['thumb','#ffcc68']})+(await Promise.all(cssFiles.map(file=>readFile(resolve(out,file),'utf8')))).join('\n'),{loader:'css',minify:true})).code;
 const cssName=`style-${createHash('sha256').update(css).digest('hex').slice(0,12)}.css`;
 await writeFile(resolve(out,cssName),css);

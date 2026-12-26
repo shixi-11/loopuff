@@ -1,6 +1,5 @@
 /* The short chase: a street, two roles, a list of steps. */
-.chase-heading{display:flex;justify-content:space-between;align-items:end;gap:24px 40px}
-.learning-page .chase-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
+.chase-heading{margin-bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:24px 40px}
 .chase-roles{display:flex;flex:none;gap:8px}
 .learning-page .chase-roles .pick{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;gap:0 14px;align-items:center;min-width:152px;padding:8px 40px 10px 14px}
 [dir=rtl] .chase-roles .pick{padding:8px 14px 10px 40px}
@@ -8,7 +7,7 @@
 .chase-roles strong{align-self:end;overflow-wrap:normal}
 .chase-roles small{align-self:start;font:14px var(--mono);color:var(--ui-muted)}
 .chase-theatre>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:12px}
-.learning-page .chase-theatre h2{margin:0;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+.learning-page .chase-theatre h2{margin:0}
 .chase-legend{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;font-size:15px}
 .chase-legend>div{display:flex;gap:8px}
 .chase-legend dt{color:var(--ui-muted)}
@@ -50,4 +49,4 @@
 .chase-trace-list :is(code,small){display:block;white-space:pre-wrap;overflow-wrap:anywhere}
 .chase-page{overflow-wrap:anywhere}
 @media(max-width:860px){.chase-heading{align-items:start;flex-direction:column}.chase-workspace{grid-template-columns:minmax(0,1fr);gap:32px}.chase-trace-list dl{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.learning-page .chase-page h1{font-size:30px}.chase-roles,.chase-moves{width:100%}.chase-roles{flex-wrap:wrap}.learning-page .chase-roles .pick{flex:1 1 auto;min-width:0}.chase-moves .btn{flex:1;padding-inline:6px}}
+@media(max-width:560px){.chase-roles,.chase-moves{width:100%}.chase-roles{flex-wrap:wrap}.learning-page .chase-roles .pick{flex:1 1 auto;min-width:0}.chase-moves .btn{flex:1;padding-inline:6px}}

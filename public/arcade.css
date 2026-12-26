@@ -5,7 +5,6 @@
 .handheld-station{margin:0 0 48px}
 .district-back{margin:0 0 12px}
 .handheld-station>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
-.learning-page .handheld-station h1{margin:0;font:400 36px/1.4 var(--display);color:var(--ui-ink)}
 .handheld-station h1:focus{outline:0}
 .handheld-workbench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 48px;grid-template-rows:auto 1fr;align-items:start}
 .handheld-code{grid-column:2;grid-row:1/3;min-width:0}
@@ -41,7 +40,6 @@
 @media(max-width:760px){
  .handheld-workbench{grid-template-columns:minmax(0,1fr);gap:24px}
  .handheld-workbench>*{grid-column:1;grid-row:auto}
- .learning-page .handheld-station h1{font-size:28px}
  .handheld-station .handheld-bezel{padding:10px}
  .handheld-modes .tab{flex-direction:column;gap:6px;font-size:14px}
  .handheld-station .handheld-buttons{padding-inline:12px}
@@ -49,7 +47,6 @@
 
 /* The board: strategies first, scores played by hand second. */
 .arcade-ranking{max-width:880px}
-.learning-page .arcade-ranking h1{margin:0 0 24px;font-size:36px;line-height:1.4;color:var(--ui-ink)}
 .arcade-boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .arcade-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
 .arcade-tabs .tab,.arcade-weeks .tab{padding:6px 14px 10px;font:15px/1.4 var(--sans)}
@@ -92,7 +89,7 @@
 .street-next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:48px 0 0}
 .street-next strong{font-weight:600;color:#fff0be;margin-inline-start:6px}
 .game-list{margin-top:56px;scroll-margin-top:140px}
-.learning-page .game-list h2{margin:0;font:400 24px/1.5 var(--display);color:var(--ui-ink)}
+.learning-page .game-list h2{margin:0}
 .game-list>p{margin:4px 0 0;font-size:16px;line-height:1.7;color:var(--ui-muted)}
 .game-list>section{display:grid;grid-template-columns:240px minmax(0,1fr);gap:8px 32px;margin-top:32px;align-items:start}
 .learning-page .game-list h3{display:grid;gap:4px;margin:0;padding-top:12px;font:500 17px/1.6 var(--sans);color:var(--ui-ink)}

@@ -1025,7 +1025,7 @@
     "restored": "已恢復存檔，等待你繼續。",
     "editor": "你的 Tolang 策略",
     "inspect": "檢查這次判斷",
-    "deploy": "部署並繼續",
+    "deploy": "執行策略",
     "example": "載入自適應範例",
     "confirmExample": "用範例取代這份草稿？",
     "newRun": "重新行動",

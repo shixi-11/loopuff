@@ -1025,7 +1025,7 @@
     "restored": "Partida guardada restaurada y en pausa.",
     "editor": "Tu estrategia en Tolang",
     "inspect": "Comprobar esta decisión",
-    "deploy": "Desplegar y continuar",
+    "deploy": "Ejecutar estrategia",
     "example": "Cargar un ejemplo adaptativo",
     "confirmExample": "¿Reemplazar este borrador por el ejemplo?",
     "newRun": "Nueva partida",

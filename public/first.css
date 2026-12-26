@@ -1,16 +1,15 @@
 /* The first two pages: one picture, one thing to do beside it. */
 .first-page{color:var(--ui-ink)}
 .first-page :is(h1,h2,p,ol,pre){margin:0}
-.learning-page .first-head h1{margin:0 0 8px;font-size:36px;line-height:1.4}
 .first-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:28px 0 0}
 .first-picks .pick{font:16px/1.5 var(--sans);color:var(--ui-muted)}
 .first-picks .pick[aria-pressed=true]{color:#fff0be}
 .first-picks .pick[data-done]::after,.first-picks .pick[data-done][aria-pressed=true]::after{width:16px;height:16px;margin-top:-8px;background:var(--ui-positive);box-shadow:none;-webkit-mask:var(--icon-done) center/16px no-repeat;mask:var(--icon-done) center/16px no-repeat}
-.first-bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;margin-top:24px;background:#071722;scroll-margin-top:16px}
-.first-picture{display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
+.first-bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:0;margin-top:24px;background:#071722;scroll-margin-top:16px}
+.first-picture{display:flex;order:2;flex-direction:column;min-width:0;scroll-margin-top:12px}
 .first-picture canvas{display:block;scroll-margin-top:12px;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;background:#030a12}
 .first-says{display:flex;align-items:center;flex:1;gap:24px;box-sizing:border-box;min-height:104px;padding:14px 24px}
-.first-caption{flex:1;font-size:20px;line-height:1.6;text-wrap:pretty}
+.first-caption{flex:1;font-size:17px;line-height:1.7;text-wrap:pretty}
 .first-says .btn{flex:none}
 .first-says [hidden]{display:none}
 :is(.first-caption,.first-work h2):focus{outline:0}
@@ -18,7 +17,6 @@
 .first-caption[data-tone=right]{color:var(--ui-positive)}
 .first-caption[data-tone=wrong]{color:var(--ui-warning)}
 .first-work{display:flex;flex-direction:column;gap:18px;min-width:0;padding:24px 28px 28px;box-sizing:border-box}
-.learning-page .first-work h2{font:400 24px/1.45 var(--display);color:var(--ui-ink);text-wrap:balance}
 .first-work [hidden]{display:none!important}
 
 /* The note is the one light thing on the page. */
@@ -26,7 +24,7 @@
 .note-paper:focus-within{background:#f0dfb2}
 .note-lines{list-style:none;padding:0;counter-reset:line;columns:1}
 .note-lines li[data-line]{counter-increment:line;display:flex;align-items:center;gap:12px;min-height:36px;padding-inline-start:6px;border-bottom:2px solid #cbb581;font-size:17px;line-height:1.4}
-.note-lines li[data-line]::before{content:counter(line);min-width:22px;font:400 18px/1 var(--display);color:#8a6a33}
+.note-lines li[data-line]::before{content:counter(line);min-width:22px;font:400 600 15px/1 var(--mono);color:#8a6a33}
 .note-lines li>span{flex:1}
 .note-lines li[data-on]{background:#ffcc68;border-color:#c98a2b}
 .note-lines li[data-wrong]{background:#d98a5e;border-color:#8c4a26}
@@ -82,9 +80,8 @@
 .hole-lamps button:focus-visible{outline:2px solid #fff0be;outline-offset:-4px}
 .hole-want{font-size:17px;color:var(--ui-muted)}
 .hole-want b{margin-inline-start:8px;font:400 26px/1 var(--display);color:var(--ui-ink);unicode-bidi:isolate}
-@media(max-width:1000px){.first-bench{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.first-bench{grid-template-columns:minmax(0,1fr)}.first-picture{order:0}}
 @media(max-width:850px){
- .learning-page .first-head h1{font-size:28px}
  .first-bench{margin-inline:-20px}
  .first-picks{gap:4px;margin-top:20px}
  .first-picks .pick{padding:8px 6px 10px;font-size:15px;align-items:center;text-align:center}

@@ -1025,7 +1025,7 @@
     "restored": "Saved run restored and paused.",
     "editor": "Your Tolang strategy",
     "inspect": "Check this decision",
-    "deploy": "Deploy and continue",
+    "deploy": "Run the strategy",
     "example": "Load an adaptive example",
     "confirmExample": "Replace this draft with the example?",
     "newRun": "New run",

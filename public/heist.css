@@ -2,8 +2,7 @@
 .heist-page{color:var(--ui-ink)}
 .heist-page [hidden]{display:none!important}
 .heist-heading{display:flex;align-items:start;justify-content:space-between;gap:24px;margin-bottom:32px}
-.learning-page .heist-page h1{margin:0 0 12px;font:400 36px/1.4 var(--display)}
-.heist-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"scene code" "more code";grid-template-rows:auto 1fr;gap:28px 48px;align-items:start}
+.heist-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"code scene" "code more";grid-template-rows:auto 1fr;gap:28px 48px;align-items:start}
 .heist-theatre{grid-area:scene}
 .heist-code{grid-area:code}
 .heist-more{grid-area:more}
@@ -30,7 +29,7 @@
 .heist-controls progress{width:96px;accent-color:#ffcc68}
 .heist-theatre>[data-heist-status]{min-height:56px;margin:4px 0 0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
 .heist-code{min-width:0}
-.learning-page .heist-code h2{margin:0 0 8px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
+.learning-page .heist-code h2{margin:0 0 8px}
 .heist-page :is(.heist-code,details) p{margin:0 0 12px;font-size:15px;line-height:1.8;color:var(--ui-muted)}
 .heist-action-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:0 0 20px;padding:0;list-style:none;font-size:15px;line-height:1.7}
 .heist-action-key li{display:flex;gap:12px;align-items:baseline;min-width:0}
@@ -63,4 +62,4 @@
 .heist-theatre.is-expanded{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;padding:16px;background:var(--ui-deep)}
 .heist-theatre.is-expanded .heist-scene{flex:1;min-height:240px;overflow:hidden}
 @media(max-width:1000px){.heist-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "code" "more";grid-template-rows:none}}
-@media(max-width:560px){.learning-page .heist-page h1{font-size:30px}.heist-heading,.pursuit-heading{display:block!important}:is(.heist-settings,.pursuit-settings){display:inline-block;margin-top:16px}:is(.heist-settings,.pursuit-settings)>div{inset-inline:0 auto}.heist-action-key{grid-template-columns:minmax(0,1fr)}.heist-resources>span{margin:0}}
+@media(max-width:560px){.heist-heading,.pursuit-heading{display:block!important}:is(.heist-settings,.pursuit-settings){display:inline-block;margin-top:16px}:is(.heist-settings,.pursuit-settings)>div{inset-inline:0 auto}.heist-action-key{grid-template-columns:minmax(0,1fr)}.heist-resources>span{margin:0}}
