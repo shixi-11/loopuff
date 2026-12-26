@@ -127,7 +127,8 @@ fn main() {
 ‹box:west, east = Queue(), Queue()›
 ‹send:west.put({x})›
 ‹send:east.put({y})›
-‹wait:a, b = west.get(), east.get()›
+‹wait:a = west.get()›
+‹wait:b = east.get()›
 ‹show:print(›a {op} b‹show:)›`,
   javascript:T`‹send:let west = Promise.resolve({x})›;
 ‹send:let east = Promise.resolve({y})›;
@@ -140,7 +141,8 @@ fn main() {
     ‹box:let (to_east, east) = channel()›;
     ‹send:to_west.send({x})›.unwrap();
     ‹send:to_east.send({y})›.unwrap();
-    ‹wait:let (a, b) = (west.recv().unwrap(), east.recv().unwrap())›;
+    ‹wait:let a = west.recv()›.unwrap();
+    ‹wait:let b = east.recv()›.unwrap();
     ‹show:println!("{}", ›a {op} b‹show:)›;
 }`}
 ]);
@@ -190,10 +192,8 @@ export function colourSource(pair,source){
  const parts=[];roles.forEach((role,index)=>{const last=parts.at(-1);if(last&&last.role===role)last.text+=source[index];else parts.push({role,text:source[index],from:index});});
  return {values,parts};
 }
-/** What each side writes for every job, in the order the Tolang side does them. */
-export function pairRoles(pair,language,values){
- const side=(key,spelled)=>{const roles=new Map();let last=null;for(const token of pairTokens(pair[key],spelled)){if(token.role){const list=roles.get(token.role)??[];if(last===token.role)list[list.length-1]+=token.text;else list.push(token.text);roles.set(token.role,list);}last=token.role;}return roles;};
- const left=side('tolang',values),right=side(language,spell(language,values));
- const tidy=list=>list?[...new Set(list)].join(' ').replace(/\( \)/g,'()').replace(/,\s+\)/g,', …)').replace(/([({]) ([)}])/g,'$1 … $2'):'';
- return [...left.keys()].map(role=>({role,left:tidy(role==='show'?left.get(role).slice(0,1):left.get(role)),right:tidy(role==='show'?right.get(role)?.slice(0,2):right.get(role))}));
+/** The jobs in a program, in the order the Tolang side does them, and whether the other side has them too. */
+export function pairRoles(pair,language){
+ const list=key=>[...new Set(pairTokens(pair[key],pair.slots).map(token=>token.role).filter(Boolean))],other=new Set(list(language));
+ return list('tolang').map(role=>({role,both:other.has(role)}));
 }

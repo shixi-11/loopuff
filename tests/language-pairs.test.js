@@ -31,8 +31,8 @@ test('spaces are free, another shape or a word of another language is left alone
 test('every job, note and stop has its words',()=>{
  for(const pair of languagePairs){
   assert.ok(text.programs[pair.id],pair.id);
-  for(const language of Object.keys(pairLanguages)){assert.ok(text.notes[pair.id][language]);for(const {role,left} of pairRoles(pair,language,pair.slots))assert.ok(text.roles[role]&&left,role);}
-  assert.ok(pairRoles(pair,'python',pair.slots).length<=5,pair.id);
+  for(const language of Object.keys(pairLanguages)){assert.ok(text.notes[pair.id][language]);for(const {role} of pairRoles(pair,language))assert.ok(text.roles[role],role);}
+  assert.ok(pairRoles(pair,'python').length<=5,pair.id);
  }
 });
 test('the score board runs the program it shows',()=>{
