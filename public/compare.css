@@ -1,6 +1,7 @@
 /* Two languages side by side: the same job wears the same colour on both sides. */
 .compare-both{--tone-0:#ffcc68;--tone-1:#8fd3c4;--tone-2:#eda27c;--tone-3:#b9c8f2;--tone-4:#c3d98c}
 .compare-both [data-tone="0"]{--tone:var(--tone-0)}.compare-both [data-tone="1"]{--tone:var(--tone-1)}.compare-both [data-tone="2"]{--tone:var(--tone-2)}.compare-both [data-tone="3"]{--tone:var(--tone-3)}.compare-both [data-tone="4"]{--tone:var(--tone-4)}
+.compare-both .first-picture{scroll-margin-block:16px}
 .pair-picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:28px}
 .pair-picks .pick::after{display:none}
 .pair-picks .pick{justify-content:center;text-align:center;font:16px/1.5 var(--sans)}
@@ -40,7 +41,7 @@
 .board-form label{font-size:17px}
 .learning-page .board-form input{box-sizing:border-box;width:92px;min-height:44px;margin:0;padding:4px 14px;border:0;border-radius:0;background:#e6d3a3;color:#2a1d0a;font:400 26px/1 var(--display);box-shadow:none;text-align:center}
 .learning-page .board-form input:focus{outline:2px solid #fff0be;outline-offset:2px}
-.board-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.board-pair{scroll-margin-block:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
 .board-pair .first-picture{position:relative;background:#071722}
 .learning-page .board-pair h3{margin:18px 24px 0;font:400 22px/1.4 var(--display);color:var(--ui-ink)}
 .board-pair .first-caption{flex:none;box-sizing:border-box;min-height:64px;padding:4px 24px 20px;font-size:18px}

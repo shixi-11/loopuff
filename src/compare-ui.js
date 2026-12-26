@@ -36,7 +36,7 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
  const span=(text,own,tone,extra='')=>own?`<span data-role="${own}" data-tone="${tone[own]}"${extra}>${esc(text)}</span>`:extra?`<span${extra}>${esc(text)}</span>`:esc(text);
  function light(next){role=next;for(const item of root.querySelectorAll('.compare-both [data-role]'))item.toggleAttribute('data-on',item.dataset.role===role);}
  function other(fresh=[]){
-  const tone=tones();
+  const tone=tones();el('#pair-source').rows=Math.max(4,pair.tolang.split('\n').length,pair[language].split('\n').length);
   el('.pair-other').innerHTML=pairTokens(pair[language],spell(language,values)).map(token=>span(token.text,token.role,tone,fresh.includes(token.slot)?' data-fresh':'')).join('');
   el('.pair-key').innerHTML=pairRoles(pair,language).map(item=>`<button type="button" data-role="${item.role}" data-tone="${tone[item.role]}">${esc(t.roles[item.role])}${item.both?'':`<small>${prose(t.none,{language:pairLanguages[language]})}</small>`}</button>`).join('');
   el('.pair-note').innerHTML=(pair.near?`<b>${esc(t.near)}</b> `:'')+prose(t.notes[pair.id][language]);
@@ -51,7 +51,7 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
  }
  function show(){
   for(const button of root.querySelectorAll('[data-pair]'))button.setAttribute('aria-pressed',String(button.dataset.pair===pair.id));
-  const editor=el('#pair-source');editor.value=source();values=pair.slots;other();mine();light('');editor.rows=Math.max(3,...Object.keys(pairLanguages).map(id=>writePair(pair,id).split('\n').length));
+  const editor=el('#pair-source');editor.value=source();values=pair.slots;other();mine();light('');
   rest(true);
  }
  function rest(first){say('pair',root.hasAttribute('data-apart')&&!first?t.kept:t.ready);players.pair.play(paintShelf([]),0);}
@@ -64,7 +64,7 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
   say('pair',t.trying);
   if(letters)players.pair.play(letters.paint,letters.length,{done});
   else players.pair.play(paintShelf(result.values,{failed:result.failed}),result.failed?1100:shelfLength(result.values.length),{done});
-  if(matchMedia('(max-width:850px)').matches)el('[data-canvas=pair]').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+  el('.first-picture').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
  }
  const score=()=>{const typed=el('#board-score').value.trim();return /^\d{1,3}$/.test(typed)?Number(typed):null;};
  function files(){
@@ -76,6 +76,7 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
   const given=score();if(given===null){say('web',b.range,{},'wrong');say('mail','');return;}
   const result=trySource(scoreProgram(given)),best=result.values[0],letters=letterPicture(result.report);let told=-1;
   say('mail',t.trying);
+  el('.board-pair').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
   players.web.play((ctx,images,ms,clock)=>{const stop=boardStop(ms);if(stop!==told){told=stop;say('web',b.webStops[stop],{value:best},stop===b.webStops.length-1?'right':'');}paintBoard(ctx,images,{score:given,best},ms,clock);},boardLength);
   players.mail.play(letters.paint,letters.length,{done:()=>say('mail',b.tolangDone,{value:best},'right')});
  }
