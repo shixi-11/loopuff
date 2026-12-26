@@ -39,7 +39,7 @@ export function followNote(level,note){
 const helpers=orders.map((name,index)=>`sync fn ${name}() { ${index}.log() return 0 }`).join('\n')+'\n';
 /** Reads the note written as code. Each order remembers the piece of code that gave it. */
 export function noteFromCode(source){
- const wide=source.search(/[（）；，。｛｝]/);if(wide>=0)return {ok:false,code:'wide',position:wide};
+ const wide=source.search(/[（）；，。｛｝،؛]/);if(wide>=0)return {ok:false,code:'wide',position:wide};
  // A name on its own is no order: the program runs on and nothing happens there.
  const lines=source.split('\n'),nameless=lines.findIndex(line=>new RegExp(`^\\s*(${orders.join('|')})\\s*;?\\s*$`).test(line))+1;
  try{

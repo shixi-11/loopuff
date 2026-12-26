@@ -2534,9 +2534,17 @@
     },
     "map": {
       "title": "Ruta de aprendizaje",
-      "intro": "Son cinco paradas, puedes seguirlas en orden o entrar directamente en cualquiera.",
+      "intro": "Ve en orden o entra directamente en la parada que quieras.",
       "stage": "Parada {n}",
       "stages": {
+        "note": {
+          "title": "¿Qué es programar?",
+          "summary": "Escríbele una nota a Loopy y mira cómo sigue cada instrucción."
+        },
+        "signs": {
+          "title": "Para qué sirve cada símbolo",
+          "summary": "El punto, los paréntesis, el signo igual: quita uno y verás qué hacía."
+        },
         "start": {
           "title": "La primera línea de código",
           "summary": "Mostrar números, calcular, dar nombres a los valores y comprobar puntuaciones; después, elegir un cartucho, moverte y disparar con código."
@@ -2690,7 +2698,7 @@
   },
   "learningHub": {
     "title": "Escribe unas líneas. Mira cómo el ordenador las sigue.",
-    "route": "Cinco paradas, de la primera línea de código a los mensajes",
+    "route": "De una nota a enviar cartas y esperarlas",
     "can": "Al terminar podrás",
     "beginnerPoints": [
       "Entender lo que hizo un programa y encontrar tus propios errores",
@@ -2708,7 +2716,8 @@
       "build": "Entender las reglas de un juego y reconstruirlas en código, regla a regla.",
       "arena": "Ajustar una estrategia automática a la situación y comparar dos versiones por la puntuación.",
       "deep": "Escribir un programa en el que funciones y mensajes trabajan juntos."
-    }
+    },
+    "begin": "Escribe tu primera nota"
   },
   "tvm": {
     "title": "Cómo ejecuta la TVM un programa",
@@ -2778,6 +2787,348 @@
       "runner": "Este sitio ejecuta el código con su propio intérprete de aprendizaje, no con la TVM. En diciembre de 2026 ejecutamos también programas del sitio en la TVM oficial y no encontramos diferencias.",
       "pet": "programas de cuidados con el mismo resultado",
       "site": "programas de las lecciones y los juegos con la misma salida. Los otros 4 fallan en ambos"
+    }
+  },
+  "firstSteps": {
+    "note": {
+      "title": "¿Qué es programar?",
+      "lead": "Programar es escribir paso a paso lo que hay que hacer para que la computadora haga justo eso. Prueba primero con una nota para Loopy.",
+      "picture": "Loopy sigue la nota",
+      "scene": "Loopy, una lámpara y un buzón",
+      "keys": "Instrucciones que puedes usar",
+      "run": "Dársela a Loopy",
+      "clear": "Borrar todo",
+      "remove": "Quitar",
+      "next": "Siguiente nota",
+      "onward": "¿Qué son esos paréntesis?",
+      "empty": "Pulsa una instrucción de abajo y aparecerá aquí.",
+      "orders": {
+        "take": "Toma la lámpara",
+        "put": "Deja la lámpara",
+        "left": "Ve a la izquierda",
+        "right": "Ve a la derecha"
+      },
+      "levels": {
+        "carry": {
+          "name": "Tu primera nota",
+          "goal": "Lleva la lámpara al buzón",
+          "ready": "La lámpara está a los pies de Loopy. El buzón está a la derecha, a un paso.",
+          "done": "Entregada. Escribiste {count} instrucciones y Loopy siguió las {count}."
+        },
+        "fetch": {
+          "name": "La lámpara está lejos",
+          "goal": "Busca la lámpara y llévala al buzón",
+          "ready": "La lámpara está al fondo a la izquierda. Loopy puede ponerse en cada raya del suelo, y con un paso llega a la siguiente.",
+          "done": "Entregada. Qué va primero y qué va después lo decidiste tú."
+        },
+        "code": {
+          "name": "Ahora en código",
+          "goal": "Escribe una nota así, pero en código",
+          "ready": "Así es una nota que la computadora puede leer: una instrucción por línea. Complétala. Puedes teclear o pulsar las palabras de abajo.",
+          "done": "Entregada. Esto es programar: tú lo escribes y la computadora lo hace."
+        }
+      },
+      "said": {
+        "take": "Instrucción {line}: toma la lámpara.",
+        "already": "Instrucción {line}: toma la lámpara. Pero ya la lleva en la cola.",
+        "nothing": "Instrucción {line}: toma la lámpara. Pero aquí no hay ninguna.",
+        "drop": "Instrucción {line}: deja la lámpara. Se queda aquí, en el suelo.",
+        "post": "Instrucción {line}: deja la lámpara. Cae dentro del buzón.",
+        "empty": "Instrucción {line}: deja la lámpara. Pero no lleva ninguna en la cola.",
+        "left": "Instrucción {line}: un paso a la izquierda.",
+        "right": "Instrucción {line}: un paso a la derecha.",
+        "edge": "Instrucción {line}: ve a la izquierda. Ahí se acaba el camino, así que no se mueve.",
+        "blocked": "Instrucción {line}: ve a la derecha. Ahí está el buzón, así que no se mueve."
+      },
+      "ends": {
+        "hold": "Ya terminó, pero todavía lleva la lámpara en la cola. Está junto al buzón, solo falta dejarla.",
+        "far": "Ya terminó, pero todavía lleva la lámpara en la cola y aún le queda camino hasta el buzón.",
+        "early": "En la instrucción {line} dejó la lámpara en el suelo, antes de llegar al buzón. Loopy no adivina lo que quieres decir.",
+        "missed": "En la instrucción {line} fue a tomar la lámpara, pero ahí no había ninguna. Mira primero en qué raya está y luego decide hacia dónde ir.",
+        "bare": "En la instrucción {line} tenía que dejar la lámpara, pero aún no la había tomado. Cambia el orden.",
+        "untouched": "Ya terminó, pero la lámpara sigue donde estaba. En la nota no decía que la tomara.",
+        "over": "Con la instrucción {line} la lámpara ya estaba en el buzón. Las demás no hacían falta."
+      },
+      "problems": {
+        "empty": "La nota está vacía. Loopy no sabe qué hacer.",
+        "long": "En la nota caben {most} instrucciones como máximo.",
+        "syntax": "Loopy no entiende la línea {line}, así que no ha empezado. Mira si cada paréntesis tiene su pareja.",
+        "wide": "La línea {line} tiene símbolos de un teclado chino. Cámbialos por paréntesis normales `( )` y prueba otra vez.",
+        "name": "En la línea {line} hay una palabra que Loopy no conoce, así que no ha empezado. Las que conoce están abajo.",
+        "nameless": "En la línea {line} está solo el nombre, sin paréntesis, y por eso ahí no pasó nada. Con `()` le dices que lo haga.",
+        "order": "Loopy solo conoce las palabras de abajo. Escribe la nota con ellas.",
+        "subset": "En la línea {line} hay algo que Loopy no sabe leer, así que no ha empezado. Las palabras que conoce están abajo.",
+        "type": "La línea {line} se entiende, pero eso no se puede hacer en esta nota.",
+        "limit": "Es demasiado largo. Acórtalo y prueba otra vez.",
+        "arity": "En la línea {line} los paréntesis van vacíos. Para dar dos pasos, escribe dos líneas."
+      },
+      "raise": "Subir"
+    },
+    "signs": {
+      "title": "Para qué sirve cada símbolo",
+      "lead": "Pulsa un símbolo o una palabra del código y mira qué hace. Luego adivina qué pasaría si no estuviera.",
+      "picture": "El programa en marcha",
+      "scene": "La lámpara que Loopy lleva en la cola muestra un número",
+      "back": "Volver a ponerlo",
+      "trying": "El programa está en marcha.",
+      "groups": {
+        "show": "Mostrar",
+        "sum": "Calcular",
+        "name": "Dar nombre",
+        "ask": "Decidir",
+        "loop": "Repetir",
+        "post": "Cartas"
+      },
+      "signs": {
+        "dot": {
+          "is": "El punto une un número con lo que tiene que hacer",
+          "why": "A la izquierda va quién y a la derecha va qué hace. `7.log()` quiere decir: 7, muéstrate. Cuando no hace falta decir quién, como en `take()`, no hay punto.",
+          "without": "7 y log quedan pegados. La computadora no distingue dónde acaba el número y dónde empieza lo que hay que hacer."
+        },
+        "log": {
+          "is": "log muestra algo",
+          "why": "La palabra viene del diario de a bordo de los barcos, que en inglés se llama log: cada vez que pasaba algo, se apuntaba una línea. En programación, log es sacar una línea con un resultado.",
+          "without": "Después del punto no hay nada. La computadora no sabe qué hacer con el 7."
+        },
+        "call": {
+          "is": "Los paréntesis vacíos dicen: hazlo ya",
+          "why": "La computadora no hace nada hasta que ve los paréntesis. Dentro va lo que necesite para hacerlo. Para mostrar 7 no falta nada, así que quedan vacíos.",
+          "without": "Hay un nombre, pero nadie le dice que lo haga. Después del punto falta algo y la computadora se detiene aquí."
+        },
+        "sum": {
+          "is": "Lo que está entre paréntesis se calcula primero",
+          "why": "El punto solo vale para el número que tiene justo delante. Con los paréntesis, 2 + 3 cuenta como una sola cosa.",
+          "without": "Ahora el punto solo vale para el 3. Delante se queda `2 +` sin pareja, y eso no se puede calcular."
+        },
+        "let": {
+          "is": "let pone un nombre nuevo",
+          "why": "La computadora solo conoce los nombres que tú le has dicho. Esta línea dice: desde ahora, n es 5.",
+          "without": "La computadora nunca ha oído hablar de n. Se detiene en la primera línea."
+        },
+        "equal": {
+          "is": "El signo igual le da al nombre de la izquierda el valor de la derecha",
+          "why": "No pregunta si los dos lados son iguales. Para preguntar se escriben dos: `==`.",
+          "without": "Entre n y 5 no hay nada que los una. La computadora no sabe a quién darle el 5."
+        },
+        "more": {
+          "is": "El signo «mayor que» pregunta si el número de la izquierda es más grande",
+          "why": "Como en matemáticas. Si lo es, se muestra 1. Si no, se muestra 0.",
+          "without": "n y 4 quedan uno al lado del otro. Ya no hay pregunta, así que no se puede elegir."
+        },
+        "choice": {
+          "is": "if then else: si, entonces, si no",
+          "why": "Léelo como una frase: si n es mayor que 4, entonces muestra 1; si no, muestra 0.",
+          "without": "Sin else, la tercera línea ya no es el «si no». Se hacen las dos líneas y salen 1 y 0.",
+          "ask": "¿Qué pasa si quitas `else`?"
+        },
+        "list": {
+          "is": "Los corchetes juntan varios números",
+          "why": "`for n in` va sacando los números uno a uno, y cada vez llama n al que saca. Se repite tantas veces como números haya.",
+          "without": "Los tres números quedan sueltos. La computadora no sabe de dónde sacarlos."
+        },
+        "block": {
+          "is": "Las llaves rodean lo que se repite",
+          "why": "Puede ser más de una línea. Las llaves le dicen a la computadora dónde empieza y dónde acaba.",
+          "without": "Sin las llaves, la computadora no sabe qué líneas tiene que repetir."
+        },
+        "send": {
+          "is": "El signo de exclamación envía una carta",
+          "why": "`let box` pone un buzón nuevo y vacío. `box ! 7` envía el 7 a ese buzón.",
+          "without": "No llega ninguna carta, así que Loopy sigue esperando. No es un error.",
+          "ask": "¿Qué pasa si quitas la línea que envía la carta?"
+        },
+        "receive": {
+          "is": "El signo de interrogación espera una carta",
+          "why": "`n <- box` saca un número de box y lo llama n. Lo que viene después se hace cuando llega la carta.",
+          "without": "La carta llegó, pero nadie la recoge. Se queda en el buzón y no se muestra nada.",
+          "ask": "¿Qué pasa si quitas la línea que recoge la carta?"
+        }
+      },
+      "game": {
+        "title": "¿Qué falta aquí?",
+        "lead": "A cada trozo de código le falta algo. Elige la pieza que va en el hueco y Loopy lo prueba enseguida.",
+        "progress": "Seis trozos de código",
+        "want": "Tiene que mostrar",
+        "ready": "Elige una pieza para el hueco.",
+        "right": "Eso es, muestra {value}.",
+        "all": "Ya están los seis. Ahora te toca escribir tu primera línea de código.",
+        "next": "Siguiente",
+        "wrong": [
+          [
+            "`let` pone un nombre. Aquí hay que mostrar algo.",
+            "`if` hace una pregunta. Aquí hay que mostrar algo."
+          ],
+          [
+            "Así abres otro paréntesis y el primero sigue sin cerrar.",
+            "Se abrió con `(`, así que no se puede cerrar con `]`."
+          ],
+          [
+            "`log` muestra algo. Pero n todavía no existe, primero hay que ponerle ese nombre a un número.",
+            "`for` repite. Aquí solo hace falta poner un nombre."
+          ],
+          [
+            "`then` ya está más arriba. Aquí falta la palabra que dice «si no».",
+            "`let` pone un nombre. Aquí falta la palabra que dice «si no»."
+          ],
+          [
+            "Se abrió con `[`, así que no se puede cerrar con `)`.",
+            "Se abrió con `[`, así que no se puede cerrar con `}`."
+          ],
+          [
+            "`=` le da otro valor a un nombre. box es un buzón, y para enviarle algo se usa otro símbolo.",
+            "`?` espera una carta. Aquí hay que enviar el 8."
+          ]
+        ]
+      },
+      "ask": "¿Qué pasa si lo quitas?",
+      "guesses": {
+        "stops": "La computadora no lo entiende",
+        "runs": "Funciona, pero sale otra cosa"
+      },
+      "hit": "Acertaste.",
+      "miss": "Esta vez no.",
+      "shown": "Esto es lo que sale con todo en su sitio.",
+      "answer": "{verdict} {reason}",
+      "marks": {
+        "(": "abrir paréntesis",
+        ")": "cerrar paréntesis",
+        "]": "cerrar corchete",
+        "}": "cerrar llave",
+        "=": "signo igual",
+        "!": "signo de exclamación",
+        "?": "signo de interrogación"
+      }
+    },
+    "compare": {
+      "title": "Tolang junto a otros lenguajes",
+      "lead": "Cambia un número en el código Tolang y el otro código cambia también. Las seis primeras tareas solo se escriben de otra manera. Lo que Tolang tiene de especial está en las dos últimas.",
+      "pick": "Elige una tarea",
+      "programs": {
+        "show": "Mostrar",
+        "sum": "Calcular",
+        "name": "Dar nombre",
+        "ask": "Decidir",
+        "loop": "Repetir",
+        "fn": "Función",
+        "reply": "Respuesta",
+        "mail": "Dos cartas"
+      },
+      "languages": "Cambiar de lenguaje",
+      "reset": "Restaurar",
+      "run": "Ejecutar",
+      "picture": "El programa en marcha",
+      "scene": "La lámpara que Loopy lleva en la cola muestra un número",
+      "ready": "Ejecútalo y mira qué muestra Tolang.",
+      "trying": "El programa está en marcha.",
+      "shown": "Muestra {value}. En {language} sale lo mismo.",
+      "alone": "Muestra {value}.",
+      "wrong": "La computadora no entiende este código Tolang. Mira primero los paréntesis y cómo están escritas las palabras.",
+      "waiting": "Falta una carta y Loopy sigue esperando. Añádela y ejecuta otra vez.",
+      "kept": "Con este cambio, el otro código ya no puede seguirte. Puedes ejecutarlo igual o pulsar «Restaurar» para volver.",
+      "same": "Mismo color, misma tarea",
+      "none": "no existe en {language}",
+      "only": "Aquí solo se ejecuta el código Tolang.",
+      "near": "Mismo resultado, otro camino.",
+      "roles": {
+        "show": "Mostrar",
+        "sum": "Calcular primero",
+        "name": "Poner un nombre",
+        "ask": "Hacer una pregunta",
+        "else": "Si no",
+        "loop": "Repetir",
+        "make": "Crear una función",
+        "back": "Dar el resultado",
+        "call": "Usar la función",
+        "wait": "Esperar la carta",
+        "box": "Poner los buzones",
+        "send": "Enviar la carta"
+      },
+      "notes": {
+        "show": {
+          "python": "En Tolang va primero el número y luego le dices que se muestre. En Python metes el número dentro de print.",
+          "javascript": "En Tolang va primero el número y luego le dices que se muestre. En JavaScript metes el número dentro de console.log.",
+          "rust": "Rust empieza por main. El signo de exclamación de `println!` es parte del nombre y no envía ninguna carta. `{}` es un hueco donde se pone el número."
+        },
+        "sum": {
+          "python": "Los paréntesis de print ya rodean la cuenta. En Tolang los pones tú.",
+          "javascript": "Los paréntesis de console.log ya rodean la cuenta. En Tolang los pones tú.",
+          "rust": "`{}` dentro de `println!` es un hueco. Ahí se pone el resultado de la cuenta."
+        },
+        "name": {
+          "python": "En Python no se escribe let para poner un nombre. Basta con el signo igual.",
+          "javascript": "El nombre se pone igual en los dos. En JavaScript se suele cerrar la línea con punto y coma.",
+          "rust": "El nombre se pone igual en los dos. En Rust la línea tiene que acabar en punto y coma."
+        },
+        "ask": {
+          "python": "Python usa dos puntos y deja un espacio al principio de la línea. Tolang usa then.",
+          "javascript": "En JavaScript la pregunta va entre paréntesis, y lo que hay que hacer, entre llaves.",
+          "rust": "En Rust, lo que hay que hacer va siempre entre llaves. En Tolang no hacen falta si es una sola cosa."
+        },
+        "loop": {
+          "python": "Python sabe qué líneas se repiten por el espacio que tienen al principio. Tolang usa llaves.",
+          "javascript": "En JavaScript se escribe of en lugar de in, y delante va const.",
+          "rust": "Casi idéntico."
+        },
+        "fn": {
+          "python": "`sync fn` es lo que en Python se escribe `def`. Tolang usa llaves y Python, espacios al principio de la línea.",
+          "javascript": "`sync fn` es lo que en JavaScript se escribe `function`. Lo demás es casi igual.",
+          "rust": "En Rust hay que decir qué recibe la función y qué devuelve. i32 es un tipo de número entero."
+        },
+        "reply": {
+          "python": "Con el `!` detrás de `return`, el resultado va en una carta y vuelve con ella. Python espera el resultado con `await`.",
+          "javascript": "Con el `!` detrás de `return`, el resultado va en una carta y vuelve con ella. JavaScript espera el resultado con `await`.",
+          "rust": "En Tolang las cartas de respuesta ya vienen incluidas. Este código Rust abre su propio canal para traer el resultado, aunque hay otras maneras."
+        },
+        "mail": {
+          "python": "`&` quiere decir que hacen falta las dos cartas: cuando están las dos, se recogen juntas. Queue es un buzón donde las cartas hacen fila y se sacan una a una.",
+          "javascript": "`&` quiere decir que hacen falta las dos cartas: cuando están las dos, se recogen juntas. Promise.all también espera a tenerlo todo, pero espera dos resultados y no hay buzones.",
+          "rust": "`&` quiere decir que hacen falta las dos cartas: cuando están las dos, se recogen juntas. Rust recoge primero una y después la otra."
+        }
+      },
+      "board": {
+        "title": "Guarda la mejor puntuación",
+        "lead": "Envía una puntuación. Si supera {best}, pasa a ser el nuevo récord. Cada vez se compara de nuevo con {best}.",
+        "score": "Tu puntuación",
+        "send": "Enviar",
+        "web": "Un sitio web corriente",
+        "tolang": "Tolang",
+        "webScene": "Una página, un servidor y una base de datos. Una lámpara lleva la puntuación de ida y vuelta",
+        "tolangScene": "Loopy mete la puntuación en el buzón, la saca y la compara",
+        "webReady": "La puntuación pasa por tres sitios, y cada uno necesita su propio código.",
+        "tolangReady": "La puntuación va a un buzón. Guardar y comparar están en el mismo programa.",
+        "webStops": [
+          "La página envía la puntuación.",
+          "El servidor la recibe y pregunta a la base de datos.",
+          "La base de datos compara y se queda con la más alta.",
+          "El servidor trae el resultado de vuelta.",
+          "La página muestra {value}."
+        ],
+        "tolangDone": "En el buzón «Récord» ahora está el {value}.",
+        "range": "Escribe un número entero de 0 a 999.",
+        "names": [
+          "Página",
+          "Servidor",
+          "Base de datos"
+        ],
+        "code": "Ver el código de los dos",
+        "files": [
+          "Base de datos",
+          "Servidor",
+          "Página"
+        ],
+        "program": "Programa Tolang",
+        "after": "Cuando el código está escrito",
+        "webAfter": "Primero se crea la base de datos y luego se pone el servidor en internet.",
+        "tolangAfter": "`toc build` lo traduce a un código que la TVM puede leer. Después lo ejecuta la red ALUX.",
+        "scope": "Aquí nada sale a internet. El sitio web es solo un dibujo. El código Tolang sí se ejecuta de verdad, aquí mismo, en Loopuff: recibe una puntuación y termina. La página para escribir la puntuación habría que hacerla aparte, también con Tolang.",
+        "boxes": [
+          "Récord",
+          "Puntos nuevos"
+        ]
+      },
+      "practice": "Escribe el tuyo",
+      "back": "Para qué sirve cada símbolo",
+      "comma": ", "
     }
   }
 }
