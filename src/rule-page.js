@@ -36,23 +36,26 @@ export const rulePages = {
     tell(source) {
       const told = runTeam(source), marks = [];
       let at = 0;
-      for (const step of told.plan?.steps || []) { if (step.kind !== 'rest') marks.push({from: at, until: at + step.length, start: step.start, kind: step.kind, value: step.value ?? step.values?.join(' + '), seat: step.seat}); at += step.length; }
+      for (const step of told.plan?.steps || []) { if (step.kind !== 'rest') marks.push({from: at, until: at + step.length, start: step.start, kind: step.kind, value: step.value, values: step.values, count: step.count, seat: step.seat}); at += step.length; }
       return {...told, marks, length: at};
     },
-    // Before a run everybody already sits there with the letter they are going to send.
-    rest: (draft, id) => { const told = runTeam(draft); return told.plan ?? runTeam(teamPrograms[id]).plan; },
+    // Before a run everybody already sits there with the letter they are going to send;
+    // a program that cannot run yet leaves the picture as it was.
+    rest: (draft, before) => { const told = runTeam(draft); return told.outcome === 'error' ? before : told.plan; },
+    people: (t, program, plan) => ['left', 'mid', 'right'].map(seat => plan?.steps[0].seats[seat] ? program.who[seat] ?? t.other : ''),
     paint(ctx, images, told, at, clock, draft, still, rest) {
-      paintTeam(ctx, images, told?.plan ?? rest, told?.plan ? at : 0, clock);
+      paintTeam(ctx, images, told && told.outcome !== 'error' ? told.plan : rest, told?.plan ? at : 0, clock);
       return told ? told.marks.filter(mark => mark.kind === 'log' && mark.from <= at).map(mark => mark.value) : [];
     },
-    beat: (t, mark, program) => prose(t.beats[mark.kind], {who: program.who[mark.seat], value: mark.value}),
+    beat: (t, mark, program) => prose(t.beats[mark.count === 1 ? 'waitOne' : mark.kind], {who: program.who[mark.seat] ?? t.other, value: mark.values?.join(t.and) ?? mark.value}),
     ending(t, told, program) {
-      const who = seat => program.who[seat], lines = [];
-      if (!told.plan && told.source.trim()) lines.push(prose(t.ends[told.printed.length ? 'plain' : told.outcome === 'waiting' ? 'plainWaiting' : 'nothing'], {value: told.printed.join(', ')}));
+      const who = seat => program.who[seat] ?? t.other, lines = [];
+      if (!told.plan && ['done', 'waiting'].includes(told.outcome)) lines.push(prose(t.ends[told.outcome === 'done' ? 'plain' : 'plainWaiting'], {value: told.printed.join(', ')}));
       else {
         lines.push(prose(t.ends[told.outcome], {value: told.outcome === 'unread' ? told.left : told.value, who: who(told.outcome === 'waiting' ? told.idle[0] : told.speaker)}));
         if (told.outcome === 'done') for (const seat of told.idle) lines.push(prose(t.ends.idle, {who: who(seat)}));
       }
+      if (['done', 'waiting'].includes(told.outcome) && told.left) lines.push(prose(t.ends.left, {value: told.left}));
       return join(lines);
     },
     label: (t, told) => told?.outcome === 'error' ? t.scene.error : t.scene.team,
@@ -60,11 +63,11 @@ export const rulePages = {
 };
 
 export function mountRulePage(root, {page, text: t, common: c, errors, links = [], foot = '', model = {}, reduced = {matches: false}, save = () => {}}) {
-  const kind = rulePages[page], programs = kind.programs, ids = Object.keys(programs), drafts = model.drafts ??= {...programs}, ran = model.ran ??= [];
+  const kind = rulePages[page], programs = kind.programs, ids = Object.keys(programs), drafts = model.drafts ??= {}, ran = model.ran ??= [];
   // `limit` is where a run holds still until the next step is asked for.
-  let id = model.id ??= ids[0], told = null, began = null, limit = Infinity, settled = false, disposed = false, loaded = false, raf = 0, drawn = -1, said = '', rest0 = null;
-  const el = selector => root.querySelector(selector), copy = () => t.programs[id];
-  const images = loadScene(() => { loaded = true; drawn = -1; frame(performance.now()); });
+  let id = model.id ??= ids[0], told = null, began = null, limit = Infinity, settled = false, disposed = false, loaded = false, raf = 0, drawn = -1, said = '', rest0 = null, offset = 0, tried = false;
+  const el = selector => root.querySelector(selector), copy = () => t.programs[id], source = () => drafts[id] ?? programs[id], keep = text => { if (text === programs[id]) delete drafts[id]; else drafts[id] = text; };
+  const images = loadScene(() => { loaded = true; drawn = -1; if (told) began = performance.now() - offset; frame(performance.now()); });
 
   const ending = () => told.outcome !== 'error' ? kind.ending(t, told, copy())
     : told.code === 'name' ? prose(t.ends.missing, {line: told.line, name: told.name})
@@ -81,53 +84,60 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
     const failed = told.outcome === 'error';
     mark(failed ? told.line - 1 : -1, failed); if (failed) reveal(told.line - 1);
     say(ending());
-    el('[data-rule-try]').hidden = told.source !== programs[id];
+    tried = true; el('[data-rule-try]').hidden = false;
     stepText(t.step);
-    el('canvas').setAttribute('aria-label', kind.label(t, told, drafts[id]));
+    el('canvas').setAttribute('aria-label', kind.label(t, told, source()));
   }
   function frame(now) {
     if (disposed) return;
-    // Without its pictures the page still says how the run ended.
-    if (!loaded) { if (told && !settled) { showOutput(told.printed); finish(); } return; }
+    // A run begins once the pictures have come, or have failed to.
+    if (!loaded) return;
     const at = began === null ? null : Math.min(reduced.matches ? Infinity : now - began, limit), end = at !== null && at >= told.length;
-    const shown = kind.paint(el('canvas').getContext('2d'), images, told, end ? Infinity : at, reduced.matches ? 0 : now, drafts[id], reduced.matches, rest0);
+    // At a stop the step that just ended stays on show, not the first moment of the next.
+    const view = at === null || at < limit ? at : limit - 1;
+    const shown = kind.paint(el('canvas').getContext('2d'), images, told, view, reduced.matches ? 0 : now, source(), reduced.matches, rest0);
     showOutput(end ? told.printed : shown);
     if (!told || settled) return;
     if (end) { finish(); return; }
-    // At a stop the step that just ended stays on show.
-    const beat = told.marks.findLast(item => item.from <= Math.max(0, at - (at === limit ? 1 : 0)));
+    const beat = told.marks.findLast(item => item.from <= Math.max(0, view));
     mark(beat ? lineOf(beat.start) : -1);
     if (beat) say(kind.beat(t, beat, copy()));
   }
   // Pixel art moves in steps; twelve pictures a second is its natural pace.
   function tick(now) { if (disposed) return; raf = requestAnimationFrame(tick); const beat = Math.floor(now / 80); if (beat === drawn || document.hidden) return; drawn = beat; frame(now); }
-  function begin() { const source = drafts[id]; told = kind.tell(source); began = performance.now(); limit = Infinity; settled = false; if (!ran.includes(id)) ran.push(id); save(); marks(); }
+  function begin() {
+    told = kind.tell(source()); offset = 0; began = performance.now(); limit = Infinity; settled = false; people(told.outcome === 'error' ? rest0 : told.plan);
+    // A program of the page may be meant to fail; of the reader's own only one that does something counts.
+    if (!ran.includes(id) && (told.source === programs[id] || !['error', 'nothing'].includes(told.outcome))) { ran.push(id); save(); marks(); }
+  }
   function rest() {
-    told = null; began = null; limit = Infinity; settled = false; mark(-1); rest0 = kind.rest?.(drafts[id], id);
-    say(prose(drafts[id] === programs[id] ? copy().predict : t.ready));
-    el('[data-rule-try]').hidden = true; stepText(t.step);
-    el('[data-rule=reset]').hidden = drafts[id] === programs[id];
-    el('canvas').setAttribute('aria-label', kind.label(t, null, drafts[id])); frame(performance.now());
+    told = null; began = null; limit = Infinity; settled = false; mark(-1); rest0 = kind.rest?.(source(), rest0); people(rest0);
+    say(prose(source() === programs[id] ? copy().predict : t.ready));
+    el('[data-rule-try]').hidden = !tried; stepText(t.step);
+    el('[data-rule=reset]').hidden = source() === programs[id];
+    el('canvas').setAttribute('aria-label', kind.label(t, null, source())); frame(performance.now());
   }
   /** Plays up to the end of the next step and holds there; after the last one the run ends. */
   function step() {
     const fresh = began === null || settled;
     if (fresh) begin();
     // Asked again while a step is still moving, it goes straight on to the one after.
-    const passed = fresh ? -1 : limit === Infinity ? performance.now() - began : limit;
+    const now = performance.now(), passed = fresh ? -1 : limit === Infinity ? now - began : limit;
     const next = told.marks.find(item => item.until > passed + 1), last = !next || next === told.marks.at(-1);
-    began = performance.now() - (next?.from ?? told.length); limit = last ? Infinity : next.until;
-    settled = false; stepText(last ? t.step : t.next); frame(performance.now());
+    // Pressed again during the last step, the run ends.
+    offset = !next || last && !fresh && limit === Infinity && passed > next.from ? told.length : Math.max(next.from, passed);
+    began = now - offset; limit = last ? Infinity : next.until;
+    settled = false; stepText(last ? t.step : t.next); frame(now);
   }
+  const people = plan => { const names = el('.rule-names'); names.hidden = !kind.people || !plan; if (names.hidden) return; const [left, mid, right] = kind.people(t, copy(), plan), box = index => plan.names[index] ? `<li><code>${esc(plan.names[index])}</code></li>` : '<li></li>', who = name => `<li dir="auto">${esc(name)}</li>`; names.innerHTML = who(left) + box(0) + who(mid) + box(1) + who(right); };
   function marks() { for (const button of root.querySelectorAll('[data-program]')) { const done = ran.includes(button.dataset.program); button.toggleAttribute('data-done', done); button.querySelector('.sr-only').hidden = !done; } }
-  const rows = () => Math.max(5, Math.min(12, drafts[id].split('\n').length + 1));
+  const rows = () => Math.max(5, Math.min(12, source().split('\n').length + 1));
   function show() {
     for (const button of root.querySelectorAll('[data-program]')) button.setAttribute('aria-pressed', String(button.dataset.program === id));
     el('.rule-title').textContent = copy().rule;
     el('[data-rule-try]').innerHTML = prose(copy().try);
-    const names = el('.rule-names'); if (copy().who) names.innerHTML = ['left', 'mid', 'right'].map(seat => `<li>${esc(copy().who[seat] ?? '')}</li>`).join(''); names.hidden = !copy().who;
-    const editor = el('#rule-source'); editor.value = drafts[id]; editor.rows = rows();
-    rest();
+    const editor = el('#rule-source'); editor.value = source(); editor.rows = rows();
+    tried = false; rest();
   }
 
   // The mark sits behind the text, so it moves with it.
@@ -144,14 +154,14 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
   show(); marks();
   if (!reduced.matches) raf = requestAnimationFrame(tick);
 
-  const input = event => { if (event.target.id !== 'rule-source') return; drafts[id] = event.target.value; event.target.rows = rows(); save(); rest(); };
+  const input = event => { if (event.target.id !== 'rule-source') return; keep(event.target.value); event.target.rows = rows(); save(); rest(); };
   const see = () => el('canvas').scrollIntoView({block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth'});
   const submit = event => { if (event.target.id !== 'rule-form') return; event.preventDefault(); begin(); stepText(t.step); frame(performance.now()); see(); };
   const click = event => {
     const program = event.target.closest('[data-program]')?.dataset.program, action = event.target.closest('[data-rule]')?.dataset.rule;
-    if (program) { id = model.id = program; save(); show(); }
+    if (program) { id = model.id = program; rest0 = null; save(); show(); }
     if (action === 'step') step();
-    if (action === 'reset') { drafts[id] = programs[id]; save(); show(); el('#rule-source').focus({preventScroll: true}); }
+    if (action === 'reset') { delete drafts[id]; save(); show(); el('#rule-source').focus({preventScroll: true}); }
   };
   root.addEventListener('scroll', slide, true); root.addEventListener('input', input); root.addEventListener('submit', submit); root.addEventListener('click', click);
   return {dispose() { disposed = true; cancelAnimationFrame(raf); root.removeEventListener('scroll', slide, true); root.removeEventListener('input', input); root.removeEventListener('submit', submit); root.removeEventListener('click', click); }};
@@ -160,4 +170,4 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
 const checked = {pet: '200 / 200', site: '523 / 527'};
 /** What the TVM page says about the official machine. */
 export const tvmFoot = t => `<h2>${esc(t.checked.title)}</h2><p>${esc(t.checked.runner)}</p><dl>${['pet', 'site'].map(key => `<div><dt>${esc(t.checked[key])}</dt><dd><bdi dir="ltr">${checked[key]}</bdi></dd></div>`).join('')}</dl><h2>${esc(t.where.title)}</h2><p>${esc(t.where.text)}</p>`;
-export const agentFoot = t => `<h2>${esc(t.source.title)}</h2><p>${esc(t.source.text)}</p><p>${esc(t.source.own)}</p>`;
+export const agentFoot = t => `<h2>${esc(t.source.title)}</h2><p>${prose(t.source.text)}</p><p>${esc(t.source.own)}</p>`;

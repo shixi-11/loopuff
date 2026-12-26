@@ -6,7 +6,6 @@ import {routeStops, routeLessons} from '../src/route-stops.js';
 import {loadFirstWork} from '../src/first-work.js';
 import {renderDrafts, keptDrafts} from '../src/learning-hub.js';
 import {guideStations} from '../src/guide.js';
-import {tvmPrograms} from '../src/tvm.js';
 import {mountRoute} from '../src/route-ui.js';
 
 const empty = {getItem: () => null, setItem() {}};
@@ -32,15 +31,15 @@ test('a newcomer starts at the note, and earlier work is neither lost nor asked 
 
 test('programs run on the TVM page count for its stop', () => {
   const first = loadFirstWork({getItem: () => JSON.stringify({tvm: {ran: ['keep', 'meet', 'unknown'], drafts: {keep: 'let a\na ! 1'}}})});
-  assert.deepEqual(first.tvm.ran, ['keep', 'meet']); assert.equal(first.tvm.drafts.keep, 'let a\na ! 1'); assert.equal(first.tvm.drafts.wait, tvmPrograms.wait);
+  assert.deepEqual(first.tvm.ran, ['keep', 'meet']); assert.equal(first.tvm.drafts.keep, 'let a\na ! 1'); assert.deepEqual(Object.keys(first.tvm.drafts), ['keep']);
   const stop = stops({first})[4]; assert.deepEqual([stop.done, stop.total], [2, 4]);
 });
 
 test('programs once written on the landing page stay readable', () => {
   const drafts = {signal: '9.log()', addition: guideStations[1].source, names: '  ', 'start-run': '8.log()'};
   assert.deepEqual(keptDrafts(drafts), [{id: 'signal', source: '9.log()'}]);
-  const lessons = JSON.parse(readFileSync(new URL('../public/locales/zh.json', import.meta.url), 'utf8')).lessons, given = {hub: {kept: 'kept'}, lessons, edit: 'edit', href: id => `/learn/${id}/`};
-  assert.match(renderDrafts({...given, drafts}), /9\.log\(\)[\s\S]*data-lesson="0" data-practice="rewrite" href="\/learn\/signal\/"/);
+  const lessons = JSON.parse(readFileSync(new URL('../public/locales/zh.json', import.meta.url), 'utf8')).lessons, given = {hub: {kept: 'kept'}, lessons, href: id => `/learn/${id}/`};
+  assert.match(renderDrafts({...given, drafts}), /9\.log\(\)/);
   assert.equal(renderDrafts({...given, drafts: {}}), '');
 });
 

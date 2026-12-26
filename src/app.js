@@ -330,7 +330,7 @@ function renderDialog(){
     $('learning-content').innerHTML='<div id="guide-hub"></div><div id="guide-route"></div>';
     $('guide-hub').innerHTML=renderHub({hub:messages.learningHub,paths:messages.learningPaths,output:messages.guideStudio.output,ui:messages.ui,stop:firstStop(guideModel.drafts,firstWork()),href:view=>routeUrl(location.href,lang,view).pathname});
     guideRoute=mountRoute($('guide-route'),{...routeOptions((href,view)=>{history.pushState(null,'',href);guideView=view;move('guide');}),embedded:true});
-    $('guide-route').insertAdjacentHTML('beforeend',renderDrafts({hub:messages.learningHub,lessons:messages.lessons,drafts:guideModel.drafts,edit:messages.rewrite.guide,href:id=>learningRouteUrl(location.href,lang,'lesson',id)}));
+    $('guide-route').insertAdjacentHTML('beforeend',renderDrafts({hub:messages.learningHub,lessons:messages.lessons,drafts:guideModel.drafts,href:id=>learningRouteUrl(location.href,lang,'lesson',id)}));
     return;
   }
   const c=copy(),phase=state.phase;let title='',body='';

@@ -15,7 +15,7 @@ export const firstNumber = source => source.match(/!\s*(-?\d+)/)?.[1] ?? '';
 
 const short = text => text.length > 40 ? `${text.slice(0, 39)}…` : text;
 /** Letters nobody took and the mailboxes somebody still waits at, once the run is over. */
-function remaining(events) {
+export function remaining(events) {
   const letters = [], waits = new Map();
   for (const event of events) {
     if (event.reply) continue;
