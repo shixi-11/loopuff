@@ -1,5 +1,6 @@
 import {pursuitPracticeStarter,checkPursuitPractice,currentPursuitPractice,stagePursuitPractice} from './pursuit-practice.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const prose=value=>esc(value).replace(/`([^`]+)`/g,'<code dir="ltr">$1</code>');
 export function mountPursuitPractice(root,{text:t,errors,model,getWorld,pause,canStage,onStage,mountReplay}){
  const state=model.practice??={source:pursuitPracticeStarter,report:null,confirmation:null,notice:'ready'};
  const el=selector=>root.querySelector(selector);
@@ -22,7 +23,7 @@ export function mountPursuitPractice(root,{text:t,errors,model,getWorld,pause,ca
   const level=state.hintLevel||0,hint=el('[data-pursuit-practice="hint"]');
   hint.textContent=level?t.nextHint:t.hint;hint.disabled=level===3;hint.setAttribute?.('aria-expanded',String(level>0));
   el('[data-pursuit-practice="hideHints"]').hidden=!level;
-  const hints=el('#pursuit-practice-hints');hints.hidden=!level;hints.innerHTML=Array.from({length:level},(_,i)=>`<li>${esc(t['hint'+(i+1)])}</li>`).join('');
+  const hints=el('#pursuit-practice-hints');hints.hidden=!level;hints.innerHTML=Array.from({length:level},(_,i)=>`<li>${prose(t['hint'+(i+1)])}</li>`).join('');
   const result=el('[data-pursuit-practice-result]');
   if(state.report===paintedReport&&state.selected===paintedSelection)return;
   paintedReport=state.report;paintedSelection=state.selected;replay?.dispose();replay=null;
@@ -31,7 +32,7 @@ export function mountPursuitPractice(root,{text:t,errors,model,getWorld,pause,ca
   const item=state.report.cases.find(item=>item.id===state.selected)||state.report.cases[0],observed=item.report.ok?action(item.report.logs):esc(item.report.code==='signals'?t.signalError:errors[item.report.code==='name'?'nameError':item.report.code]||errors.limit);
   const output=item.report.outputs[0],source=state.report.source;
   const trace=output?`<mark>${esc(source.slice(output.start,output.end))}</mark>`:'';
-  result.innerHTML=`<p>${esc(t.samples)}</p><label class="pursuit-practice-situations">${esc(t.situation)}<select id="pursuit-practice-case">${state.report.cases.map(row=>`<option value="${row.id}" data-case="${row.id}"${item.id===row.id?' selected':''}>${esc(t[row.id])} · ${esc(row.matches?t.match:t.different)}</option>`).join('')}</select></label><dl class="pursuit-practice-observation"><div><dt>${esc(t.energy)}</dt><dd><bdi dir="ltr">${item.inputs.energy}</bdi></dd></div><div><dt>${esc(t.obstacle)}</dt><dd><bdi dir="ltr">${item.inputs.obstacle}</bdi></dd></div><div><dt>${esc(t.expected)}</dt><dd>${action([item.expected])}</dd></div><div><dt>${esc(t.observation)}</dt><dd>${observed}</dd></div></dl>${output?`<p>${esc(t.executed)}</p><pre class="pursuit-code-trace" dir="ltr">${trace}</pre>`:''}<div data-practice-replay></div>`;
+  result.innerHTML=`<p>${esc(t.samples)}</p><label class="pursuit-practice-situations">${esc(t.situation)}<select id="pursuit-practice-case">${state.report.cases.map(row=>`<option value="${row.id}" data-case="${row.id}"${item.id===row.id?' selected':''}>${esc(t[row.id])} · ${esc(row.matches?t.match:t.different)}</option>`).join('')}</select></label><dl class="pursuit-practice-observation"><div><dt>${esc(t.energy)}</dt><dd><bdi dir="ltr">${item.inputs.energy}</bdi></dd></div><div><dt>${esc(t.obstacle)}</dt><dd><bdi dir="ltr">${item.inputs.obstacle}</bdi></dd></div><div><dt>${esc(t.expected)}</dt><dd>${action([item.expected])}</dd></div><div><dt>${esc(t.observation)}</dt><dd>${observed}</dd></div></dl>${output?`<pre class="pursuit-code-trace" dir="ltr">${trace}</pre><p>${esc(t.executed)}</p>`:''}<div data-practice-replay></div>`;
   if(item.report.ok)replay=mountReplay?.(el('[data-practice-replay]'),{world:getWorld(),item});
  }
  function input(event){if(event.target.id!=='pursuit-practice-editor'||state.pending)return;state.source=event.target.value;state.report=null;state.confirmation=null;state.notice='changed';paint();}
