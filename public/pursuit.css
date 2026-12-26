@@ -76,3 +76,6 @@
 .pursuit-practice-workbench [data-pursuit-practice-result]{min-width:0}
 @media(max-width:860px){.pursuit-practice-workbench:has([data-pursuit-practice-result]:not(:empty)){display:block}.pursuit-energy{margin:0}}
 @media(max-width:560px){.learning-page .pursuit-page h1{font-size:30px}.pursuit-energy{gap:8px 16px}.pursuit-energy label{grid-template-columns:72px 28px}.pursuit-actions{width:100%}.pursuit-actions .btn{flex:1;padding-inline:8px}.pursuit-actions .btn-main{flex:1 0 100%}.pursuit-controls kbd{display:none}.pursuit-theatre{scroll-margin-top:122px}}
+.learning-page .pursuit-controls [data-pursuit=start]{flex:none;padding-inline:16px}
+.pursuit-actions .pursuit-status{flex:1 1 180px}
+.pursuit-controls>.pursuit-actions:first-child{flex:1 1 320px}
