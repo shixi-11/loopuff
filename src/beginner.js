@@ -1,14 +1,4 @@
-// Explanations describe the existing programs; they never mark a lesson complete.
-export function beginnerConcept(text,id){
- if(!Object.hasOwn(text.concepts,id))throw Error('Unknown beginner concept');
- return text.concepts[id];
-}
-export function guideFirstStep(text,station,report){
- if(!report?.ok)return text.first;
- if(station.id==='signal'&&report.source!==station.source&&report.result.logs.length)
-  return text.result.replace('{value}',report.result.logs.join(', '));
- return text.change;
-}
+// The hint beside the vault's editor, made from the numbers of this round.
 export function vaultFirstStep(text,puzzle,source=puzzle.starter){
  if(puzzle.stage<2&&source!==puzzle.starter)return text.vaultCompare;
  const values={a:puzzle.a,b:puzzle.b,sum:puzzle.a+puzzle.b,total:puzzle.a+puzzle.b+puzzle.c};

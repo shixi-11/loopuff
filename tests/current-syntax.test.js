@@ -13,7 +13,8 @@ import {diagnosticIds} from '../server/diagnostic-format.mjs';
 import {dispatchPuzzle,inspectDispatch,dispatchIds} from '../src/dispatch.js';
 import {boardSource} from '../src/board-code.js';
 import {heistStarter,heistExample} from '../src/heist-strategies.js';
-import {experimentSource} from '../src/causal-experiments.js';
+import {tvmPrograms} from '../src/tvm.js';
+import {teamPrograms} from '../src/team.js';
 import {careStarter,battleStarter,rivals} from '../src/pet.js';
 import {pursuitPracticeStarter,pursuitPracticeSource} from '../src/pursuit-practice.js';
 import {vaultPuzzle} from '../src/vault.js';
@@ -29,7 +30,7 @@ const shown=[
  ...dispatchIds.map(id=>dispatchPuzzle(7,id)).flatMap(item=>[item.starter,item.example,...item.cases.map(sample=>sample.inputCode)]),
  ...[0,1,2].flatMap(stage=>[vaultPuzzle(7,stage),chasePuzzle(stage)]).flatMap(item=>[item.starter,item.example]),
  boardSource,heistStarter,heistExample,careStarter,battleStarter,pursuitPracticeStarter,pursuitPracticeSource,
- experimentSource('function',{a:'3',b:'4'}),experimentSource('join',{a:'3',b:'4',west:true,east:true})
+ ...Object.values(tvmPrograms),...Object.values(teamPrograms)
 ].filter(Boolean);
 
 test('every program shown on the site uses the current writing: one statement a line, no | groups',()=>{
@@ -42,7 +43,6 @@ test('every program shown on the site uses the current writing: one statement a 
 test('programs quoted in the twelve catalogs run and use the current writing',async()=>{
  for(const [locale] of locales){
   const text=JSON.parse(await readFile(new URL(`../public/locales/${locale}.json`,import.meta.url),'utf8'));
-  for(const item of text.guide.filter(item=>item.code)){assert.doesNotMatch(item.code,/[;|]/,locale);assert.doesNotThrow(()=>run(item.code),locale+item.code);}
   const walk=(value,path)=>{if(typeof value==='string')assert.doesNotMatch(value,/then \{ |\belse \{ |\blet \w+;|\{[^{}]*\| \?/,`${locale} ${path}`);else if(value&&typeof value==='object')for(const [key,item] of Object.entries(value))walk(item,`${path}.${key}`);};
   walk(text,'');
  }

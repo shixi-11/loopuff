@@ -11,7 +11,7 @@ test('all home catalogs contain translated sections, six supplied cartridges and
   const c=catalog(locale),urls={play:`/${locale}/play/`,map:`/${locale}/guide/map/`,compare:`/${locale}/guide/compare/`,tvm:`/${locale}/guide/tvm/`};
   const ids=['blocks','tanks','flight','snake','breakout','sokoban'];
   const games=ids.map((id,index)=>({id,title:c.handheld.games[index],art:'',note:c.handheld.short[index],href:urls.play+'?game='+id}));
-  const html=homeSections({text:c.homeExperience,paths:c.learningPaths,guide:{mapLabel:c.learningMap.title,compareLabel:c.firstSteps.compare.title,tvmLabel:c.tvm.title},urls,games});
+  const html=homeSections({text:c.homeExperience,paths:c.learningPaths,guide:{mapLabel:c.academy.map.title,compareLabel:c.firstSteps.compare.title,tvmLabel:c.tvm.title},urls,games});
   assert.deepEqual(shape(c.homeExperience),expected);
   for(const url of Object.values(urls))assert.ok(html.includes(`href="${url}"`));
   for(const game of games){assert.ok(html.includes(`href="${game.href}"`));assert.ok(html.includes(game.title));}

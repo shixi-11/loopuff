@@ -322,56 +322,6 @@
       ]
     }
   ],
-  "guide": [
-    {
-      "title": "Qu’est-ce que la programmation ?",
-      "text": "Programmer, c’est décrire une tâche par des instructions précises. L’ordinateur suit les règles du langage ; il ne devine pas votre intention.",
-      "code": "7.log()",
-      "takeaway": "Ici, l’objectif est d’afficher 7. Changez le nombre et le résultat affiché changera aussi."
-    },
-    {
-      "title": "Comment le code devient action",
-      "text": "Le compilateur lit le code, puis le traduit en instructions que la machine exécute. Le Tolang officiel est compilé en bytecode TVM ; ce site l’exécute avec son propre interpréteur pédagogique, l’écriture est la même, avec moins de fonctionnalités.",
-      "code": "(2 + 3).log()",
-      "takeaway": "Le sens vient de la structure : additionner d’abord, afficher ensuite. Ce jeu n’exécute pas toute la chaîne de compilation Tolang."
-    },
-    {
-      "title": "Les erreurs sont des indices",
-      "text": "Les règles de syntaxe décrivent les formes valides. Une parenthèse manquante rompt cette structure. Un programme valide peut pourtant faire autre chose que ce qui est attendu : afficher 8 est valide, mais ne remplit pas un objectif de 9.",
-      "code": "8.log()",
-      "takeaway": "Rendez d’abord le programme valide, puis vérifiez que son résultat réel répond à la consigne."
-    },
-    {
-      "title": "Pourquoi compter le travail ?",
-      "text": "Des instructions différentes peuvent produire le même résultat en effectuant plus ou moins de travail. Calculer et stocker des données consomme des ressources. Le nombre d’étapes affiché ici n’est qu’un modèle pédagogique.",
-      "code": "5.log()\n(2 + 3).log()",
-      "takeaway": "Les deux affichent 5. Le second nécessite une addition. Ces nombres d’étapes ne permettent pas de prévoir le gas de la TVM ni les frais de transaction."
-    },
-    {
-      "title": "Où Tolang est utilisé",
-      "text": "Tolang sert à écrire des programmes pour le réseau ALUX, exécutés par la TVM. Exécuter du code ici n’envoie aucune transaction.",
-      "code": "7.log()",
-      "takeaway": "Afficher un nombre dans ce jeu n’envoie aucune transaction sur une blockchain. Ces premières notions vous aideront aussi à apprendre d’autres langages de programmation."
-    },
-    {
-      "title": "Choisir et répéter",
-      "text": "Une comparaison produit true ou false. if choisit une branche ; for parcourt une liste ou un intervalle, et while répète tant que sa condition est vraie. En Tolang, and et or évaluent les deux côtés : ils ne protègent donc pas d’une division par zéro située de l’autre côté.",
-      "code": "for dock in [2, 4, 6] { dock.log() }",
-      "takeaway": "Prévoyez les valeurs affichées et le nombre de sorties. Changer le nombre d’itérations peut modifier un plan de déplacement."
-    },
-    {
-      "title": "Renvoyer une valeur ou répondre",
-      "text": "sync fn avec return value produit un résultat via la pile d’appels. return ! value envoie une réponse de fonction. Écrivez le retour explicitement : une fonction ne renvoie pas automatiquement sa dernière expression. L’absence de réponse peut laisser l’appelant en attente.",
-      "code": "fn boost(load) { return ! (load + 2) }\nboost(5).log()",
-      "takeaway": "Fournir moins d’arguments peut créer une fonction partiellement appliquée. En fournir trop ne crée pas de paramètres supplémentaires."
-    },
-    {
-      "title": "Coordonner des messages",
-      "text": "let parcel crée un nom de communication. ! envoie et ? reçoit. Une réception conjointe utilise & pour attendre l’arrivée de tous les messages nécessaires. La réception peut être écrite avant l’envoi : elle attend le message. Quand plusieurs choses se passent en même temps, l’ordre des sorties n’est pas garanti.",
-      "code": "let a, b\na ! 4\nb ! 6\n?(x <- a & y <- b) (x + y).log()",
-      "takeaway": "S’il manque un message, la réception reste en attente. Utilisez une réception conjointe lorsque la suite du travail nécessite les deux valeurs."
-    }
-  ],
   "assessment": {
     "title": "Évaluation du code",
     "intro": "Écrivez seul un programme complet. Gagnez des points en l’exécutant, en obtenant la sortie attendue et en respectant les consignes. Vous pouvez le modifier et le soumettre à nouveau à tout moment.",
@@ -764,94 +714,8 @@
     "diagnosticChoice": "Conservez le brouillon choisi avec son envoi et son historique d'indices. Les séries d'entrées différentes sont sélectionnées en bloc."
   },
   "guideStudio": {
-    "tag": "Premier spatioport · Poste de signalisation",
-    "title": "Changez une ligne. Observez le résultat.",
-    "intro": "Faites une prédiction, puis exécutez le programme. Chaque valeur inscrite dans le journal apparaît sur une balise devant vous.",
-    "beginner": "Reprendre depuis le début",
-    "experienced": "Je sais programmer · Comparer les langages",
-    "map": "Choisir une notion de programmation",
-    "scene": "Fenêtre d'observation",
-    "sceneRule": "Chaque entrée du journal allume une balise",
     "output": "Sortie réelle",
-    "editor": "Votre code",
-    "reset": "Rétablir l'exemple",
-    "run": "Exécuter le code",
-    "predict": "Prédisez le résultat avant l'exécution.",
-    "previous": "Sortie précédente",
-    "next": "Sortie suivante",
-    "replay": "Rejouer la sortie",
-    "ready": "Pas encore exécuté.",
-    "error": "Le programme n'a pas pu s'exécuter",
-    "noOutput": "Le programme s'est terminé sans sortie. Essayez d'ajouter .log().",
-    "frame": "Sortie",
-    "sourceStep": "Quel code a produit cette sortie ?",
-    "practice": "Écrire le vôtre",
-    "background": "À propos de Tolang et de la TVM",
-    "stations": [
-      {
-        "title": "Sortie",
-        "prompt": "Envoyez un nombre au poste. Prédisez ce que produira 7.log().",
-        "try": "Remplacez 7 par un nombre de votre choix, puis relancez le programme. Qu'est-ce qui change ?",
-        "meaning": ".log() écrit cette valeur dans le journal. Ici, les balises affichent le journal ; y écrire ne déplace pas automatiquement un personnage."
-      },
-      {
-        "title": "Calcul",
-        "prompt": "Deux cargaisons contiennent 2 et 3 unités. Additionnez-les avant d'envoyer le total.",
-        "try": "Changez un seul nombre pour obtenir un total de 9.",
-        "meaning": "L'expression entre parenthèses est évaluée avant que son résultat soit inscrit dans le journal."
-      },
-      {
-        "title": "Noms",
-        "prompt": "Nommez une cargaison n, puis calculez le total après l'ajout de deux unités.",
-        "try": "Changez la valeur liée à n et observez la nouvelle sortie.",
-        "meaning": "Un nom permet aux expressions suivantes de désigner une valeur. Une modification invalide l'ancienne sortie ; relancez le programme pour voir le nouveau résultat."
-      },
-      {
-        "title": "Choix",
-        "prompt": "Si fuel est supérieur à 4, envoyez le signal 1. Sinon, envoyez le signal 2.",
-        "try": "Donnez à fuel la valeur 4, puis 5. Quelle branche s'exécute à la limite ?",
-        "meaning": "if choisit une branche selon une condition. Ici, seule la branche choisie inscrit une valeur dans le journal."
-      },
-      {
-        "title": "Répétition",
-        "prompt": "Activez les balises 2, 4 et 6 dans l'ordre. Prédisez s'il y aura une sortie ou trois.",
-        "try": "Ajoutez un nombre à la liste, puis utilisez les flèches pour examiner chaque sortie.",
-        "meaning": "for prend les valeurs successives de la liste. La même expression de sortie s'exécute plusieurs fois : la mise en évidence désigne donc le même code."
-      },
-      {
-        "title": "Fonctions",
-        "prompt": "Donnez un nom à une façon de réunir deux cargaisons, puis appelez-la avec 3 et 4.",
-        "try": "Changez un argument pour obtenir le résultat 10.",
-        "meaning": "Cet exemple utilise sync fn et un return ordinaire pour transmettre une valeur calculée à l'appelant avant de l'inscrire dans le journal."
-      },
-      {
-        "title": "Réponses",
-        "prompt": "Comparez avec le poste précédent : return ! envoie une réponse, et les instructions suivantes peuvent encore s'exécuter.",
-        "try": "Changez la valeur de réponse et examinez le journal, puis distinguez réponse et sortie dans l'exercice en autonomie.",
-        "meaning": "Quitter une fonction en renvoyant une valeur et envoyer une réponse sont deux actions différentes. Remplacer une réponse par un return ordinaire change le sens du programme."
-      },
-      {
-        "title": "Coordination",
-        "prompt": "Deux rapports arrivent sur des canaux distincts. Une réception conjointe attend les deux valeurs avant de les combiner.",
-        "try": "Changez la valeur d'un message et vérifiez qu'elle contribue au total.",
-        "meaning": "La combinaison a besoin des données des deux réceptions. L'ordre présenté ici ne représente pas tous les ordonnancements concurrents possibles."
-      }
-    ],
-    "prediction": {
-      "label": "Ma prédiction (facultatif)",
-      "help": "Écrivez une valeur par ligne, dans l'ordre des sorties. Exécutez ensuite votre code pour comparer.",
-      "silent": "Je ne prévois aucune sortie",
-      "ready": "Notez une prédiction ou lancez directement le programme pour explorer.",
-      "matched": "La sortie complète correspond à votre prédiction.",
-      "different": "La première différence se trouve à la sortie {number}.",
-      "expected": "Votre prédiction",
-      "actual": "Sortie réelle",
-      "absent": "Aucune valeur",
-      "error": "Corrigez l'erreur du programme, puis relancez-le pour comparer.",
-      "waiting": "Certaines opérations sont encore en attente. Comparez à nouveau lorsqu'elles seront terminées.",
-      "changed": "Votre prédiction a changé. Relancez le programme pour la comparer au code.",
-      "silentMatched": "Comme prévu, ce programme se termine sans inscrire de valeur dans le journal."
-    }
+    "noOutput": "Le programme s'est terminé sans sortie. Essayez d'ajouter .log()."
   },
   "pursuit": {
     "title": "Poursuite en ville",
@@ -944,34 +808,6 @@
     }
   },
   "learningMap": {
-    "title": "Carte des notions de programmation",
-    "tag": "Trouvez votre point de départ",
-    "intro": "Partez d'un signal de sortie et découvrez comment s'articulent décisions, boucles, fonctions et messages. Choisissez une notion, suivez ses bases ou passez directement à un exercice en autonomie.",
-    "compare": "Comparer avec d'autres langages",
-    "completed": "Exercice terminé",
-    "available": "Libre à explorer",
-    "arrows": "Les liens indiquent un ordre d'apprentissage suggéré",
-    "scroll": "Faites défiler la carte horizontalement. Toutes les notions sont accessibles ; vous n'avez pas à les débloquer dans l'ordre.",
-    "lanes": [
-      "Valeurs et calculs",
-      "Conditions et boucles",
-      "Fonctions et réponses",
-      "Messages et coopération"
-    ],
-    "selected": "Votre notion choisie",
-    "before": "Bases utiles",
-    "after": "À utiliser dans",
-    "first": "Commencez ici. Aucune expérience en programmation n'est nécessaire.",
-    "transfer": "Appliquez ces idées à des tâches concrètes dans l'aire de jeux.",
-    "practice": "Apprendre avec l'exercice",
-    "tryDirect": "Essayer en autonomie",
-    "start": "Commencer par : {concept}",
-    "progressNote": "Les repères indiquent les exercices d'apprentissage terminés. Pour vérifier votre compréhension, essayez un exercice en autonomie.",
-    "example": "À quoi cela ressemble dans le code",
-    "run": "Exécuter l'exemple",
-    "ready": "Exécutez ce programme pour voir ce qu'il produit réellement.",
-    "error": "Le programme ne s'est pas terminé",
-    "noOutput": "Le programme s'est exécuté sans sortie.",
     "nodes": {
       "signal": "Sortie et appels de méthodes",
       "addition": "Entiers et calculs",
@@ -1370,117 +1206,24 @@
     }
   },
   "beginner": {
-    "foundation": "Programmer, c’est dire à un ordinateur quoi faire.",
-    "intro": "Les programmes s’écrivent en Tolang et s’exécutent directement dans la page.",
-    "more": "Choisissez une notion et essayez",
-    "reading": "Comment lire cet exemple",
-    "first": "Commencez par choisir Exécuter le code et regardez ce que l’ordinateur affiche.",
-    "change": "Changez maintenant un nombre dans le code et exécutez-le de nouveau. Le résultat change-t-il ?",
-    "result": "Votre code actuel a affiché : {value}.",
-    "mapStart": "Jamais programmé ? Commencez par une petite expérience",
-    "mapIntro": "Passez d’abord par l’introduction et faites afficher un nombre à l’ordinateur. Explorez ensuite ces notions. Les lignes proposent un ordre d’apprentissage, mais vous restez libre de choisir.",
-    "mapGo": "Commencer par afficher un nombre",
-    "mapMeaning": "Qu’est-ce que cela veut dire ?",
-    "vaultFirst": "Pour cette serrure, ne changez qu’une chose : remplacez 0 dans le code par {b}. ({a} + {b}) additionne les deux nombres ; .log() transmet le résultat à la serrure.",
-    "vaultNames": "energy est le nom que vous donnez à un nombre, pas la réponse à saisir. let energy = {a} signifie que les utilisations suivantes de energy désignent {a}. Remplacez 0 dans energy + 0 par {b} et exécutez de nouveau.",
-    "vaultOrder": "Chaque .log() envoie un nombre. Utilisez-en trois pour afficher {a}, {sum}, puis {total}. Vous pouvez les calculer avec des additions ou trouver une autre solution correcte.",
     "concepts": {
       "signal": {
-        "term": "Sortie : afficher un résultat",
-        "meaning": "Le résultat d’un calcul n’est pas toujours visible. Le faire afficher s’appelle produire une sortie.",
         "read": "7 est le nombre à afficher, .log() le sort."
       },
       "addition": {
-        "term": "Calcul : laisser l’ordinateur faire l’opération",
-        "meaning": "Si vous avez deux provisions et que vous en récupérez trois autres, laissez l’ordinateur calculer le total.",
         "read": "+ additionne des nombres. (2 + 3) calcule d’abord 5, puis .log() affiche 5. Les parenthèses regroupent ce calcul."
       },
       "names": {
-        "term": "Noms : nommer une valeur",
-        "meaning": "Donnez un nom à un nombre pour pouvoir le réutiliser sans répéter ce nombre partout.",
         "read": "let n = 5 donne au nombre 5 le nom n. Ensuite, n + 2 signifie 5 + 2. Vous pouvez choisir un autre nom, mais utilisez-le de façon cohérente."
       },
-      "leap": {
-        "term": "Distance : calculer de combien le serpent avance",
-        "meaning": "Un jeu peut lire un nombre produit par votre programme et faire avancer le serpent d’autant de cases.",
-        "read": "Calculez la distance, puis affichez-la avec .log(). C’est le jeu qui déplace le serpent ; .log() se contente d’enregistrer le nombre."
-      },
-      "comparison": {
-        "term": "Comparaison : vérifier s’il y en a assez",
-        "meaning": "Une comparaison, comme vérifier si le carburant dépasse un minimum, donne une réponse par oui ou par non.",
-        "read": "> signifie supérieur à. 6 > 4 vaut true ; 4 > 4 vaut false. true et false représentent oui et non."
-      },
       "branch": {
-        "term": "Conditions : choisir selon la situation",
-        "meaning": "Partir si le carburant suffit, sinon se ravitailler : une condition permet à l’ordinateur de choisir quoi faire.",
         "read": "let fuel = 6 donne la valeur 6 à fuel. if vérifie fuel > 4. Si c’est vrai, le code après then s’exécute ; sinon, c’est celui après else. Cet exemple affiche 1 ou 2."
-      },
-      "repeat": {
-        "term": "Répétition : refaire la même chose plusieurs fois",
-        "meaning": "Envoyez des rapports à plusieurs endroits sans réécrire les mêmes instructions à chaque fois.",
-        "read": "[2, 4, 6] est une liste de trois nombres. for en prend un à la fois, lui donne temporairement le nom dock et exécute dock.log() entre les accolades. Il affiche 2, 4, puis 6."
-      },
-      "counter": {
-        "term": "Compteur : répéter en vérifiant une condition",
-        "meaning": "Comme pour parcourir une liste de vérifications avant le décollage, comptez au fur et à mesure et arrêtez-vous quand vous en avez fait assez.",
-        "read": "while vérifie sa condition avant chaque répétition et ne recommence que si elle est vraie. Le compteur doit évoluer, sinon la répétition risque de ne jamais s’arrêter."
-      },
-      "function": {
-        "term": "Fonctions : nommer des instructions réutilisables",
-        "meaning": "Faites d’un calcul, comme l’addition de deux nombres, un outil nommé que vous pouvez réutiliser avec d’autres nombres.",
-        "read": "sync fn combine(a, b) définit une fonction synchrone qui reçoit deux nombres, appelés temporairement a et b. combine(3, 4) lui transmet 3 et 4. return a + b renvoie 7 à l’endroit de l’appel, puis load.log() l’affiche."
-      },
-      "reply": {
-        "term": "Réponses : renvoyer un résultat",
-        "meaning": "Demandez à une autre partie du programme d’effectuer une tâche, attendez sa réponse, puis utilisez-la.",
-        "read": "fn boost(load) reçoit un nombre. return ! renvoie le résultat calculé sous forme de réponse. À la différence d’un return ordinaire, l’envoi d’une réponse peut laisser les instructions suivantes de la fonction s’exécuter."
-      },
-      "message": {
-        "term": "Messages : transmettre des données ailleurs",
-        "meaning": "Comme pour envoyer un billet indiquant une quantité, une partie envoie un nombre et une autre le traite après l’avoir reçu.",
-        "read": "! envoie un message. Dans une réception, <- indique d’où vient la valeur. Le nombre reçu porte un nom que les calculs suivants peuvent utiliser."
-      },
-      "join": {
-        "term": "Coordination : attendre les deux messages",
-        "meaning": "Pour calculer un total à partir de deux lieux, attendez les deux rapports avant de les traiter ensemble.",
-        "read": "west ! 4 et east ! 6 envoient 4 et 6. ?(a <- west & b <- east) exige un nombre de chaque côté avant de faire l’addition qui suit. S’il en manque un, le programme attend."
-      },
-      "coordination": {
-        "term": "Composition : relier les notions apprises",
-        "meaning": "Attendez les rapports, calculez leur total avec une fonction, puis utilisez ce total pour choisir une action. Assemblez de petites étapes pour former un programme.",
-        "read": "Repérez d’abord d’où viennent les données, puis comment elles sont utilisées dans le calcul et enfin comment une condition choisit le résultat à afficher. Suivez ce chemin étape par étape."
       }
     },
+    "vaultFirst": "Pour cette serrure, ne changez qu’une chose : remplacez 0 dans le code par {b}. ({a} + {b}) additionne les deux nombres ; .log() transmet le résultat à la serrure.",
+    "vaultNames": "energy est le nom que vous donnez à un nombre, pas la réponse à saisir. let energy = {a} signifie que les utilisations suivantes de energy désignent {a}. Remplacez 0 dans energy + 0 par {b} et exécutez de nouveau.",
+    "vaultOrder": "Chaque .log() envoie un nombre. Utilisez-en trois pour afficher {a}, {sum}, puis {total}. Vous pouvez les calculer avec des additions ou trouver une autre solution correcte.",
     "vaultCompare": "Exécutez le code, puis comparez les nombres reçus par la serrure à l’objectif. Les bons nombres dans le bon ordre l’ouvrent."
-  },
-  "causalExperiments": {
-    "functionTitle": "À vous d’essayer : donner deux nombres aux mêmes instructions",
-    "functionIntro": "Transmettez deux quantités de provisions à un outil de calcul du total nommé combine. Exécutez-le, puis essayez avec deux autres nombres. Les instructions restent les mêmes ; quel résultat revient ?",
-    "joinTitle": "À vous d’essayer : attendre les deux rapports",
-    "joinIntro": "L’ouest et l’est envoient chacun une quantité. Sélectionnez seulement l’ouest et exécutez, puis sélectionnez aussi l’est et recommencez. Quand le programme peut-il calculer le total ?",
-    "separate": "Cet essai exécute l’exemple ci-dessous sans modifier votre code. Chaque expérience repart de zéro.",
-    "first": "Première quantité de provisions",
-    "second": "Seconde quantité de provisions",
-    "west": "Rapport de l’ouest",
-    "east": "Rapport de l’est",
-    "send": "Envoyer ce rapport",
-    "run": "Essayer",
-    "ready": "Choisissez les quantités ou les rapports, puis sélectionnez Essayer.",
-    "invalid": "Saisissez des nombres entiers de 0 à 99.",
-    "arguments": "Nombres transmis",
-    "calculation": "Calcul dans la fonction",
-    "returned": "Résultat renvoyé",
-    "output": "Affichage à l’écran",
-    "returnNote": "Renvoyer un résultat et l’afficher sont deux actions distinctes. Cet exemple utilise .log() en dehors de la fonction pour afficher le résultat reçu.",
-    "sent": "Rapports envoyés",
-    "absent": "Non envoyé",
-    "received": "Les deux rapports reçus ensemble",
-    "waiting": "Le programme attend encore des rapports : rien n’a été affiché lors de cet essai.",
-    "waitingNote": "Un rapport déjà arrivé reste en attente. Le programme ne prélève pas une partie des rapports nécessaires avant de calculer.",
-    "done": "Les deux rapports ont été reçus ensemble et le total a été affiché.",
-    "noOutput": "Aucun affichage",
-    "source": "Voir le code de cette expérience",
-    "changed": "Les réglages ont changé et l’ancien résultat a été effacé. Réessayez pour voir le nouveau résultat."
   },
   "pursuitPractice": {
     "title": "Essayez une règle : sauter quand un obstacle est proche",
@@ -1652,8 +1395,8 @@
         "Écrivez votre propre programme pour de nouvelles entrées et vérifiez si votre approche fonctionne toujours."
       ]
     ],
-    "helpTitle": "Une notion inconnue ?",
-    "help": "Explorez les liens entre les idées sur la carte des notions, ou comparez Tolang à un langage que vous connaissez déjà."
+    "helpTitle": "@@从零学起，或对照着看",
+    "help": "@@没写过代码，就照学习路线一站一站走。会别的语言，可以对照着看 Tolang 怎么写。"
   },
   "teaching": {
     "title": "D’une valeur à un résultat visible",
@@ -2533,42 +2276,7 @@
       }
     },
     "map": {
-      "title": "Parcours d’apprentissage",
-      "intro": "Suivez l’ordre ou commencez par l’étape de votre choix.",
-      "stage": "Étape {n}",
-      "stages": {
-        "note": {
-          "title": "Programmer, c’est quoi ?",
-          "summary": "Écrivez des instructions à Loopy et regardez-le les suivre une par une."
-        },
-        "signs": {
-          "title": "À quoi sert chaque symbole",
-          "summary": "Le point, les parenthèses, le signe égal : enlevez-en un et vous verrez son rôle."
-        },
-        "start": {
-          "title": "La première ligne de code",
-          "summary": "Afficher des nombres, calculer, donner des noms aux valeurs, tester un score, puis choisir une cartouche, se déplacer et tirer avec du code."
-        },
-        "controller": {
-          "title": "Câbler la console",
-          "summary": "La console ne comprend que des nombres. Donnez des ordres avec les numéros d’instruction, puis câblez vous-même les touches."
-        },
-        "build": {
-          "title": "Atelier de jeux",
-          "summary": "Réécrivez en Tolang les véritables règles de six jeux, une à une. Dès qu’une règle est terminée, vous pouvez la tester en jouant."
-        },
-        "arena": {
-          "title": "Arène des stratégies",
-          "summary": "Écrivez des stratégies automatiques, laissez le programme jouer seul, puis affrontez le programme débutant et le programme expert."
-        },
-        "deep": {
-          "title": "Approfondir Tolang",
-          "summary": "Comparaisons, conditions, boucles, fonctions, réponses et messages."
-        }
-      },
-      "done": "Terminé",
-      "next": "Étape suggérée",
-      "enter": "Entrer"
+      "title": "Parcours d’apprentissage"
     }
   },
   "pet": {
@@ -2698,26 +2406,44 @@
   },
   "learningHub": {
     "title": "Écrivez quelques lignes. Regardez l'ordinateur les suivre.",
-    "route": "D’une liste d’instructions aux lettres qu’on envoie et qu’on attend",
-    "can": "À la fin, vous saurez",
-    "beginnerPoints": [
-      "Comprendre ce qu'a fait un programme et trouver vos propres erreurs",
-      "Décrire des règles avec des noms, des calculs et des choix",
-      "Écrire une stratégie qui joue toute seule"
-    ],
-    "advancedPoints": [
-      "Vérifier votre compréhension avec des entrées qui changent",
-      "Combler uniquement ce qui vous manque encore",
-      "Combiner fonctions et messages dans une tâche complète"
-    ],
-    "outcomes": {
-      "start": "Écrire un if / else qui choisit une action différente selon le score.",
-      "controller": "Expliquer pourquoi afficher un nombre fait exécuter l'action correspondante à la console portable.",
-      "build": "Comprendre les règles d'un jeu et les reconstruire en code, une règle après l'autre.",
-      "arena": "Adapter une stratégie automatique à la situation et comparer deux versions au score.",
-      "deep": "Écrire un programme où fonctions et messages travaillent ensemble."
+    "lead": "Les programmes s’écrivent en Tolang et s’exécutent directement dans la page.",
+    "begin": "Mes premières instructions",
+    "route": "@@六站，从写一张纸条开始",
+    "intro": "Suivez l’ordre ou commencez par l’étape de votre choix.",
+    "enter": "Entrer",
+    "kept": "@@以前在这一页写的代码",
+    "stops": {
+      "note": {
+        "title": "Programmer, c’est quoi ?",
+        "summary": "Écrivez des instructions à Loopy et regardez-le les suivre une par une."
+      },
+      "signs": {
+        "title": "À quoi sert chaque symbole",
+        "summary": "Le point, les parenthèses, le signe égal : enlevez-en un et vous verrez son rôle."
+      },
+      "play": {
+        "title": "@@边玩边用",
+        "summary": "@@学过的写法，马上拿去做游戏、比策略。"
+      },
+      "special": {
+        "title": "@@Tolang 特别在哪",
+        "summary": "@@寄信、等信，再和别的语言比一比。"
+      },
+      "tvm": {
+        "title": "Comment la TVM exécute un programme",
+        "summary": "@@写好的代码交给谁执行，一步一步停下来看。"
+      },
+      "agent": {
+        "title": "@@为什么适合 agent",
+        "summary": "@@几个帮手靠寄信分工，改一封信再跑一遍。"
+      }
     },
-    "begin": "Mes premières instructions"
+    "parts": {
+      "start": "La première ligne de code",
+      "lessons": "@@五节小课",
+      "again": "@@想再练一遍",
+      "letters": "@@四节寄信的课"
+    }
   },
   "tvm": {
     "title": "Comment la TVM exécute un programme",
@@ -2728,6 +2454,8 @@
       "La TVM l’exécute"
     ],
     "run": "Exécuter",
+    "step": "@@一步一步看",
+    "next": "@@下一步",
     "picture": "Le programme en marche",
     "ready": "C’est modifié ? Lancez pour voir.",
     "programs": {
@@ -2787,6 +2515,89 @@
       "runner": "Ce site exécute le code avec son propre interpréteur pédagogique, pas avec la TVM. En décembre 2026, nous avons aussi exécuté des programmes du site sur la TVM officielle, sans trouver de différence.",
       "pet": "programmes de soins avec le même résultat",
       "site": "programmes tirés des leçons et des jeux avec la même sortie. Les 4 autres échouent des deux côtés"
+    },
+    "where": {
+      "title": "@@Tolang 用在哪里",
+      "text": "@@ALUX 网络上的程序用 Tolang 写，由 TVM 执行。在这个网站里运行代码，不会发出交易。"
+    }
+  },
+  "agent": {
+    "title": "@@为什么适合 agent",
+    "lead": "@@agent 是会自己做事的程序：你交给它一件事，它做完再告诉你。几个 agent 一起干活，就得分工、等人、守规矩。看看 Tolang 里怎么写。",
+    "run": "@@运行",
+    "step": "@@一步一步看",
+    "next": "@@下一步",
+    "picture": "@@几个帮手干活的画面",
+    "ready": "@@改好了，运行看看。",
+    "programs": {
+      "share": {
+        "name": "@@分工",
+        "who": {
+          "left": "@@查车票",
+          "mid": "@@小环",
+          "right": "@@查住宿"
+        },
+        "rule": "@@各做各的，做完寄信",
+        "predict": "@@两个帮手各查一个价，小环等着算总数。猜猜总数是多少。",
+        "try": "@@把 80 改成 60 再运行。只动了查车票那一行，别人的代码不用改。"
+      },
+      "wait": {
+        "name": "@@等人",
+        "who": {
+          "left": "@@查车票",
+          "mid": "@@小环"
+        },
+        "rule": "@@信没到齐，就先等着",
+        "predict": "@@住宿还没查到，只来了一封信。猜猜小环会不会先算。",
+        "try": "@@在最后加一行 `room ! 120`，信一到齐，小环就算出来了。"
+      },
+      "once": {
+        "name": "@@不抢活",
+        "who": {
+          "left": "@@派活",
+          "mid": "@@帮手甲",
+          "right": "@@帮手乙"
+        },
+        "rule": "@@一封信只归一个帮手",
+        "predict": "@@一件活，两个帮手都在等。猜猜会不会两个都去做。",
+        "try": "@@在最后加一行 `job ! 8`，帮手乙也有活了。"
+      },
+      "limit": {
+        "name": "@@管住钱",
+        "who": {
+          "left": "@@帮手",
+          "mid": "@@小环"
+        },
+        "rule": "@@没给它的信箱，它拿不到",
+        "predict": "@@钱放在 safe 里，帮手只能写信到 ask 要钱，一次最多 100。这次它要 80，猜猜还剩多少。",
+        "try": "@@把 80 改成 300，钱一分不少。再把第 2 行换成 `?(x <- safe) x.log()`，看它能不能自己去拿。"
+      }
+    },
+    "beats": {
+      "send": "@@{who}寄出 {value}。",
+      "receive": "@@{who}收到 {value}。",
+      "wait": "@@{who}等的信还没到齐。",
+      "merge": "@@{who}算出 {value}。",
+      "branch": "@@{who}先比一比，看能不能给。",
+      "log": "@@{who}说：{value}。"
+    },
+    "ends": {
+      "done": "@@做完了，{who}给出的结果是 {value}。",
+      "idle": "@@{who}没有等到信，还在等。",
+      "waiting": "@@{who}还在等，没有乱算。程序没有出错，信到齐了就接着做。",
+      "unread": "@@{value} 还在信箱里，没有人收。",
+      "nothing": "@@没有人寄信，也没有人等信。",
+      "missing": "@@第 {line} 行写了 `{name}`，可是在这里找不到这个名字，所以程序没有开始运行。",
+      "plain": "@@这段程序画不下，结果是 {value}。",
+      "plainWaiting": "@@这段程序画不下，它还在等信。"
+    },
+    "scene": {
+      "team": "@@几只小兽坐在信箱旁边，尾巴上的灯是要寄的信",
+      "error": "@@小兽都坐着没有动，程序没有运行"
+    },
+    "source": {
+      "title": "@@这几条规则从哪来",
+      "text": "@@一封信只会被收走一次，信没到齐就等着，没有名字就用不了，这些都写在 Tolang 官方手册里。手册没有说 Tolang 是专门给 agent 用的，拿来分工是我们的看法。画面里的帮手只是几行代码，没有连着 AI。两个帮手抢一件活时，这里总是先写的那个拿到，在官方的 TVM 上不一定。"
     }
   },
   "firstSteps": {
@@ -3108,11 +2919,11 @@
         "names": [
           "Page",
           "Serveur",
-          "Base de données"
+          "Données"
         ],
         "code": "Voir les deux codes",
         "files": [
-          "Base de données",
+          "Données",
           "Serveur",
           "Page"
         ],

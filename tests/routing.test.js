@@ -52,14 +52,14 @@ test('build emits localized entry points with canonical metadata',async()=>{
     const html=await readFile(new URL(`../dist/${locale}/index.html`,import.meta.url),'utf8');
     assert.ok(html.includes(`https://shixilin.com/games/loopuff/${locale}/`));
     assert.ok(!html.includes('?lang='));
-    for(const suffix of ['levels/','guide/','guide/start/','guide/start/change/','guide/start/strategy/','guide/advance/','guide/compare/','guide/map/','guide/check/','saves/','leaderboard/','play/','play/vault/','play/chase/','play/dispatch/','play/heist/','learn/signal/','learn/names/result/']){
+    for(const suffix of ['levels/','guide/','guide/start/','guide/start/change/','guide/start/strategy/','guide/advance/','guide/compare/','guide/map/','guide/check/','guide/tvm/','guide/agent/','saves/','leaderboard/','play/','play/vault/','play/chase/','play/dispatch/','play/heist/','learn/signal/','learn/names/result/']){
       const page=await readFile(new URL(`../dist/${locale}/${suffix}index.html`,import.meta.url),'utf8');
       assert.ok(page.includes(`https://shixilin.com/games/loopuff/${locale}/${suffix==='levels/'?'play/':suffix}`));
       const navigation=page.match(/<nav id="page-navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];
       const submenu=navigation.match(/id="learning-navigation-panel"[^>]*hidden[^>]*>([\s\S]*?)<\/div>/)?.[1];
-      assert.ok(submenu,'learning submenu starts collapsed');assert.equal((submenu.match(/<a /g)||[]).length,4);
-      assert.equal((navigation.match(/<a /g)||[]).length-4,4,'four main destinations remain');
-      for(const view of ['map','build','pet','tvm'])assert.ok(submenu.includes(`href="./${locale}/guide/${view}/"`),'copyable submenu URL '+view);
+      assert.ok(submenu,'learning submenu starts collapsed');assert.equal((submenu.match(/<a /g)||[]).length,5);
+      assert.equal((navigation.match(/<a /g)||[]).length-5,4,'four main destinations remain');
+      for(const view of ['map','build','pet','tvm','agent'])assert.ok(submenu.includes(`href="./${locale}/guide/${view}/"`),'copyable submenu URL '+view);
       assert.ok(navigation.includes(`href="./${locale}/leaderboard/"`));assert.ok(!navigation.includes('/levels/'));assert.ok(!navigation.includes('course-progress'));
       const base=page.match(/<base href="([^"]+)"/)[1];
       for(const prefix of ['', '/games/loopuff']){

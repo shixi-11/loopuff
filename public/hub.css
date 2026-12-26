@@ -1,5 +1,5 @@
-/* 编程入门 landing page: the way in beside a real program, five stations, then the concepts to try. */
-.hub,#guide-route,.guide-library{max-width:1360px;margin-inline:auto;color:var(--ui-ink)}
+/* 编程入门 landing page: the way in beside a real program, then the six stops. */
+.hub,#guide-route{max-width:1360px;margin-inline:auto;color:var(--ui-ink)}
 .learning-page .hub-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:12px 0}
 .learning-page .hub-hero h1{margin:0 0 12px;font-size:36px;line-height:1.4;color:var(--ui-ink);text-wrap:balance}
 .learning-page .hub-hero-copy>p{margin:0 0 28px;font-size:17px;line-height:1.75;color:var(--ui-muted)}
@@ -23,47 +23,25 @@
 .hub-station:hover{background:#10242d}
 .hub-station:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
 
-/* Eight concepts to try: the program on one side, what it means and prints on the other. */
-.guide-library{margin-top:72px}
-.learning-page .guide-library .guide-catalog{margin:18px 0 0;padding:0;border:0}
-.learning-page .guide-library .guide-concepts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0;overflow:visible}
-.learning-page .guide-library .guide-concepts .pick{display:flex;align-items:center;width:auto;min-width:0;min-height:44px;padding:8px 14px 10px;border:0;border-radius:0;background:#10242d;color:var(--ui-muted);font:15px/1.5 var(--sans);justify-content:center;text-align:center}
-.guide-library .pick::after{display:none}
-.learning-page .guide-library .guide-concepts .pick[aria-pressed=true]{background:#1b3a44;color:#fff0be;box-shadow:inset 0 -4px #ffcc68}
-.learning-page .guide-library .guide-concepts .pick:hover{background:#17323b}
-.library-bench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:28px}
-.library-bench>*{min-width:0}
-.learning-page .library-bench :is(.guide-code,.guide-observation){margin:0;padding:0;border:0;background:none}
-.library-bench :is(p,h3,h4){margin:0}
-.library-bench .guide-code-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:15px;color:var(--ui-muted)}
-.learning-page .library-bench textarea{display:block;width:100%;box-sizing:border-box;margin:0;padding:16px 18px;border:0;border-radius:0;background:#071722;box-shadow:inset 0 2px #050f15;color:var(--ui-ink);font:17px/1.85 var(--mono);resize:vertical}
-.learning-page .library-bench textarea:focus{outline:0;box-shadow:0 0 0 2px #fff0be}
-.library-bench .guide-run-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:16px 0 0}
-.learning-page .library-bench .guide-first-step{flex:1 1 200px;margin:0;padding:0;border:0;background:none;font-size:15px;line-height:1.7;color:var(--ui-muted)}
-.library-bench .guide-prediction{margin:24px 0 0;padding:0;border:0}
-.learning-page .library-bench .guide-prediction summary{min-height:44px;padding:0;line-height:44px;font-size:15px;color:var(--ui-ink)}
-.library-bench #guide-prediction-help{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(--ui-muted)}
-.library-bench .guide-silent{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 0;font-size:14px;color:var(--ui-muted)}
-.learning-page .library-bench h3{margin:0 0 10px;font:400 22px/1.5 var(--display);color:var(--ui-ink)}
-.library-bench .guide-observation>p{font-size:16px;line-height:1.8;color:var(--ui-muted)}
-.learning-page .library-bench .guide-try{margin-top:8px;padding:0;border:0;background:none;color:var(--ui-ink)}
-.library-bench .guide-log-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 10px;padding:0;border:0}
-.library-bench .guide-log-controls h4{font:500 15px/1.6 var(--sans);color:var(--ui-muted)}
-.library-bench .guide-log-controls>div{display:flex;align-items:center;gap:8px}
-.library-bench #guide-frame{min-width:4.5em;text-align:center;font:14px/1 var(--mono);color:var(--ui-muted)}
-.learning-page .library-bench .guide-log{display:flex;flex-wrap:wrap;gap:8px;min-height:40px;margin:0;padding:0;border:0;list-style:none}
-.learning-page .library-bench .guide-log button{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:0 12px;border:0;border-radius:0;background:#4a3516;color:#ffdf9a}
-.learning-page .library-bench .guide-log button[aria-current]{background:#ffcc68;color:#1f1708}
-.library-bench .guide-log button span{display:none}
-.library-bench .guide-log code{font:600 16px/1 var(--mono);color:inherit;background:none}
-.library-bench .guide-observation>.guide-state{margin:8px 0 0;padding:0;font-size:15px}
-.learning-page .library-bench .guide-source{margin:12px 0 0;padding:14px 16px;border:0;background:#071722;font:15px/1.85 var(--mono);white-space:pre;overflow-x:auto}
-.library-bench .guide-source[hidden],.library-bench .guide-forward[hidden]{display:none}
-.library-bench .guide-source mark{padding:3px 0;background:#4a3516;color:#ffdf9a}
-.library-bench .btn-row{margin-top:24px}
-.library-background{max-width:1360px;margin:72px auto 0;color:var(--ui-ink)}
-.library-background>div:not(.btn-row){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin:16px 0 20px}
-.learning-page .library-background h3{margin:0 0 6px;font:600 17px/1.6 var(--sans);color:var(--ui-ink)}
-.library-background p{margin:0;font-size:15px;line-height:1.8;color:var(--ui-muted);text-wrap:pretty}
-@media(max-width:860px){.learning-page .guide-library .guide-concepts{grid-template-columns:repeat(4,minmax(0,1fr))}.library-bench{grid-template-columns:minmax(0,1fr);gap:36px}.library-background>div:not(.btn-row){grid-template-columns:minmax(0,1fr)}.learning-page .hub-hero{grid-template-columns:minmax(0,1fr);gap:32px}.hub-station-copy{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.learning-page .hub-hero h1{font-size:30px}.learning-page .hub-hero-copy>p{font-size:16px;margin-bottom:20px}.hub-hero .btn-main{width:100%}.hub-sample{padding:18px 16px}.learning-page .hub-sample pre{font-size:15px}.learning-page .hub-section-title{font-size:24px}#guide-route,.guide-library,.library-background{margin-top:56px}.learning-page .hub-station{grid-template-columns:40px minmax(0,1fr) auto;gap:2px 14px}.hub-station :is(.hub-station-number,.hub-station-art){grid-row:1/3}.hub-station-copy{display:contents}.hub-station-copy>span{grid-area:2/2/3/4;text-wrap:pretty}.hub-station-count{grid-area:1/3}.hub-station .hub-station-go{display:none}}
+/* Six stops: a picture, what it is about, the pages inside it and how far one has come. */
+.hub-stop{position:relative;display:grid;grid-template-columns:40px minmax(0,5fr) minmax(0,6fr) 88px;gap:8px 24px;align-items:center;min-height:84px;padding:14px 16px;box-sizing:border-box}
+.hub-stop:hover{background:#10242d}
+.hub-stop-link{font:400 20px/1.5 var(--display);color:var(--ui-ink);text-decoration:none}
+.hub-stop-link::after{content:"";position:absolute;inset:0}
+.hub-stop-link:focus-visible{outline:0}
+.hub-stop:has(.hub-stop-link:focus-visible){outline:2px solid #fff0be;outline-offset:-2px}
+.learning-page .hub-stop-copy p{margin:2px 0 0;font-size:15px;line-height:1.7;color:var(--ui-muted);text-wrap:pretty}
+.hub-stop-parts{grid-column:3;display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+.hub-stop-parts a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.5;color:var(--ui-ink);text-decoration:underline;text-decoration-color:#467175;text-decoration-thickness:2px;text-underline-offset:6px}
+.hub-stop-parts a:hover{text-decoration-color:#ffcc68}
+.hub-stop-parts a:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
+.hub-stop .hub-station-count{grid-column:4;justify-content:flex-end}
+
+/* Programs written on this page before it became the route. */
+.hub-drafts{margin-top:56px}
+.hub-drafts summary{min-height:44px;font-size:16px;line-height:44px;color:var(--ui-muted);cursor:pointer}
+.hub-drafts ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 32px;list-style:none;margin:16px 0 0;padding:0}
+.learning-page .hub-drafts h3{margin:0 0 8px;font:500 16px/1.6 var(--sans);color:var(--ui-ink)}
+.learning-page .hub-drafts pre{max-height:220px;margin:0 0 8px;padding:14px 16px;overflow:auto;border:0;border-radius:0;background:#071722;font:15px/1.85 var(--mono);color:var(--ui-ink);white-space:pre;text-align:left}
+@media(max-width:860px){.learning-page .hub-hero{grid-template-columns:minmax(0,1fr);gap:32px}.hub-station-copy{grid-template-columns:minmax(0,1fr)}.hub-stop{grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:start}.hub-stop .hub-station-art{padding-top:2px}.hub-stop .hub-station-count{grid-area:1/3;min-height:30px}.hub-stop-parts{grid-column:2/4;gap:0 20px}}
+@media(max-width:560px){.learning-page .hub-hero h1{font-size:30px}.learning-page .hub-hero-copy>p{font-size:16px;margin-bottom:20px}.hub-hero .btn-main{width:100%}.hub-sample{padding:18px 16px}.learning-page .hub-sample pre{font-size:15px}.learning-page .hub-section-title{font-size:24px}#guide-route{margin-top:56px}.learning-page .hub-station{grid-template-columns:40px minmax(0,1fr) auto;gap:2px 14px}.hub-station :is(.hub-station-number,.hub-station-art){grid-row:1/3}.hub-station-copy{display:contents}.hub-station-copy>span{grid-area:2/2/3/4;text-wrap:pretty}.hub-station-count{grid-area:1/3}.hub-station .hub-station-go{display:none}}
