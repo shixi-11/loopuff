@@ -31,7 +31,7 @@ test('every program of both pages plays to its end, whole or step by step, in ev
     const text = catalog(locale), it = open(page, {text, reduced}), where = `${locale} ${page} ${id} ${reduced}`;
     it.press('program', id); it.run(); it.wait(20000);
     assert.ok(it.tip(), where); const end = it.said(); assert.ok(end, where); assert.doesNotMatch(end, /undefined|\{\w+\}/, where);
-    for (let count = 0; count < 12; count++) { it.press('rule', 'step'); assert.doesNotMatch(it.said(), /undefined|\{\w+\}/, where); it.wait(4000); if (it.said() === end) break; }
+    for (let count = 0; count < 40; count++) { it.press('rule', 'step'); assert.doesNotMatch(it.said(), /undefined|\{\w+\}/, where); it.wait(4000); if (it.said() === end) break; }
     assert.equal(it.said(), end, where);
     assert.ok(it.drawn.flat().every(value => !Number.isNaN(value)), where);
     it.view.dispose();
@@ -69,4 +69,16 @@ test('only what ran counts, and only changed programs are kept', () => {
 
 test('a run asked for before the pictures have come begins with them', () => {
   const it = open('tvm', {late: true}); it.run(); it.wait(5000); const before = it.said(); it.load(); it.wait(200); assert.notEqual(it.said(), before); it.wait(20000); assert.match(it.said(), /还在信箱里/);
+});
+
+test('a level counts once the street is lit as asked, and then leads on', () => {
+  const it = open('lamps'); it.run(); it.wait(20000);
+  assert.deepEqual(it.model.ran, []); assert.ok(it.tip()); assert.ok(it.node('[data-rule=forward]').hidden); assert.equal(it.said(), '还有 3 盏没亮。');
+  it.type('for lamp in [1, 2, 3, 4, 5, 6] {\n  lamp.log()\n}'); it.run(); it.wait(20000);
+  assert.deepEqual(it.model.ran, ['list']); assert.ok(!it.tip()); assert.equal(it.node('[data-rule=forward]').hidden, false);
+  it.press('rule', 'forward'); assert.equal(it.model.id, 'count'); assert.ok(it.node('[data-rule=forward]').hidden);
+});
+
+test('a helper that asks for less than nothing gets nothing', () => {
+  const it = open('agent'); it.press('program', 'limit'); it.type(rulePages.agent.programs.limit.replace('80', '-80')); it.run(); it.wait(20000); assert.equal(it.said(), '最后小环说：500。');
 });

@@ -47,8 +47,8 @@ test('a program with no room in the picture still says how it ended', () => {
 });
 
 test('every step of both pages can be told, and the last one ends the run', () => {
-  for (const [page, {programs, tell}] of Object.entries(rulePages)) for (const source of Object.values(programs)) {
-    const told = tell(source); let at = 0;
+  for (const [page, {programs, tell}] of Object.entries(rulePages)) for (const [id, source] of Object.entries(programs)) {
+    const told = tell(source, id); let at = 0;
     for (const mark of told.marks) { assert.ok(mark.from >= at && mark.until > mark.from, page); at = mark.until; }
     assert.ok(told.length >= at);
   }

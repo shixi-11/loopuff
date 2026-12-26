@@ -25,6 +25,16 @@ Runner-to-movement tests cover distinct solutions, stopping short and going too 
 `public/assets/world.png` is an original generated environment plate (1672 × 941, RGB), based only on the public Loopuff promotional direction. No page shows it any more.
 
 
+## What each game practises
+
+`/play/` lists every game below the street in four groups that follow the lessons: showing and adding, comparing before deciding, repeating, and functions. `src/game-list.js` holds the order; a test requires every shop of the street to be on the list and to have a line in every language.
+
+## Lamplighter
+
+`/play/lamps/` practises `for` and `while`. Code: `src/lamps.js` (levels and judging), `src/lamps-scene.js` (picture), `src/rule-page.js` (page, shared with `guide/tvm/` and `guide/agent/`).
+
+A program prints numbers and each number is a lamp to light, in the order printed. Five levels: a list, counting up, skipping, counting down, and two streets of different length that must be lit by the same program. In the last one the game puts `let street = 12` or `let street = 7` in front of the program. Judging looks at the lamps only, so any program that lights the right ones passes; the third and fourth levels say which lamps and which direction. A number that is no lamp ends the walk. A level counts once the street is right. Progress stays in the browser with the other pages of the route (`loopuff-first-steps-v1`).
+
 ## Vault Run
 
 A localized `/play/` page links to the vault at `/play/vault/` and the snake lesson. The home artwork, four lessons and independent assessments remain intact. The course and arcade navigation labels are distinct.

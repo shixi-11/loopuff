@@ -185,4 +185,5 @@
 .learning-page .rule-picks{grid-template-columns:repeat(4,minmax(0,1fr));margin:32px 0 28px}
 .rule-foot p+p{margin-top:6px}
 .rule-foot .btn-row{margin-top:28px}
+@media(min-width:851px){.learning-page .rule-picks[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:850px){.learning-page .rule-picks{grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0}}
