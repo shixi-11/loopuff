@@ -29,6 +29,7 @@ import { mountPet } from './pet-ui.js';
 import { mountTvm } from './tvm-ui.js';
 import { mountFirstNote } from './first-note-ui.js';
 import { mountSigns } from './signs-ui.js';
+import { mountCompare } from './compare-ui.js';
 import { loadFirstWork, saveFirstWork } from './first-work.js';
 import { progressStorage, browserStorage, unavailableStorage } from './save-data.js';
 import { renderHub } from './learning-hub.js';
@@ -72,7 +73,7 @@ let learningNavigation=null;
 let programScene=null,snakeWalk=null,vaultGame=null,chaseGame=null,pursuitGame=null,heistGame=null,dispatchGame=null,accountPage=null,savesPage=null,guidePage=null,guideRoute=null;
 const savesModel={},diagnosticModel={};
 const guideModel={selected:saved.state?.guideSelected,drafts:readGuideWork(saved.state?.guideWork)};
-let first=null;const firstWork=()=>first??=loadFirstWork(),keepFirst=()=>saveFirstWork(firstWork());
+const compareModel={};let first=null;const firstWork=()=>first??=loadFirstWork(),keepFirst=()=>saveFirstWork(firstWork());
 const pursuitModel={},heistModel={},tvmModel={},handheldModel={},districtModel={};
 let handheldGame=null,districtGame=null,rankedGame=null,leaderboardPage=null,rewardView=null;
 const arcadeModel={};let openStreet=false;let accountIdentity=null;
@@ -298,8 +299,10 @@ function renderDialog(){
      return;
     }
     if(guideView==='check'){guidePage=mountDiagnostic($('guide-studio'),{text:messages.diagnostic,feedbackText:messages.diagnosticFeedback,applicationText:messages.learningTransfer,applicationTitles:messages.dispatch.missions.map(m=>m.title),onSelect:area=>{const url=diagnosticAreaUrl(location.href,lang,area);if(location.href!==url.href)history.replaceState(null,'',url);},ui:messages.ui,errors:messages.ui,concepts:messages.assessment.concepts,statuses:messages.assessment,lessons:Object.fromEntries(course.map((l,i)=>[l.id,messages.lessons[i]])),initial:state.diagnostic,model:diagnosticModel,onPassed:(id,source)=>showReward('diagnostic:'+id,source),reduced,urls:{home:routeUrl(location.href,lang,'home').pathname,guide:routeUrl(location.href,lang,'guide').pathname,map:routeUrl(location.href,lang,'map').pathname,saves:routeUrl(location.href,lang,'saves').pathname,lesson:id=>learningRouteUrl(location.href,lang,'lesson',id),application:mission=>dispatchMissionUrl(location.href,lang,mission).href},onChange:value=>{state.diagnostic=value;return save();}});return;}
-    if(['pet','tvm','map','note','signs'].includes(guideView))$('guide-studio').insertAdjacentHTML('beforebegin',`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(guideView==='pet'?messages.pet.title:guideView==='tvm'?messages.tvm.title:messages.firstSteps?.[guideView]?.title??messages.academy.map.title)}</span></nav>`);
+    const both=guideView==='compare'&&messages.firstSteps;
+    if(both||['pet','tvm','map','note','signs'].includes(guideView))$('guide-studio').insertAdjacentHTML('beforebegin',`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-guide" href="${routeUrl(location.href,lang,'guide').pathname}">${escape(ui('navGuide'))}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(guideView==='pet'?messages.pet.title:guideView==='tvm'?messages.tvm.title:messages.firstSteps?.[guideView]?.title??messages.academy.map.title)}</span></nav>`);
     if(guideView==='note'){guidePage=mountFirstNote($('guide-studio'),{text:messages.firstSteps.note,work:firstWork().note,save:keepFirst,common:messages.arcadeLearning,reduced,next:{href:routeUrl(location.href,lang,'signs').pathname}});return;}
+    if(both){guidePage=mountCompare($('guide-studio'),{text:messages.firstSteps.compare,model:compareModel,reduced,links:[{href:learningRouteUrl(location.href,lang,'lesson','signal'),label:messages.firstSteps.compare.practice},{href:routeUrl(location.href,lang,'signs').pathname,label:messages.firstSteps.signs.title}]});return;}
     if(guideView==='signs'){guidePage=mountSigns($('guide-studio'),{text:messages.firstSteps.signs,work:firstWork().signs,save:keepFirst,reduced,links:[{href:routeUrl(location.href,lang,'start').pathname,label:messages.learningPaths.enterStart},{href:routeUrl(location.href,lang,'note').pathname,label:messages.firstSteps.note.title}]});return;}
     if(guideView==='tvm'){guidePage=mountTvm($('guide-studio'),{text:messages.tvm,model:tvmModel,common:messages.arcadeLearning,errors:messages.ui,reduced,links:[{action:'open-pet',label:messages.pet.title,href:routeUrl(location.href,lang,'pet').pathname}],lesson:{label:messages.lessons[course.findIndex(item=>item.id==='message')].title,href:learningRouteUrl(location.href,lang,'lesson','message')}});return;}
     if(guideView==='pet'){guidePage=mountPet($('guide-studio'),{text:messages.pet,uiErrors:messages.ui});return;}

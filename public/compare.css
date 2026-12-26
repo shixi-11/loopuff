@@ -1,0 +1,71 @@
+/* Two languages side by side: the same job wears the same colour on both sides. */
+.compare-both{--tone-0:#ffcc68;--tone-1:#8fd3c4;--tone-2:#eda27c;--tone-3:#b9c8f2;--tone-4:#c3d98c}
+.compare-both [data-tone="0"]{--tone:var(--tone-0)}.compare-both [data-tone="1"]{--tone:var(--tone-1)}.compare-both [data-tone="2"]{--tone:var(--tone-2)}.compare-both [data-tone="3"]{--tone:var(--tone-3)}.compare-both [data-tone="4"]{--tone:var(--tone-4)}
+.pair-picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:28px}
+.pair-picks .pick{justify-content:center;text-align:center;font:16px/1.5 var(--sans)}
+.pair-code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+.pair-code>section{display:flex;flex-direction:column;min-width:0;background:#071722}
+.pair-code header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 20px;background:#0f242d}
+.pair-code label{font:400 22px/1 var(--display);color:var(--ui-ink)}
+.pair-languages{display:flex;gap:4px;margin-inline-start:-14px;align-self:stretch}
+.pair-languages button{position:relative;margin:0;padding:0 14px;border:0;background:none;color:var(--ui-muted);font:400 22px/1 var(--display);cursor:pointer}
+.pair-languages button:hover{color:var(--ui-ink)}
+.pair-languages button[aria-pressed=true]{background:#071722;color:#fff0be}
+.pair-languages button[aria-pressed=true]::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:#ffcc68}
+.pair-languages button:focus-visible{outline:2px solid #fff0be;outline-offset:-4px}
+.pair-pane{position:relative;flex:1;overflow:hidden}
+.learning-page .pair-pane :is(pre,textarea){box-sizing:border-box;width:100%;margin:0;padding:18px 20px;border:0;border-radius:0;background:none;box-shadow:none;font:18px/1.75 var(--mono);letter-spacing:0;white-space:pre;tab-size:2;text-align:left}
+.pair-light{position:absolute;inset:0;color:#dce5df;pointer-events:none}
+.learning-page .pair-pane textarea{position:relative;display:block;height:100%;resize:none;overflow:auto;outline:0;color:transparent;caret-color:#fff0be;scrollbar-width:thin;scrollbar-color:#355154 transparent}
+.pair-pane:focus-within{box-shadow:inset 0 -2px #ffcc68}
+.pair-pane textarea::selection{background:#35606c;color:transparent}
+.learning-page .pair-other{overflow:auto;height:100%;color:#8ea6a2;scrollbar-width:thin;scrollbar-color:#355154 transparent}
+.pair-pane [data-tone]{color:var(--tone)}
+.pair-pane [data-on]{background:color-mix(in srgb,var(--tone) 24%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--tone) 24%,transparent)}
+.pair-other [data-fresh]{animation:pair-fresh 1.2s steps(6)}
+@keyframes pair-fresh{0%,50%{background:var(--tone,#ffcc68);color:#071722}}
+[data-apart] :is(.pair-other,.pair-table){opacity:.55}
+.pair-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pair-table :is(th,td){padding:9px 8px 9px 0;border-top:2px solid #14303a;text-align:start;vertical-align:baseline;font-size:15px;line-height:1.5;font-weight:400;color:var(--ui-muted)}
+.pair-table tr:first-child>*{border-top:0}
+.pair-table th{width:74px}
+.first-page .pair-table code{color:var(--tone);font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.pair-table tr[data-on]{background:#0f2832;box-shadow:-10px 0 #0f2832,10px 0 #0f2832}
+.pair-note{margin-top:auto!important;font-size:17px;line-height:1.7;text-wrap:pretty}
+.pair-note b{display:block;font-weight:500;color:#eda27c}
+.compare-both .pair-only{margin:10px 0 0;font-size:14px;line-height:1.7;color:#7f9a99;text-wrap:pretty}
+.compare-both .btn .pixel-icon{flex:none}
+.board-form{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:20px}
+.board-form label{font-size:17px}
+.learning-page .board-form input{box-sizing:border-box;width:92px;min-height:44px;margin:0;padding:4px 14px;border:0;border-radius:0;background:#e6d3a3;color:#2a1d0a;font:400 26px/1 var(--display);box-shadow:none;text-align:center}
+.learning-page .board-form input:focus{outline:2px solid #fff0be;outline-offset:2px}
+.board-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.board-pair .first-picture{position:relative;background:#071722}
+.learning-page .board-pair h3{margin:18px 24px 0;font:400 22px/1.4 var(--display);color:var(--ui-ink)}
+.board-pair .first-caption{flex:none;box-sizing:border-box;min-height:64px;padding:4px 24px 20px;font-size:18px}
+.board-names{position:absolute;inset:0 0 auto;aspect-ratio:2/1;list-style:none;margin:0!important;padding:0;pointer-events:none}
+.board-names li{position:absolute;bottom:2.5%;transform:translateX(-50%);font-size:15px;line-height:1.4;color:#a9bfba}
+.board-names li:nth-child(1){left:16.25%}.board-names li:nth-child(2){left:50%}.board-names li:nth-child(3){left:83.75%}
+.board-code{margin-top:20px}
+.board-code summary{width:fit-content;min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:16px;color:var(--ui-ink)}
+.board-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
+.learning-page .board-files h3{margin:0 0 8px;font:400 20px/1.5 var(--display)}
+.board-files figure{margin:0 0 14px}
+.board-files figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ui-muted)}
+.first-page .board-files figcaption code{color:#7f9a99}
+.learning-page .board-files pre{margin:6px 0 0;padding:14px 16px;border:0;background:#071722;color:#c5d3ce;font:15px/1.7 var(--mono);overflow:auto;white-space:pre}
+.board-code dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin:8px 0 0}
+.board-code dt{grid-column:1/-1;font-size:15px;color:var(--ui-muted)}
+.board-code dd{margin:0;font-size:16px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){.pair-other [data-fresh]{animation:none}}
+@media(max-width:850px){
+ .pair-picks{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:20px}
+ .pair-picks .pick{padding-inline:4px;font-size:15px}
+ .pair-code{grid-template-columns:minmax(0,1fr);margin-inline:-20px}
+ .learning-page .pair-pane :is(pre,textarea){font-size:16px}
+ .pair-languages button{padding-inline:12px;font-size:20px}
+ .board-pair{grid-template-columns:minmax(0,1fr);margin-inline:-20px;gap:12px}
+ .learning-page .board-pair h3{margin-inline:20px}
+ .board-pair .first-caption{padding-inline:20px}
+ .board-files,.board-code dl{grid-template-columns:minmax(0,1fr)}
+}
