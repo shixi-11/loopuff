@@ -43,20 +43,20 @@ test('a step holds on what it did, and what is printed comes with the line that 
   assert.equal(it.said(), '车票员寄出一封信：80。');
   it.press('rule', 'step'); it.press('rule', 'step'); it.wait(9000); assert.equal(it.said(), '小环收到 80 和 120。');
   it.press('rule', 'step'); it.wait(9000); assert.equal(it.said(), '小环算出 200。'); assert.equal(it.output(), '');
-  it.press('rule', 'step'); it.wait(200); it.press('rule', 'step'); assert.equal(it.said(), '做完了，最后小环说：200。'); assert.equal(it.output(), '200');
+  it.press('rule', 'step'); it.wait(200); it.press('rule', 'step'); assert.equal(it.said(), '最后小环说：200。'); assert.equal(it.output(), '200');
 });
 
 test('the tip stays while its change is typed, and whoever joins has a name', () => {
   const it = open('agent'); it.press('program', 'wait'); assert.equal(it.tip(), false); it.run(); it.wait(9000);
   assert.doesNotMatch(it.names(), /住宿员/);
   it.type(`${rulePages.agent.programs.wait}\nroom ! 120`); assert.ok(it.tip()); assert.match(it.names(), /住宿员/);
-  it.run(); it.wait(9000); assert.equal(it.said(), '做完了，最后小环说：200。');
+  it.run(); it.wait(9000); assert.equal(it.said(), '最后小环说：200。');
   it.press('program', 'limit'); it.type(`${rulePages.agent.programs.limit}\n?(y <- ask) y.log()`); it.run(); it.wait(12000); assert.match(it.said(), /另一个帮手没有等到信/);
 });
 
 test('letters left over are told, also without a picture', () => {
   const it = open('agent'), end = source => { it.type(source); it.run(); it.wait(20000); return it.said(); };
-  assert.match(end(`${rulePages.agent.programs.once}\njob ! 8\njob ! 9`), /信箱里还有 9/);
+  assert.match(end(`${rulePages.agent.programs.once}\njob ! 8\njob ! 9`), /信箱里还有 9，还没人收走/);
   assert.equal(end('let a, b, c\na ! 1\nb ! 2\nc ! 3'), '1, 2, 3 还在信箱里，没有人收。');
   assert.equal(end('80.log()'), '这段没有画面，结果是 80。');
 });
