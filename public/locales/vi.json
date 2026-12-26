@@ -807,23 +807,6 @@
       "route-tired": "Không đủ thể lực; chuyển sang đường lớn"
     }
   },
-  "learningMap": {
-    "nodes": {
-      "signal": "Xuất kết quả và gọi phương thức",
-      "addition": "Số nguyên và phép tính",
-      "names": "Tên và liên kết",
-      "leap": "Áp dụng: điều khiển hành động bằng số",
-      "comparison": "So sánh và giá trị luận lý",
-      "branch": "Rẽ nhánh có điều kiện",
-      "repeat": "Duyệt danh sách",
-      "counter": "Vòng lặp có điều kiện",
-      "function": "Hàm đồng bộ",
-      "reply": "Phản hồi và giá trị trả về",
-      "message": "Gửi và nhận",
-      "join": "Nhận kết hợp",
-      "coordination": "Áp dụng: kết hợp thông điệp và hàm"
-    }
-  },
   "diagnostic": {
     "tag": "Thử viết một chương trình trước khi khởi hành",
     "title": "Xem chỗ nào còn chưa biết",
@@ -2418,8 +2401,8 @@
         "summary": "Viết cho Loopy một mẩu giấy rồi xem nó làm theo từng dòng."
       },
       "signs": {
-        "title": "Các dấu trong mã để làm gì",
-        "summary": "Dấu chấm, dấu ngoặc, dấu bằng, mỗi dấu lo một việc. Bỏ thử một dấu là biết ngay."
+        "title": "@@认符号，写第一行代码",
+        "summary": "@@点、括号、等号各管什么，再自己写几行。"
       },
       "play": {
         "title": "@@边玩边用",

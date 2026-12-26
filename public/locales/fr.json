@@ -807,23 +807,6 @@
       "route-tired": "Énergie insuffisante ; emprunt de la route principale"
     }
   },
-  "learningMap": {
-    "nodes": {
-      "signal": "Sortie et appels de méthodes",
-      "addition": "Entiers et calculs",
-      "names": "Noms et liaisons",
-      "leap": "Application : piloter des actions avec des nombres",
-      "comparison": "Comparaisons et booléens",
-      "branch": "Branches conditionnelles",
-      "repeat": "Parcourir une liste",
-      "counter": "Boucles conditionnelles",
-      "function": "Fonctions synchrones",
-      "reply": "Réponses et retours",
-      "message": "Envoi et réception",
-      "join": "Réception conjointe",
-      "coordination": "Application : combiner messages et fonctions"
-    }
-  },
   "diagnostic": {
     "tag": "Essayez un programme avant de partir",
     "title": "Voir ce qui reste à apprendre",
@@ -2418,8 +2401,8 @@
         "summary": "Écrivez des instructions à Loopy et regardez-le les suivre une par une."
       },
       "signs": {
-        "title": "À quoi sert chaque symbole",
-        "summary": "Le point, les parenthèses, le signe égal : enlevez-en un et vous verrez son rôle."
+        "title": "@@认符号，写第一行代码",
+        "summary": "@@点、括号、等号各管什么，再自己写几行。"
       },
       "play": {
         "title": "@@边玩边用",

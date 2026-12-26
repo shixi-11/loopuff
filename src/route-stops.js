@@ -35,9 +35,9 @@ export function routeStops({first, startIds, startPassed, completed, academy, ur
     const known = stop.parts.filter(part => part.total);
     return {...stop, done: known.reduce((sum, part) => sum + part.done, 0), total: known.reduce((sum, part) => sum + part.total, 0), href: (known.find(part => part.done < part.total) || stop.parts[0]).href};
   });
-  // Whoever has gone further is not sent back to the first pages.
+  // Whoever has already done lessons or games is not sent back to the first pages.
   const begun = part => part.done || part.nodes.some(node => node.done);
-  const further = stops.slice(2).some(stop => stop.parts.some(begun)), start = stops[1].parts[1].done > 0;
+  const further = stops.slice(2, 4).some(stop => stop.parts.some(begun)), start = stops[1].parts[1].done > 0;
   const next = stops.findIndex((stop, index) => stop.done < stop.total && !(further && index < 2) && !(start && index < 1));
   return stops.map((stop, index) => ({...stop, state: stop.done >= stop.total ? 'done' : index === next ? 'next' : 'open'}));
 }

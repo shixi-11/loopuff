@@ -807,23 +807,6 @@
       "route-tired": "体力不足，改走大道"
     }
   },
-  "learningMap": {
-    "nodes": {
-      "signal": "输出与方法调用",
-      "addition": "整数与计算",
-      "names": "名字与绑定",
-      "leap": "应用：用数值控制行动",
-      "comparison": "比较与布尔值",
-      "branch": "条件分支",
-      "repeat": "遍历列表",
-      "counter": "条件循环",
-      "function": "同步函数",
-      "reply": "回复与返回",
-      "message": "发送与接收",
-      "join": "联合接收",
-      "coordination": "应用：组合消息与函数"
-    }
-  },
   "diagnostic": {
     "tag": "出发前，试一段程序",
     "title": "看看哪里还不会",
@@ -2418,8 +2401,8 @@
         "summary": "给小环写一张纸条，看它一句一句照着做。"
       },
       "signs": {
-        "title": "符号为什么这样写",
-        "summary": "点、括号、等号各管什么，拿掉一个就知道。"
+        "title": "认符号，写第一行代码",
+        "summary": "点、括号、等号各管什么，再自己写几行。"
       },
       "play": {
         "title": "边玩边用",
