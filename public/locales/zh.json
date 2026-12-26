@@ -3066,6 +3066,132 @@
       "hit": "猜对了。",
       "miss": "没猜对。",
       "shown": "这是它运行的结果。"
+    },
+    "compare": {
+      "title": "Tolang 和其他语言对照",
+      "lead": "同一件事，两种写法。改左边的数，右边跟着变。",
+      "pick": "挑一件事",
+      "programs": {
+        "show": "显示",
+        "sum": "计算",
+        "name": "起名字",
+        "ask": "判断",
+        "loop": "重复",
+        "fn": "函数",
+        "reply": "等回信",
+        "mail": "等两封信"
+      },
+      "languages": "换一种语言",
+      "reset": "恢复",
+      "run": "运行",
+      "picture": "运行的画面",
+      "scene": "小环尾巴上的灯写着数字",
+      "ready": "点运行，看看左边显示什么。",
+      "trying": "正在运行。",
+      "shown": "显示 {value}。两种写法做的是同一件事。",
+      "alone": "显示 {value}。",
+      "wrong": "左边这段读不懂，先看看括号和拼写。",
+      "waiting": "还有信没到，先等着。",
+      "kept": "左边改了写法，右边先停在这里。",
+      "same": "同一件事，同一个颜色",
+      "none": "不用写",
+      "only": "只有左边在这里运行。",
+      "near": "最接近的写法，不是一回事。",
+      "roles": {
+        "show": "显示",
+        "sum": "先算",
+        "name": "起名字",
+        "ask": "问一句",
+        "else": "否则",
+        "loop": "重复",
+        "make": "做一个函数",
+        "back": "给出结果",
+        "call": "用这个函数",
+        "wait": "等信",
+        "box": "开信箱",
+        "send": "寄信"
+      },
+      "notes": {
+        "show": {
+          "python": "Tolang 先写 7，再叫它显示。Python 把 7 放进 print 里。",
+          "javascript": "Tolang 先写 7，再叫它显示。JavaScript 把 7 放进 console.log 里。",
+          "rust": "Rust 的程序从 main 开始，句尾要加分号。"
+        },
+        "sum": {
+          "python": "print 的括号已经把算式包住了，Tolang 要自己加一对。",
+          "javascript": "console.log 的括号已经把算式包住了，Tolang 要自己加一对。",
+          "rust": "println! 里的 {} 是空位，算好的数填进去。"
+        },
+        "name": {
+          "python": "Python 起名字不写 let，直接写等号。",
+          "javascript": "起名字的写法一样，JavaScript 的句尾习惯加分号。",
+          "rust": "起名字的写法一样，Rust 的句尾要加分号。"
+        },
+        "ask": {
+          "python": "Python 用冒号和缩进，Tolang 用 then。",
+          "javascript": "JavaScript 把问题放进圆括号，要做的事放进花括号。",
+          "rust": "Rust 要做的事都放进花括号。Tolang 只做一句时不用。"
+        },
+        "loop": {
+          "python": "Python 靠缩进分清哪几行要重复，Tolang 用花括号。",
+          "javascript": "JavaScript 写的是 of，前面还有 const。",
+          "rust": "几乎一样。"
+        },
+        "fn": {
+          "python": "写法很像。Tolang 用花括号，Python 用缩进。",
+          "javascript": "写法很像，开头的词不同。",
+          "rust": "Rust 还要写明每个数是什么类型。i32 是整数。"
+        },
+        "reply": {
+          "python": "Tolang 把结果当成一封信寄回来。Python 用 await 等结果。",
+          "javascript": "Tolang 把结果当成一封信寄回来。JavaScript 用 await 等结果。",
+          "rust": "Tolang 自带回信。Rust 要自己开一条通道，把结果送回来。"
+        },
+        "mail": {
+          "python": "Tolang 等两封信都到了才一起取。Queue 是先取一封，再取另一封。",
+          "javascript": "两边都等到齐。Promise.all 等的是两个结果，没有信箱。",
+          "rust": "Tolang 等两封信都到了才一起取。Rust 先收一封，再收另一封。"
+        }
+      },
+      "board": {
+        "title": "做一个最高分榜",
+        "lead": "玩家交一个分数，比现在的高就换上。现在是 {best}。",
+        "score": "交上去的分数",
+        "send": "交上去",
+        "web": "常见的网站",
+        "tolang": "Tolang",
+        "webScene": "页面、服务器和数据库，灯带着分数走过去再回来",
+        "tolangScene": "小环把分数放进信箱，再取出来比一比",
+        "webReady": "分数要经过三处，每处各写一段代码。",
+        "tolangReady": "分数寄进信箱，一段程序就够。",
+        "webStops": [
+          "页面把分数交出去。",
+          "服务器收到，去问数据库。",
+          "数据库比一比，留下高的。",
+          "服务器把结果带回来。",
+          "页面显示 {value}。"
+        ],
+        "tolangDone": "程序显示 {value}。",
+        "range": "填 0 到 999 的整数。",
+        "names": [
+          "页面",
+          "服务器",
+          "数据库"
+        ],
+        "code": "看两边的代码",
+        "files": [
+          "数据库",
+          "服务器",
+          "页面"
+        ],
+        "program": "Tolang 程序",
+        "after": "写完以后",
+        "webAfter": "部署服务器，再建好数据库。",
+        "tolangAfter": "用 toc build 编译成 TVM 字节码，再提交到 ALUX 网络。",
+        "scope": "左边画的是简化过的过程，没有真的联网。右边在本站的教学解释器里运行，没有连接 ALUX 网络。Tolang 也需要一个页面来填分数，这里没画。"
+      },
+      "practice": "自己写一段",
+      "back": "符号为什么这样写"
     }
   }
 }
