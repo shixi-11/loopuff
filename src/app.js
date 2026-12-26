@@ -139,7 +139,8 @@ readRoute();
 const ui=key=>messages.ui[key], lesson=()=>course[state.lesson], copy=()=>messages.lessons[state.lesson];
 const fragments=()=>lesson().fragments;
 // Saves know the pages they were made for; the lamps are kept as the arcade they belong to.
-const storedPhase=()=>state.phase==='lamps'?'play':state.phase;
+// Declared as a function: the first route is read before this line runs.
+function storedPhase(){return state.phase==='lamps'?'play':state.phase;}
 async function save(){rememberLesson(state,lesson().id);try{const raw=JSON.stringify({lang,state:{...state,phase:storedPhase()}});await progressStorage().write(()=>browserStorage().setItem(storageKey,raw));$('save-status').textContent=ui('save');await savesPage?.localSaved();return true;}catch{$('save-status').textContent=ui(browserStorage()===unavailableStorage?'storageBlocked':'nosave');return false;}}
 function canonicalUrl(){const route=parseRoute(location.pathname),view=route?.view||'home';return routeUrl('https://shixilin.com/games/loopuff/',lang,view,view==='start'?route.step:lesson().id).href;}
 async function changeLanguage(next){

@@ -50,5 +50,16 @@ test('every page the browser may save under is one a save can hold',async()=>{
  const {readFileSync}=await import('node:fs'),source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8'),server=readFileSync(new URL('../server/save-format.mjs',import.meta.url),'utf8');
  const known=[...server.match(/const phases=\[(.*?)\]/)[1].matchAll(/'([a-z]+)'/g)].map(item=>item[1]),used=[...source.match(/if\(!\[('welcome'.*?)\]\.includes\(state\.phase\)\) state\.phase='welcome'/)[1].matchAll(/'([a-z]+)'/g)].map(item=>item[1]);
  assert.deepEqual(used.filter(phase=>!known.includes(phase)),['lamps']);
- assert.match(source,/storedPhase=\(\)=>state\.phase==='lamps'\?'play'/);assert.doesNotMatch(source,/resumePhase=state\.phase;state\.phase='guide'|\]\.includes\(state\.phase\)\)state\.resumePhase=state\.phase;(?!state\.phase=phase)/);
+ assert.match(source,/function storedPhase\(\)\{return state\.phase==='lamps'\?'play'/);assert.doesNotMatch(source,/resumePhase=state\.phase;state\.phase='guide'|\]\.includes\(state\.phase\)\)state\.resumePhase=state\.phase;(?!state\.phase=phase)/);
+});
+
+test('reading the first address needs nothing that is declared further down',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const source=await readFile(new URL('../src/app.js',import.meta.url),'utf8'),lines=source.split('\n');
+ const call=lines.indexOf('readRoute();'),start=lines.findIndex(line=>line.startsWith('function readRoute(){'));
+ assert.ok(start>0&&call>start);
+ const body=lines.slice(start,call).join('\n');
+ const later=lines.slice(call+1).filter(line=>/^(?:const|let) /.test(line)).flatMap(line=>[...line.matchAll(/(?:^(?:const|let) |, ?)([A-Za-z_$][\w$]*)(?==)/g)].map(match=>match[1]));
+ assert.ok(later.includes('ui')&&later.includes('fragments'));
+ assert.deepEqual(later.filter(name=>new RegExp(`(?<![\\w$.'])${name.replaceAll('$','\\$')}(?![\\w$':])`).test(body)),[]);
 });
