@@ -9,7 +9,7 @@ async function one(p){const f=document.createElement('iframe');f.style.width=w+'
  const main=[...d.querySelectorAll('main')].find(m=>!m.hidden&&m.querySelector('h1'))||d.querySelector('.learning-page');if(!main){o.textContent+=`\n${p}: NO MAIN`;f.remove();return}
  const box=e=>{const b=e.getBoundingClientRect();return{x:r(b.left),r:r(b.right),y:r(b.top),b:r(b.bottom),w:r(b.width),h:r(b.height)}};
  const name=e=>e.tagName.toLowerCase()+(e.className&&typeof e.className=='string'?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+(e.tagName=='A'||e.tagName=='BUTTON'?'“'+e.textContent.trim().slice(0,10)+'”':'');
- const h1=main.querySelector('h1'),b1=h1&&box(h1),c=main.querySelector('nav[class*=crumb],.breadcrumb,[class*=crumb]'),lead=h1&&h1.parentElement.querySelector('p');
+ const h1=main.querySelector('h1'),b1=h1&&box(h1),c=main.querySelector('nav[class*=crumb],.breadcrumb,[class*=crumb],[class*=trail]'),lead=h1&&h1.parentElement.querySelector('p');
  const es=[...main.querySelectorAll('*')].filter(vis).filter(e=>!e.closest('svg')&&!e.closest('canvas'));let L=9e9,R=0;for(const e of es){if(![...e.childNodes].some(n=>n.nodeType==3&&n.data.trim())&&!/CANVAS|IMG|TEXTAREA|BUTTON|SVG/i.test(e.tagName))continue;const b=e.getBoundingClientRect();if(b.width<2)continue;L=Math.min(L,b.left);R=Math.max(R,b.right)}
  const fs={};for(const e of es)for(const n of e.childNodes)if(n.nodeType==3&&n.data.trim()){const s=getComputedStyle(e),k=r(parseFloat(s.fontSize))+(s.fontFamily.includes('ixel')||s.fontFamily.includes('LXGW')||/Fusion|display/i.test(s.fontFamily)?'d':'');fs[k]=(fs[k]||0)+1}
  const h2=[...main.querySelectorAll('h2')].filter(vis).map(e=>{const b=box(e);return r(parseFloat(getComputedStyle(e).fontSize))+'@'+b.x+','+b.y});
