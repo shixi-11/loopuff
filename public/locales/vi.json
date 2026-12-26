@@ -563,7 +563,7 @@
   },
   "dispatch": {
     "title": "Điều phối hàng hóa",
-    "intro": "Viết một chương trình xử lý mọi lô giao hàng. Xem cần cẩu di chuyển các thùng hàng theo tín hiệu của bạn, so sánh kết quả giao hàng và điều chỉnh kế hoạch.",
+    "intro": "Viết một chương trình đưa lô hàng nào cũng đến đúng chỗ. Chạy thử một lần, xem cần cẩu chuyển hàng đi đâu, rồi hãy sửa mã.",
     "entry": "Định tuyến hàng hóa bằng điều kiện, vòng lặp, hàm và các tin nhắn phối hợp với nhau. Mỗi vòng mới mang đến dữ liệu điều phối mới.",
     "editor": "Chương trình điều phối của bạn",
     "inputs": "Dữ liệu vào của lô này",
@@ -589,7 +589,7 @@
     "learn": "Ôn lại bài học",
     "reset": "Khôi phục mã ban đầu của nhiệm vụ này",
     "newRound": "Vòng điều phối mới",
-    "newRoundNote": "Làm mới dữ liệu điều phối và xóa các lượt giao hàng của vòng này. Mã và huy hiệu bạn đã thu thập vẫn được giữ lại.",
+    "newRoundNote": "Đổi sang các số mới và xóa kết quả giao hàng. Mã và huy hiệu của bạn vẫn còn nguyên.",
     "badges": "Huy hiệu điều phối",
     "local": "Mã và hồ sơ điều phối chỉ được lưu trong trình duyệt này. Đăng nhập không đồng bộ chúng. Không có giới hạn thời gian.",
     "noSave": "Trình duyệt này không lưu được mã của bạn. Hãy giữ trang mở và sao chép mã trước khi rời đi.",
@@ -600,36 +600,36 @@
     "missions": [
       {
         "title": "Chọn bến",
-        "brief": "Gửi tín hiệu 1 khi cargo nhỏ hơn threshold; ngược lại, gửi tín hiệu 2. Mỗi lô cần đúng một tín hiệu.",
-        "hint": "So sánh cargo với threshold trong if. Kiểm tra cả lô có cargo bằng threshold lẫn các lô ở hai bên.",
-        "learned": "Điều kiện của bạn định tuyến các lượng hàng khác nhau mà không cần sửa chương trình."
+        "brief": "Nếu cargo nhỏ hơn threshold thì hiện 1. Nếu bằng hoặc lớn hơn thì hiện 2. Mỗi lô chỉ hiện một số.",
+        "hint": "Dùng if để so sánh cargo với threshold. Đừng quên lô có hai số bằng nhau.",
+        "learned": "Vẫn một chương trình ấy, hàng nhẹ hay hàng nặng đều đến đúng chỗ."
       },
       {
         "title": "Theo danh sách hàng",
-        "brief": "Dùng for để đọc docks theo thứ tự. Cộng offset vào từng số bến và hiển thị điểm đến mới. Danh sách hàng trống thì không cần tín hiệu nào.",
-        "hint": "Dùng phần tử hiện tại của vòng lặp trong phép cộng. Số bến lặp lại vẫn là những lượt giao hàng riêng biệt.",
-        "learned": "Vòng lặp của bạn xử lý theo thứ tự các danh sách hàng trống, ngắn và có số lặp lại."
+        "brief": "docks là một danh sách. Dùng for lấy ra từng số một, cộng thêm offset rồi hiện kết quả. Danh sách trống thì không hiện gì cả.",
+        "hint": "Mỗi lần lấy ra một số thì cộng offset một lần. Trong danh sách có hai số giống nhau thì hiện hai lần.",
+        "learned": "Danh sách dài, ngắn hay trống, vòng lặp của bạn đều xử lý được."
       },
       {
         "title": "Tính nhiên liệu",
-        "brief": "Định nghĩa fuel(cargo, reserve) và trả về tổng hai tham số của nó. Bãi hàng sẽ gọi hàm của bạn với các lượng hàng và lượng dự trữ khác nhau, rồi hiển thị giá trị trả về. Mã của bạn chỉ cần phần định nghĩa hàm.",
-        "hint": "Dùng return một cách rõ ràng. Bạn tự đặt tên tham số, nhưng hãy giữ tên hàm là fuel để bãi hàng có thể gọi. Ở đây không cần .log().",
-        "learned": "Một hàm dùng lại được tính nhiên liệu cho các lượng hàng và lượng dự trữ khác nhau."
+        "brief": "Viết một hàm fuel(cargo, reserve), return tổng của hai số. Chỉ cần viết hàm thôi, bãi hàng sẽ gọi nó với các số khác nhau rồi hiện kết quả.",
+        "hint": "Phải viết return. Tên hàm bắt buộc là fuel, còn các tên trong ngoặc bạn tự đặt được. Đừng viết .log(), viết vào là thừa ra một số.",
+        "learned": "Một hàm, đổi số nào vào cũng dùng được."
       },
       {
         "title": "Gộp các báo cáo",
-        "brief": "Bãi hàng gửi báo cáo qua west và east. Nhận cả hai cùng lúc và gộp các giá trị nhận được trong hàm sync. Nếu tổng vượt quá threshold, cộng thêm reserve. Chỉ hiển thị tổng cuối cùng.",
-        "hint": "Dùng & để nhận đồng thời. Cả hai giá trị nhận được phải đi vào kết quả của hàm, và kết quả đó phải đi vào phép tính được hiển thị.",
-        "learned": "Giờ đây tin nhắn, hàm và điều kiện phối hợp với nhau qua nhiều báo cáo khác nhau."
+        "brief": "west và east là hai hộp thư, mỗi hộp sẽ nhận được một số. Khi đã đủ cả hai, dùng một hàm sync để cộng lại. Nếu tổng lớn hơn threshold thì cộng thêm reserve. Cuối cùng chỉ hiện kết quả.",
+        "hint": "Dùng & để chờ đủ cả hai số. Dùng hàm cộng lại trước, rồi mới xem có phải cộng thêm reserve không.",
+        "learned": "Gửi thư, hàm và điều kiện, giờ bạn đã biết dùng chung với nhau rồi."
       }
     ],
     "repair": {
       "title": "Điều tra lô này",
-      "waiting": "Một lệnh nhận vẫn đang chờ tin nhắn. Hãy tìm kênh đó và kiểm tra xem có bên gửi nào đến được không. Đã có một phần đầu ra không có nghĩa là lô đã chạy xong.",
-      "contribution": "Đầu ra {number} chưa dùng hết các phương thức mà nhiệm vụ này yêu cầu. Hãy mở bản ghi thực thi của nó và kiểm tra xem giá trị này có bị viết sẵn thành đáp án cố định không.",
-      "output": "Đầu ra {number} không khớp. Hãy đối chiếu đầu vào với bản ghi thực thi và lần theo xem giá trị này đến từ đâu.",
-      "empty": "Khi danh sách hàng trống thì không được có đầu ra nào. Hãy kiểm tra xem có lệnh .log() thừa nằm ngoài vòng lặp không.",
-      "boundary": "Ở đây, khối lượng hàng đúng bằng ngưỡng. Hãy quyết định trường hợp bằng nhau nên đi vào nhánh nào, rồi kiểm tra phép so sánh của bạn.",
+      "waiting": "Vẫn còn một chỗ đang chờ thư. Trước hết xem nó chờ ở hộp thư nào, rồi xem lá thư đó đã được gửi chưa.",
+      "contribution": "Số thứ {number} mà chương trình hiện ra chưa được viết theo cách màn này yêu cầu. Xem trong “Yêu cầu của chương trình” mục nào chưa được đánh dấu.",
+      "output": "Số thứ {number} chưa đúng, hoặc chưa hiện ra. Nếu có bản ghi thực thi thì mở ra xem số đó được tính thế nào.",
+      "empty": "Danh sách trống thì không được hiện gì cả. Xem bên ngoài vòng lặp có viết thừa .log() không.",
+      "boundary": "Ở lô này hai số bằng nhau. Trước hết hãy nghĩ xem bằng nhau thì phải hiện số mấy, rồi xem phép so sánh của bạn đã đúng chưa.",
       "inspect": "Xem bản ghi thực thi của đầu ra này"
     }
   },
@@ -990,7 +990,7 @@
     "finished": "Lượt chơi kết thúc",
     "title": "Đột nhập ngân hàng",
     "tag": "Chương trình ra hiện trường",
-    "intro": "Viết một chiến lược biết quan sát bảo vệ tuần tra và mang chiếc cặp ra ngoài. Mỗi quyết định đều làm thay đổi một lượt chơi diễn ra liên tục.",
+    "intro": "Viết một hàm biết để ý bảo vệ rồi mới đi, và mang chiếc cặp ra khỏi ngân hàng.",
     "enter": "Vào ngân hàng",
     "elapsed": "Thời gian hoạt động",
     "budget": "Thời gian còn lại",
@@ -1007,12 +1007,12 @@
     "alarm": "Cảnh giác",
     "action": "Hành động hiện tại",
     "actions": [
-      "Tiến lên",
-      "Lẻn lên phía trước",
-      "Chờ / nấp sau chỗ ẩn",
-      "Thao tác mục tiêu",
+      "Đi tới",
+      "Lẻn tới thật khẽ",
+      "Đứng chờ, ở chỗ tối thì nấp",
+      "Ra tay: lấy chìa khóa, mở khóa",
       "Lùi lại",
-      "Chạy nước rút lên trước"
+      "Chạy nước rút tới trước"
     ],
     "start": "Bắt đầu",
     "resume": "Tiếp tục",
@@ -1035,16 +1035,24 @@
     "seed": "Hạt giống cảnh",
     "seedNote": "Cùng một hạt giống sẽ lặp lại cùng một cảnh; mỗi lượt mới có bản ghi riêng.",
     "invalidSeed": "Hãy nhập số nguyên từ 0 đến 4294967295.",
-    "input": "Đầu vào tại vị trí này",
-    "inputNote": "distance và guard là khoảng cách có dấu, tính bằng mét từ chỗ bạn. facing là -1 khi hướng sang trái và 1 khi hướng sang phải. cover cho biết chờ ở đây có giúp bạn ẩn nấp hay không. alarm và energy nằm trong khoảng 0 đến 100. phase nằm trong khoảng 0 đến 3.",
-    "contract": "Định nghĩa decide(distance, guard, facing, cover, alarm, energy, phase). Trả về một số hành động từ 1 đến 6. Trò chơi sẽ gọi hàm và hiển thị đầu ra; đừng thêm .log() nào khác. Các số này là tín hiệu của trò chơi, không phải lệnh tích hợp sẵn của Tolang.",
+    "input": "Các số đọc được lúc này",
+    "values": {
+      "distance": "Mục tiêu cách bạn mấy mét, số âm là ở phía sau bạn",
+      "guard": "Bảo vệ cách bạn mấy mét, số âm là ở phía sau bạn",
+      "facing": "Bảo vệ quay mặt về phía nào: 1 là bên phải, -1 là bên trái",
+      "cover": "true là bạn đang đứng ở chỗ tối, false là không",
+      "alarm": "Cảnh giác, từ 0 đến 100",
+      "energy": "Thể lực, từ 0 đến 100",
+      "phase": "Đang làm đến bước nào: 0 lấy chìa khóa, 1 mở cửa, 2 mở két sắt, 3 ra lối ra"
+    },
+    "contract": "Viết một hàm tên là decide. Trong ngoặc ghi bảy cái tên, theo đúng thứ tự ở “Các số đọc được lúc này”. return số mấy thì nhân vật làm hành động số đó. Đừng viết .log().",
     "result": "Quyết định",
-    "idle": "Chưa kiểm tra quyết định nào.",
+    "idle": "Nhấn “Kiểm tra quyết định này” để xem trước chương trình chọn số mấy.",
     "error": "Mã đã khiến lượt chơi tạm dừng",
-    "signals": "Lệnh gọi phải xuất ra đúng một số từ 1 đến 6.",
-    "waiting": "Chương trình đang chờ một thông điệp. Nó chưa chọn hành động.",
+    "signals": "Cần return một số từ 1 đến 6, và đừng tự viết .log().",
+    "waiting": "Chương trình còn đang chờ thư nên chưa chọn được hành động.",
     "position": "Vị trí trong mã nguồn",
-    "hostError": "Hãy kiểm tra hàm decide bảy tham số và giá trị trả về của nó.",
+    "hostError": "Xem hàm có đúng tên là decide không, và trong ngoặc có đủ bảy cái tên không.",
     "map": "Toàn bộ hành lang",
     "player": "Bạn",
     "guard": "Bảo vệ",
@@ -1065,11 +1073,18 @@
     "timeout": "Đồng hồ thử thách đã hết giờ.",
     "history": "Các lượt của bạn",
     "noHistory": "Chưa có lượt nào hoàn thành.",
-    "recordNote": "Đây là bản ghi lượt chơi cá nhân, không chứng nhận trình độ ngôn ngữ hay kết quả xếp hạng.",
-    "help": "Hiện trường phản ứng thế nào",
-    "rules": "Ở trong phạm vi 4 mét và tiếp tục thao tác mục tiêu để hoàn thành. Chờ ở chỗ nấp giúp bạn ẩn mình. Di chuyển sẽ làm gián đoạn hành động chưa xong. Cửa đóng chặn cả di chuyển lẫn tầm nhìn. Bảo vệ trong phạm vi 28 mét nhìn thấy phía trước, và chạm vào người sẽ bắt được bạn trừ khi bạn đang ẩn nấp. Chạy nước rút tốn nhiều thể lực hơn và làm tăng cảnh giác.",
+    "recordNote": "Đây là các lượt chơi của riêng bạn, không tính vào xếp hạng.",
+    "help": "Luật chơi",
+    "rules": [
+      "Cách mục tiêu từ 4 mét trở lại mới ra tay được. Phải làm liền một mạch cho xong, giữa chừng đổi hành động là phải làm lại từ đầu.",
+      "Đứng chờ ở chỗ tối thì bảo vệ không thấy bạn.",
+      "Cửa đang đóng thì chặn lối đi và chặn cả tầm nhìn.",
+      "Bảo vệ nhìn được 28 mét phía trước. Bảo vệ chạm vào bạn lúc bạn không nấp là bạn bị bắt.",
+      "Bị nhìn thấy thì cảnh giác tăng, chạy nước rút cũng tăng. Tăng đến 100 là thua.",
+      "Chạy nước rút rất tốn thể lực."
+    ],
     "hint": "Gợi ý chiến lược",
-    "hintText": "Hãy để ý cả khoảng cách lẫn hướng đi. Bảo vệ đang tiến về một hốc tường tối khác với bảo vệ đang đi xa dần. Hãy để họ đi qua rồi mới rời chỗ nấp, và giữ đủ thể lực để thoát thân.",
+    "hintText": "guard là số dương và facing là -1 nghĩa là bảo vệ ở phía trước và đang đi về phía bạn. Lúc này hãy chờ ở chỗ tối, để bảo vệ đi qua rồi mới đi. Nhớ chừa lại ít thể lực để cuối cùng chạy thoát ra ngoài.",
     "saveFailed": "Không lưu được lượt chơi nên đã tạm dừng. Hãy mở bản sao lưu trước khi tiếp tục.",
     "badSave": "Không đọc được lượt chơi đã lưu này. Hãy mở bản sao lưu để giữ lại trước khi bắt đầu lượt mới.",
     "saveChoice": "Hãy chọn toàn bộ lượt đột nhập ngân hàng, gồm chiến lược, hiện trường và lịch sử cá nhân. Không thể ghép các lượt khác nhau lại với nhau.",
@@ -1459,14 +1474,87 @@
     "strategy": "Chiến thuật điều khiển của bạn",
     "autoApply": "Chạy chiến thuật",
     "observations": "Các giá trị chương trình có thể đọc",
-    "inputNotes": [
-      "x và y xác định vị trí khung 4 × 4 của khối hiện tại; targetX gợi ý cột cho hướng xoay hiện tại. danger là chiều cao chồng khối, từ 0 đến 20. Khung có thể vượt ra ngoài bảng nếu những ô nằm ngoài đều trống.",
-      "x và y là vị trí xe tăng của bạn trên lưới. enemyX và enemyY xác định vị trí một kẻ địch, hoặc bằng -1 nếu không có. danger bằng 1 khi có đạn địch ở gần cần chú ý; health là số mạng còn lại.",
-      "x và y là vị trí phi thuyền của bạn theo pixel. enemyX và enemyY xác định vị trí một kẻ địch, hoặc bằng -1 nếu không có. danger bằng 1 khi có đạn địch ở gần cần chú ý; health là số mạng còn lại.",
-      "headX và headY là tọa độ đầu rắn trên lưới; foodX và foodY là tọa độ mồi, bằng -1 khi không có. direction là 1 trái, 2 phải, 3 lên, 4 xuống; nextDirection là hướng di chuyển tiếp theo. dangerLeft, dangerRight, dangerUp và dangerDown bằng 1 nếu hướng đó gây va chạm hoặc quay ngược bị cấm. length là độ dài, eaten là số mồi đã ăn, columns và rows là kích thước bảng. ready bằng 1 sau thời gian chuẩn bị; over và won cho biết ván đã kết thúc và đã thắng.",
-      "paddleX là tọa độ tâm thanh đỡ theo pixel, paddleHalf là nửa chiều rộng. ballX và ballY là tọa độ bóng theo pixel; ballVX và ballVY là vận tốc. attached bằng 1 khi bóng chờ phóng bằng fire(). lives là số mạng còn lại, remaining là số gạch còn lại, wave là đợt hiện tại.",
-      "playerX và playerY là tọa độ nhân vật trên lưới. up, right, down và left mô tả các ô bên cạnh: 0 sàn, 1 tường hoặc ngoài bảng, 2 đích, 3 thùng, 4 thùng trên đích. level là màn hiện tại; moves đếm bước di chuyển hợp lệ trong màn, pushes đếm lần đẩy, boxesOnGoals đếm thùng trên đích."
-    ],
+    "values": {
+      "more": "Các số còn lại",
+      "blocks": {
+        "main": {
+          "x": "Mép trái của khung khối đang ở cột mấy, đếm từ 0, có thể là số âm",
+          "targetX": "Nên đưa x về số mấy"
+        },
+        "rest": {
+          "y": "Mép trên của khung khối đang ở hàng mấy, đếm từ 0, có thể là số âm",
+          "danger": "Chồng cao nhất có mấy hàng",
+          "lines": "Đã xóa được mấy hàng"
+        }
+      },
+      "tanks": {
+        "main": {
+          "x y": "Bạn đang ở cột mấy, hàng mấy, đếm từ 0",
+          "enemyX enemyY": "Kẻ địch gần nhất ở cột mấy, hàng mấy, không có thì là -1",
+          "danger": "1 là có đạn địch ở gần, 0 là không",
+          "health": "Còn mấy mạng"
+        },
+        "rest": {}
+      },
+      "flight": {
+        "main": {
+          "x y": "Phi thuyền cách mép trái, mép trên bao xa. Màn hình rộng 320, cao 240",
+          "enemyX enemyY": "Máy bay địch gần bạn nhất theo chiều ngang cách mép trái, mép trên bao xa, không có thì là -1",
+          "danger": "1 là đạn từ phía trên sắp trúng bạn hoặc có máy bay địch ở rất gần, 0 là không",
+          "health": "Còn mấy mạng"
+        },
+        "rest": {}
+      },
+      "snake": {
+        "main": {
+          "headX headY": "Đầu rắn ở cột mấy, hàng mấy, đếm từ 0",
+          "foodX foodY": "Mồi ở cột mấy, hàng mấy, không có thì là -1",
+          "dangerLeft dangerRight dangerUp dangerDown": "Đi sang trái, sang phải, lên, xuống: 1 là sẽ đâm vào thứ gì đó hoặc quay ngược lại, 0 là đi được"
+        },
+        "rest": {
+          "direction": "Đang đi hướng nào: 1 trái, 2 phải, 3 lên, 4 xuống",
+          "nextDirection": "Bước tới đi hướng nào, các số giống như trên",
+          "length": "Rắn dài mấy đốt",
+          "eaten": "Đã ăn mồi mấy lần",
+          "columns rows": "Bảng có mấy cột, mấy hàng",
+          "ready": "1 là đã hết lúc chờ đầu ván"
+        }
+      },
+      "breakout": {
+        "main": {
+          "paddleX": "Chính giữa thanh đỡ cách mép trái bao xa. Màn hình rộng 320, cao 240",
+          "ballX ballY": "Bóng cách mép trái, mép trên bao xa",
+          "attached": "1 là bóng còn nằm trên thanh đỡ, dùng fire() để phóng bóng"
+        },
+        "rest": {
+          "paddleY": "Thanh đỡ cách mép trên bao xa",
+          "paddleHalf": "Nửa thanh đỡ rộng bao nhiêu",
+          "ballVX ballVY": "Bóng bay sang phải, xuống dưới nhanh cỡ nào. Số âm là bay sang trái, lên trên",
+          "lives": "Còn mấy mạng",
+          "remaining": "Còn mấy viên gạch",
+          "wave": "Đang ở đợt mấy"
+        }
+      },
+      "sokoban": {
+        "main": {
+          "left right up down": "Ô bên trái, bên phải, phía trên, phía dưới có gì: 0 trống, 1 tường, 2 đích, 3 thùng, 4 thùng đã vào đích",
+          "playerX playerY": "Nhân vật ở cột mấy, hàng mấy, đếm từ 0"
+        },
+        "rest": {
+          "level": "Đang ở màn mấy",
+          "moves": "Đã đi mấy bước trong màn này",
+          "pushes": "Đã đẩy mấy lần trong màn này",
+          "boxesOnGoals": "Mấy thùng đã vào đích"
+        }
+      },
+      "all": {
+        "score": "Được mấy điểm",
+        "game": "Đây là trò số mấy",
+        "playing": "1 là đang chơi, 0 là đang dừng",
+        "over": "1 là ván này đã kết thúc",
+        "won": "1 là đã thắng"
+      }
+    },
     "help": [
       "← → di chuyển · ↑ / A / Space xoay · B / X thả xuống ngay · ↓ hạ xuống. Lấp đầy một hàng để xóa hàng đó.",
       "Phím mũi tên để di chuyển · A / B / Space để bắn. Bảo vệ căn cứ, phá tường gạch và đánh bại từng đợt địch.",
@@ -2243,7 +2331,7 @@
       "error": "Chiến thuật của bạn gặp lỗi khi chạy, sửa xong rồi vào trận lại.",
       "ladder": {
         "title": "Bảng xếp hạng người chơi",
-        "intro": "Gửi chiến thuật của bạn lên máy chủ: máy chủ cho nó chơi ba tình huống ban đầu của tuần này rồi xếp hạng tổng điểm của bạn với những người chơi khác. Tình huống ban đầu thay đổi mỗi tuần và không được công bố trước, khác với các tình huống cố định dùng để luyện tập ở trên, nên hãy viết chiến thuật xử lý được mọi tình huống. Bảng chỉ hiện biệt danh và điểm số, mã của bạn được giữ kín.",
+        "intro": "Máy chủ dùng chiến thuật của bạn để chơi ba ván của tuần này rồi so tổng điểm với những người khác. Tình huống ban đầu mỗi tuần đổi một lần và không được cho biết trước. Trên bảng có thứ hạng, biệt danh, tổng điểm và số người chơi đã thắng, không ai xem được mã của bạn.",
         "submit": "Gửi chiến thuật của tôi",
         "submitting": "Máy chủ đang chơi ba ván…",
         "signIn": "Đăng nhập để lên bảng xếp hạng và thách đấu người chơi khác",

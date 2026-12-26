@@ -563,7 +563,7 @@
   },
   "dispatch": {
     "title": "Cargo Dispatch",
-    "intro": "Write a program that handles every delivery batch. Watch the crane move crates according to your signals, compare delivery results and adjust your plan.",
+    "intro": "Write one program that gets every batch to the right place. Run it once first, watch where the crane puts things, then change the code.",
     "entry": "Route cargo with conditions, loops, functions and cooperating messages. New rounds bring new dispatch data.",
     "editor": "Your dispatch program",
     "inputs": "Inputs for this batch",
@@ -589,7 +589,7 @@
     "learn": "Review the lesson",
     "reset": "Restore this mission’s starting code",
     "newRound": "New dispatch round",
-    "newRoundNote": "Refresh the dispatch data and clear this round’s deliveries. Your code and collected badges stay.",
+    "newRoundNote": "You get new numbers, and the delivery record is cleared. Your code and your badges stay.",
     "badges": "Dispatch badges",
     "local": "Code and dispatch records stay in this browser. Signing in does not sync them. There is no timer.",
     "noSave": "This browser could not save your code. Keep the page open and copy it before leaving.",
@@ -600,36 +600,36 @@
     "missions": [
       {
         "title": "Choose a dock",
-        "brief": "Send signal 1 when cargo is below threshold; otherwise send signal 2. Each batch needs exactly one signal.",
-        "hint": "Compare cargo with threshold in if. Check the batch where cargo equals threshold as well as the batches on either side.",
-        "learned": "Your condition routes different loads without changing the program."
+        "brief": "If cargo is smaller than threshold, show 1. If it's equal or bigger, show 2. Show just one number for each batch.",
+        "hint": "Use if to compare cargo with threshold. Don't forget the batch where the two numbers are equal.",
+        "learned": "One program, and it sent both the light and the heavy loads to the right place."
       },
       {
         "title": "Follow the manifest",
-        "brief": "Use for to read docks in order. Add offset to each dock number and display the new destination. An empty manifest needs no signals.",
-        "hint": "Use the current loop item in the addition. Repeated dock numbers still represent separate deliveries.",
-        "learned": "Your loop handles empty, short and repeated manifests in order."
+        "brief": "docks is a list. Use for to take out the numbers one by one, add offset to each and show the result. If the list is empty, show nothing.",
+        "hint": "Each time you take out a number, add offset once. If the same number is in the list twice, show it twice.",
+        "learned": "Long list, short list, empty list: your loop can handle them all."
       },
       {
         "title": "Calculate fuel",
-        "brief": "Define fuel(cargo, reserve) and return the sum of its two parameters. The cargo yard calls your function with different cargo loads and reserves, then displays its return value. Your code only needs the function definition.",
-        "hint": "Use an explicit return. Choose your own parameter names, but keep the function name fuel so the cargo yard can call it. You do not need .log() here.",
-        "learned": "One reusable function calculates fuel for different cargo loads and reserves."
+        "brief": "Write a function fuel(cargo, reserve) and return the sum of the two numbers. The function is all you need. The cargo yard calls it with different numbers and shows the results.",
+        "hint": "You need to write return. The function has to be called fuel, but the names in the parentheses are up to you. Don't write .log(), or there will be one number too many.",
+        "learned": "One function, and it works with different numbers."
       },
       {
         "title": "Combine the reports",
-        "brief": "The cargo yard sends reports through west and east. Receive both together and combine their received values in a sync function. If the total exceeds threshold, add reserve. Display only the resulting total.",
-        "hint": "Use & for the joint receive. Both received values must reach your function result, and that result must reach the displayed calculation.",
-        "learned": "Messages, a function and a condition now cooperate across different reports."
+        "brief": "west and east are two mailboxes, and each gets a number. Once both are here, add them up with a sync function. If the total is bigger than threshold, add reserve as well. Show only the final result.",
+        "hint": "Use & to wait until both numbers are here. Add them up with your function first, then check whether to add reserve.",
+        "learned": "Sending letters, functions and decisions: you can now use them all together."
       }
     ],
     "repair": {
       "title": "Investigate this batch",
-      "waiting": "A receive is still waiting for a message. Find that channel and check whether a sender can reach it. A partial output does not mean the batch has finished.",
-      "contribution": "Output {number} does not use all the methods this task asks for. Open its execution record and check whether this value was written as a fixed answer.",
-      "output": "Output {number} differs. Compare the input with the execution record and follow where this value comes from.",
-      "empty": "An empty manifest should produce no output. Check for an extra .log() outside the loop.",
-      "boundary": "Here the cargo equals the threshold. Decide which branch equality should take, then check your comparison.",
+      "waiting": "Something is still waiting for a letter. First see which mailbox it's waiting at, then check whether that letter was sent.",
+      "contribution": "Number {number} that your program showed doesn't use everything this mission asks for. Look under “Program requirements” to see what isn't ticked.",
+      "output": "Number {number} from your program isn't right, or it never showed up. If there's an execution record, open it and see how the number was worked out.",
+      "empty": "The list is empty, so nothing should be shown. Check whether there's an extra .log() outside the loop.",
+      "boundary": "In this batch the two numbers are equal. First work out what to show when they're equal, then check whether your comparison does that.",
       "inspect": "Inspect this output's execution record"
     }
   },
@@ -990,7 +990,7 @@
     "finished": "Run ended",
     "title": "Bank infiltration",
     "tag": "A program in the field",
-    "intro": "Write a strategy that reads the patrol and brings the case out. Every decision changes a continuous run.",
+    "intro": "Write a function that watches the patrol, moves at the right moment and gets the case out of the bank.",
     "enter": "Enter the bank",
     "elapsed": "Active time",
     "budget": "Time remaining",
@@ -1007,11 +1007,11 @@
     "alarm": "Alert",
     "action": "Current action",
     "actions": [
-      "Move forward",
+      "Walk forward",
       "Sneak forward",
-      "Wait / hide in cover",
-      "Use the objective",
-      "Move back",
+      "Wait, and hide if you're in the dark",
+      "Do the job: take key, open lock",
+      "Walk back",
       "Sprint forward"
     ],
     "start": "Start",
@@ -1035,16 +1035,24 @@
     "seed": "Scene seed",
     "seedNote": "The same seed repeats the scene; a new run has its own record.",
     "invalidSeed": "Use a whole number from 0 to 4294967295.",
-    "input": "Inputs at this position",
-    "inputNote": "distance and guard are signed metres from you. facing is -1 for left and 1 for right. cover says whether waiting here hides you. alarm and energy range from 0 to 100. phase ranges from 0 to 3.",
-    "contract": "Define decide(distance, guard, facing, cover, alarm, energy, phase). Return one action number from 1 to 6. The game calls it and displays its output; do not add another .log(). These numbers are game signals, not built-in Tolang commands.",
+    "input": "What your program can read right now",
+    "values": {
+      "distance": "How many metres to your objective. Negative means it's behind you",
+      "guard": "How many metres to the patrol. Negative means it's behind you",
+      "facing": "Which way the patrol is facing: 1 right, -1 left",
+      "cover": "true if you're standing in a dark spot, false if not",
+      "alarm": "Alert, from 0 to 100",
+      "energy": "Stamina, from 0 to 100",
+      "phase": "Which step you're on: 0 key, 1 door, 2 safe, 3 exit"
+    },
+    "contract": "Write a function called decide. In the parentheses, put seven names in the same order as under “What your program can read right now”. Then return a number, and you do the action with that number. Don't write .log().",
     "result": "Decision",
-    "idle": "No decision checked yet.",
+    "idle": "Press “Check this decision” to see which number your program picks.",
     "error": "Code paused the run",
-    "signals": "The call must output exactly one number from 1 to 6.",
-    "waiting": "The program is waiting for a message. It has not chosen an action.",
+    "signals": "Your function has to return one number from 1 to 6. Don't write .log() yourself.",
+    "waiting": "The program is still waiting for a letter, so it hasn't picked an action.",
     "position": "Source position",
-    "hostError": "Check the seven-parameter decide function and its returned value.",
+    "hostError": "Check that your function is called decide and that there are seven names in the parentheses.",
     "map": "Whole corridor",
     "player": "You",
     "guard": "Patrol",
@@ -1065,11 +1073,18 @@
     "timeout": "The challenge clock ran out.",
     "history": "Your runs",
     "noHistory": "No completed runs yet.",
-    "recordNote": "These are personal run records. They do not certify language mastery or a ranked result.",
-    "help": "How the scene responds",
-    "rules": "Stay within 4 metres and keep using an objective to complete it. Waiting in cover hides you. Moving interrupts an unfinished action. A closed door blocks movement and sight. A patrol within 28 metres sees ahead, and physical contact catches you unless you are hidden. Sprinting spends more stamina and raises alert.",
+    "recordNote": "These are your own runs. They don't count for any ranking.",
+    "help": "How to play",
+    "rules": [
+      "You can only do the job within 4 metres of your objective. Keep at it until it's done. If you switch to another action halfway, you have to start over.",
+      "If you wait in a dark spot, the patrol can't see you.",
+      "A closed door blocks the way, and it blocks the view too.",
+      "The patrol can see 28 metres ahead. If it bumps into you and you're not hidden, you're caught.",
+      "Alert goes up when you're seen, and also when you sprint. At 100, you've lost.",
+      "Sprinting uses up a lot of stamina."
+    ],
     "hint": "Strategy hint",
-    "hintText": "Watch both distance and direction. A patrol approaching a dark alcove is different from one walking away. Let it pass before leaving cover; keep enough stamina for an escape.",
+    "hintText": "If guard is positive and facing is -1, the patrol is ahead of you and walking your way. Wait in a dark spot, let it pass, then go. Save some stamina so you can sprint out at the end.",
     "saveFailed": "The run could not be saved and has been paused. Open backups before continuing.",
     "badSave": "This saved run could not be read. Open backups to preserve it before starting a new run.",
     "saveChoice": "Choose the entire bank run, including its strategy, scene and personal history. Different runs cannot be spliced together.",
@@ -1459,14 +1474,87 @@
     "strategy": "Your control strategy",
     "autoApply": "Run the strategy",
     "observations": "Values your program can read",
-    "inputNotes": [
-      "x and y locate the current piece's 4 × 4 frame; targetX suggests a column for its current rotation. danger is the height of the stack, from 0 to 20. A frame can extend outside the board if its empty cells are outside.",
-      "x and y are your tank's grid position. enemyX and enemyY locate an enemy, or are -1 if none is present. danger is 1 when a nearby enemy bullet needs attention; health is your remaining lives.",
-      "x and y are your ship's pixel position. enemyX and enemyY locate an enemy, or are -1 if none is present. danger is 1 when a nearby enemy bullet needs attention; health is your remaining lives.",
-      "headX and headY locate the head on the grid; foodX and foodY locate food, or are -1 when there is none. direction is 1 left, 2 right, 3 up or 4 down; nextDirection is the direction of the next move. dangerLeft, dangerRight, dangerUp and dangerDown are 1 for a collision or forbidden reversal. length is body length, eaten is food collected, and columns and rows are board dimensions. ready is 1 after the opening pause; over and won indicate a finished game and victory.",
-      "paddleX is the paddle centre in pixels and paddleHalf is its half-width. ballX and ballY locate the ball in pixels; ballVX and ballVY are its velocities. attached is 1 when the ball is waiting to launch with fire(). lives is remaining lives, remaining is bricks left, and wave is the current wave.",
-      "playerX and playerY locate the player on the grid. up, right, down and left describe neighbouring cells: 0 floor, 1 wall or outside, 2 goal, 3 box, 4 box on a goal. level is the current puzzle; moves counts successful moves in it, pushes counts box pushes, and boxesOnGoals counts boxes on goals."
-    ],
+    "values": {
+      "more": "The other numbers",
+      "blocks": {
+        "main": {
+          "x": "Column of the left edge of the block's frame, counted from 0. It can be negative",
+          "targetX": "The number x should become, as a suggestion"
+        },
+        "rest": {
+          "y": "Row of the top edge of the block's frame, counted from 0. It can be negative",
+          "danger": "How many rows high the tallest stack is",
+          "lines": "Rows you've cleared"
+        }
+      },
+      "tanks": {
+        "main": {
+          "x y": "Your column and row, counted from 0",
+          "enemyX enemyY": "Column and row of the nearest enemy, or -1 if there is none",
+          "danger": "1 if an enemy bullet is near you, 0 if not",
+          "health": "Lives left"
+        },
+        "rest": {}
+      },
+      "flight": {
+        "main": {
+          "x y": "How far your ship is from the left and from the top. The screen is 320 wide and 240 high",
+          "enemyX enemyY": "The enemy plane nearest to you sideways: how far it is from the left and from the top, or -1 if there is none",
+          "danger": "1 if a bullet from above is about to hit you or an enemy plane is very close, 0 if not",
+          "health": "Lives left"
+        },
+        "rest": {}
+      },
+      "snake": {
+        "main": {
+          "headX headY": "Column and row of the snake's head, counted from 0",
+          "foodX foodY": "Column and row of the food, or -1 if there is none",
+          "dangerLeft dangerRight dangerUp dangerDown": "Going left, right, up or down: 1 if you'd crash or turn straight back, 0 if the way is free"
+        },
+        "rest": {
+          "direction": "Which way it's going: 1 left, 2 right, 3 up, 4 down",
+          "nextDirection": "Which way the next step goes, with the same numbers",
+          "length": "How many pieces long the snake is",
+          "eaten": "How much food it has eaten",
+          "columns rows": "How many columns and rows the board has",
+          "ready": "1 once the wait at the start is over"
+        }
+      },
+      "breakout": {
+        "main": {
+          "paddleX": "How far the middle of the paddle is from the left. The screen is 320 wide and 240 high",
+          "ballX ballY": "How far the ball is from the left and from the top",
+          "attached": "1 while the ball is still on the paddle. Launch it with fire()"
+        },
+        "rest": {
+          "paddleY": "How far the paddle is from the top",
+          "paddleHalf": "How wide half of the paddle is",
+          "ballVX ballVY": "How fast the ball is moving right and down. Negative means left and up",
+          "lives": "Lives left",
+          "remaining": "Bricks left",
+          "wave": "Which wave you're on"
+        }
+      },
+      "sokoban": {
+        "main": {
+          "left right up down": "What's on the square to the left, right, above and below: 0 floor, 1 wall, 2 goal, 3 box, 4 box on a goal",
+          "playerX playerY": "Your column and row, counted from 0"
+        },
+        "rest": {
+          "level": "Which puzzle you're on",
+          "moves": "Steps you've taken in this puzzle",
+          "pushes": "Pushes you've made in this puzzle",
+          "boxesOnGoals": "How many boxes are on a goal"
+        }
+      },
+      "all": {
+        "score": "Your score",
+        "game": "Which game this is, by number",
+        "playing": "1 while the game is running, 0 while it's stopped",
+        "over": "1 once this game is over",
+        "won": "1 if you've won"
+      }
+    },
     "help": [
       "← → move · ↑ / A / Space rotate · B / X drop · ↓ lower. Fill a row to clear it.",
       "Arrows move · A / B / Space fire. Protect your base, break brick walls and clear the enemy waves.",
@@ -2243,7 +2331,7 @@
       "error": "Your strategy hit an error while running. Fix it, then start the match again.",
       "ladder": {
         "title": "Player ladder",
-        "intro": "Send your strategy to the server. It plays this week's three openings, and your total score is ranked against other players. The openings change every week and stay hidden, unlike the fixed practice openings above, so write a strategy that copes with any situation. The ladder shows only nicknames and scores; your code stays private.",
+        "intro": "The server uses your strategy to play this week's three rounds and compares your total score with everyone else's. The openings change every Monday and aren't shown beforehand. The ladder shows rank, nickname, total score and how many players each one has beaten. It doesn't show your code.",
         "submit": "Submit my strategy",
         "submitting": "The server is playing three rounds…",
         "signIn": "Sign in to join the ladder and challenge other players",
