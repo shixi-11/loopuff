@@ -13,6 +13,10 @@ body[data-view=learning] .page-foot,body[data-phase=welcome] .page-foot{border-t
 .learning-page .page-trail a:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
 .learning-page h1{margin:0 0 8px;color:var(--ui-ink);font:400 36px/1.4 var(--display);text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
 .learning-page h1:focus{outline:0}
+/* Balancing splits Chinese and Japanese words in the middle; Korean keeps its words whole. */
+.learning-page :is(h1,h2,h3):is(:lang(zh),:lang(ja)){text-wrap:wrap;word-break:auto-phrase}
+.learning-page :is(h1,h2,h3):lang(ko){word-break:keep-all}
+.learning-page .arcade-ranking>h1{margin-bottom:24px}
 .learning-page h2,.learning-page .pursuit-page :is(.pursuit-help,.pursuit-history)>summary{color:var(--ui-ink);font:400 24px/1.5 var(--display);text-wrap:balance}
 .learning-page .page-lead{max-width:62ch;font-size:17px;line-height:1.75}
 /* Levels of one game or one page. */
