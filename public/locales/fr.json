@@ -1197,10 +1197,10 @@
     "diagnostic": "La Gare de fret a de nouvelles données, essayez ce que vous venez d’apprendre.",
     "apply": "Essayer {mission}",
     "protocols": {
-      "branch": "Le port spatial fournit cargo et threshold. Utilisez un même programme conditionnel pour les chargements inférieurs, égaux et supérieurs au seuil.",
-      "manifest": "Le port spatial fournit docks et offset. Les listes peuvent être vides, contenir des doublons ou changer de longueur et d’ordre ; votre programme doit utiliser la liste de ce lot.",
-      "fuel": "Définissez une fonction appelée fuel avec deux paramètres. Le port spatial l’appelle avec des valeurs de cargo et reserve qui changent, puis affiche la valeur renvoyée. N’ajoutez pas d’autre appel ni d’affichage en dehors de la fonction.",
-      "relay": "Recevez ensemble les rapports de west et east, combinez leurs valeurs dans une fonction, puis utilisez threshold et reserve pour choisir le résultat à afficher. Le port spatial fournit de nouveaux rapports pour chaque lot."
+      "branch": "La gare de fret fournit cargo et threshold. Utilisez un même programme conditionnel pour les chargements inférieurs, égaux et supérieurs au seuil.",
+      "manifest": "La gare de fret fournit docks et offset. Les listes peuvent être vides, contenir des doublons ou changer de longueur et d’ordre ; votre programme doit utiliser la liste de ce lot.",
+      "fuel": "Définissez une fonction appelée fuel avec deux paramètres. La gare de fret l’appelle avec des valeurs de cargo et reserve qui changent, puis affiche la valeur renvoyée. N’ajoutez pas d’autre appel ni d’affichage en dehors de la fonction.",
+      "relay": "Recevez ensemble les rapports de west et east, combinez leurs valeurs dans une fonction, puis utilisez threshold et reserve pour choisir le résultat à afficher. La gare de fret fournit de nouveaux rapports pour chaque lot."
     }
   },
   "beginner": {
