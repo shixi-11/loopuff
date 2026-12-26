@@ -1,6 +1,7 @@
 // Four small programs in which helpers share work by letters, and who does what in each.
 // The page shows language rules; the helpers are lines of a program and nothing more.
 import {run} from './language-runtime.js';
+import {remaining} from './tvm.js';
 
 export const teamPrograms = Object.freeze({
   share: 'let ticket, room\nticket ! 80\nroom ! 120\n?(a <- ticket & b <- room) (a + b).log()',
@@ -64,10 +65,12 @@ export function teamPlan(source, events) {
       event.channels.forEach((id, index) => { const letters = box(id).letters; letters.splice(letters.indexOf(event.values[index]), 1); });
     }
     if (event.type === 'calculate') {
-      const left = me.held.findIndex(light => light.value === event.left), right = me.held.findIndex((light, index) => index !== left && light.value === event.right);
-      if (left < 0 || right < 0 || !/^-?\d+$/.test(event.value)) continue;
-      Object.assign(step, {kind: 'merge', value: event.value, before: me.held}); me.held = [{value: event.value}];
+      const used = [];
+      for (const value of [event.left, event.right]) { const index = me.held.findIndex((light, index) => light.value === value && !used.includes(index)); if (index >= 0) used.push(index); }
+      if (!used.length || !/^-?\d+$/.test(event.value)) continue;
+      Object.assign(step, {kind: 'merge', value: event.value, before: me.held}); me.held = [{value: event.value}, ...me.held.filter((_, index) => !used.includes(index))];
     }
+    if (event.type === 'wait') step.count = event.channels.length;
     if (event.type === 'log') { step.value = event.value; me.held = me.held.some(light => light.value === event.value) ? [{value: event.value}] : me.held; }
     steps.push({...step, length: times[step.kind], ...state});
   }
@@ -81,10 +84,10 @@ export function runTeam(source) {
   else try { const result = run(source, {services: true, trace: true, maxEvents: 2048}); report = {ok: true, events: result.recording.events, logs: result.logs, waiting: result.waiting}; }
   catch (error) { if (!error?.code) throw error; report = {ok: false, code: error.code, position: error.position ?? 0, events: [], logs: [], waiting: 0}; }
   const plan = report.ok ? teamPlan(source, report.events) : null, steps = plan?.steps || [];
-  const boxes = steps.at(-1)?.boxes || [], left = boxes.flatMap(box => box.letters);
+  const left = remaining(report.events).letters.map(letter => short(letter.value));
   const outcome = !report.ok ? 'error' : report.logs.length ? 'done' : report.waiting ? 'waiting' : left.length ? 'unread' : 'nothing';
   return {
-    source, plan, outcome, printed: report.logs.map(short), value: short(report.logs.at(-1) ?? ''), left: left.slice(0, 3).join(', '),
+    source, plan, outcome, printed: report.logs.map(short), value: short(report.logs.at(-1) ?? ''), left: left.slice(0, 3).join(', ') + (left.length > 3 ? ' …' : ''),
     speaker: steps.findLast(step => step.kind === 'log')?.seat ?? '', idle: [...new Set(steps.filter(step => step.kind === 'wait').map(step => step.seat))].filter(seat => !steps.some(step => step.kind === 'receive' && step.seat === seat)),
     code: report.code || null, position: report.position ?? null, line: report.ok ? null : source.slice(0, report.position).split('\n').length,
     name: report.code === 'name' ? source.slice(report.position).match(/^[A-Za-z_]\w*/)?.[0] || '' : '',

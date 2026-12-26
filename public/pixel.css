@@ -10,7 +10,7 @@ body[data-phase=welcome] .masthead,body[data-view=learning] .masthead,.masthead{
 .page-navigation a[aria-current=page]{border-color:#b2c4b4!important;color:#e4ece3!important}
 .learning-page{background:#0c1820}.learning-page h1,.learning-page h2{color:#e1e8df}.page-foot{background:#08131b!important;color:#91a8a4!important}
 .learning-page textarea,.learning-page input,.learning-page select,.practice-editor{background-color:#09151e;border-color:#607d7b;color:#e1e8df;border-radius:2px}
-.learning-page .path-observation,.teaching-intro,.causal-experiment,.teaching-worked details{background:#13242d;border-color:#536f6a80;border-radius:3px;box-shadow:none}
+.learning-page .path-observation,.teaching-intro,.teaching-worked details{background:#13242d;border-color:#536f6a80;border-radius:3px;box-shadow:none}
 .learning-page a{color:#bfcebf}.teaching-intro{background:#13242d}.teaching-options button[aria-pressed=true],.teaching-tokens button[aria-pressed=true]{background:#2a4345;border-color:#b8ccbd}
 .teaching-tokens button,.teaching-symbols details{border-radius:2px;background:#0c1b24;border-color:#6d8c814d}.teaching-flow input{background:#0c1b24;color:#e1e8df;border-radius:2px}
 .path-heading{border-color:#6c8b8938}
@@ -73,11 +73,10 @@ body[data-phase=welcome] .welcome h1{font-family:var(--display);font-size:48px;l
 .learning-page .path-heading p{font-size:16px;line-height:1.85;color:var(--copy);max-width:68ch}
 
 .learning-page :is(textarea,pre,select){background:#091a22;color:#dce5dc;border-color:var(--line);border-radius:2px}.learning-page textarea{font-size:16px;line-height:1.8}.learning-page pre{line-height:1.8}
-.learning-page :is(.guide-concepts button,.map-relations button){border-color:var(--line);border-radius:2px;background:#142c31;color:#d2dfd1}.learning-page .guide-concepts button[aria-pressed=true]{border-color:#becfae;background:#28423c;color:#edf0df}
 
-.learning-page details.teaching-step,.learning-page details.teaching-worked{padding:16px 0;margin:20px 0;border-block:1px solid var(--line);background:none}.teaching-step>summary,.teaching-worked>summary,.guide-catalog>summary{cursor:pointer;min-height:44px;line-height:1.8;color:#c4d1b8;font-size:16px}.teaching-step .teaching-symbols{margin-top:16px}.teaching-worked>div{margin-top:18px}.path-workbench .path-observation{padding:20px 24px;align-self:start}.learning-page .teaching-step p{font-size:15px}
-.guide-explorer{width:96px;height:120px;image-rendering:pixelated;filter:none}.guide-world{background:#091c25;border-color:var(--line);border-radius:2px}.guide-orbit{border-color:#55796c}
-.path-entrances>div{gap:24px}.path-entrances article{background:#12272d;border:1px solid var(--line);padding:24px}.guide-catalog{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}.guide-catalog[open]>.guide-concepts{margin-top:16px}.guide-entry-tools{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0}.guide-entry-tools a{font-size:15px;line-height:1.8;padding:8px 0}
+.learning-page details.teaching-step,.learning-page details.teaching-worked{padding:16px 0;margin:20px 0;border-block:1px solid var(--line);background:none}.teaching-step>summary,.teaching-worked>summary{cursor:pointer;min-height:44px;line-height:1.8;color:#c4d1b8;font-size:16px}.teaching-step .teaching-symbols{margin-top:16px}.teaching-worked>div{margin-top:18px}.path-workbench .path-observation{padding:20px 24px;align-self:start}.learning-page .teaching-step p{font-size:15px}
+
+.path-entrances>div{gap:24px}.path-entrances article{background:#12272d;border:1px solid var(--line);padding:24px}
 @media(max-width:760px){body[data-phase=welcome] .welcome h1{font-size:36px}.learning-page .path-heading h1,.learning-page .levels-hub>header h1{font-size:30px}.path-workbench .path-observation{padding:18px}}
 
 /* Preserve the whole approved scene; narrower windows place copy above it. */

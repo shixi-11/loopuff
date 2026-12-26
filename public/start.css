@@ -176,10 +176,11 @@
 .rule-foot dt{font-size:16px;line-height:1.7;color:var(--ui-ink);text-wrap:pretty}
 @media(max-width:560px){.rule-foot dl{grid-template-columns:minmax(0,1fr)}.tvm-flow{font-size:15px;gap:8px 12px}.tvm-flow li{gap:12px}}
 @media(max-width:850px){.learning-page .rule-page .message-workbench>.start-panel{padding-inline:0}.rule-page .message-words{min-height:0}.rule-page .message-workbench{gap:28px}}
-.rule-names{display:grid;grid-template-columns:minmax(0,21fr) minmax(0,58fr) minmax(0,21fr);list-style:none;margin:10px 0 0!important;padding:0;text-align:center;font-size:15px;line-height:1.5;color:var(--ui-muted)}
+.rule-names{display:grid;grid-template-columns:21fr 20fr 18fr 20fr 21fr;align-items:start;list-style:none;margin:10px 0 0!important;padding:0;text-align:center;font-size:15px;line-height:1.5;color:var(--ui-ink)}
 .rule-names[hidden]{display:none}
-.rule-names li:first-child{text-align:start}
-.rule-names li:last-child{text-align:end}
+.rule-names li{min-width:0;overflow-wrap:anywhere}
+.rule-names code{font:15px/1.5 var(--mono);color:#e8b657}
+@media(max-width:560px){.rule-names,.rule-names code{font-size:13px}}
 .rule-foot h2:not(:first-child){margin-top:40px}
 .learning-page .rule-picks{grid-template-columns:repeat(4,minmax(0,1fr));margin:32px 0 28px}
 .rule-foot p+p{margin-top:6px}
