@@ -23,7 +23,7 @@ export function mountHeist(root,{text:t,errors,model,saveUrl,saveLabel}){
  function update(){
   if(disposed)return;el('[data-heist-time]').textContent=time(s.activeMs);el('[data-heist-budget]').hidden=s.mode!=='timed';el('[data-heist-left]').textContent=time(Math.max(0,heistWorld(s.seed).timeLimitMs-s.activeMs));
   el('[data-heist-phase]').textContent=s.status==='finished'?t[s.outcome]:t.phases[heistPhase(s)];el('[data-heist-action]').textContent=t.actions[s.command-1];el('[data-heist-vision]').textContent=s.hidden?t.hidden:s.visible?t.visible:t.clear;
-  for(const name of ['energy','alarm']){el(`[data-heist-meter="${name}"]`).value=s[name]/1000;el(`[data-heist-number="${name}"]`).textContent=String(Math.floor(s[name]/1000));}
+  for(const name of ['energy','alarm']){const meter=el(`[data-heist-meter="${name}"]`);meter.value=s[name]/1000;meter.style?.setProperty('--at',meter.value+'%');el(`[data-heist-number="${name}"]`).textContent=String(Math.floor(s[name]/1000));}
   for(const [name,value]of Object.entries(heistInputs(s)))el(`[data-heist-input="${name}"]`).textContent=String(value);
   el('[data-heist-position]').textContent=`${(s.x/1000).toFixed(1)} m`;el('[data-heist-decisions]').textContent=String(s.decisions);
   button('start').disabled=!ready||session.badSave||session.saveFailed||s.status==='finished';button('start').textContent=s.status==='finished'?t.finished:s.status==='running'?t.pause:s.decisions&&s.draft===s.strategy?t.resume:t.start;

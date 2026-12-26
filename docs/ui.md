@@ -37,4 +37,8 @@ The draggable aircraft that once sat on the home page is gone; its picture is ke
 - 有方向的图标带 `data-directional`，在从右到左的语言里自动翻转。
 - 学习页共用 `public/page.css` 里的 `.bench`（左边写，右边看结果）、`.page-section`、`.editor` 和 `.field-label`。新页面先用这些，不另写一套。关卡进度用 `.step-path`（在 `public/vault.css`）。
 - 保险库（`src/vault-ui.js`）和第 4 课的贪吃蛇（`src/snake-walk.js`）都由代码按格画出；银行潜入和两款追逐共用 `src/pixel-stage.js`。追逐的街道在 `src/street-view.js`：背景只用大块深色，越远走得越慢，亮色留给人物、路障、路灯和距离。放大后每格仍是整块，不用渐变和圆角。
-- 每页一个大标题，下面最多一句话。课程执行画面在运行之前只留一个运行按钮。
+- 每页从上到下的次序一样：来路（`src/page-trail.js`）、大标题、一句说明、可选的关卡或模式、正文。首页、游乐街区、排行榜这类一级页面没有来路。
+- 正文左边写代码，右边看画面和结果。手机上画面在前，代码在后。
+- 尺寸和边线只写在 `public/layout.css`，它排在所有样式的最后：顶栏、正文和页脚对齐同一条左右边线（`--edge`，正文最宽 1160 像素），大标题 36 像素，分节标题 24 像素，正文说明 17 像素，最小的字 14 像素。别的样式表不要再写 `h1`、`h2` 的字号。
+- 像素字体按 12 格画，只用 24、36、48 像素，别的尺寸笔画会歪。`tests/layout.test.js` 会检查。
+- 课程执行画面在运行之前只留一个运行按钮。
