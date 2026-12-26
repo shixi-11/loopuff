@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>measure</title><style>body{margin:8px;background:#fff;color:#000;font:12px/1.4 monospace}pre{white-space:pre-wrap;margin:0}iframe{border:0;position:absolute;left:0;top:3000px;opacity:.01}</style><pre id="o">…</pre><script type="module">
+const q=new URLSearchParams(location.search),w=+(q.get('w')||1280),h=+(q.get('h')||900),l=q.get('l')||'zh',o=document.getElementById('o');
+const all='guide guide/map guide/note guide/signs guide/start guide/start/change guide/advance guide/check guide/compare guide/tvm guide/agent guide/pet guide/build guide/arena learn/leap learn/leap/result learn/reply play play/vault play/lamps play/dispatch play/heist play/chase play/?game=snake leaderboard saves account'.split(' ');
+const pages=(q.get('p')||all.join(',')).split(','),full=q.has('d');
+const r=n=>Math.round(n);
+async function one(p){const f=document.createElement('iframe');f.style.width=w+'px';f.style.height=h+'px';f.src=`/${l}/${p.includes('?')?p:p+'/'}`;document.body.append(f);await new Promise(d=>f.onload=d);
+ const d=f.contentDocument;for(let i=0;i<40;i++){await new Promise(d=>setTimeout(d,120));if(d.querySelector('.learning-page h1'))break}await d.fonts.ready;await new Promise(d=>setTimeout(d,500));
+ const vis=e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return b.width>1&&b.height>1&&s.visibility!='hidden'&&s.display!='none'&&s.opacity>0};
+ const main=d.querySelector('main:not([hidden])')||d.querySelector('.learning-page');if(!main){o.textContent+=`\n${p}: NO MAIN`;f.remove();return}
+ const box=e=>{const b=e.getBoundingClientRect();return{x:r(b.left),r:r(b.right),y:r(b.top),b:r(b.bottom),w:r(b.width),h:r(b.height)}};
+ const name=e=>e.tagName.toLowerCase()+(e.className&&typeof e.className=='string'?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+(e.tagName=='A'||e.tagName=='BUTTON'?'“'+e.textContent.trim().slice(0,10)+'”':'');
+ const h1=main.querySelector('h1'),b1=h1&&box(h1),c=main.querySelector('nav[class*=crumb],.breadcrumb,[class*=crumb]'),lead=h1&&h1.parentElement.querySelector('p');
+ const es=[...main.querySelectorAll('*')].filter(vis).filter(e=>!e.closest('svg')&&!e.closest('canvas'));let L=9e9,R=0;for(const e of es){if(![...e.childNodes].some(n=>n.nodeType==3&&n.data.trim())&&!/CANVAS|IMG|TEXTAREA|BUTTON|SVG/i.test(e.tagName))continue;const b=e.getBoundingClientRect();if(b.width<2)continue;L=Math.min(L,b.left);R=Math.max(R,b.right)}
+ const fs={};for(const e of es)for(const n of e.childNodes)if(n.nodeType==3&&n.data.trim()){const s=getComputedStyle(e),k=r(parseFloat(s.fontSize))+(s.fontFamily.includes('ixel')||s.fontFamily.includes('LXGW')||/Fusion|display/i.test(s.fontFamily)?'d':'');fs[k]=(fs[k]||0)+1}
+ const h2=[...main.querySelectorAll('h2')].filter(vis).map(e=>{const b=box(e);return r(parseFloat(getComputedStyle(e).fontSize))+'@'+b.x+','+b.y});
+ const small=es.filter(e=>/^(A|BUTTON|SELECT|SUMMARY|INPUT)$/.test(e.tagName)&&box(e).h<44&&!e.closest('p')).map(e=>name(e)+box(e).h);
+ const gold=es.filter(e=>e.matches('.btn-main')).map(name);
+ const wide=d.documentElement.scrollWidth>w?` OVERFLOW ${d.documentElement.scrollWidth}: `+es.filter(e=>e.getBoundingClientRect().right>w+1).slice(0,4).map(name):'';
+ o.textContent+=`\n■ ${p} L${r(L)} R${r(R)} crumb:${c?box(c).x+','+box(c).y+'h'+box(c).h:'-'} h1:${h1?r(parseFloat(getComputedStyle(h1).fontSize))+'@'+b1.x+','+b1.y+'h'+b1.h:'-'} lead:${lead?r(parseFloat(getComputedStyle(lead).fontSize))+'@'+box(lead).y+'h'+box(lead).h:'-'}${wide}\n  h2: ${h2.join(' ')}\n  fonts: ${Object.entries(fs).map(x=>x.join('×')).join(' ')}  gold:${gold.join(' ')||'-'}  page:${d.documentElement.scrollHeight}\n  small: ${small.slice(0,8).join(' ')||'-'}${small.length>8?' +'+(small.length-8):''}`;f.remove()}
+o.textContent=`w=${w} ${l}`;for(let i=0;i<pages.length;i+=5)await Promise.all(pages.slice(i,i+5).map(one));o.textContent+='\nDONE';
+</script>
