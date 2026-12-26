@@ -7,7 +7,7 @@ export const teamPrograms = Object.freeze({
   share: 'let ticket, room\nticket ! 80\nroom ! 120\n?(a <- ticket & b <- room) (a + b).log()',
   wait: 'let ticket, room\nticket ! 80\n?(a <- ticket & b <- room) (a + b).log()',
   once: 'let job\njob ! 7\n?(a <- job) a.log()\n?(b <- job) b.log()',
-  limit: 'let ask\nask ! 80\nlet safe in {\n  safe ! 500\n  ?(n <- ask & all <- safe) {\n    if n > 100 then all.log()\n    else (all - n).log()\n  }\n}',
+  limit: 'let ask\nask ! 80\nlet safe in {\n  safe ! 500\n  ?(n <- ask & all <- safe) {\n    if n < 0 or n > 100 then all.log()\n    else (all - n).log()\n  }\n}',
 });
 export const teamProgramIds = Object.freeze(Object.keys(teamPrograms));
 const times = {send: 1250, receive: 950, wait: 900, merge: 800, branch: 1000, log: 900};

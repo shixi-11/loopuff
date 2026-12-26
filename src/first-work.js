@@ -5,6 +5,7 @@ import {signs,holes} from './signs.js';
 import {languagePairs,pairLanguages} from './language-pairs.js';
 import {tvmPrograms} from './tvm.js';
 import {teamPrograms} from './team.js';
+import {lampPrograms} from './lamps.js';
 
 export const firstWorkKey='loopuff-first-steps-v1';
 const indexes=(value,count)=>Array.isArray(value)?[...new Set(value)].filter(item=>Number.isInteger(item)&&item>=0&&item<count):[];
@@ -18,6 +19,7 @@ export function loadFirstWork(storage=browserStorage()){
   compare:{pair:languagePairs.some(item=>item.id===compare?.pair)?compare.pair:languagePairs[0].id,language:Object.hasOwn(pairLanguages,compare?.language)?compare.language:'python',drafts:Object.fromEntries(languagePairs.map(item=>[item.id,compare?.drafts?.[item.id]]).filter(([,draft])=>typeof draft==='string'&&draft.length<=600))},
   tvm:rules(value?.tvm,tvmPrograms),
   agent:rules(value?.agent,teamPrograms),
+  lamps:rules(value?.lamps,lampPrograms),
  };
 }
 export function saveFirstWork(work,storage=browserStorage()){try{storage?.setItem(firstWorkKey,JSON.stringify(work));}catch{/* A full or closed store only costs the memory of this page. */}}

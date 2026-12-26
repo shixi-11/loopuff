@@ -12,6 +12,7 @@ import {mountLeaderboard,mountRankedGame} from './arcade-ui.js';
 import {mountLessonReward} from './lesson-reward-ui.js';
 import {mountDistrict} from './district-ui.js';
 import {districtCatalog} from './district-catalog.js';
+import {renderGameList} from './game-list.js';
 import {renderLearningNavigation,mountLearningNavigation} from './learning-navigation.js';
 import {homeCover} from './home-covers.js';
 import {loadPursuit} from './pursuit-session.js';
@@ -26,7 +27,7 @@ import {applicationPanel} from './learning-transfer-ui.js';
 import { rememberLesson, lessonWork, readSession } from './progress.js';
 import { createAccountClient, mountAccount } from './account.js';
 import { mountPet } from './pet-ui.js';
-import {mountRulePage,tvmFoot,agentFoot} from './rule-page.js';
+import {mountRulePage,tvmFoot,agentFoot,lampsFoot} from './rule-page.js';
 import { mountFirstNote } from './first-note-ui.js';
 import { mountSigns } from './signs-ui.js';
 import { mountCompare } from './compare-ui.js';
@@ -89,7 +90,7 @@ let state={phase:'welcome',lesson:0,fragment:0,typed:'',draft:'',assessedSource:
 if(!state.grades||typeof state.grades!=='object'||Array.isArray(state.grades))state.grades={};
 // Saves from the version with a pause screen come back to the step behind it.
 if(state.phase==='pause')state.phase=state.previousPhase||'brief';
-if(!['welcome','levels','brief','typing','predict','output','explain','remix','rewrite','independent','result','complete','guide','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(state.phase)) state.phase='welcome';
+if(!['welcome','levels','brief','typing','predict','output','explain','remix','rewrite','independent','result','complete','guide','play','vault','chase','dispatch','heist','lamps','account','saves','leaderboard'].includes(state.phase)) state.phase='welcome';
 if(!Number.isInteger(state.lesson)||state.lesson<0||state.lesson>=course.length)state.lesson=0;
 state.completed=[...new Set(Array.isArray(state.completed)?state.completed.filter(id=>course.some(l=>l.id===id)):[])];
 rememberLesson(state,course[state.lesson].id);
@@ -99,10 +100,10 @@ if(!lessonWork(state,course[state.lesson].id))rememberLesson(state,course[state.
 function routeOptions(onNavigate){
   const link=(view,item)=>routeUrl(location.href,lang,view,item).pathname,build=(game,step)=>{const query=new URLSearchParams(Object.entries({game,step}).filter(([,value])=>value));return link('build')+(query.size?'?'+query:'');};
   return {hub:messages.learningHub,title:messages.academy.map.title,map:link('map'),onNavigate,
-    names:{...messages.learningHub.parts,signs:messages.firstSteps.signs.title,build:messages.academy.title,arena:messages.academy.arena.title,play:messages.vault.arcade,compare:messages.firstSteps.compare.title,pet:messages.pet.title},
+    names:{...messages.learningHub.parts,signs:messages.firstSteps.signs.title,build:messages.academy.title,arena:messages.academy.arena.title,play:messages.vault.arcade,lamps:messages.lamps.title,compare:messages.firstSteps.compare.title,pet:messages.pet.title},
     route:{first:firstWork(),startIds:arcadeLearningIds,startPassed:arcadeLearningProgress(guideModel.drafts),completed:state.completed,
       titles:{lesson:id=>messages.lessons[course.findIndex(item=>item.id===id)].title,step:id=>messages.arcadeLearning.steps[id]?.title||id,track:id=>id==='controller'?messages.academy.tracks.controller.title:messages.handheld.games[cartridges.findIndex(cart=>cart.id===id)]},
-      urls:{...Object.fromEntries(['note','signs','arena','play','compare','pet','tvm','agent'].map(view=>[view,link(view)])),start:id=>link('start',id),lesson:id=>learningRouteUrl(location.href,lang,'lesson',id),build}}};
+      urls:{...Object.fromEntries(['note','signs','arena','play','lamps','compare','pet','tvm','agent'].map(view=>[view,link(view)])),start:id=>link('start',id),lesson:id=>learningRouteUrl(location.href,lang,'lesson',id),build}}};
 }
 const startStep=()=>requestedArcadeLearningStep(location.href,guideModel.drafts);
 function readRoute(){
@@ -114,14 +115,14 @@ function readRoute(){
     const index=course.findIndex(item=>item.id===route.lessonId);
     if(previousLesson!==index){rememberLesson(state,course[previousLesson].id);state.lesson=index;Object.assign(state,lessonWork(state,course[index].id)||{phase:'brief',fragment:0,typed:'',draft:'',rewriteDraft:undefined,assessedSource:null,score:0,errors:0,keys:0});}
   }
-  if(['play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(route?.view))state.phase=route.view;
+  if(['play','vault','chase','dispatch','heist','lamps','account','saves','leaderboard'].includes(route?.view))state.phase=route.view;
   else if(route?.view==='result')state.phase='result';
   else if(route?.view==='levels'){state.phase='play';const target=routeUrl(location.href,lang,'play');target.hash='missions';history.replaceState(null,'',target);}
   else if(['guide','start','advance','compare','map','build','arena','pet','tvm','agent','note','signs','check'].includes(route?.view)){if(!['guide','welcome'].includes(state.phase))state.resumePhase=state.phase;state.phase='guide';guideView=route.view;}
   else if(route?.view==='lesson'){
     if(previousLesson!==state.lesson){if(state.phase==='result')state.phase='independent';}
     else if(state.phase==='result')state.phase='independent';
-    else if(['welcome','levels','guide','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(state.phase))Object.assign(state,lessonWork(state,course[state.lesson].id)||{phase:'brief'});
+    else if(['welcome','levels','guide','play','vault','chase','dispatch','heist','lamps','account','saves','leaderboard'].includes(state.phase))Object.assign(state,lessonWork(state,course[state.lesson].id)||{phase:'brief'});
   }else{
     if(!['welcome','guide'].includes(state.phase))state.resumePhase=state.phase;
     state.phase='welcome';
@@ -199,7 +200,7 @@ function applyStatic(){
   $('save-status').textContent=ui('save');
 }
 function syncRoute(){
-  const view=state.phase==='welcome'?'home':state.phase==='guide'?guideView:['levels','result','play','vault','chase','dispatch','heist','account','saves','leaderboard'].includes(state.phase)?state.phase:'lesson';
+  const view=state.phase==='welcome'?'home':state.phase==='guide'?guideView:['levels','result','play','vault','chase','dispatch','heist','lamps','account','saves','leaderboard'].includes(state.phase)?state.phase:'lesson';
   const url=routeUrl(location.href,lang,view,view==='start'?startStep():lesson().id);url.hash='';
   if(view==='chase'&&chaseLab)url.searchParams.set('mode','lab');else url.searchParams.delete('mode');
   if(view==='lesson'&&['rewrite','independent'].includes(state.phase))url.searchParams.set('practice',state.phase);else url.searchParams.delete('practice');
@@ -228,19 +229,15 @@ function selectDiagnostic(area){
 function move(phase){rememberLesson(state,lesson().id);if(phase==='welcome'&&['brief','typing','predict','output','explain','remix','rewrite','independent','result','complete'].includes(state.phase))state.resumePhase=state.phase;state.phase=phase;notice='';feedbackState=null;lastResult=null;syncRoute();render();save();window.scrollTo(0,0);if(!$('learning-page').hidden)$('learning-page').focus({preventScroll:true});}
 function actions(buttons){return `<div class="btn-row dialog-actions">${buttons.map(([action,label,secondary])=>`<button type="button" class="btn ${secondary?'btn-text':'btn-main'}" data-action="${action}">${escape(label)}</button>`).join('')}</div>`;}
 function codeBlock(source){return `<pre class="exercise-code" dir="ltr">${escape(source)}</pre>`;}
-function arcadeMissions(){
- const next=course.findIndex(l=>!state.completed.includes(l.id));
- const tracks=[['beginner','trackBeginner',messages.vault.title,'vault'],['tolang','trackTolang',messages.dispatch.title,'dispatch'],['advanced','trackAdvanced',messages.dispatch.missions[3].title,'dispatch']];
- return `<section id="missions" class="street-lessons"><h2>${escape(ui('routeTitle'))}</h2><div>${tracks.map(([track,label,station,view])=>{
-  const items=course.map((l,i)=>({l,i})).filter(({l})=>(l.track||'beginner')===track),completed=items.filter(({l})=>state.completed.includes(l.id)).length;
-  return `<section><header><h3>${escape(ui(label))}</h3><bdi dir="ltr">${completed} / ${items.length}</bdi></header><ol class="route-nodes">${items.map(({l,i})=>{const done=state.completed.includes(l.id);return `<li><a href="${routeUrl(location.href,lang,'lesson',l.id).pathname}" data-lesson="${i}" data-done="${done}"${i===next?' data-next':''}><span>${escape(messages.lessons[i].title)}</span>${done?`<span class="sr-only">${escape(ui('done'))}</span>${pixelIcon('done')}`:i===next?`<small>${escape(ui(lessonWork(state,l.id)?'resume':'next'))}</small>`:''}</a></li>`;}).join('')}</ol><a class="btn btn-text" data-action="open-${view}" href="${routeUrl(location.href,lang,view).pathname}">${escape(station)}</a></section>`;
- }).join('')}</div></section>`;
+function gameList(){
+ const titles={vault:messages.vault.title,dispatch:messages.dispatch.title,heist:messages.heist.title,chase:messages.pursuit.title,lamps:messages.lamps.title};
+ return renderGameList({text:messages.district.list,titles:id=>titles[id]??messages.handheld.games[arcadeGameIds.indexOf(id)],href:id=>routeUrl(location.href,lang,titles[id]?id:'play').pathname+(titles[id]?'':'?game='+id)});
 }
 function choices(items,action){return `<div class="choices">${items.map((text,index)=>`<button type="button" class="choice pick" data-${action}="${index}"><span>${prose(text||ui('noOutput'))}</span></button>`).join('')}</div>`;}
 /** Title, canonical address and indexing of the address now showing. */
 function pageMeta(){
   const view=parseRoute(location.pathname)?.view||'home';
-  document.title=`${ui('name')} · ${view==='start'?messages.arcadeLearning.steps[startStep()]?.title||messages.learningPaths.beginnerTitle:view==='advance'?messages.learningPaths.advancedTitle:view==='check'?messages.diagnostic.title:view==='map'?messages.academy.map.title:view==='build'?messages.academy.title:view==='arena'?messages.academy.arena.title:view==='pet'?messages.pet.title:['note','signs'].includes(view)?messages.firstSteps[view].title:['tvm','agent'].includes(view)?messages[view].title:view==='compare'?messages.firstSteps.compare.title:view==='leaderboard'?messages.leaderboard.title:view==='saves'?messages.saves.title:view==='heist'?messages.heist.title:view==='dispatch'?messages.dispatch.title:view==='chase'?messages.chase.title:view==='account'?messages.account.entry:view==='vault'?messages.vault.title:view==='play'?messages.vault.arcade:view==='result'?messages.assessment.title:view==='levels'?ui('navCourse'):view==='guide'?ui('navGuide'):view==='lesson'?copy().title:ui('tagline')}`;
+  document.title=`${ui('name')} · ${view==='start'?messages.arcadeLearning.steps[startStep()]?.title||messages.learningPaths.beginnerTitle:view==='advance'?messages.learningPaths.advancedTitle:view==='check'?messages.diagnostic.title:view==='map'?messages.academy.map.title:view==='build'?messages.academy.title:view==='arena'?messages.academy.arena.title:view==='pet'?messages.pet.title:['note','signs'].includes(view)?messages.firstSteps[view].title:['tvm','agent'].includes(view)?messages[view].title:view==='compare'?messages.firstSteps.compare.title:view==='leaderboard'?messages.leaderboard.title:view==='saves'?messages.saves.title:view==='heist'?messages.heist.title:view==='lamps'?messages.lamps.title:view==='dispatch'?messages.dispatch.title:view==='chase'?messages.chase.title:view==='account'?messages.account.entry:view==='vault'?messages.vault.title:view==='play'?messages.vault.arcade:view==='result'?messages.assessment.title:view==='levels'?ui('navCourse'):view==='guide'?ui('navGuide'):view==='lesson'?copy().title:ui('tagline')}`;
   document.querySelector('link[rel="canonical"]').href=canonicalUrl();
   let robots=document.querySelector('meta[name="robots"]');
   if(view==='result'){if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.append(robots);}robots.content='noindex,follow';}else robots?.remove();
@@ -350,6 +347,11 @@ function renderDialog(){
    $('learning-content').innerHTML=`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}">${escape(messages.vault.arcade)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.heist.title)}</span></nav><div id="heist-game"></div>`;
    heistGame=mountHeist($('heist-game'),{text:messages.heist,errors:messages.ui,model:heistModel,saveUrl:routeUrl(location.href,lang,'saves').pathname,saveLabel:messages.saves.title});return;
   }
+  if(phase==='lamps'){
+   $('learning-page').dataset.stage='guide';const text=messages.lamps,lesson=id=>({label:messages.lessons[course.findIndex(item=>item.id===id)].title,href:learningRouteUrl(location.href,lang,'lesson',id)});
+   $('learning-content').innerHTML=`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}">${escape(messages.vault.arcade)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(text.title)}</span></nav><div id="lamps-game"></div>`;
+   guidePage=mountRulePage($('lamps-game'),{page:'lamps',text,model:firstWork().lamps,save:keepFirst,common:messages.arcadeLearning,errors:messages.ui,reduced,foot:lampsFoot(text),links:[lesson('repeat'),lesson('counter'),{action:'open-play',label:messages.vault.arcade,href:routeUrl(location.href,lang,'play').pathname}]});return;
+  }
   if(phase==='chase'){
     $('learning-page').dataset.stage=phase;
     $('learning-content').innerHTML=`<nav class="page-trail" aria-label="${escape(ui('navigation'))}"><a data-action="home" href="${routeUrl(location.href,lang,'home').pathname}">${escape(ui('navHome'))}</a><span aria-hidden="true">/</span><a data-action="open-play" href="${routeUrl(location.href,lang,'play').pathname}">${escape(messages.vault.arcade)}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(messages.chase.title)}</span></nav><div id="chase-game"></div>`;
@@ -377,7 +379,7 @@ function renderDialog(){
   function workshopLink(index){const link=$('handheld-workshop'),id=arcadeGameIds[index];if(!link||!id)return;const url=routeUrl(location.href,lang,'build');url.searchParams.set('game',id);link.href=url.pathname+url.search;link.querySelector('span').textContent=messages.academy.tracks[id].summary;link.querySelector('b').innerHTML=escape(messages.academy.navBuild)+' '+pixelIcon('next');}
   if(phase==='play'){
    $('learning-page').dataset.stage=phase;
-   $('learning-content').innerHTML=`<section class="arcade-page"><div id="arcade-street"><h1 id="learning-title">${escape(messages.district.title)}</h1><p class="page-lead">${escape(messages.district.intro)}</p><div id="game-district"></div>${journeyPanel()}${arcadeMissions()}</div><section id="handheld-area" hidden><div id="handheld-machine"></div><a class="handheld-workshop" id="handheld-workshop" dir="auto"><span></span><b></b></a></section></section>`;
+   $('learning-content').innerHTML=`<section class="arcade-page"><div id="arcade-street"><h1 id="learning-title">${escape(messages.district.title)}</h1><p class="page-lead">${escape(messages.district.intro)}</p><div id="game-district"></div>${gameList()}${journeyPanel()}</div><section id="handheld-area" hidden><div id="handheld-machine"></div><a class="handheld-workshop" id="handheld-workshop" dir="auto"><span></span><b></b></a></section></section>`;
    handheldModel.strategies=arcadeStrategies();
    handheldGame=mountHandheld($('handheld-machine'),{text:messages.handheld,errors:messages.ui,model:handheldModel,onStep:(dt,actions)=>rankedGame?.step(dt,actions),onEnd:()=>rankedGame?.end(),onReset:()=>rankedGame?.reset(),onRank:rankStrategy,onCode:(id,source)=>{handheldModel.typed={...handheldModel.typed,[id]:source};saveArcadeCode(id,source);},onProgram:()=>rankedGame?.program(),onSelect:index=>{const url=new URL(location.href);url.searchParams.set('game',arcadeGameIds[index]);history.replaceState(null,'',url);workshopLink(index);}});
    workshopLink(handheldModel.session.selected);

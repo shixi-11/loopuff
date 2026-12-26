@@ -731,7 +731,6 @@
     "alley": "골목길",
     "wideHint": "더 멀지만 보급품이 두 개 있어요",
     "alleyHint": "더 짧지만 진입할 때 체력 14를 소모해요",
-    "start": "추격 시작",
     "resume": "추격 계속",
     "pause": "일시 정지",
     "jump": "점프",
@@ -805,7 +804,9 @@
       "caught": "상대를 잡음",
       "escaped": "출구를 통과함",
       "route-tired": "체력이 부족해 큰길로 이동"
-    }
+    },
+    "hand": "@@",
+    "handNote": "@@"
   },
   "diagnostic": {
     "tag": "출발 전에 프로그램을 작성해 보세요",
@@ -1514,7 +1515,30 @@
     "manualWalk": "산책 멈추기",
     "enter": "게임 입장",
     "near": "{name} · Enter를 눌러 입장",
-    "shops": "거리의 상점"
+    "shops": "거리의 상점",
+    "list": {
+      "title": "@@",
+      "intro": "@@",
+      "groups": {
+        "say": "@@",
+        "choose": "@@",
+        "repeat": "@@",
+        "function": "@@"
+      },
+      "notes": {
+        "vault": "@@",
+        "flight": "@@",
+        "breakout": "@@",
+        "blocks": "@@",
+        "snake": "@@",
+        "tanks": "@@",
+        "sokoban": "@@",
+        "chase": "@@",
+        "lamps": "@@",
+        "dispatch": "@@",
+        "heist": "@@"
+      }
+    }
   },
   "leaderboard": {
     "title": "순위표",
@@ -2928,6 +2952,74 @@
       "practice": "직접 써 보기",
       "back": "이 기호는 왜 필요할까?",
       "comma": ", "
+    }
+  },
+  "lamps": {
+    "title": "@@",
+    "lead": "@@",
+    "run": "@@",
+    "step": "@@",
+    "next": "@@",
+    "picture": "@@",
+    "ready": "@@",
+    "programs": {
+      "list": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "count": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "skip": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "back": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "any": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      }
+    },
+    "beats": {
+      "light": "@@",
+      "stop": "@@",
+      "off": "@@",
+      "street": "@@"
+    },
+    "ends": {
+      "done": "@@",
+      "dark": "@@",
+      "extra": "@@",
+      "twice": "@@",
+      "order": "@@",
+      "off": "@@",
+      "nothing": "@@",
+      "darkAgain": "@@",
+      "offAgain": "@@",
+      "limit": "@@",
+      "missing": "@@"
+    },
+    "scene": {
+      "street": "@@",
+      "error": "@@"
+    },
+    "own": {
+      "title": "@@",
+      "text": "@@"
     }
   }
 }

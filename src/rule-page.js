@@ -1,8 +1,10 @@
 // A page of small programs, one language rule each: change the program, run it at once
-// or step by step, and watch the picture. /guide/tvm/ and /guide/agent/ are such pages.
+// or step by step, and watch the picture. /guide/tvm/, /guide/agent/ and /play/lamps/ are such pages.
 import {tvmPrograms, firstNumber, runForTvm} from './tvm.js';
 import {teamPrograms, runTeam} from './team.js';
 import {paintTeam} from './team-scene.js';
+import {lampLevels, lampPrograms, runLamps} from './lamps.js';
+import {paintLamps} from './lamps-scene.js';
 import {sceneSize, loadScene, playScene, sceneShots} from './lamp-scene.js';
 import {pixelIcon} from './pixel-icons.js';
 
@@ -60,6 +62,25 @@ export const rulePages = {
     },
     label: (t, told) => told?.outcome === 'error' ? t.scene.error : t.scene.team,
   },
+  lamps: {
+    programs: lampPrograms,
+    /** A level is done when the street is lit as asked, not by any run. */
+    counts: told => told.outcome === 'done',
+    tell(source, id) {
+      const told = runLamps(id, source), marks = [];
+      let at = 0;
+      for (const step of told.steps) { if (step.kind !== 'rest') marks.push({from: at, until: at + step.length, start: step.start ?? 0, kind: step.kind, value: step.value}); at += step.length; }
+      return {...told, marks, length: at};
+    },
+    paint(ctx, images, told, at, clock, draft, still, rest, id) {
+      const level = lampLevels[id], count = level.streets[0], ready = {kind: 'rest', length: 1, count, lit: [], from: level.ordered ? count : 1, to: level.ordered ? count : 1, flip: !!level.ordered};
+      paintLamps(ctx, images, {wanted: level.wanted, steps: told?.steps.length ? told.steps : [ready]}, told?.steps.length ? at : 0, clock);
+      return [];
+    },
+    beat: (t, mark) => prose(t.beats[mark.kind], {value: mark.value}),
+    ending: (t, told) => prose(t.ends[told.outcome === 'done' ? 'done' : told.again && ['dark', 'off'].includes(told.outcome) ? `${told.outcome}Again` : told.outcome], {value: told.value, street: told.street}),
+    label: (t, told) => told?.outcome === 'error' ? t.scene.error : t.scene.street,
+  },
 };
 
 export function mountRulePage(root, {page, text: t, common: c, errors, links = [], foot = '', model = {}, reduced = {matches: false}, save = () => {}}) {
@@ -70,6 +91,7 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
   const images = loadScene(() => { loaded = true; drawn = -1; if (told) began = performance.now() - offset; frame(performance.now()); });
 
   const ending = () => told.outcome !== 'error' ? kind.ending(t, told, copy())
+    : t.ends[told.code] ? prose(t.ends[told.code])
     : told.code === 'name' ? prose(t.ends.missing, {line: told.line, name: told.name})
     : told.code === 'syntax' ? `${esc(errors.syntax)} ${told.position + 1}` : esc(errors[told.code] || errors.limit);
   function mark(line, wrong = false) {
@@ -95,8 +117,8 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
     const at = began === null ? null : Math.min(reduced.matches ? Infinity : now - began, limit), end = at !== null && at >= told.length;
     // At a stop the step that just ended stays on show, not the first moment of the next.
     const view = at === null || at < limit ? at : limit - 1;
-    const shown = kind.paint(el('canvas').getContext('2d'), images, told, view, reduced.matches ? 0 : now, source(), reduced.matches, rest0);
-    showOutput(end ? told.printed : shown);
+    const shown = kind.paint(el('canvas').getContext('2d'), images, told, view, reduced.matches ? 0 : now, source(), reduced.matches, rest0, id);
+    if (!kind.counts) showOutput(end ? told.printed : shown);
     if (!told || settled) return;
     if (end) { finish(); return; }
     const beat = told.marks.findLast(item => item.from <= Math.max(0, view));
@@ -106,9 +128,9 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
   // Pixel art moves in steps; twelve pictures a second is its natural pace.
   function tick(now) { if (disposed) return; raf = requestAnimationFrame(tick); const beat = Math.floor(now / 80); if (beat === drawn || document.hidden) return; drawn = beat; frame(now); }
   function begin() {
-    told = kind.tell(source()); offset = 0; began = performance.now(); limit = Infinity; settled = false; people(told.outcome === 'error' ? rest0 : told.plan);
+    told = kind.tell(source(), id); offset = 0; began = performance.now(); limit = Infinity; settled = false; people(told.outcome === 'error' ? rest0 : told.plan);
     // A program of the page may be meant to fail; of the reader's own only one that does something counts.
-    if (!ran.includes(id) && (told.source === programs[id] || !['error', 'nothing'].includes(told.outcome))) { ran.push(id); save(); marks(); }
+    if (!ran.includes(id) && (kind.counts ? kind.counts(told) : told.source === programs[id] || !['error', 'nothing'].includes(told.outcome))) { ran.push(id); save(); marks(); }
   }
   function rest() {
     told = null; began = null; limit = Infinity; settled = false; mark(-1); rest0 = kind.rest?.(source(), rest0); people(rest0);
@@ -170,4 +192,5 @@ export function mountRulePage(root, {page, text: t, common: c, errors, links = [
 const checked = {pet: '200 / 200', site: '523 / 527'};
 /** What the TVM page says about the official machine. */
 export const tvmFoot = t => `<h2>${esc(t.checked.title)}</h2><p>${esc(t.checked.runner)}</p><dl>${['pet', 'site'].map(key => `<div><dt>${esc(t.checked[key])}</dt><dd><bdi dir="ltr">${checked[key]}</bdi></dd></div>`).join('')}</dl><h2>${esc(t.where.title)}</h2><p>${esc(t.where.text)}</p>`;
+export const lampsFoot = t => `<h2>${esc(t.own.title)}</h2><p>${prose(t.own.text)}</p>`;
 export const agentFoot = t => `<h2>${esc(t.source.title)}</h2><p>${prose(t.source.text)}</p><p>${esc(t.source.own)}</p>`;
