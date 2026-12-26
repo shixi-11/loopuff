@@ -1,6 +1,6 @@
 /**
- * Small coloured pictures, 16 dots square and shown at 32 CSS pixels: the seven
- * learning stations, the six games and a few states. Each holds one light; with
+ * Small coloured pictures, 16 dots square and shown at 32 CSS pixels: the learning
+ * stops, the six games and a few states. Each holds one light; with
  * the light out the same picture stands for what has not been reached yet.
  */
 const colors = {b: '#2a525b', d: '#17323c', g: '#f4c970', h: '#fff0be', k: '#08161d', l: '#86aba6', m: '#467175', o: '#a8692a', q: '#a5594b', r: '#e29a88', w: '#dce5df'};
@@ -13,6 +13,8 @@ const pictures = {
   build: ['................', '..lllllllhhhhh..', '.mbbbbbbbggggghh', '.mbbbbbbbggggggh', '.mbbbbbbbggggggh', '.dbbbbbbbggggggh', '..dddddddooooo..', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......mwwl......', '......dmml......', '................'],
   arena: ['.......hh.......', '......ghhg......', '......gggg......', '.......oo.......', '.....llllll.....', '.....mbwwbl.....', '.....mwwwbl.....', '.lllllbwwbl.....', '.mbbbmbwwbl.....', '.mbbbmbwwbllllll', '.mbbbmbbbblbbbbl', '.mbbbmbbbblbbbbl', '.mbbbmbbbblbbbbl', '.mbbbmbbbblbbbbl', '.ddddddddddddddd', '................'],
   deep: ['................', '...llllllllll...', '..lbbbbbbbbbbl..', '.mbbbbbbbbbbbbl.', '.mbkkkkkkkkkkbl.', '.mbkghhhhhhgkbl.', '.mbkoggggggokbl.', '.mbkkkkkkkkkkbl.', '.mbbbbbbbbbbbbl.', '.mbbbbbbbbbbbbl.', '.dddddddddddddd.', '......mbbl......', '......mbbl......', '......mbbl......', '....mbbbbbbl....', '....dddddddd....'],
+  tvm: ['...l..l..l..l...', '...m..m..m..m...', '..llllllllllll..', 'lmmbbbbbbbbbblml', '..mbkkkkkkkkbl..', '..mbkkkkkkkkbl..', 'lmmbkkhhhhkkblml', '..mbkkggggkkbl..', '..mbkkggggkkbl..', 'lmmbkkooookkblml', '..mbkkkkkkkkbl..', '..mbbbbbbbbbbl..', '..dddddddddddd..', '...m..m..m..m...', '...l..l..l..l...', '................'],
+  agent: ['................', '................', '.l..l......l..l.', '.llll......llll.', '.mbbl......lbbm.', '.mbhl..hh..lhbm.', '.mbbbl.gg.lbbbm.', '.mbbbl.gg.lbbbm.', '.mbbbl.oo.lbbbm.', 'mbbbbl....lbbbbm', 'mbbbbl....lbbbbm', 'mbbbbl....lbbbbm', 'mbbbbl....lbbbbm', 'dddddd....dddddd', '................', '................'],
   flight: ['.......ll.......', '......mbbl......', '......mbbl......', '.....mbwwbl.....', '.....mbwwbl.....', '.....mbbbbl.....', '...llmbbbblll...', '.llbbbbbbbbbbll.', 'mbbbbbbbbbbbbbbl', 'ddddmbbbbbbldddd', '.....mbbbbl.....', '....lmbbbbll....', '...mbbbbbbbbl...', '...dddghhgddd...', '......gggg......', '.......oo.......'],
   tanks: ['................', '................', '....llllll......', '...mbbbbbbl.....', '...mbbbbbbl..hh.', '...mbbbbbblllghh', '...mbbbbbbbbmggg', '...mbbbbbbddd.o.', '.llllllllllllll.', 'mbbbbbbbbbbbbbbl', 'mbbbbbbbbbbbbbbl', '.dddddddddddddd.', 'mbmddbmddbmddbml', 'dmmddmmddmmddmmm', '.dddddddddddddd.', '................'],
   blocks: ['hhhhhhhhhhhh....', 'ggghggghgggh....', 'ggghggghgggh....', 'oooooooooooo....', '....hhhh........', '....gggh........', '....gggh........', '....oooo........', 'llll........llll', 'mbbl........mbbl', 'mbbl........mbbl', 'dddd........dddd', 'llllllll....llll', 'mbblmbbl....mbbl', 'mbblmbbl....mbbl', 'dddddddd....dddd'],

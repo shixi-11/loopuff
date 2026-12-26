@@ -7,6 +7,7 @@ import {loadFirstWork} from '../src/first-work.js';
 import {renderDrafts, keptDrafts} from '../src/learning-hub.js';
 import {guideStations} from '../src/guide.js';
 import {tvmPrograms} from '../src/tvm.js';
+import {mountRoute} from '../src/route-ui.js';
 
 const empty = {getItem: () => null, setItem() {}};
 const stops = (change = {}) => routeStops({first: loadFirstWork(empty), startIds: ['run', 'change'], startPassed: [], completed: [], academy: {passed: {}, arena: {}},
@@ -41,4 +42,16 @@ test('programs once written on the landing page stay readable', () => {
   const lessons = JSON.parse(readFileSync(new URL('../public/locales/zh.json', import.meta.url), 'utf8')).lessons, given = {hub: {kept: 'kept'}, lessons, edit: 'edit', href: id => `/learn/${id}/`};
   assert.match(renderDrafts({...given, drafts}), /9\.log\(\)[\s\S]*data-lesson="0" data-practice="rewrite" href="\/learn\/signal\/"/);
   assert.equal(renderDrafts({...given, drafts: {}}), '');
+});
+
+test('both forms of the route show every stop, its pages and their addresses', () => {
+  const zh = JSON.parse(readFileSync(new URL('../public/locales/zh.json', import.meta.url), 'utf8')), root = {innerHTML: '', addEventListener() {}, removeEventListener() {}};
+  const route = {first: loadFirstWork(empty), startIds: ['run'], startPassed: [], completed: ['message'], titles: {lesson: id => id, step: id => id, track: id => id}, urls: {note: '/note/', signs: '/signs/', arena: '/guide/arena/', play: '/play/', compare: '/compare/', pet: '/pet/', tvm: '/tvm/', agent: '/agent/', start: id => `/start/${id}/`, lesson: id => `/learn/${id}/`, build: () => '/guide/build/'}};
+  const names = {...zh.learningHub.parts, signs: 'signs', build: 'build', arena: 'arena', play: 'play', compare: 'compare', pet: 'pet'};
+  for (const embedded of [true, false]) {
+    mountRoute(root, {hub: zh.learningHub, title: 'route', map: '/map/', names, route, embedded});
+    for (const href of ['/note/', '/signs/', '/play/', '/compare/', '/pet/', '/tvm/', '/agent/', '/guide/build/', '/guide/arena/']) assert.ok(root.innerHTML.includes(`href="${href}"`), `${embedded} ${href}`);
+    assert.doesNotMatch(root.innerHTML, /undefined/);
+    for (const stop of Object.values(zh.learningHub.stops)) assert.ok(root.innerHTML.includes(stop.title));
+  }
 });

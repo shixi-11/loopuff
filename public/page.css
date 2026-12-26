@@ -68,6 +68,9 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 .route-parts{display:grid;gap:28px;margin-top:20px;padding-inline-start:60px}
 .route-parts .route-nodes,[dir=rtl] .route-parts .route-nodes{margin:0;padding:0}
 .learning-page .route-parts h3{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 10px;font:500 16px/1.6 var(--sans);color:var(--ui-ink)}
+.route-parts h3 a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-decoration-color:#467175;text-decoration-thickness:2px;text-underline-offset:6px}
+.route-parts h3 a:hover{text-decoration-color:#ffcc68}
+.route-parts h3 a:focus-visible{outline:2px solid #fff0be;outline-offset:2px}
 .route-parts .route-nodes a>span:first-of-type{flex:1}
 
 /* Checking what is still unclear. */
