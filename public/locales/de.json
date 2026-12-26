@@ -563,7 +563,7 @@
   },
   "dispatch": {
     "title": "Frachthof",
-    "intro": "Schreibe ein Programm, das jede Lieferung bearbeitet. Beobachte, wie der Kran deinen Signalen folgt und Kisten versetzt, vergleiche die Lieferergebnisse und passe deinen Plan an.",
+    "intro": "Schreib ein Programm, das jede Lieferung an den richtigen Platz bringt. Lass es erst einmal laufen, schau, wohin der Kran die Kisten stellt, und ändere dann den Code.",
     "entry": "Leite Fracht mit Bedingungen, Schleifen, Funktionen und zusammenarbeitenden Nachrichten. Neue Runden bringen neue Dispositionsdaten.",
     "editor": "Dein Dispositionsprogramm",
     "inputs": "Eingaben für diese Lieferung",
@@ -589,7 +589,7 @@
     "learn": "Lektion wiederholen",
     "reset": "Startcode dieser Mission wiederherstellen",
     "newRound": "Neue Dispositionsrunde",
-    "newRoundNote": "Lädt neue Dispositionsdaten und löscht die Zustellungen dieser Runde. Dein Code und gesammelte Abzeichen bleiben erhalten.",
+    "newRoundNote": "Du bekommst neue Zahlen, und die bisherigen Zustellungen werden gelöscht. Dein Code und deine Abzeichen bleiben.",
     "badges": "Dispositionsabzeichen",
     "local": "Code und Dispositionsdaten bleiben in diesem Browser. Beim Anmelden werden sie nicht synchronisiert. Es gibt kein Zeitlimit.",
     "noSave": "Dieser Browser konnte deinen Code nicht speichern. Lass die Seite geöffnet und kopiere den Code, bevor du sie verlässt.",
@@ -600,36 +600,36 @@
     "missions": [
       {
         "title": "Ein Dock wählen",
-        "brief": "Sende Signal 1, wenn cargo kleiner als threshold ist; sonst sende Signal 2. Jede Lieferung braucht genau ein Signal.",
-        "hint": "Vergleiche cargo in if mit threshold. Prüfe die Lieferung, bei der cargo gleich threshold ist, und auch die Lieferungen knapp darunter und darüber.",
-        "learned": "Deine Bedingung leitet unterschiedliche Ladungen, ohne dass du das Programm ändern musst."
+        "brief": "Ist cargo kleiner als threshold, zeig 1 an. Ist es gleich groß oder größer, zeig 2 an. Zeig für jede Lieferung nur eine Zahl an.",
+        "hint": "Vergleich cargo und threshold mit if. Denk auch an die Lieferung, bei der beide Zahlen gleich groß sind.",
+        "learned": "Ein einziges Programm, und leichte wie schwere Ladungen sind richtig angekommen."
       },
       {
         "title": "Der Frachtliste folgen",
-        "brief": "Lies docks mit for der Reihe nach. Addiere offset zu jeder Docknummer und zeige das neue Ziel an. Eine leere Frachtliste braucht keine Signale.",
-        "hint": "Verwende in der Addition das aktuelle Element der Schleife. Wiederholte Docknummern stehen trotzdem für getrennte Zustellungen.",
-        "learned": "Deine Schleife bearbeitet leere, kurze und wiederholte Frachtlisten der Reihe nach."
+        "brief": "docks ist eine Liste. Hol mit for eine Zahl nach der anderen heraus, zähl offset dazu und zeig das Ergebnis an. Ist die Liste leer, zeig nichts an.",
+        "hint": "Zähl bei jeder Zahl, die du herausholst, einmal offset dazu. Steht dieselbe Zahl zweimal in der Liste, zeig sie auch zweimal an.",
+        "learned": "Ob die Liste lang, kurz oder leer ist: Deine Schleife kommt damit klar."
       },
       {
         "title": "Treibstoff berechnen",
-        "brief": "Definiere fuel(cargo, reserve) und gib die Summe der beiden Parameter zurück. Der Frachthof ruft deine Funktion mit verschiedenen Frachtmengen und Reserven auf und zeigt dann ihren Rückgabewert an. Dein Code braucht nur die Funktionsdefinition.",
-        "hint": "Verwende ein ausdrückliches return. Die Parameternamen darfst du selbst wählen, aber der Funktionsname muss fuel bleiben, damit der Frachthof sie aufrufen kann. .log() brauchst du hier nicht.",
-        "learned": "Eine wiederverwendbare Funktion berechnet Treibstoff für verschiedene Frachtmengen und Reserven."
+        "brief": "Schreib eine Funktion fuel(cargo, reserve), die mit return die Summe der beiden Zahlen zurückgibt. Mehr brauchst du nicht. Der Frachthof ruft sie mit verschiedenen Zahlen auf und zeigt die Ergebnisse an.",
+        "hint": "Du brauchst return. Die Funktion muss fuel heißen, die Namen in den Klammern kannst du dir aussuchen. Schreib kein .log(), sonst erscheint eine Zahl zu viel.",
+        "learned": "Eine Funktion, und sie klappt mit verschiedenen Zahlen."
       },
       {
         "title": "Berichte zusammenführen",
-        "brief": "Der Frachthof sendet Berichte über west und east. Empfange beide gemeinsam und kombiniere ihre empfangenen Werte in einer sync-Funktion. Wenn die Summe threshold überschreitet, addiere reserve. Zeige nur die resultierende Summe an.",
-        "hint": "Verwende & für den gemeinsamen Empfang. Beide empfangenen Werte müssen in das Ergebnis deiner Funktion einfließen, und dieses Ergebnis muss in die angezeigte Berechnung gelangen.",
-        "learned": "Nachrichten, eine Funktion und eine Bedingung arbeiten jetzt über verschiedene Berichte hinweg zusammen."
+        "brief": "west und east sind zwei Briefkästen, in jeden kommt eine Zahl. Sind beide da, zähl sie mit einer sync-Funktion zusammen. Ist die Summe größer als threshold, zähl noch reserve dazu. Zeig nur das Endergebnis an.",
+        "hint": "Warte mit &, bis beide Zahlen da sind. Zähl sie zuerst mit der Funktion zusammen und schau dann, ob noch reserve dazukommt.",
+        "learned": "Briefe schicken, Funktionen und Entscheidungen: Das alles kannst du jetzt zusammen benutzen."
       }
     ],
     "repair": {
       "title": "Diesen Batch untersuchen",
-      "waiting": "Eine Empfangsoperation wartet noch auf eine Nachricht. Finde diesen Kanal und prüfe, ob ein Sender ihn erreichen kann. Eine teilweise Ausgabe bedeutet nicht, dass der Batch abgeschlossen ist.",
-      "contribution": "Ausgabe {number} nutzt noch nicht alle Methoden, die diese Aufgabe verlangt. Öffne ihr Ausführungsprotokoll und prüfe, ob dieser Wert als feste Antwort eingetragen wurde.",
-      "output": "Ausgabe {number} weicht ab. Vergleiche die Eingabe mit dem Ausführungsprotokoll und verfolge, woher dieser Wert stammt.",
-      "empty": "Eine leere Frachtliste sollte keine Ausgabe erzeugen. Prüfe, ob außerhalb der Schleife ein zusätzliches .log() steht.",
-      "boundary": "Hier entspricht die Ladung genau dem Schwellenwert. Lege fest, welchen Zweig der Gleichheitsfall nehmen soll, und prüfe dann deinen Vergleich.",
+      "waiting": "Eine Stelle wartet noch auf einen Brief. Schau erst, auf welchen Briefkasten sie wartet, und dann, ob dieser Brief abgeschickt wurde.",
+      "contribution": "Bei der {number}. Zahl, die dein Programm angezeigt hat, fehlt etwas, das diese Mission verlangt. Schau unter „Anforderungen an das Programm“ nach, wo der Haken fehlt.",
+      "output": "Die {number}. Zahl deines Programms stimmt nicht oder wurde nicht angezeigt. Gibt es ein Ausführungsprotokoll, dann öffne es und sieh nach, wie sie berechnet wurde.",
+      "empty": "Die Liste ist leer, also soll nichts angezeigt werden. Schau nach, ob außerhalb der Schleife ein .log() zu viel steht.",
+      "boundary": "Bei dieser Lieferung sind beide Zahlen gleich groß. Überleg zuerst, was dann angezeigt werden soll, und prüf danach, ob dein Vergleich dazu passt.",
       "inspect": "Ausführungsprotokoll dieser Ausgabe ansehen"
     }
   },
@@ -990,7 +990,7 @@
     "finished": "Runde beendet",
     "title": "Bank-Infiltration",
     "tag": "Ein Programm im Einsatz",
-    "intro": "Schreib eine Strategie, die die Patrouille liest und den Koffer herausbringt. Jede Entscheidung verändert einen fortlaufenden Einsatz.",
+    "intro": "Schreib eine Funktion, die auf die Patrouille achtet, im richtigen Moment losgeht und den Koffer aus der Bank bringt.",
     "enter": "Bank betreten",
     "elapsed": "Aktive Zeit",
     "budget": "Verbleibende Zeit",
@@ -1009,9 +1009,9 @@
     "actions": [
       "Vorwärts gehen",
       "Vorwärts schleichen",
-      "Warten / in Deckung verstecken",
-      "Ziel benutzen",
-      "Zurückgehen",
+      "Warten, im Dunkeln auch verstecken",
+      "Zupacken: Schlüssel holen, aufmachen",
+      "Rückwärts gehen",
       "Vorwärts sprinten"
     ],
     "start": "Starten",
@@ -1035,16 +1035,24 @@
     "seed": "Szenen-Seed",
     "seedNote": "Derselbe Seed wiederholt die Szene; ein neuer Einsatz bekommt einen eigenen Eintrag.",
     "invalidSeed": "Gib eine ganze Zahl von 0 bis 4294967295 ein.",
-    "input": "Eingaben an dieser Position",
-    "inputNote": "distance und guard sind vorzeichenbehaftete Meter relativ zu dir. facing ist -1 für links und 1 für rechts. cover gibt an, ob du dich beim Warten hier versteckst. alarm und energy reichen von 0 bis 100. phase reicht von 0 bis 3.",
-    "contract": "Definiere decide(distance, guard, facing, cover, alarm, energy, phase). Gib eine Aktionsnummer von 1 bis 6 zurück. Das Spiel ruft die Funktion auf und zeigt ihre Ausgabe an; füge kein weiteres .log() hinzu. Diese Nummern sind Spielsignale, keine eingebauten Tolang-Befehle.",
+    "input": "Was dein Programm gerade lesen kann",
+    "values": {
+      "distance": "Wie viele Meter es bis zum Ziel sind. Negativ heißt: Es liegt hinter dir",
+      "guard": "Wie viele Meter es bis zur Patrouille sind. Negativ heißt: Sie ist hinter dir",
+      "facing": "Wohin die Patrouille schaut: 1 nach rechts, -1 nach links",
+      "cover": "true, wenn du im Dunkeln stehst, sonst false",
+      "alarm": "Alarmstufe, von 0 bis 100",
+      "energy": "Ausdauer, von 0 bis 100",
+      "phase": "Was gerade dran ist: 0 Schlüssel, 1 Tür, 2 Tresor, 3 Ausgang"
+    },
+    "contract": "Schreib eine Funktion namens decide. In die Klammern kommen sieben Namen, in derselben Reihenfolge wie unter „Was dein Programm gerade lesen kann“. Die Zahl nach return ist die Nummer der Aktion, die du machst. Schreib kein .log().",
     "result": "Entscheidung",
-    "idle": "Noch keine Entscheidung geprüft.",
+    "idle": "Klick auf „Diese Entscheidung prüfen“ und sieh nach, welche Zahl dein Programm wählt.",
     "error": "Der Code hat den Einsatz angehalten",
-    "signals": "Der Aufruf muss genau eine Zahl von 1 bis 6 ausgeben.",
-    "waiting": "Das Programm wartet auf eine Nachricht. Es hat noch keine Aktion gewählt.",
+    "signals": "Deine Funktion muss mit return eine Zahl von 1 bis 6 zurückgeben. Schreib selbst kein .log().",
+    "waiting": "Das Programm wartet noch auf einen Brief und hat keine Aktion gewählt.",
     "position": "Stelle im Quellcode",
-    "hostError": "Prüfe die decide-Funktion mit sieben Parametern und ihren Rückgabewert.",
+    "hostError": "Schau nach, ob deine Funktion decide heißt und ob in den Klammern sieben Namen stehen.",
     "map": "Ganzer Korridor",
     "player": "Du",
     "guard": "Patrouille",
@@ -1065,11 +1073,18 @@
     "timeout": "Die Zeit der Herausforderung ist abgelaufen.",
     "history": "Deine Einsätze",
     "noHistory": "Noch keine abgeschlossenen Einsätze.",
-    "recordNote": "Dies sind persönliche Einsatzprotokolle. Sie bescheinigen weder Sprachbeherrschung noch ein Ranglistenergebnis.",
-    "help": "Wie die Szene reagiert",
-    "rules": "Bleib innerhalb von 4 Metern und benutze ein Ziel weiter, um es abzuschließen. Warten in Deckung versteckt dich. Bewegung unterbricht eine unfertige Aktion. Eine geschlossene Tür blockiert Bewegung und Sicht. Eine Patrouille innerhalb von 28 Metern sieht nach vorn, und bei Körperkontakt wirst du erwischt, außer du bist versteckt. Sprinten kostet mehr Ausdauer und erhöht die Alarmstufe.",
+    "recordNote": "Das sind deine eigenen Einsätze. Für eine Rangliste zählen sie nicht.",
+    "help": "Spielregeln",
+    "rules": [
+      "Zupacken kannst du nur, wenn das Ziel höchstens 4 Meter weg ist. Bleib dran, bis es geschafft ist. Machst du zwischendurch etwas anderes, fängst du von vorn an.",
+      "Wartest du im Dunkeln, sieht dich die Patrouille nicht.",
+      "Eine geschlossene Tür versperrt den Weg und auch die Sicht.",
+      "Die Patrouille sieht 28 Meter weit nach vorn. Stößt sie mit dir zusammen und du bist nicht versteckt, hat sie dich.",
+      "Wirst du gesehen, steigt die Alarmstufe. Beim Sprinten steigt sie auch. Bei 100 hast du verloren.",
+      "Sprinten kostet viel Ausdauer."
+    ],
     "hint": "Strategietipp",
-    "hintText": "Achte auf Entfernung und Richtung zugleich. Eine Patrouille, die auf eine dunkle Nische zukommt, ist etwas anderes als eine, die sich entfernt. Lass sie vorbeigehen, bevor du die Deckung verlässt, und behalte genug Ausdauer für die Flucht.",
+    "hintText": "Ist guard positiv und facing -1, dann ist die Patrouille vor dir und kommt auf dich zu. Warte im Dunkeln, lass sie vorbei und geh dann weiter. Heb dir etwas Ausdauer auf, damit du am Ende hinaussprinten kannst.",
     "saveFailed": "Der Einsatz konnte nicht gespeichert werden und wurde pausiert. Öffne die Sicherungen, bevor du weitermachst.",
     "badSave": "Dieser gespeicherte Einsatz konnte nicht gelesen werden. Öffne die Sicherungen, um ihn zu bewahren, bevor du einen neuen Einsatz beginnst.",
     "saveChoice": "Wähle den gesamten Bankeinsatz, einschließlich Strategie, Szene und persönlichem Verlauf. Verschiedene Einsätze lassen sich nicht zusammensetzen.",
@@ -1459,14 +1474,87 @@
     "strategy": "Deine Steuerungsstrategie",
     "autoApply": "Strategie starten",
     "observations": "Werte, die dein Programm lesen kann",
-    "inputNotes": [
-      "x und y geben die Position des 4 × 4 großen Rahmens des aktuellen Steins an; targetX schlägt eine Spalte für seine aktuelle Drehung vor. danger ist die Stapelhöhe von 0 bis 20. Der Rahmen darf über das Spielfeld hinausragen, wenn außerhalb nur leere Felder liegen.",
-      "x und y sind die Rasterposition deines Panzers. enemyX und enemyY geben die Position eines Gegners an oder sind -1, wenn keiner vorhanden ist. danger ist 1, wenn ein nahes feindliches Geschoss Aufmerksamkeit erfordert; health sind deine verbleibenden Leben.",
-      "x und y sind die Pixelposition deines Schiffs. enemyX und enemyY geben die Position eines Gegners an oder sind -1, wenn keiner vorhanden ist. danger ist 1, wenn ein nahes feindliches Geschoss Aufmerksamkeit erfordert; health sind deine verbleibenden Leben.",
-      "headX und headY sind die Rasterposition des Kopfes; foodX und foodY geben die Futterposition an oder sind -1, wenn kein Futter vorhanden ist. direction bedeutet 1 links, 2 rechts, 3 oben, 4 unten; nextDirection ist die Richtung des nächsten Schritts. dangerLeft, dangerRight, dangerUp und dangerDown sind bei einer Kollision oder verbotenen Umkehr 1. length ist die Körperlänge, eaten die Anzahl gefressener Futterstücke, columns und rows die Spielfeldmaße. ready ist nach der Startpause 1; over und won zeigen Spielende und Sieg an.",
-      "paddleX ist die Schlägermitte in Pixeln, paddleHalf die halbe Breite. ballX und ballY geben die Ballposition in Pixeln an; ballVX und ballVY seine Geschwindigkeiten. attached ist 1, wenn der Ball auf den Start mit fire() wartet. lives sind verbleibende Leben, remaining verbleibende Steine und wave die aktuelle Welle.",
-      "playerX und playerY sind die Rasterposition der Figur. up, right, down und left beschreiben Nachbarfelder: 0 Boden, 1 Wand oder außerhalb, 2 Ziel, 3 Kiste, 4 Kiste auf einem Ziel. level ist das aktuelle Rätsel; moves zählt erfolgreiche Züge darin, pushes die Schübe und boxesOnGoals die Kisten auf Zielen."
-    ],
+    "values": {
+      "more": "Die anderen Zahlen",
+      "blocks": {
+        "main": {
+          "x": "Spalte, in der der Rahmen des Steins links anfängt, ab 0 gezählt. Kann negativ sein",
+          "targetX": "Vorschlag, welche Zahl x werden soll"
+        },
+        "rest": {
+          "y": "Zeile, in der der Rahmen des Steins oben anfängt, ab 0 gezählt. Kann negativ sein",
+          "danger": "Wie viele Reihen der höchste Stapel hat",
+          "lines": "Wie viele Reihen du abgeräumt hast"
+        }
+      },
+      "tanks": {
+        "main": {
+          "x y": "Deine Spalte und deine Zeile, ab 0 gezählt",
+          "enemyX enemyY": "Spalte und Zeile des nächsten Gegners, -1 heißt: keiner da",
+          "danger": "1, wenn ein gegnerisches Geschoss in deiner Nähe ist, sonst 0",
+          "health": "Wie viele Leben du noch hast"
+        },
+        "rest": {}
+      },
+      "flight": {
+        "main": {
+          "x y": "Wie weit dein Schiff vom linken und vom oberen Rand weg ist. Das Bild ist 320 breit und 240 hoch",
+          "enemyX enemyY": "Der Gegner, der dir seitlich am nächsten ist: Abstand vom linken und vom oberen Rand, -1 heißt: keiner da",
+          "danger": "1, wenn dich von oben gleich ein Geschoss trifft oder ein Gegner ganz nah ist, sonst 0",
+          "health": "Wie viele Leben du noch hast"
+        },
+        "rest": {}
+      },
+      "snake": {
+        "main": {
+          "headX headY": "Spalte und Zeile des Schlangenkopfs, ab 0 gezählt",
+          "foodX foodY": "Spalte und Zeile des Futters, -1 heißt: keins da",
+          "dangerLeft dangerRight dangerUp dangerDown": "Nach links, rechts, oben, unten: 1, wenn du anstößt oder umkehren würdest, 0, wenn der Weg frei ist"
+        },
+        "rest": {
+          "direction": "Wohin sie gerade kriecht: 1 links, 2 rechts, 3 oben, 4 unten",
+          "nextDirection": "Wohin der nächste Schritt geht, mit denselben Zahlen",
+          "length": "Aus wie vielen Teilen die Schlange besteht",
+          "eaten": "Wie oft sie schon gefressen hat",
+          "columns rows": "Wie viele Spalten und Zeilen das Spielfeld hat",
+          "ready": "1, sobald die Wartezeit am Anfang vorbei ist"
+        }
+      },
+      "breakout": {
+        "main": {
+          "paddleX": "Wie weit die Mitte des Schlägers vom linken Rand weg ist. Das Bild ist 320 breit und 240 hoch",
+          "ballX ballY": "Wie weit der Ball vom linken und vom oberen Rand weg ist",
+          "attached": "1, solange der Ball noch auf dem Schläger liegt. Mit fire() schießt du ihn los"
+        },
+        "rest": {
+          "paddleY": "Wie weit der Schläger vom oberen Rand weg ist",
+          "paddleHalf": "Wie breit der halbe Schläger ist",
+          "ballVX ballVY": "Wie schnell der Ball nach rechts und nach unten fliegt. Negativ heißt nach links und nach oben",
+          "lives": "Wie viele Leben du noch hast",
+          "remaining": "Wie viele Steine noch da sind",
+          "wave": "Bei welcher Welle du bist"
+        }
+      },
+      "sokoban": {
+        "main": {
+          "left right up down": "Was auf dem Feld links, rechts, oben, unten ist: 0 frei, 1 Wand, 2 Ziel, 3 Kiste, 4 Kiste auf einem Ziel",
+          "playerX playerY": "Spalte und Zeile deiner Figur, ab 0 gezählt"
+        },
+        "rest": {
+          "level": "Bei welchem Rätsel du bist",
+          "moves": "Wie viele Schritte du in diesem Rätsel gemacht hast",
+          "pushes": "Wie oft du in diesem Rätsel geschoben hast",
+          "boxesOnGoals": "Wie viele Kisten schon auf einem Ziel stehen"
+        }
+      },
+      "all": {
+        "score": "Deine Punkte",
+        "game": "Die Nummer des Spiels",
+        "playing": "1, solange das Spiel läuft, 0, wenn es steht",
+        "over": "1, wenn dieses Spiel vorbei ist",
+        "won": "1, wenn du gewonnen hast"
+      }
+    },
     "help": [
       "← → bewegen · ↑ / A / Space drehen · B / X sofort fallen lassen · ↓ absenken. Fülle eine Reihe, um sie zu entfernen.",
       "Pfeiltasten bewegen · A / B / Space feuern. Schütze deine Basis, zerstöre Ziegelmauern und besiege die Gegnerwellen.",
@@ -2243,7 +2331,7 @@
       "error": "Beim Ausführen deiner Strategie ist ein Fehler aufgetreten. Korrigiere sie und starte dann neu.",
       "ladder": {
         "title": "Spieler-Rangliste",
-        "intro": "Schick deine Strategie an den Server. Er spielt die drei Startaufstellungen dieser Woche, und deine Gesamtpunktzahl kommt in die Rangliste. Die Startaufstellungen wechseln jede Woche und bleiben verborgen – anders als die festen Übungsaufstellungen oben. Schreib also eine Strategie, die mit jeder Lage zurechtkommt. In der Rangliste stehen nur Spitznamen und Punkte; dein Code bleibt privat.",
+        "intro": "Der Server spielt mit deiner Strategie die drei Runden dieser Woche und vergleicht deine Gesamtpunktzahl mit der von anderen. Die Startaufstellungen wechseln jeden Montag und werden vorher nicht verraten. In der Rangliste stehen Platz, Spitzname, Gesamtpunktzahl und wie viele Spieler jeder schon besiegt hat. Dein Code ist dort nicht zu sehen.",
         "submit": "Meine Strategie einreichen",
         "submitting": "Der Server spielt drei Runden …",
         "signIn": "Melde dich an, um in die Rangliste zu kommen und andere herauszufordern",
