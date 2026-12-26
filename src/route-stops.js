@@ -7,6 +7,7 @@ import {academyTracks} from './academy.js';
 import {arcadeGameIds} from './arcade-protocol.js';
 import {tvmProgramIds} from './tvm.js';
 import {teamProgramIds} from './team.js';
+import {lampLevelIds} from './lamps.js';
 
 /** Lessons that say something new after the first lines, those that repeat them, and those about letters. */
 export const routeLessons = Object.freeze({
@@ -27,7 +28,7 @@ export function routeStops({first, startIds, startPassed, completed, academy, ur
   const stops = [
     {id: 'note', parts: [page('note', first.note.done.length, noteLevels.length)]},
     {id: 'signs', parts: [page('signs', first.signs.right.length, holes.length), counted({id: 'start', nodes: startIds.map(id => ({label: titles.step(id), href: urls.start(id), done: startPassed.includes(id)}))})]},
-    {id: 'play', parts: [counted(lessons('lessons')), build, arena, page('play'), {...counted(lessons('again')), done: undefined, total: undefined}]},
+    {id: 'play', parts: [counted(lessons('lessons')), page('lamps', first.lamps.ran.length, lampLevelIds.length), build, arena, page('play'), {...counted(lessons('again')), done: undefined, total: undefined}]},
     {id: 'special', parts: [counted(lessons('letters')), page('compare'), page('pet')]},
     {id: 'tvm', parts: [page('tvm', first.tvm.ran.length, tvmProgramIds.length)]},
     {id: 'agent', parts: [page('agent', first.agent.ran.length, teamProgramIds.length)]},
@@ -36,7 +37,7 @@ export function routeStops({first, startIds, startPassed, completed, academy, ur
     return {...stop, done: known.reduce((sum, part) => sum + part.done, 0), total: known.reduce((sum, part) => sum + part.total, 0), href: (known.find(part => part.done < part.total) || stop.parts[0]).href};
   });
   // Whoever has already done lessons or games is not sent back to the first pages.
-  const begun = part => part.done || part.nodes.some(node => node.done);
+  const begun = part => part.id !== 'again' && (part.done || part.nodes.some(node => node.done));
   const further = stops.slice(2, 4).some(stop => stop.parts.some(begun)), start = stops[1].parts[1].done > 0;
   const next = stops.findIndex((stop, index) => stop.done < stop.total && !(further && index < 2) && !(start && index < 1));
   return stops.map((stop, index) => ({...stop, state: stop.done >= stop.total ? 'done' : index === next ? 'next' : 'open'}));

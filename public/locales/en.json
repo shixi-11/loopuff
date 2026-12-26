@@ -731,7 +731,6 @@
     "alley": "Alley",
     "wideHint": "Longer, with two supplies",
     "alleyHint": "Shorter; entry costs 14 energy",
-    "start": "Start pursuit",
     "resume": "Resume pursuit",
     "pause": "Pause",
     "jump": "Jump",
@@ -805,7 +804,9 @@
       "caught": "Caught the target",
       "escaped": "Passed the exit",
       "route-tired": "Not enough energy; taking the main road"
-    }
+    },
+    "hand": "@@",
+    "handNote": "@@"
   },
   "diagnostic": {
     "tag": "Try a program before you set off",
@@ -1514,7 +1515,30 @@
     "manualWalk": "Stop roaming",
     "enter": "Enter game",
     "near": "{name} · Press Enter to play",
-    "shops": "District shops"
+    "shops": "District shops",
+    "list": {
+      "title": "@@",
+      "intro": "@@",
+      "groups": {
+        "say": "@@",
+        "choose": "@@",
+        "repeat": "@@",
+        "function": "@@"
+      },
+      "notes": {
+        "vault": "@@",
+        "flight": "@@",
+        "breakout": "@@",
+        "blocks": "@@",
+        "snake": "@@",
+        "tanks": "@@",
+        "sokoban": "@@",
+        "chase": "@@",
+        "lamps": "@@",
+        "dispatch": "@@",
+        "heist": "@@"
+      }
+    }
   },
   "leaderboard": {
     "title": "Leaderboard",
@@ -2928,6 +2952,74 @@
       "practice": "Write some yourself",
       "back": "What each symbol is for",
       "comma": ", "
+    }
+  },
+  "lamps": {
+    "title": "@@",
+    "lead": "@@",
+    "run": "@@",
+    "step": "@@",
+    "next": "@@",
+    "picture": "@@",
+    "ready": "@@",
+    "programs": {
+      "list": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "count": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "skip": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "back": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "any": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      }
+    },
+    "beats": {
+      "light": "@@",
+      "stop": "@@",
+      "off": "@@",
+      "street": "@@"
+    },
+    "ends": {
+      "done": "@@",
+      "dark": "@@",
+      "extra": "@@",
+      "twice": "@@",
+      "order": "@@",
+      "off": "@@",
+      "nothing": "@@",
+      "darkAgain": "@@",
+      "offAgain": "@@",
+      "limit": "@@",
+      "missing": "@@"
+    },
+    "scene": {
+      "street": "@@",
+      "error": "@@"
+    },
+    "own": {
+      "title": "@@",
+      "text": "@@"
     }
   }
 }

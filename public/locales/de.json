@@ -438,6 +438,45 @@
     "next": "Als Nächstes",
     "rule": "Beim ersten Abschluss: +100 je Mission, +50 je Mechanismus-Stempel. Wiederholungen geben keine doppelten Punkte."
   },
+  "account": {
+    "entry": "Anmelden / Registrieren",
+    "eyebrow": "LOOPUFF-KONTO",
+    "loginTitle": "Willkommen zurück.",
+    "registerTitle": "Erstelle dein Loopuff-Konto",
+    "signed": "Mein Konto",
+    "intro": "Speichere Spielstände in der Rangliste, sammle Sternmünzen und sichere oder übertrage deinen Lernfortschritt manuell.",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "email": "E-Mail-Adresse",
+    "logout": "Abmelden",
+    "guest": "Als Gast erkunden",
+    "unavailable": "Der Kontodienst ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
+    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+    "rate": "Zu viele Anfragen. Bitte versuche es später erneut.",
+    "network": "Verbindung fehlgeschlagen. Prüfe dein Netzwerk.",
+    "busy": "Wird bearbeitet…",
+    "password": "Passwort",
+    "passwordHint": "Verwende mindestens 10 Zeichen.",
+    "invalidCredentials": "Prüfe deine E-Mail-Adresse und dein Passwort.",
+    "emailTaken": "Diese E-Mail ist bereits registriert. Melde dich an.",
+    "forgot": "Passwort vergessen?",
+    "forgotTitle": "Passwort zurücksetzen",
+    "forgotIntro": "Gib die E-Mail-Adresse deiner Registrierung ein. Wir schicken dir einen Link zum Zurücksetzen.",
+    "sendReset": "Link senden",
+    "resetSent": "Falls zu dieser Adresse ein Loopuff-Konto gehört, ist die E-Mail unterwegs. Der Link gilt 1 Stunde. Sieh auch im Spam-Ordner nach.",
+    "backToLogin": "Zurück zur Anmeldung",
+    "resetTitle": "Neues Passwort festlegen",
+    "newPassword": "Neues Passwort",
+    "savePassword": "Neues Passwort speichern",
+    "resetDone": "Dein Passwort wurde geändert. Melde dich mit dem neuen an. Andere Geräte wurden abgemeldet.",
+    "tokenInvalid": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere bitte einen neuen an.",
+    "verified": "E-Mail bestätigt",
+    "unverified": "E-Mail noch nicht bestätigt",
+    "sendVerify": "Bestätigungs-E-Mail senden",
+    "verifySent": "Bestätigungs-E-Mail gesendet. Öffne den Link darin innerhalb von 24 Stunden.",
+    "verifyDone": "Deine E-Mail-Adresse ist bestätigt.",
+    "mailUnavailable": "E-Mail ist gerade nicht verfügbar. Bitte versuche es später erneut."
+  },
   "chase": {
     "title": "Verfolgungsjagd durch die Straßen",
     "tag": "Zwei Rollen · Eine codegesteuerte Jagd",
@@ -521,45 +560,6 @@
     "traceEmpty": "Bisher hat noch kein Signal eine der beiden Figuren bewegt.",
     "traceBindings": "Namen vor dieser Ausgabe",
     "traceRival": "Danach ist dein Gegner ein Feld weitergezogen."
-  },
-  "account": {
-    "entry": "Anmelden / Registrieren",
-    "eyebrow": "LOOPUFF-KONTO",
-    "loginTitle": "Willkommen zurück.",
-    "registerTitle": "Erstelle dein Loopuff-Konto",
-    "signed": "Mein Konto",
-    "intro": "Speichere Spielstände in der Rangliste, sammle Sternmünzen und sichere oder übertrage deinen Lernfortschritt manuell.",
-    "login": "Anmelden",
-    "register": "Registrieren",
-    "email": "E-Mail-Adresse",
-    "logout": "Abmelden",
-    "guest": "Als Gast erkunden",
-    "unavailable": "Der Kontodienst ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
-    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
-    "rate": "Zu viele Anfragen. Bitte versuche es später erneut.",
-    "network": "Verbindung fehlgeschlagen. Prüfe dein Netzwerk.",
-    "busy": "Wird bearbeitet…",
-    "password": "Passwort",
-    "passwordHint": "Verwende mindestens 10 Zeichen.",
-    "invalidCredentials": "Prüfe deine E-Mail-Adresse und dein Passwort.",
-    "emailTaken": "Diese E-Mail ist bereits registriert. Melde dich an.",
-    "forgot": "Passwort vergessen?",
-    "forgotTitle": "Passwort zurücksetzen",
-    "forgotIntro": "Gib die E-Mail-Adresse deiner Registrierung ein. Wir schicken dir einen Link zum Zurücksetzen.",
-    "sendReset": "Link senden",
-    "resetSent": "Falls zu dieser Adresse ein Loopuff-Konto gehört, ist die E-Mail unterwegs. Der Link gilt 1 Stunde. Sieh auch im Spam-Ordner nach.",
-    "backToLogin": "Zurück zur Anmeldung",
-    "resetTitle": "Neues Passwort festlegen",
-    "newPassword": "Neues Passwort",
-    "savePassword": "Neues Passwort speichern",
-    "resetDone": "Dein Passwort wurde geändert. Melde dich mit dem neuen an. Andere Geräte wurden abgemeldet.",
-    "tokenInvalid": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere bitte einen neuen an.",
-    "verified": "E-Mail bestätigt",
-    "unverified": "E-Mail noch nicht bestätigt",
-    "sendVerify": "Bestätigungs-E-Mail senden",
-    "verifySent": "Bestätigungs-E-Mail gesendet. Öffne den Link darin innerhalb von 24 Stunden.",
-    "verifyDone": "Deine E-Mail-Adresse ist bestätigt.",
-    "mailUnavailable": "E-Mail ist gerade nicht verfügbar. Bitte versuche es später erneut."
   },
   "dispatch": {
     "title": "Frachthof",
@@ -731,7 +731,6 @@
     "alley": "Gasse",
     "wideHint": "Länger, mit zwei Versorgungspunkten",
     "alleyHint": "Kürzer; das Betreten kostet 14 Energie",
-    "start": "Verfolgung starten",
     "resume": "Verfolgung fortsetzen",
     "pause": "Pause",
     "jump": "Springen",
@@ -805,7 +804,9 @@
       "caught": "Ziel gefasst",
       "escaped": "Ausgang passiert",
       "route-tired": "Nicht genug Energie; weiter über die Hauptstraße"
-    }
+    },
+    "hand": "@@",
+    "handNote": "@@"
   },
   "diagnostic": {
     "tag": "Probiere vor dem Start ein Programm aus",
@@ -1514,7 +1515,30 @@
     "manualWalk": "Erkundung stoppen",
     "enter": "Spiel betreten",
     "near": "{name} · Zum Spielen Enter drücken",
-    "shops": "Läden im Spieleviertel"
+    "shops": "Läden im Spieleviertel",
+    "list": {
+      "title": "@@",
+      "intro": "@@",
+      "groups": {
+        "say": "@@",
+        "choose": "@@",
+        "repeat": "@@",
+        "function": "@@"
+      },
+      "notes": {
+        "vault": "@@",
+        "flight": "@@",
+        "breakout": "@@",
+        "blocks": "@@",
+        "snake": "@@",
+        "tanks": "@@",
+        "sokoban": "@@",
+        "chase": "@@",
+        "lamps": "@@",
+        "dispatch": "@@",
+        "heist": "@@"
+      }
+    }
   },
   "leaderboard": {
     "title": "Bestenliste",
@@ -2928,6 +2952,74 @@
       "practice": "Selbst etwas schreiben",
       "back": "Wozu die Zeichen da sind",
       "comma": ", "
+    }
+  },
+  "lamps": {
+    "title": "@@",
+    "lead": "@@",
+    "run": "@@",
+    "step": "@@",
+    "next": "@@",
+    "picture": "@@",
+    "ready": "@@",
+    "programs": {
+      "list": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "count": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "skip": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "back": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "any": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      }
+    },
+    "beats": {
+      "light": "@@",
+      "stop": "@@",
+      "off": "@@",
+      "street": "@@"
+    },
+    "ends": {
+      "done": "@@",
+      "dark": "@@",
+      "extra": "@@",
+      "twice": "@@",
+      "order": "@@",
+      "off": "@@",
+      "nothing": "@@",
+      "darkAgain": "@@",
+      "offAgain": "@@",
+      "limit": "@@",
+      "missing": "@@"
+    },
+    "scene": {
+      "street": "@@",
+      "error": "@@"
+    },
+    "own": {
+      "title": "@@",
+      "text": "@@"
     }
   }
 }

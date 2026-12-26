@@ -27,13 +27,15 @@
 .pursuit-route>small{font-size:15px;color:var(--ui-muted)}
 .pursuit-route .tab{font-family:var(--sans)}
 .pursuit-route .tab:disabled{opacity:.5;cursor:default}
-.pursuit-status{min-height:1.8em;margin:12px 0 0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.pursuit-status{margin:0;font-size:15px;line-height:1.8;color:var(--ui-muted)}
 .pursuit-page details>summary{display:flex;align-items:center;min-height:44px;color:var(--ui-ink);cursor:pointer}
-.learning-page .pursuit-page :is(.pursuit-strategy,.pursuit-help,.pursuit-history)>summary{font:400 22px/1.5 var(--display)}
-.pursuit-page details p{margin:0 0 12px;font-size:15px;line-height:1.8;color:var(--ui-muted)}
+.learning-page .pursuit-page :is(.pursuit-strategy>h2,.pursuit-hand>h2,.pursuit-help>summary,.pursuit-history>summary){margin:0;color:var(--ui-ink);font:400 22px/1.5 var(--display)}
+.pursuit-page details p,.pursuit-reading p,.pursuit-hand p{margin:0 0 12px;font-size:15px;line-height:1.8;color:var(--ui-muted)}
 .pursuit-strategy{margin-top:48px}
 .pursuit-strategy>.bench{margin-top:12px}
-.pursuit-help,.pursuit-history{margin-top:28px}
+.pursuit-hand{margin-top:40px}
+.pursuit-hand>p{margin-top:8px!important}
+.pursuit-help,.pursuit-history{margin-top:20px}
 .pursuit-help p{max-width:80ch}
 .pursuit-inputs{display:grid;gap:6px;margin:16px 0}
 .pursuit-inputs>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:15px}

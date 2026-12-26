@@ -438,6 +438,45 @@
     "next": "Tu próximo reto",
     "rule": "Primera victoria: +100 por misión, +50 por sello de mecanismo. Repetir no suma puntos otra vez."
   },
+  "account": {
+    "entry": "Entrar / Registrarse",
+    "eyebrow": "CUENTA DE LOOPUFF",
+    "loginTitle": "Te damos la bienvenida de nuevo.",
+    "registerTitle": "Crea tu cuenta de Loopuff",
+    "signed": "Mi cuenta",
+    "intro": "Guarda tus puntuaciones, consigue Monedas estelares y haz copias de seguridad de tu progreso para restaurarlas cuando quieras.",
+    "login": "Entrar",
+    "register": "Registrarse",
+    "email": "Correo electrónico",
+    "logout": "Cerrar sesión",
+    "guest": "Explorar como visitante",
+    "unavailable": "El servicio de cuentas no está disponible. Inténtalo más tarde.",
+    "invalidEmail": "Introduce un correo válido.",
+    "rate": "Demasiadas solicitudes. Inténtalo más tarde.",
+    "network": "Error de conexión. Revisa tu red e inténtalo de nuevo.",
+    "busy": "Procesando…",
+    "password": "Contraseña",
+    "passwordHint": "Usa al menos 10 caracteres.",
+    "invalidCredentials": "Revisa tu correo y contraseña.",
+    "emailTaken": "Este correo ya está registrado. Inicia sesión.",
+    "forgot": "¿Olvidaste la contraseña?",
+    "forgotTitle": "Restablecer contraseña",
+    "forgotIntro": "Escribe el correo con el que te registraste y te enviaremos un enlace para restablecerla.",
+    "sendReset": "Enviar enlace",
+    "resetSent": "Si este correo tiene una cuenta de Loopuff, el mensaje ya va en camino. El enlace dura 1 hora. Revisa también la carpeta de spam.",
+    "backToLogin": "Volver a iniciar sesión",
+    "resetTitle": "Elige una contraseña nueva",
+    "newPassword": "Contraseña nueva",
+    "savePassword": "Guardar contraseña",
+    "resetDone": "Contraseña actualizada. Inicia sesión con la nueva. Se cerró la sesión en los demás dispositivos.",
+    "tokenInvalid": "Este enlace caducó o ya se usó. Pide uno nuevo.",
+    "verified": "Correo verificado",
+    "unverified": "Correo sin verificar",
+    "sendVerify": "Enviar correo de verificación",
+    "verifySent": "Correo de verificación enviado. Abre el enlace antes de 24 horas.",
+    "verifyDone": "Tu correo está verificado.",
+    "mailUnavailable": "El correo no está disponible ahora. Inténtalo más tarde."
+  },
   "chase": {
     "title": "Persecución callejera",
     "tag": "Dos roles · Una persecución controlada por código",
@@ -521,45 +560,6 @@
     "traceEmpty": "Ninguna señal ha movido todavía a ninguno de los dos personajes.",
     "traceBindings": "Nombres antes de esta salida",
     "traceRival": "Después, tu rival ha avanzado una casilla."
-  },
-  "account": {
-    "entry": "Entrar / Registrarse",
-    "eyebrow": "CUENTA DE LOOPUFF",
-    "loginTitle": "Te damos la bienvenida de nuevo.",
-    "registerTitle": "Crea tu cuenta de Loopuff",
-    "signed": "Mi cuenta",
-    "intro": "Guarda tus puntuaciones, consigue Monedas estelares y haz copias de seguridad de tu progreso para restaurarlas cuando quieras.",
-    "login": "Entrar",
-    "register": "Registrarse",
-    "email": "Correo electrónico",
-    "logout": "Cerrar sesión",
-    "guest": "Explorar como visitante",
-    "unavailable": "El servicio de cuentas no está disponible. Inténtalo más tarde.",
-    "invalidEmail": "Introduce un correo válido.",
-    "rate": "Demasiadas solicitudes. Inténtalo más tarde.",
-    "network": "Error de conexión. Revisa tu red e inténtalo de nuevo.",
-    "busy": "Procesando…",
-    "password": "Contraseña",
-    "passwordHint": "Usa al menos 10 caracteres.",
-    "invalidCredentials": "Revisa tu correo y contraseña.",
-    "emailTaken": "Este correo ya está registrado. Inicia sesión.",
-    "forgot": "¿Olvidaste la contraseña?",
-    "forgotTitle": "Restablecer contraseña",
-    "forgotIntro": "Escribe el correo con el que te registraste y te enviaremos un enlace para restablecerla.",
-    "sendReset": "Enviar enlace",
-    "resetSent": "Si este correo tiene una cuenta de Loopuff, el mensaje ya va en camino. El enlace dura 1 hora. Revisa también la carpeta de spam.",
-    "backToLogin": "Volver a iniciar sesión",
-    "resetTitle": "Elige una contraseña nueva",
-    "newPassword": "Contraseña nueva",
-    "savePassword": "Guardar contraseña",
-    "resetDone": "Contraseña actualizada. Inicia sesión con la nueva. Se cerró la sesión en los demás dispositivos.",
-    "tokenInvalid": "Este enlace caducó o ya se usó. Pide uno nuevo.",
-    "verified": "Correo verificado",
-    "unverified": "Correo sin verificar",
-    "sendVerify": "Enviar correo de verificación",
-    "verifySent": "Correo de verificación enviado. Abre el enlace antes de 24 horas.",
-    "verifyDone": "Tu correo está verificado.",
-    "mailUnavailable": "El correo no está disponible ahora. Inténtalo más tarde."
   },
   "dispatch": {
     "title": "Patio de carga",
@@ -731,7 +731,6 @@
     "alley": "Callejón",
     "wideHint": "Más larga, con dos suministros",
     "alleyHint": "Más corto; entrar cuesta 14 de energía",
-    "start": "Iniciar persecución",
     "resume": "Reanudar persecución",
     "pause": "Pausar",
     "jump": "Saltar",
@@ -805,7 +804,9 @@
       "caught": "Objetivo atrapado",
       "escaped": "Salida cruzada",
       "route-tired": "Energía insuficiente; tomando la calle principal"
-    }
+    },
+    "hand": "@@",
+    "handNote": "@@"
   },
   "diagnostic": {
     "tag": "Prueba un programa antes de empezar",
@@ -1514,7 +1515,30 @@
     "manualWalk": "Detener el paseo",
     "enter": "Entrar al juego",
     "near": "{name} · Pulsa Enter para jugar",
-    "shops": "Tiendas del barrio"
+    "shops": "Tiendas del barrio",
+    "list": {
+      "title": "@@",
+      "intro": "@@",
+      "groups": {
+        "say": "@@",
+        "choose": "@@",
+        "repeat": "@@",
+        "function": "@@"
+      },
+      "notes": {
+        "vault": "@@",
+        "flight": "@@",
+        "breakout": "@@",
+        "blocks": "@@",
+        "snake": "@@",
+        "tanks": "@@",
+        "sokoban": "@@",
+        "chase": "@@",
+        "lamps": "@@",
+        "dispatch": "@@",
+        "heist": "@@"
+      }
+    }
   },
   "leaderboard": {
     "title": "Clasificación",
@@ -2928,6 +2952,74 @@
       "practice": "Escribe el tuyo",
       "back": "Para qué sirve cada símbolo",
       "comma": ", "
+    }
+  },
+  "lamps": {
+    "title": "@@",
+    "lead": "@@",
+    "run": "@@",
+    "step": "@@",
+    "next": "@@",
+    "picture": "@@",
+    "ready": "@@",
+    "programs": {
+      "list": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "count": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "skip": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "back": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "any": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      }
+    },
+    "beats": {
+      "light": "@@",
+      "stop": "@@",
+      "off": "@@",
+      "street": "@@"
+    },
+    "ends": {
+      "done": "@@",
+      "dark": "@@",
+      "extra": "@@",
+      "twice": "@@",
+      "order": "@@",
+      "off": "@@",
+      "nothing": "@@",
+      "darkAgain": "@@",
+      "offAgain": "@@",
+      "limit": "@@",
+      "missing": "@@"
+    },
+    "scene": {
+      "street": "@@",
+      "error": "@@"
+    },
+    "own": {
+      "title": "@@",
+      "text": "@@"
     }
   }
 }

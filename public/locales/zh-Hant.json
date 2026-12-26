@@ -731,7 +731,6 @@
     "alley": "小巷",
     "wideHint": "較遠，途中有兩份補給",
     "alleyHint": "較近，進入時消耗 14 點體力",
-    "start": "開始追逐",
     "resume": "繼續追逐",
     "pause": "暫停",
     "jump": "跳躍",
@@ -805,7 +804,9 @@
       "caught": "抓到目標",
       "escaped": "通過出口",
       "route-tired": "體力不足，改走大路"
-    }
+    },
+    "hand": "@@",
+    "handNote": "@@"
   },
   "diagnostic": {
     "tag": "出發前，先試寫一段程式",
@@ -1514,7 +1515,30 @@
     "manualWalk": "停止漫遊",
     "enter": "進入遊戲",
     "near": "{name} · 按 Enter 進入",
-    "shops": "街區商店"
+    "shops": "街區商店",
+    "list": {
+      "title": "@@",
+      "intro": "@@",
+      "groups": {
+        "say": "@@",
+        "choose": "@@",
+        "repeat": "@@",
+        "function": "@@"
+      },
+      "notes": {
+        "vault": "@@",
+        "flight": "@@",
+        "breakout": "@@",
+        "blocks": "@@",
+        "snake": "@@",
+        "tanks": "@@",
+        "sokoban": "@@",
+        "chase": "@@",
+        "lamps": "@@",
+        "dispatch": "@@",
+        "heist": "@@"
+      }
+    }
   },
   "leaderboard": {
     "title": "排行榜",
@@ -2928,6 +2952,74 @@
       "practice": "自己寫一段",
       "back": "符號為什麼這樣寫",
       "comma": "、"
+    }
+  },
+  "lamps": {
+    "title": "@@",
+    "lead": "@@",
+    "run": "@@",
+    "step": "@@",
+    "next": "@@",
+    "picture": "@@",
+    "ready": "@@",
+    "programs": {
+      "list": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "count": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "skip": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "back": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "any": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      }
+    },
+    "beats": {
+      "light": "@@",
+      "stop": "@@",
+      "off": "@@",
+      "street": "@@"
+    },
+    "ends": {
+      "done": "@@",
+      "dark": "@@",
+      "extra": "@@",
+      "twice": "@@",
+      "order": "@@",
+      "off": "@@",
+      "nothing": "@@",
+      "darkAgain": "@@",
+      "offAgain": "@@",
+      "limit": "@@",
+      "missing": "@@"
+    },
+    "scene": {
+      "street": "@@",
+      "error": "@@"
+    },
+    "own": {
+      "title": "@@",
+      "text": "@@"
     }
   }
 }

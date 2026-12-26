@@ -731,7 +731,6 @@
     "alley": "Ngõ hẻm",
     "wideHint": "Xa hơn, có hai phần tiếp tế",
     "alleyHint": "Ngắn hơn; tốn 14 thể lực khi đi vào",
-    "start": "Bắt đầu truy đuổi",
     "resume": "Tiếp tục truy đuổi",
     "pause": "Tạm dừng",
     "jump": "Nhảy",
@@ -805,7 +804,9 @@
       "caught": "Đã bắt được mục tiêu",
       "escaped": "Đã vượt qua lối ra",
       "route-tired": "Không đủ thể lực; chuyển sang đường lớn"
-    }
+    },
+    "hand": "@@",
+    "handNote": "@@"
   },
   "diagnostic": {
     "tag": "Thử viết một chương trình trước khi khởi hành",
@@ -1514,7 +1515,30 @@
     "manualWalk": "Dừng đi dạo",
     "enter": "Vào trò chơi",
     "near": "{name} · Nhấn Enter để chơi",
-    "shops": "Các cửa tiệm trong khu phố"
+    "shops": "Các cửa tiệm trong khu phố",
+    "list": {
+      "title": "@@",
+      "intro": "@@",
+      "groups": {
+        "say": "@@",
+        "choose": "@@",
+        "repeat": "@@",
+        "function": "@@"
+      },
+      "notes": {
+        "vault": "@@",
+        "flight": "@@",
+        "breakout": "@@",
+        "blocks": "@@",
+        "snake": "@@",
+        "tanks": "@@",
+        "sokoban": "@@",
+        "chase": "@@",
+        "lamps": "@@",
+        "dispatch": "@@",
+        "heist": "@@"
+      }
+    }
   },
   "leaderboard": {
     "title": "Bảng xếp hạng",
@@ -2928,6 +2952,74 @@
       "practice": "Tự viết một đoạn",
       "back": "Các dấu trong mã để làm gì",
       "comma": ", "
+    }
+  },
+  "lamps": {
+    "title": "@@",
+    "lead": "@@",
+    "run": "@@",
+    "step": "@@",
+    "next": "@@",
+    "picture": "@@",
+    "ready": "@@",
+    "programs": {
+      "list": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "count": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "skip": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "back": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "any": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      }
+    },
+    "beats": {
+      "light": "@@",
+      "stop": "@@",
+      "off": "@@",
+      "street": "@@"
+    },
+    "ends": {
+      "done": "@@",
+      "dark": "@@",
+      "extra": "@@",
+      "twice": "@@",
+      "order": "@@",
+      "off": "@@",
+      "nothing": "@@",
+      "darkAgain": "@@",
+      "offAgain": "@@",
+      "limit": "@@",
+      "missing": "@@"
+    },
+    "scene": {
+      "street": "@@",
+      "error": "@@"
+    },
+    "own": {
+      "title": "@@",
+      "text": "@@"
     }
   }
 }

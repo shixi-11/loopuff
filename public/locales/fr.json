@@ -731,7 +731,6 @@
     "alley": "Ruelle",
     "wideHint": "Plus longue, avec deux ravitaillements",
     "alleyHint": "Plus courte ; l'entrée coûte 14 points d'énergie",
-    "start": "Lancer la poursuite",
     "resume": "Reprendre la poursuite",
     "pause": "Pause",
     "jump": "Sauter",
@@ -805,7 +804,9 @@
       "caught": "Cible attrapée",
       "escaped": "Sortie franchie",
       "route-tired": "Énergie insuffisante ; emprunt de la route principale"
-    }
+    },
+    "hand": "@@",
+    "handNote": "@@"
   },
   "diagnostic": {
     "tag": "Essayez un programme avant de partir",
@@ -1514,7 +1515,30 @@
     "manualWalk": "Arrêter la promenade",
     "enter": "Entrer dans le jeu",
     "near": "{name} · Appuyez sur Enter pour jouer",
-    "shops": "Boutiques du quartier"
+    "shops": "Boutiques du quartier",
+    "list": {
+      "title": "@@",
+      "intro": "@@",
+      "groups": {
+        "say": "@@",
+        "choose": "@@",
+        "repeat": "@@",
+        "function": "@@"
+      },
+      "notes": {
+        "vault": "@@",
+        "flight": "@@",
+        "breakout": "@@",
+        "blocks": "@@",
+        "snake": "@@",
+        "tanks": "@@",
+        "sokoban": "@@",
+        "chase": "@@",
+        "lamps": "@@",
+        "dispatch": "@@",
+        "heist": "@@"
+      }
+    }
   },
   "leaderboard": {
     "title": "Classement",
@@ -2928,6 +2952,74 @@
       "practice": "Écrire le mien",
       "back": "À quoi sert chaque symbole",
       "comma": ", "
+    }
+  },
+  "lamps": {
+    "title": "@@",
+    "lead": "@@",
+    "run": "@@",
+    "step": "@@",
+    "next": "@@",
+    "picture": "@@",
+    "ready": "@@",
+    "programs": {
+      "list": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "count": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "skip": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "back": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      },
+      "any": {
+        "name": "@@",
+        "rule": "@@",
+        "predict": "@@",
+        "try": "@@"
+      }
+    },
+    "beats": {
+      "light": "@@",
+      "stop": "@@",
+      "off": "@@",
+      "street": "@@"
+    },
+    "ends": {
+      "done": "@@",
+      "dark": "@@",
+      "extra": "@@",
+      "twice": "@@",
+      "order": "@@",
+      "off": "@@",
+      "nothing": "@@",
+      "darkAgain": "@@",
+      "offAgain": "@@",
+      "limit": "@@",
+      "missing": "@@"
+    },
+    "scene": {
+      "street": "@@",
+      "error": "@@"
+    },
+    "own": {
+      "title": "@@",
+      "text": "@@"
     }
   }
 }
