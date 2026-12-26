@@ -1,7 +1,7 @@
 // /guide/compare/: a Tolang program beside the same program in another language,
 // then one small feature built both ways.
 import {languagePairs,pairLanguages,pairTokens,pairRoles,colourSource,writePair,spell} from './language-pairs.js';
-import {stackBoardSource,stackWeb2Files} from './stack-compare.js';
+import {boardSource,websiteFiles} from './board-code.js';
 import {trySource,hasLetters} from './signs.js';
 import {mountPlayer,paintShelf,shelfLength,letterPicture} from './lamp-player.js';
 import {paintBoard,boardLength,boardStop} from './board-scene.js';
@@ -10,8 +10,8 @@ import {pixelIcon} from './pixel-icons.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prose=(text,values={})=>esc(String(text??'').replace(/\{(\w+)\}/g,(match,key)=>Object.hasOwn(values,key)?values[key]:match)).replace(/`([^`]+)`/g,'<code dir="ltr">$1</code>');
 const BEST=90;
-export const scoreProgram=score=>stackBoardSource.replace('submit ! 120',`submit ! ${score}`);
-export const scoreFiles=score=>stackWeb2Files.map(item=>({...item,code:item.code.replace('{score: 120}',`{score: ${score}}`)}));
+export const scoreProgram=score=>boardSource.replace('submit ! 120',`submit ! ${score}`);
+export const scoreFiles=score=>websiteFiles.map(item=>({...item,code:item.code.replace('{score: 120}',`{score: ${score}}`)}));
 
 export function mountCompare(root,{text:t,model={},reduced={matches:false},links=[]}){
  let pair=languagePairs.find(item=>item.id===model.pair)??languagePairs[0],language=pairLanguages[model.language]?model.language:'python',values=pair.slots,role='';
@@ -59,7 +59,7 @@ export function mountCompare(root,{text:t,model={},reduced={matches:false},links
   const result=trySource(source()),letters=hasLetters(source())&&!result.failed?letterPicture(result.report):null,done=()=>{
    if(result.failed)say('pair',t.wrong,{},'wrong');
    else if(result.waiting)say('pair',t.waiting);
-   else say('pair',root.hasAttribute('data-apart')?t.alone:t.shown,{value:result.values.join('、')},'right');
+   else say('pair',root.hasAttribute('data-apart')?t.alone:t.shown,{value:result.values.join(t.comma)},'right');
   };
   say('pair',t.trying);
   if(letters)players.pair.play(letters.paint,letters.length,{done});

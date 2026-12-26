@@ -13,7 +13,7 @@ export function hubSample(){
 }
 
 
-export function renderHub({hub,paths,beginner,studio,ui,urls,started=false}){
+export function renderHub({hub,paths,beginner,studio,ui,stop,href}){
  const sample=hubSample();
- return `<section class="hub" aria-labelledby="learning-title"><header class="hub-hero"><div class="hub-hero-copy"><h1 id="learning-title">${esc(hub.title)}</h1><p>${esc(beginner.intro)}</p><div class="btn-row"><a class="btn btn-main" data-action="open-start" href="${esc(urls.start)}">${pixelIcon('run')}${esc(started?ui.resume:paths.enterStart)}</a><a class="btn btn-text" data-action="open-advance" href="${esc(urls.advance)}">${esc(paths.enterAdvance)}</a></div></div><figure class="hub-sample"><pre dir="ltr"><code>${esc(sample.source)}</code></pre><figcaption><span>${esc(studio.output)}</span><bdi dir="ltr">${esc(sample.logs.join(' '))}</bdi></figcaption></figure></header></section>`;
+ return `<section class="hub" aria-labelledby="learning-title"><header class="hub-hero"><div class="hub-hero-copy"><h1 id="learning-title">${esc(hub.title)}</h1><p>${esc(beginner.intro)}</p><div class="btn-row"><a class="btn btn-main" data-action="open-${stop.view}" href="${esc(href(stop.view))}">${pixelIcon('run')}${esc(stop.resumed?ui.resume:hub.begin)}</a><a class="btn btn-text" data-action="open-advance" href="${esc(href('advance'))}">${esc(paths.enterAdvance)}</a></div></div><figure class="hub-sample"><pre dir="ltr"><code>${esc(sample.source)}</code></pre><figcaption><span>${esc(studio.output)}</span><bdi dir="ltr">${esc(sample.logs.join(' '))}</bdi></figcaption></figure></header></section>`;
 }

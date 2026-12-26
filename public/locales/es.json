@@ -769,9 +769,6 @@
     "intro": "Predice y luego ejecuta. Cada valor que registra tu programa aparece en una baliza frente a ti.",
     "beginner": "Empezar desde el principio",
     "experienced": "Sé programar · Comparar lenguajes",
-    "compareTag": "Mapa de conceptos · Transferencia entre lenguajes",
-    "compareTitle": "Tolang y otros lenguajes",
-    "compareIntro": "Ejecuta primero el código Tolang y mira luego cómo se escribe lo mismo en otros lenguajes.",
     "map": "Elige un concepto de programación",
     "scene": "Ventana de observación",
     "sceneRule": "Cada entrada del registro enciende una baliza",
@@ -790,139 +787,54 @@
     "sourceStep": "¿Qué código produjo esta salida?",
     "practice": "Escribe uno tú",
     "background": "Sobre Tolang y la TVM",
-    "sameIdea": "Cómo se escribe en otros lenguajes",
-    "comparisonScope": "Estos ejemplos producen los mismos resultados numéricos simples. Aquí solo se ejecuta Tolang. Que los resultados coincidan no significa que los tipos, la planificación o los modelos de ejecución sean idénticos.",
-    "stack": {
-      "title": "La misma funcionalidad, muchas menos capas",
-      "intro": "En un sitio web normal hay que escribir la base de datos, el servidor y las API, y desplegar cada parte por separado. Tolang pone los estados y los mensajes en el programa, y deja el almacenamiento y la sincronización a la red ALUX.",
-      "web2Title": "Web2 tradicional",
-      "tolangTitle": "Tolang en ALUX",
-      "web2Layers": [
-        [
-          "Páginas y componentes",
-          "Formularios, gestión del estado, encapsulación de solicitudes"
-        ],
-        [
-          "Capa de API",
-          "Rutas, validación de entradas, autenticación"
-        ],
-        [
-          "Servidor de aplicaciones",
-          "Lógica de lectura y escritura, concurrencia, transacciones"
-        ],
-        [
-          "Base de datos",
-          "Tablas, migraciones, copias de seguridad"
-        ],
-        [
-          "Sincronización en tiempo real",
-          "Colas de mensajes, notificaciones push, caché"
-        ],
-        [
-          "Puesta en producción y operaciones",
-          "Transpilación, empaquetado, imágenes, despliegue, monitorización"
-        ]
-      ],
-      "tolangLayers": [
-        [
-          "Página",
-          "Solo muestra información y recibe entradas"
-        ],
-        [
-          "Programa Tolang",
-          "Los canales conservan el estado; enviar un mensaje equivale a realizar una llamada"
-        ],
-        [
-          "Red ALUX",
-          "Almacenamiento mediante consenso, sincronización de nodos y posibilidad de reproducir y verificar las ejecuciones"
-        ]
-      ],
-      "exampleTitle": "Ejemplo: una puntuación máxima compartida",
-      "exampleIntro": "Un jugador envía una puntuación. Si supera la máxima actual, la reemplaza. Ambas implementaciones realizan la misma tarea y muestran la nueva puntuación máxima: 120.",
-      "web2Files": [
-        "Tabla de la base de datos",
-        "Endpoint del servidor",
-        "Llamada desde el cliente"
-      ],
-      "tolangFile": "Programa Tolang",
-      "tolangNote": "best y submit son dos canales. Enviar una puntuación consiste en enviar un mensaje a submit. La recepción conjunta obtiene simultáneamente la puntuación enviada y la máxima actual, las compara y devuelve el valor mayor a best. Cambia el valor 120 y vuelve a ejecutar el código.",
-      "run": "Ejecutar este código Tolang",
-      "output": "Salida",
-      "error": "Este código aún no se puede ejecutar. Revisa los paréntesis, las llaves y los nombres de los canales.",
-      "buildTitle": "Del código terminado a producción",
-      "web2Build": [
-        "Transpilar TypeScript a JavaScript",
-        "Empaquetar los recursos del frontend",
-        "Construir una imagen del servidor",
-        "Desplegar el servidor y migrar la base de datos",
-        "Configurar el dominio, los certificados y la monitorización"
-      ],
-      "tolangBuild": [
-        "Compilar a bytecode TVM con toc build",
-        "Enviar el bytecode en una transacción para ejecutarlo en la red ALUX"
-      ],
-      "scope": "La parte del sitio web normal está simplificada. Al ejecutar aquí se usa el intérprete de aprendizaje de este sitio, sin conexión a la red ALUX."
-    },
-    "reference": "Documentación oficial del lenguaje",
-    "difference": "En qué se diferencian",
-    "messageDifference": "Los mensajes y las respuestas son propios de Tolang, y en Python, JavaScript y Rust no hay una línea que los traduzca palabra por palabra.",
-    "transfer": "Practicar con otros datos en el Patio de carga",
     "stations": [
       {
         "title": "Salida",
         "prompt": "Envía un número al puesto. Predice qué producirá 7.log().",
         "try": "Sustituye 7 por un número que elijas y vuelve a ejecutar. ¿Qué cambia?",
-        "meaning": ".log() escribe este valor en el registro. Aquí las balizas muestran el registro; registrar un valor no mueve automáticamente a ningún personaje.",
-        "difference": "Python usa print, JavaScript suele usar console.log y Rust suele usar println!. Que los resultados coincidan no convierte estas llamadas en el mismo mecanismo."
+        "meaning": ".log() escribe este valor en el registro. Aquí las balizas muestran el registro; registrar un valor no mueve automáticamente a ningún personaje."
       },
       {
         "title": "Cálculo",
         "prompt": "Dos cargas de suministros contienen 2 y 3 unidades. Súmalas antes de enviar el total.",
         "try": "Cambia solo un número para que el total sea 9.",
-        "meaning": "La expresión entre paréntesis se evalúa antes de registrar su resultado.",
-        "difference": "Estas sumas de enteros pequeños dan el mismo resultado. Los números grandes, la conversión de tipos y el desbordamiento siguen reglas propias en cada lenguaje."
+        "meaning": "La expresión entre paréntesis se evalúa antes de registrar su resultado."
       },
       {
         "title": "Nombres",
         "prompt": "Llama n a una carga de suministros y calcula el total después de añadir dos unidades.",
         "try": "Cambia el valor ligado a n y observa la nueva salida.",
-        "meaning": "Un nombre permite que las expresiones posteriores hagan referencia a un valor. Al editar, la salida anterior deja de ser válida; vuelve a ejecutar para ver el nuevo resultado.",
-        "difference": "Python asigna directamente; estos ejemplos de JavaScript y Tolang usan let. En Rust, los enlaces con let son inmutables por defecto. Una escritura parecida no implica reglas de enlace idénticas."
+        "meaning": "Un nombre permite que las expresiones posteriores hagan referencia a un valor. Al editar, la salida anterior deja de ser válida; vuelve a ejecutar para ver el nuevo resultado."
       },
       {
         "title": "Elección",
         "prompt": "Si fuel es mayor que 4, envía una señal a la baliza 1. Si no, a la baliza 2.",
         "try": "Pon fuel en 4 y luego en 5. ¿Qué rama se ejecuta en el límite?",
-        "meaning": "if elige una rama según una condición. Aquí solo la rama elegida registra un valor.",
-        "difference": "El ejemplo de Tolang requiere then. Python usa sangría; JavaScript y Rust usan llaves. Rust exige una condición booleana."
+        "meaning": "if elige una rama según una condición. Aquí solo la rama elegida registra un valor."
       },
       {
         "title": "Repetición",
         "prompt": "Envía señales a las balizas 2, 4 y 6 en orden. Predice si habrá una salida o tres.",
         "try": "Añade un número a la lista y usa las flechas para revisar cada salida.",
-        "meaning": "for toma valores sucesivos de la lista. La misma expresión de salida se ejecuta varias veces, por eso el resaltado señala el mismo código.",
-        "difference": "Los tres ejemplos recorren listas de enteros. En JavaScript, for...of recorre valores, a diferencia de for...in. Las reglas de colecciones y de propiedad siguen siendo distintas."
+        "meaning": "for toma valores sucesivos de la lista. La misma expresión de salida se ejecuta varias veces, por eso el resaltado señala el mismo código."
       },
       {
         "title": "Funciones",
         "prompt": "Ponle nombre a una forma de combinar dos cargas y luego llámala con 3 y 4.",
         "try": "Cambia un argumento para que el resultado sea 10.",
-        "meaning": "Este ejemplo usa sync fn y un return normal para pasar un valor calculado a quien hace la llamada antes de registrarlo.",
-        "difference": "Esta función de Tolang es síncrona. Rust declara los tipos de los parámetros y del valor devuelto, y puede usar una expresión final. Python y JavaScript usan aquí un return normal. return ! de Tolang es otra cosa."
+        "meaning": "Este ejemplo usa sync fn y un return normal para pasar un valor calculado a quien hace la llamada antes de registrarlo."
       },
       {
         "title": "Respuestas",
         "prompt": "Compáralo con la estación anterior: return ! envía una respuesta y las instrucciones posteriores todavía pueden ejecutarse.",
         "try": "Cambia el valor de la respuesta y revisa el registro; luego distingue entre respuestas y salida en la tarea independiente.",
-        "meaning": "Volver de una función y enviar una respuesta son acciones distintas. Sustituir una respuesta por un return normal cambia el significado.",
-        "difference": "return ! de Tolang puede seguir ejecutándose después de enviar una respuesta; un return normal sale de la función. Una Promise de JavaScript o un Future de Rust no son un equivalente directo."
+        "meaning": "Volver de una función y enviar una respuesta son acciones distintas. Sustituir una respuesta por un return normal cambia el significado."
       },
       {
         "title": "Coordinación",
         "prompt": "Dos informes llegan por canales separados. Una recepción conjunta espera ambos valores antes de combinarlos.",
         "try": "Cambia el valor de un mensaje y comprueba que contribuye al total.",
-        "meaning": "La acción de combinar necesita datos de ambas recepciones. El orden que se muestra aquí no representa todas las planificaciones concurrentes posibles.",
-        "difference": "La concurrencia basada en mensajes es distinta de las llamadas secuenciales normales. Los canales, las colas, los hilos y la planificación asíncrona deben tratarse por separado. Un mismo total no demuestra un comportamiento concurrente equivalente."
+        "meaning": "La acción de combinar necesita datos de ambas recepciones. El orden que se muestra aquí no representa todas las planificaciones concurrentes posibles."
       }
     ],
     "prediction": {

@@ -769,9 +769,6 @@
     "intro": "Dự đoán trước, rồi chạy. Mỗi giá trị chương trình ghi vào nhật ký sẽ hiện trên một đèn hiệu trước mắt bạn.",
     "beginner": "Bắt đầu từ đầu",
     "experienced": "Tôi biết lập trình · So sánh ngôn ngữ",
-    "compareTag": "Bản đồ khái niệm · Chuyển đổi ngôn ngữ",
-    "compareTitle": "So sánh Tolang với ngôn ngữ khác",
-    "compareIntro": "Chạy Tolang trước, rồi xem ngôn ngữ khác viết cùng việc đó thế nào.",
     "map": "Chọn một khái niệm lập trình",
     "scene": "Cửa sổ quan sát",
     "sceneRule": "Mỗi mục nhật ký thắp sáng một đèn hiệu",
@@ -790,139 +787,54 @@
     "sourceStep": "Đoạn mã nào tạo ra đầu ra này?",
     "practice": "Tự viết một đoạn",
     "background": "Về Tolang và TVM",
-    "sameIdea": "Ngôn ngữ khác viết thế nào",
-    "comparisonScope": "Các ví dụ này cho cùng những kết quả số đơn giản. Ở đây chỉ Tolang chạy được. Kết quả giống nhau không có nghĩa là kiểu dữ liệu, cách lập lịch hay mô hình thực thi giống hệt nhau.",
-    "stack": {
-      "title": "Cùng một tính năng, ít lớp hơn hẳn",
-      "intro": "Trang web thông thường phải viết cơ sở dữ liệu, máy chủ và API, rồi triển khai từng phần. Tolang viết trạng thái và thông điệp ngay trong chương trình, còn lưu trữ và đồng bộ thì giao cho mạng ALUX.",
-      "web2Title": "Web2 truyền thống",
-      "tolangTitle": "Tolang trên ALUX",
-      "web2Layers": [
-        [
-          "Trang và thành phần giao diện",
-          "Biểu mẫu, quản lý trạng thái, lớp bọc yêu cầu"
-        ],
-        [
-          "Lớp API",
-          "Định tuyến, kiểm tra dữ liệu đầu vào, xác thực đăng nhập"
-        ],
-        [
-          "Máy chủ ứng dụng",
-          "Logic đọc và ghi, xử lý đồng thời, giao dịch"
-        ],
-        [
-          "Cơ sở dữ liệu",
-          "Bảng, di chuyển cấu trúc dữ liệu, sao lưu"
-        ],
-        [
-          "Đồng bộ thời gian thực",
-          "Hàng đợi thông điệp, thông báo đẩy, bộ nhớ đệm"
-        ],
-        [
-          "Phát hành và vận hành",
-          "Chuyển mã, đóng gói, tạo image, triển khai, giám sát"
-        ]
-      ],
-      "tolangLayers": [
-        [
-          "Trang",
-          "Chỉ hiển thị và tiếp nhận dữ liệu đầu vào"
-        ],
-        [
-          "Chương trình Tolang",
-          "Kênh lưu giữ trạng thái; gửi thông điệp chính là thực hiện lời gọi"
-        ],
-        [
-          "Mạng ALUX",
-          "Lưu trữ thông qua đồng thuận, đồng bộ các nút, có thể tái hiện và kiểm chứng quá trình thực thi"
-        ]
-      ],
-      "exampleTitle": "Ví dụ: điểm cao nhất dùng chung cho nhiều người chơi",
-      "exampleIntro": "Người chơi gửi điểm số mới. Nếu điểm này cao hơn điểm cao nhất hiện tại, kỷ lục sẽ được cập nhật. Cả hai cách triển khai đều thực hiện cùng một công việc và xuất ra điểm cao nhất mới là 120.",
-      "web2Files": [
-        "Bảng cơ sở dữ liệu",
-        "Endpoint của máy chủ",
-        "Lời gọi từ phía máy khách"
-      ],
-      "tolangFile": "Chương trình Tolang",
-      "tolangNote": "best và submit là hai kênh. Gửi điểm số nghĩa là gửi một thông điệp đến submit. Thao tác nhận kết hợp lấy đồng thời điểm vừa gửi và điểm cao nhất hiện tại, so sánh rồi đưa giá trị lớn hơn trở lại best. Hãy thay đổi giá trị 120 và chạy lại.",
-      "run": "Chạy đoạn mã Tolang này",
-      "output": "Đầu ra",
-      "error": "Đoạn mã này chưa chạy được. Hãy kiểm tra các dấu ngoặc và tên kênh.",
-      "buildTitle": "Từ mã nguồn hoàn chỉnh đến khi đưa vào hoạt động",
-      "web2Build": [
-        "Chuyển mã TypeScript sang JavaScript",
-        "Đóng gói tài nguyên frontend",
-        "Tạo image máy chủ",
-        "Triển khai máy chủ và thực hiện migration cơ sở dữ liệu",
-        "Cấu hình tên miền, chứng chỉ và hệ thống giám sát"
-      ],
-      "tolangBuild": [
-        "Dùng toc build để biên dịch thành mã byte TVM",
-        "Gửi mã byte trong một giao dịch để mạng ALUX thực thi"
-      ],
-      "scope": "Phía trang web thông thường là cách viết rút gọn. Bấm chạy ở đây là dùng trình thông dịch dạy học của trang này, không kết nối với mạng ALUX."
-    },
-    "reference": "Tài liệu chính thức của ngôn ngữ",
-    "difference": "Chỗ khác nhau",
-    "messageDifference": "Thông điệp và hồi âm là cách viết có sẵn của Tolang, trong Python, JavaScript và Rust không có câu nào khớp từng chữ.",
-    "transfer": "Sang bãi hàng luyện với dữ liệu khác",
     "stations": [
       {
         "title": "Đầu ra",
         "prompt": "Gửi một số đến đài. Dự đoán 7.log() sẽ tạo ra gì.",
         "try": "Thay 7 bằng một số do bạn chọn, rồi chạy lại. Điều gì thay đổi?",
-        "meaning": ".log() ghi giá trị này vào nhật ký. Ở đây đèn hiệu hiển thị nhật ký; việc ghi nhật ký không tự động làm nhân vật di chuyển.",
-        "difference": "Python dùng print, JavaScript thường dùng console.log, còn Rust thường dùng println!. Kết quả giống nhau không biến chúng thành cùng một cơ chế gọi."
+        "meaning": ".log() ghi giá trị này vào nhật ký. Ở đây đèn hiệu hiển thị nhật ký; việc ghi nhật ký không tự động làm nhân vật di chuyển."
       },
       {
         "title": "Tính toán",
         "prompt": "Hai kiện tiếp tế có 2 và 3 đơn vị. Hãy cộng chúng lại trước khi gửi tổng.",
         "try": "Chỉ đổi một số để tổng thành 9.",
-        "meaning": "Biểu thức trong dấu ngoặc được tính trước, rồi kết quả của nó mới được ghi vào nhật ký.",
-        "difference": "Các phép cộng số nguyên nhỏ này cho cùng kết quả. Số lớn, chuyển đổi kiểu và tràn số có quy tắc riêng trong mỗi ngôn ngữ."
+        "meaning": "Biểu thức trong dấu ngoặc được tính trước, rồi kết quả của nó mới được ghi vào nhật ký."
       },
       {
         "title": "Tên",
         "prompt": "Đặt tên n cho một kiện tiếp tế, rồi tính tổng sau khi thêm hai đơn vị.",
         "try": "Đổi giá trị gắn với n và quan sát đầu ra mới.",
-        "meaning": "Tên cho phép các biểu thức phía sau tham chiếu đến một giá trị. Khi sửa mã, đầu ra cũ không còn hiệu lực; hãy chạy lại để xem kết quả mới.",
-        "difference": "Python gán trực tiếp; các ví dụ JavaScript và Tolang ở đây dùng let. Liên kết let trong Rust mặc định là bất biến. Cách viết giống nhau không có nghĩa là quy tắc liên kết giống hệt nhau."
+        "meaning": "Tên cho phép các biểu thức phía sau tham chiếu đến một giá trị. Khi sửa mã, đầu ra cũ không còn hiệu lực; hãy chạy lại để xem kết quả mới."
       },
       {
         "title": "Lựa chọn",
         "prompt": "Khi fuel lớn hơn 4, gửi tín hiệu đến đèn hiệu 1. Nếu không, gửi đến đèn hiệu 2.",
         "try": "Đặt fuel bằng 4, rồi bằng 5. Ở ranh giới, nhánh nào chạy?",
-        "meaning": "if chọn một nhánh dựa trên điều kiện. Ở đây chỉ nhánh được chọn mới ghi giá trị vào nhật ký.",
-        "difference": "Ví dụ Tolang bắt buộc có then. Python dùng thụt lề; JavaScript và Rust dùng dấu ngoặc nhọn. Rust yêu cầu điều kiện phải là giá trị boolean."
+        "meaning": "if chọn một nhánh dựa trên điều kiện. Ở đây chỉ nhánh được chọn mới ghi giá trị vào nhật ký."
       },
       {
         "title": "Lặp lại",
         "prompt": "Lần lượt gửi tín hiệu đến đèn hiệu 2, 4 và 6. Dự đoán sẽ có một hay ba đầu ra.",
         "try": "Thêm một số vào danh sách, rồi dùng các mũi tên để xem từng đầu ra.",
-        "meaning": "for lần lượt lấy từng giá trị trong danh sách. Cùng một biểu thức đầu ra được thực thi nhiều lần, nên phần tô sáng chỉ vào cùng một đoạn mã.",
-        "difference": "Cả ba ví dụ đều duyệt qua danh sách số nguyên. for...of trong JavaScript duyệt qua các giá trị, khác với for...in. Quy tắc về tập hợp và quyền sở hữu vẫn khác nhau."
+        "meaning": "for lần lượt lấy từng giá trị trong danh sách. Cùng một biểu thức đầu ra được thực thi nhiều lần, nên phần tô sáng chỉ vào cùng một đoạn mã."
       },
       {
         "title": "Hàm",
         "prompt": "Đặt tên cho một cách gộp hai kiện hàng, rồi gọi nó với 3 và 4.",
         "try": "Đổi một đối số để kết quả thành 10.",
-        "meaning": "Ví dụ này dùng sync fn và return thông thường để trao giá trị đã tính cho nơi gọi, rồi mới ghi vào nhật ký.",
-        "difference": "Hàm Tolang này là hàm đồng bộ. Rust khai báo kiểu tham số và kiểu trả về, và có thể dùng biểu thức cuối. Ở đây Python và JavaScript dùng return thông thường. Còn return ! của Tolang thì khác."
+        "meaning": "Ví dụ này dùng sync fn và return thông thường để trao giá trị đã tính cho nơi gọi, rồi mới ghi vào nhật ký."
       },
       {
         "title": "Phản hồi",
         "prompt": "So sánh với trạm trước: return ! gửi một phản hồi, và các câu lệnh phía sau vẫn có thể thực thi.",
         "try": "Đổi giá trị phản hồi và xem nhật ký, rồi phân biệt phản hồi với đầu ra trong nhiệm vụ độc lập.",
-        "meaning": "Trả về từ một hàm và gửi phản hồi là hai hành động khác nhau. Thay phản hồi bằng return thông thường sẽ làm thay đổi ý nghĩa.",
-        "difference": "Trong Tolang, return ! có thể tiếp tục chạy sau khi gửi phản hồi; return thông thường thoát khỏi hàm. Promise của JavaScript hay Future của Rust không phải là thứ tương đương trực tiếp."
+        "meaning": "Trả về từ một hàm và gửi phản hồi là hai hành động khác nhau. Thay phản hồi bằng return thông thường sẽ làm thay đổi ý nghĩa."
       },
       {
         "title": "Phối hợp",
         "prompt": "Hai báo cáo đến trên hai kênh riêng. Nhận kết hợp chờ cả hai giá trị đến rồi mới gộp chúng.",
         "try": "Đổi giá trị trong một thông điệp và kiểm tra rằng nó được tính vào tổng.",
-        "meaning": "Thao tác gộp cần dữ liệu từ cả hai lần nhận. Thứ tự hiển thị ở đây không đại diện cho mọi lịch chạy đồng thời có thể xảy ra.",
-        "difference": "Đồng thời bằng thông điệp khác với các lời gọi tuần tự thông thường. Kênh, hàng đợi, luồng và lập lịch bất đồng bộ cần được xem xét riêng. Cùng một tổng không chứng minh hành vi đồng thời là tương đương."
+        "meaning": "Thao tác gộp cần dữ liệu từ cả hai lần nhận. Thứ tự hiển thị ở đây không đại diện cho mọi lịch chạy đồng thời có thể xảy ra."
       }
     ],
     "prediction": {

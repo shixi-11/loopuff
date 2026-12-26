@@ -769,9 +769,6 @@
     "intro": "Erst vorhersagen, dann ausführen. Jeder Wert, den dein Programm protokolliert, erscheint auf einem Leuchtfeuer vor dir.",
     "beginner": "Von Anfang an beginnen",
     "experienced": "Ich kann programmieren · Sprachen vergleichen",
-    "compareTag": "Konzeptkarte · Sprachwechsel",
-    "compareTitle": "Tolang neben anderen Sprachen",
-    "compareIntro": "Führ zuerst Tolang aus und schau dann, wie andere Sprachen dasselbe schreiben.",
     "map": "Wähle ein Programmierkonzept",
     "scene": "Beobachtungsfenster",
     "sceneRule": "Jeder Logeintrag lässt ein Leuchtfeuer aufleuchten",
@@ -790,139 +787,54 @@
     "sourceStep": "Welcher Code hat diese Ausgabe erzeugt?",
     "practice": "Selbst schreiben",
     "background": "Über Tolang und die TVM",
-    "sameIdea": "So schreiben es andere Sprachen",
-    "comparisonScope": "Diese Beispiele liefern dieselben einfachen Zahlenergebnisse. Nur Tolang wird hier ausgeführt. Gleiche Ergebnisse bedeuten nicht, dass Typen, Ablaufplanung oder Ausführungsmodelle identisch sind.",
-    "stack": {
-      "title": "Gleiche Funktion, deutlich weniger Schichten",
-      "intro": "Für eine normale Website schreibt man Datenbank, Server und API und stellt alles einzeln bereit. Tolang schreibt Zustand und Nachrichten ins Programm und überlässt Speichern und Abgleichen dem ALUX-Netzwerk.",
-      "web2Title": "Klassisches Web2",
-      "tolangTitle": "Tolang auf ALUX",
-      "web2Layers": [
-        [
-          "Seiten und Komponenten",
-          "Formulare, Zustandsverwaltung, Kapselung von Anfragen"
-        ],
-        [
-          "API-Schicht",
-          "Routing, Eingabevalidierung, Authentifizierung"
-        ],
-        [
-          "Anwendungsserver",
-          "Lese- und Schreiblogik, Nebenläufigkeit, Transaktionen"
-        ],
-        [
-          "Datenbank",
-          "Tabellen, Migrationen, Backups"
-        ],
-        [
-          "Echtzeitsynchronisierung",
-          "Nachrichtenwarteschlangen, Push, Caching"
-        ],
-        [
-          "Bereitstellung und Betrieb",
-          "Transpilieren, Bündeln, Images, Deployment, Monitoring"
-        ]
-      ],
-      "tolangLayers": [
-        [
-          "Seite",
-          "Anzeige und Entgegennahme von Eingaben"
-        ],
-        [
-          "Tolang-Programm",
-          "Kanäle speichern den Zustand; das Senden einer Nachricht entspricht einem Aufruf"
-        ],
-        [
-          "ALUX-Netzwerk",
-          "Speicherung per Konsens, synchronisierte Knoten, reproduzierbare und überprüfbare Ausführungen"
-        ]
-      ],
-      "exampleTitle": "Beispiel: ein gemeinsamer Highscore",
-      "exampleIntro": "Ein Spieler übermittelt eine Punktzahl. Ist sie höher als der aktuelle Highscore, ersetzt sie diesen. Beide Implementierungen tun dasselbe und geben den neuen Highscore 120 aus.",
-      "web2Files": [
-        "Datenbanktabelle",
-        "Server-Endpunkt",
-        "Client-Aufruf"
-      ],
-      "tolangFile": "Tolang-Programm",
-      "tolangNote": "best und submit sind zwei Kanäle. Um eine Punktzahl zu übermitteln, wird eine Nachricht an submit gesendet. Der gemeinsame Empfang entnimmt die übermittelte Punktzahl und den aktuellen Highscore gleichzeitig, vergleicht sie und legt den größeren Wert zurück auf best. Ändere den Wert 120 und führe den Code erneut aus.",
-      "run": "Diesen Tolang-Code ausführen",
-      "output": "Ausgabe",
-      "error": "Dieser Code lässt sich noch nicht ausführen. Prüfe die Klammern und Kanalnamen.",
-      "buildTitle": "Vom fertigen Code zur Live-Anwendung",
-      "web2Build": [
-        "TypeScript in JavaScript transpilieren",
-        "Frontend bündeln",
-        "Server-Image erstellen",
-        "Server bereitstellen und Datenbank migrieren",
-        "Domain, Zertifikate und Monitoring einrichten"
-      ],
-      "tolangBuild": [
-        "Mit toc build zu TVM-Bytecode kompilieren",
-        "Als Transaktion zur Ausführung im ALUX-Netzwerk übermitteln"
-      ],
-      "scope": "Die Seite mit der normalen Website ist vereinfacht. Beim Ausführen läuft hier der Übungsinterpreter dieser Website, ohne Verbindung zum ALUX-Netzwerk."
-    },
-    "reference": "Offizielle Sprachdokumentation",
-    "difference": "Was anders ist",
-    "messageDifference": "Nachrichten und Antworten gehören fest zu Tolang, in Python, JavaScript und Rust gibt es keine Zeile, die ihnen Wort für Wort entspricht.",
-    "transfer": "Im Frachthof mit neuen Daten üben",
     "stations": [
       {
         "title": "Ausgabe",
         "prompt": "Sende eine Zahl an die Station. Sag voraus, was 7.log() ausgeben wird.",
         "try": "Ersetze 7 durch eine eigene Zahl und führe den Code erneut aus. Was ändert sich?",
-        "meaning": ".log() schreibt diesen Wert in das Log. Hier stellen Leuchtfeuer das Log dar; das Protokollieren bewegt keine Figur automatisch.",
-        "difference": "Python verwendet print, JavaScript oft console.log und Rust oft println!. Gleiche Ergebnisse machen daraus nicht denselben Aufrufmechanismus."
+        "meaning": ".log() schreibt diesen Wert in das Log. Hier stellen Leuchtfeuer das Log dar; das Protokollieren bewegt keine Figur automatisch."
       },
       {
         "title": "Berechnung",
         "prompt": "Zwei Versorgungsladungen enthalten 2 und 3 Einheiten. Addiere sie, bevor du die Summe sendest.",
         "try": "Ändere nur eine Zahl, sodass die Summe 9 ergibt.",
-        "meaning": "Der Ausdruck in den Klammern wird ausgewertet, bevor sein Ergebnis protokolliert wird.",
-        "difference": "Diese kleinen Ganzzahladditionen liefern dasselbe Ergebnis. Für große Zahlen, Typumwandlung und Überlauf gelten in jeder Sprache eigene Regeln."
+        "meaning": "Der Ausdruck in den Klammern wird ausgewertet, bevor sein Ergebnis protokolliert wird."
       },
       {
         "title": "Namen",
         "prompt": "Nenne eine Versorgungsladung n und berechne dann die Summe nach dem Hinzufügen von zwei Einheiten.",
         "try": "Ändere den an n gebundenen Wert und beobachte die neue Ausgabe.",
-        "meaning": "Mit einem Namen können spätere Ausdrücke auf einen Wert verweisen. Durch das Bearbeiten wird die alte Ausgabe ungültig; führe den Code erneut aus, um das neue Ergebnis zu sehen.",
-        "difference": "Python weist direkt zu; diese JavaScript- und Tolang-Beispiele verwenden let. In Rust sind let-Bindungen standardmäßig unveränderlich. Eine ähnliche Schreibweise bedeutet keine identischen Bindungsregeln."
+        "meaning": "Mit einem Namen können spätere Ausdrücke auf einen Wert verweisen. Durch das Bearbeiten wird die alte Ausgabe ungültig; führe den Code erneut aus, um das neue Ergebnis zu sehen."
       },
       {
         "title": "Auswahl",
         "prompt": "Liegt fuel über 4, sende ein Signal an Leuchtfeuer 1. Andernfalls an Leuchtfeuer 2.",
         "try": "Setze fuel auf 4, dann auf 5. Welcher Zweig läuft an der Grenze?",
-        "meaning": "if wählt anhand einer Bedingung einen Zweig aus. Hier protokolliert nur der ausgewählte Zweig einen Wert.",
-        "difference": "Das Tolang-Beispiel erfordert then. Python verwendet Einrückung; JavaScript und Rust verwenden geschweifte Klammern. Rust verlangt eine boolesche Bedingung."
+        "meaning": "if wählt anhand einer Bedingung einen Zweig aus. Hier protokolliert nur der ausgewählte Zweig einen Wert."
       },
       {
         "title": "Wiederholung",
         "prompt": "Sende nacheinander Signale an die Leuchtfeuer 2, 4 und 6. Sag voraus, ob es eine Ausgabe oder drei gibt.",
         "try": "Füge der Liste eine Zahl hinzu und sieh dir dann mit den Pfeilen jede Ausgabe an.",
-        "meaning": "for nimmt nacheinander Werte aus der Liste. Derselbe Ausgabeausdruck wird mehrmals ausgeführt, daher zeigt die Hervorhebung auf denselben Code.",
-        "difference": "Alle drei Beispiele durchlaufen Listen aus Ganzzahlen. In JavaScript durchläuft for...of Werte, anders als for...in. Die Regeln für Sammlungen und Eigentümerschaft unterscheiden sich trotzdem."
+        "meaning": "for nimmt nacheinander Werte aus der Liste. Derselbe Ausgabeausdruck wird mehrmals ausgeführt, daher zeigt die Hervorhebung auf denselben Code."
       },
       {
         "title": "Funktionen",
         "prompt": "Benenne eine Vorgehensweise zum Kombinieren zweier Ladungen und rufe sie dann mit 3 und 4 auf.",
         "try": "Ändere ein Argument so, dass das Ergebnis 10 wird.",
-        "meaning": "Dieses Beispiel verwendet sync fn und ein gewöhnliches return, um einen berechneten Wert an den Aufrufer zu übergeben, bevor er protokolliert wird.",
-        "difference": "Diese Tolang-Funktion ist synchron. Rust deklariert Parameter- und Rückgabetypen und kann einen abschließenden Ausdruck verwenden. Python und JavaScript verwenden hier ein gewöhnliches return. Tolang return ! ist etwas anderes."
+        "meaning": "Dieses Beispiel verwendet sync fn und ein gewöhnliches return, um einen berechneten Wert an den Aufrufer zu übergeben, bevor er protokolliert wird."
       },
       {
         "title": "Antworten",
         "prompt": "Vergleiche dies mit der vorherigen Station: return ! sendet eine Antwort, und spätere Anweisungen können trotzdem ausgeführt werden.",
         "try": "Ändere den Antwortwert und prüfe das Log. Unterscheide dann in der eigenständigen Aufgabe zwischen Antworten und Ausgabe.",
-        "meaning": "Aus einer Funktion zurückzukehren und eine Antwort zu senden sind unterschiedliche Aktionen. Wer eine Antwort durch ein gewöhnliches return ersetzt, ändert die Bedeutung.",
-        "difference": "Tolang return ! kann nach dem Senden einer Antwort weiterlaufen; ein gewöhnliches return verlässt die Funktion. Ein JavaScript-Promise oder ein Rust-Future ist keine direkte Entsprechung."
+        "meaning": "Aus einer Funktion zurückzukehren und eine Antwort zu senden sind unterschiedliche Aktionen. Wer eine Antwort durch ein gewöhnliches return ersetzt, ändert die Bedeutung."
       },
       {
         "title": "Koordination",
         "prompt": "Zwei Berichte treffen über getrennte Kanäle ein. Das gemeinsame Empfangen wartet auf beide Werte, bevor sie kombiniert werden.",
         "try": "Ändere den Wert in einer Nachricht und prüfe, ob er in die Summe eingeht.",
-        "meaning": "Das Kombinieren benötigt Daten aus beiden Empfängen. Die hier gezeigte Reihenfolge steht nicht für jeden möglichen nebenläufigen Ablauf.",
-        "difference": "Nebenläufigkeit über Nachrichten unterscheidet sich von gewöhnlichen sequenziellen Aufrufen. Kanäle, Warteschlangen, Threads und asynchrone Ablaufplanung müssen getrennt betrachtet werden. Dieselbe Summe beweist kein gleichwertiges nebenläufiges Verhalten."
+        "meaning": "Das Kombinieren benötigt Daten aus beiden Empfängen. Die hier gezeigte Reihenfolge steht nicht für jeden möglichen nebenläufigen Ablauf."
       }
     ],
     "prediction": {

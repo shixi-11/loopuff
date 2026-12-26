@@ -1,12 +1,11 @@
 import {mountCausalExperiment} from './causal-experiments-ui.js';
 import {beginnerConcept,guideFirstStep} from './beginner.js';
-import {guideStations,executeGuide,comparisonPrograms,comparisonSources} from './guide.js';
+import {guideStations,executeGuide} from './guide.js';
 import {course} from './course.js';
 import {readPrediction,comparePrediction} from './guide-prediction.js';
-import {stackComparison,bindStackComparison} from './stack-compare.js';
 import {pixelIcon} from './pixel-icons.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function mountGuide(root,{teaching,text,rewriteText,legacy,errors,ui,model,pathText,compare=false,urls,reduced,beginner,experimentText,onChange=()=>{}}){
+export function mountGuide(root,{teaching,text,rewriteText,legacy,errors,ui,model,pathText,urls,reduced,beginner,experimentText,onChange=()=>{}}){
  let timer=null,disposed=false,experiment=null;
  model.selected=guideStations.some(s=>s.id===model.selected)?model.selected:'signal';model.drafts??={};model.reports??={};model.predictions??={};
  const station=()=>guideStations.find(s=>s.id===model.selected),copy=()=>text.stations[guideStations.indexOf(station())];
@@ -21,9 +20,8 @@ export function mountGuide(root,{teaching,text,rewriteText,legacy,errors,ui,mode
  function render(){
   stop();experiment?.dispose();experiment=null;const s=station(),report=currentReport(),count=report?.ok?report.result.logs.length:0;
   model.cursor=Math.max(0,Math.min(model.cursor||0,Math.max(0,count-1)));
-  root.innerHTML=compare?comparison(s):library(s);
-  if(!compare&&['function','join'].includes(s.id))experiment=mountCausalExperiment(root.querySelector('[data-guide-causal]'),{kind:s.id,text:experimentText,ownLabel:text.editor,ownUrl:urls.guide+'#guide-editor',errors,model});
-  if(compare&&text.stack)bindStackComparison(root,text.stack,model);
+  root.innerHTML=library(s);
+  if(['function','join'].includes(s.id))experiment=mountCausalExperiment(root.querySelector('[data-guide-causal]'),{kind:s.id,text:experimentText,ownLabel:text.editor,ownUrl:urls.guide+'#guide-editor',errors,model});
   for(const link of root.querySelectorAll('a[href]')){
    const href=link.getAttribute('href');
    if(href===urls.home)link.dataset.action='home';
@@ -46,25 +44,16 @@ export function mountGuide(root,{teaching,text,rewriteText,legacy,errors,ui,mode
   return `<section class="guide-studio guide-library" aria-labelledby="guide-library-title"><h2 id="guide-library-title" class="hub-section-title">${esc(beginner.more)}</h2>${concepts(s)}${['function','join'].includes(s.id)?'<div data-guide-causal></div>':''}
 <div class="library-bench"><section class="guide-code"><form id="guide-form"><div class="guide-code-heading"><label for="guide-editor">${esc(text.editor)}</label><button type="button" class="btn btn-text" data-guide="reset">${esc(text.reset)}</button></div>${editor()}<div class="guide-run-row"><button type="submit" class="btn btn-side">${pixelIcon('run')}${esc(text.run)}</button><p class="guide-first-step" data-guide-first-step></p></div><details class="guide-prediction" open><summary>${esc(text.prediction.label)}</summary><p id="guide-prediction-help">${esc(text.prediction.help)}</p><textarea id="guide-prediction" dir="ltr" rows="2" aria-label="${esc(text.prediction.label)}" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="4096" aria-describedby="guide-prediction-help"${p.silent?' disabled':''}>${esc(p.raw)}</textarea><label class="guide-silent"><input type="checkbox" id="guide-silent"${p.silent?' checked':''}>${esc(text.prediction.silent)}</label><div class="guide-prediction-result" role="status" aria-live="polite"></div></details></form></section>
 <section class="guide-observation" aria-labelledby="guide-world-title"><h3 id="guide-world-title">${esc(concept.term)}</h3><p>${esc(concept.read)}</p><p class="guide-try">${esc(copy().try)}</p>${output()}<div class="btn-row"><button type="button" class="btn btn-side guide-forward" hidden data-guide-forward></button>${rewriteText?`<a class="btn btn-text guide-practice" data-practice="rewrite" href="${rewriteUrl(s.id)}">${esc(rewriteText.guide)}</a>`:''}<a class="btn btn-text guide-practice" href="${independentUrl(s.id)}">${esc(text.practice)}</a></div></section></div></section>
-<section class="library-background"><h2 class="hub-section-title">${esc(text.background)}</h2><div>${background.map(card=>`<article><h3>${esc(card.title)}</h3><p>${esc(card.text)}</p></article>`).join('')}</div><div class="btn-row"><a class="btn btn-text" data-action="open-tvm" href="${esc(urls.tvm)}">${esc(urls.tvmLabel)}</a><a class="btn btn-text" href="${urls.compare}">${esc(text.compareTitle)}</a><a class="btn btn-text" data-action="open-check" href="${esc(urls.check)}">${esc(urls.checkLabel)}</a></div></section>`;
- }
- // The same program in languages the reader may know, then one feature built both ways.
- function comparison(s){
-  const programs=comparisonPrograms[s.id],names={python:'Python',javascript:'JavaScript',rust:'Rust'};
-  return `<nav class="page-trail" aria-label="${esc(ui.navigation)}"><a href="${urls.home}">${esc(ui.navHome)}</a><span aria-hidden="true">/</span><a href="${urls.guide}">${esc(ui.navGuide)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(text.compareTitle)}</span></nav><section class="hub guide-studio guide-library compare-page"><h1 id="learning-title">${esc(text.compareTitle)}</h1><p class="page-lead">${esc(text.compareIntro)}</p>${concepts(s)}
-<div class="library-bench"><section class="guide-code"><form id="guide-form"><div class="guide-code-heading"><label for="guide-editor">Tolang</label><button type="button" class="btn btn-text" data-guide="reset">${esc(text.reset)}</button></div>${editor()}<div class="guide-run-row"><button type="submit" class="btn btn-main">${pixelIcon('run')}${esc(text.run)}</button></div></form></section><section class="guide-observation"><h2 class="sr-only">${esc(text.output)}</h2>${output()}<h3>${esc(text.difference)}</h3><p>${esc(copy().difference)}</p></section></div>
-${programs?`<section class="page-section" aria-labelledby="comparison-title"><h2 class="hub-section-title" id="comparison-title">${esc(text.sameIdea)}</h2><div class="compare-languages">${Object.entries(programs).map(([language,code])=>`<article><header><h3>${names[language]}</h3><a class="btn btn-text" href="${comparisonSources[language]}" target="_blank" rel="noopener">${esc(text.reference)}</a></header><pre dir="ltr">${esc(code)}</pre></article>`).join('')}</div></section>`:`<p class="page-lead compare-note">${esc(text.messageDifference)}</p>`}${text.stack?stackComparison(text.stack,model):''}<div class="btn-row page-section"><a class="btn btn-main" href="${independentUrl(s.id)}">${esc(text.practice)}</a><a class="btn btn-text" href="${urls.dispatch}">${esc(text.transfer)}</a></div></section>`;
+<section class="library-background"><h2 class="hub-section-title">${esc(text.background)}</h2><div>${background.map(card=>`<article><h3>${esc(card.title)}</h3><p>${esc(card.text)}</p></article>`).join('')}</div><div class="btn-row"><a class="btn btn-text" data-action="open-tvm" href="${esc(urls.tvm)}">${esc(urls.tvmLabel)}</a><a class="btn btn-text" href="${urls.compare}">${esc(urls.compareLabel)}</a><a class="btn btn-text" data-action="open-check" href="${esc(urls.check)}">${esc(urls.checkLabel)}</a></div></section>`;
  }
  function paint(){
   const report=currentReport(),ok=report?.ok,logs=ok?report.result.logs:[],cursor=model.cursor||0;
   const state=root.querySelector('.guide-state');
-  if(!compare){
-   root.querySelector('[data-guide-first-step]').textContent=guideFirstStep(beginner,station(),report);
-   const next=guideStations[guideStations.indexOf(station())+1],forward=root.querySelector('[data-guide-forward]');
-   forward.hidden=!next||!ok||!!report.result.waiting||!logs.length;
-   if(next){forward.dataset.concept=next.id;forward.innerHTML=esc(beginnerConcept(beginner,next.id).term)+pixelIcon('next');}
-   root.querySelector('.guide-try').hidden=station().id==='signal';
-  }
+  root.querySelector('[data-guide-first-step]').textContent=guideFirstStep(beginner,station(),report);
+  const next=guideStations[guideStations.indexOf(station())+1],forward=root.querySelector('[data-guide-forward]');
+  forward.hidden=!next||!ok||!!report.result.waiting||!logs.length;
+  if(next){forward.dataset.concept=next.id;forward.innerHTML=esc(beginnerConcept(beginner,next.id).term)+pixelIcon('next');}
+  root.querySelector('.guide-try').hidden=station().id==='signal';
   const errorKey=report?.code==='name'?'nameError':report?.code;
   const waiting=ok&&report.result.waiting>0;
   state.textContent=!report?text.ready:!ok?`${text.error}: ${errors[errorKey]||errors.syntax}${report.code==='syntax'?` ${report.position+1}.`:''}`:logs.length?`${text.frame} ${cursor+1} / ${logs.length} · ${logs[cursor]}${waiting?` · ${errors.waiting}`:''}`:waiting?errors.waiting:text.noOutput;
@@ -92,7 +81,7 @@ ${programs?`<section class="page-section" aria-labelledby="comparison-title"><h2
  }
  function click(event){
   const button=event.target.closest('button');if(!button)return;
-  if(button.dataset.concept){model.selected=button.dataset.concept;model.cursor=0;onChange();render();if(!compare&&['function','join'].includes(model.selected)){root.querySelector('#causal-a').focus({preventScroll:true});root.querySelector('.causal-experiment').scrollIntoView({block:'start',behavior:'instant'});}else root.querySelector('#guide-editor').focus();return;}
+  if(button.dataset.concept){model.selected=button.dataset.concept;model.cursor=0;onChange();render();if(['function','join'].includes(model.selected)){root.querySelector('#causal-a').focus({preventScroll:true});root.querySelector('.causal-experiment').scrollIntoView({block:'start',behavior:'instant'});}else root.querySelector('#guide-editor').focus();return;}
   if(button.dataset.frame!==undefined){stop();model.cursor=Number(button.dataset.frame);paint();return;}
   const action=button.dataset.guide;if(!action)return;
   if(action==='begin'){const editor=root.querySelector('#guide-editor');editor.focus({preventScroll:true});editor.scrollIntoView({block:'center',behavior:'instant'});return;}
@@ -100,7 +89,7 @@ ${programs?`<section class="page-section" aria-labelledby="comparison-title"><h2
   if(action==='replay'){play();return;}
   stop();if(action==='prev')model.cursor--;if(action==='next')model.cursor++;paint();
  }
- function submit(event){if(event.target.id!=='guide-form')return;event.preventDefault();model.drafts[model.selected]=root.querySelector('#guide-editor').value;onChange();model.reports[model.selected]={...executeGuide(source()),prediction:readPrediction(prediction().raw,prediction().silent)};play();if(!compare&&currentReport()?.prediction!==null)root.querySelector('.guide-prediction').open=true;if(matchMedia('(max-width:560px)').matches){const report=currentReport(),target=report.prediction!==null&&report.ok&&!report.result.waiting?'.guide-prediction-result':'.guide-observation';root.querySelector(target).scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});}}
+ function submit(event){if(event.target.id!=='guide-form')return;event.preventDefault();model.drafts[model.selected]=root.querySelector('#guide-editor').value;onChange();model.reports[model.selected]={...executeGuide(source()),prediction:readPrediction(prediction().raw,prediction().silent)};play();if(currentReport()?.prediction!==null)root.querySelector('.guide-prediction').open=true;if(matchMedia('(max-width:560px)').matches){const report=currentReport(),target=report.prediction!==null&&report.ok&&!report.result.waiting?'.guide-prediction-result':'.guide-observation';root.querySelector(target).scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});}}
  function input(event){
   if(event.target.id==='guide-prediction'||event.target.id==='guide-silent'){
    const p=prediction();model.predictions[model.selected]={raw:event.target.id==='guide-prediction'?event.target.value:p.raw,silent:event.target.id==='guide-silent'?event.target.checked:p.silent};

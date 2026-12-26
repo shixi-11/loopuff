@@ -14,4 +14,4 @@
 
 实施核验：220项前端检查通过。真实页面已验证cargo.log()补加法、相等边界定位第3组、补学往返保留第8组、刷新后重新定位失败输入、成功后收起提示且可再次展开。实际下载仍是v3六域、诊断原6字段，已查看提示2次与原草稿保留，无新成绩或完成项。11语390宽无横溢出、Arabic RTL/代码LTR。下一步建议放在长提示之前；“查看这组输入”重绘后将键盘焦点交给对应输入按钮。仍未进行真实零基础学习效果实验，不能将这些检查当作学习迁移证据。
 
-2026-11-03研究：已实际打开[Exercism反馈说明](https://exercism.org/docs/using/feedback)、[分析器接口](https://exercism.org/docs/building/tooling/analyzers/interface)和[PRIMM作者说明](https://suesentance.net/2017/09/01/primm-a-structured-approach-to-teaching-programming/)。借鉴可操作反馈与先调查程序、再逐步独立的组织方法；收起提示与课程映射是本项目的设计推论，未把它们冒充来源的具体UI。未复制源码、练习文字或素材。Grok的external-response明确无live web tools，本轮检索未成功，不能作为网页证据。
+2026-11-03研究：已实际打开[Exercism反馈说明](https://exercism.org/docs/using/feedback)、[分析器接口](https://exercism.org/docs/building/tooling/analyzers/interface)和[PRIMM作者说明](https://suesentance.net/2017/09/01/primm-a-structured-approach-to-teaching-programming/)。借鉴可操作反馈与先调查程序、再逐步独立的组织方法；收起提示与课程映射是本项目的设计推论，未把它们冒充来源的具体UI。未复制源码、练习文字或素材。

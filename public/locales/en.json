@@ -769,9 +769,6 @@
     "intro": "Predict, then run. Each value your program logs appears on a beacon in front of you.",
     "beginner": "Start from the beginning",
     "experienced": "I can code · Compare languages",
-    "compareTag": "Concept map · Language transfer",
-    "compareTitle": "Tolang next to other languages",
-    "compareIntro": "Run the Tolang first, then see how other languages write the same thing.",
     "map": "Choose a programming concept",
     "scene": "Observation window",
     "sceneRule": "Each log entry lights one beacon",
@@ -790,139 +787,54 @@
     "sourceStep": "Which code produced this output?",
     "practice": "Write your own",
     "background": "About Tolang and the TVM",
-    "sameIdea": "How other languages write it",
-    "comparisonScope": "These examples produce the same simple numeric results. Only Tolang runs here. Matching results do not mean identical types, scheduling or execution models.",
-    "stack": {
-      "title": "Same feature, far fewer layers",
-      "intro": "For an ordinary website you write a database, a server and an API, then deploy each one. Tolang puts state and messages in the program and leaves storage and syncing to the ALUX network.",
-      "web2Title": "Traditional Web2",
-      "tolangTitle": "Tolang on ALUX",
-      "web2Layers": [
-        [
-          "Pages and components",
-          "Forms, state management, request wrappers"
-        ],
-        [
-          "API layer",
-          "Routes, input validation, sign-in"
-        ],
-        [
-          "Application server",
-          "Read and write logic, concurrency, transactions"
-        ],
-        [
-          "Database",
-          "Tables, migrations, backups"
-        ],
-        [
-          "Real-time sync",
-          "Message queues, push, caching"
-        ],
-        [
-          "Release and operations",
-          "Transpile, bundle, images, deploy, monitor"
-        ]
-      ],
-      "tolangLayers": [
-        [
-          "Page",
-          "Shows things and takes input"
-        ],
-        [
-          "Tolang program",
-          "Channels hold state; sending a message is the call"
-        ],
-        [
-          "ALUX network",
-          "Consensus stores it, nodes stay in sync, runs can be replayed"
-        ]
-      ],
-      "exampleTitle": "Example: a shared high score",
-      "exampleIntro": "A player submits a score, and it replaces the current best if it is higher. Both sides do the same thing and print the new best, 120.",
-      "web2Files": [
-        "Database table",
-        "Server endpoint",
-        "Client call"
-      ],
-      "tolangFile": "Tolang program",
-      "tolangNote": "best and submit are two channels. Submitting a score sends one message to submit; the joint receive takes the submitted score and the current best together, compares them and puts the larger one back on best. Change 120 and run it again.",
-      "run": "Run this Tolang",
-      "output": "Output",
-      "error": "This code does not run yet. Check the brackets and channel names.",
-      "buildTitle": "From finished code to live",
-      "web2Build": [
-        "Transpile TypeScript to JavaScript",
-        "Bundle the front end",
-        "Build a server image",
-        "Deploy the server and migrate the database",
-        "Set up the domain, certificates and monitoring"
-      ],
-      "tolangBuild": [
-        "toc build compiles to TVM bytecode",
-        "Submit it in a transaction for the ALUX network to run"
-      ],
-      "scope": "The ordinary website side is simplified. Run here uses this site's teaching interpreter and does not connect to the ALUX network."
-    },
-    "reference": "Official language documentation",
-    "difference": "What's different",
-    "messageDifference": "Messages and replies are built into Tolang, and Python, JavaScript and Rust have no line that matches them word for word.",
-    "transfer": "Practise with new data at Cargo Dispatch",
     "stations": [
       {
         "title": "Output",
         "prompt": "Send a number to the desk. Predict what 7.log() will produce.",
         "try": "Replace 7 with a number of your own, then run again. What changes?",
-        "meaning": ".log() writes this value to the log. Beacons display the log here; logging does not automatically move a character.",
-        "difference": "Python uses print, JavaScript often uses console.log, and Rust often uses println!. Matching results do not make these the same calling mechanism."
+        "meaning": ".log() writes this value to the log. Beacons display the log here; logging does not automatically move a character."
       },
       {
         "title": "Calculation",
         "prompt": "Two supply loads contain 2 and 3 units. Add them before sending the total.",
         "try": "Change just one number to make the total 9.",
-        "meaning": "The expression inside the parentheses is evaluated before its result is logged.",
-        "difference": "These small integer additions produce the same result. Large numbers, type conversion and overflow have separate rules in each language."
+        "meaning": "The expression inside the parentheses is evaluated before its result is logged."
       },
       {
         "title": "Names",
         "prompt": "Name a supply load n, then calculate the total after adding two units.",
         "try": "Change the value bound to n and observe the new output.",
-        "meaning": "A name lets later expressions refer to a value. Editing invalidates the old output; run again to see the new result.",
-        "difference": "Python assigns directly; these JavaScript and Tolang examples use let. Rust let bindings are immutable by default. Similar spelling does not imply identical binding rules."
+        "meaning": "A name lets later expressions refer to a value. Editing invalidates the old output; run again to see the new result."
       },
       {
         "title": "Choice",
         "prompt": "With fuel above 4, signal beacon 1. Otherwise signal beacon 2.",
         "try": "Set fuel to 4, then to 5. Which branch runs at the boundary?",
-        "meaning": "if selects a branch using a condition. Only the selected branch logs a value here.",
-        "difference": "The Tolang example requires then. Python uses indentation; JavaScript and Rust use braces. Rust requires a boolean condition."
+        "meaning": "if selects a branch using a condition. Only the selected branch logs a value here."
       },
       {
         "title": "Repetition",
         "prompt": "Signal beacons 2, 4 and 6 in order. Predict whether there will be one output or three.",
         "try": "Add a number to the list, then use the arrows to inspect each output.",
-        "meaning": "for takes successive values from the list. The same output expression executes repeatedly, so the highlight points to the same code.",
-        "difference": "All three examples iterate over integer lists. JavaScript for...of iterates over values, unlike for...in. Collection and ownership rules still differ."
+        "meaning": "for takes successive values from the list. The same output expression executes repeatedly, so the highlight points to the same code."
       },
       {
         "title": "Functions",
         "prompt": "Name a way to combine two loads, then call it with 3 and 4.",
         "try": "Change one argument so that the result becomes 10.",
-        "meaning": "This example uses sync fn and an ordinary return to pass a computed value to its caller before logging it.",
-        "difference": "This Tolang function is synchronous. Rust declares parameter and return types and can use a tail expression. Python and JavaScript use ordinary return here. Tolang return ! is different."
+        "meaning": "This example uses sync fn and an ordinary return to pass a computed value to its caller before logging it."
       },
       {
         "title": "Replies",
         "prompt": "Compare this with the previous station: return ! sends a reply, and later statements can still execute.",
         "try": "Change the reply value and inspect the log, then distinguish replies from output in the independent task.",
-        "meaning": "Returning from a function and sending a reply are different actions. Replacing a reply with an ordinary return changes the meaning.",
-        "difference": "Tolang return ! can continue after sending a reply; ordinary return exits the function. A JavaScript Promise or Rust Future is not a direct equivalent."
+        "meaning": "Returning from a function and sending a reply are different actions. Replacing a reply with an ordinary return changes the meaning."
       },
       {
         "title": "Coordination",
         "prompt": "Two reports arrive on separate channels. A join waits for both values before combining them.",
         "try": "Change the value in one message and check that it contributes to the total.",
-        "meaning": "The combining action needs data from both receives. The order shown here does not represent every possible concurrent schedule.",
-        "difference": "Message concurrency differs from ordinary sequential calls. Channels, queues, threads and async scheduling need separate treatment. The same total does not prove equivalent concurrent behavior."
+        "meaning": "The combining action needs data from both receives. The order shown here does not represent every possible concurrent schedule."
       }
     ],
     "prediction": {

@@ -16,21 +16,23 @@
 
 ## 语言对照子页面
 
-`/guide/compare/` 属于编程入门，主导航仍为首页、游乐场、编程入门。前六个概念展示固定的Tolang、Python、JavaScript、Rust示例与相同的数值输出；上方实验台可另行修改。只有Tolang在网页中执行，不对消息、回复和并发提供伪造的逐字翻译。示例和对照说明为本项目原创，没有引入第三方教程代码或素材。
+`/guide/compare/`（`src/compare-ui.js`、`src/language-pairs.js`）左边是能改能跑的 Tolang，右边一次放一种语言：Python、JavaScript 或 Rust。八段程序各是一份带空位的模板，左边改了数、名字或比较符号，右边同一个空位跟着变；改了写法，右边停住并说明。做同一件事的代码用同一个颜色。回信和联合接收没有逐字对应的写法，页面标明是最接近的写法，不是一回事。
 
-页首「同一个功能，少写好几层」（`src/stack-compare.js`）用多人共享的最高分对比Web2常见三层写法（数据表、服务器接口、前端调用）与一段Tolang程序：Tolang版可编辑并在网页中运行，2026-12-11在官方TVM（`tolang/run`）上核对过输出120，提交60时输出90。Web2一侧是简化示意，页面上写明实际项目还需处理登录、写入冲突和部署运维；构建步骤对比只列各自从写完到上线的必要环节。
+八段程序各配三种语言和三组数值，都用本机的 Python、Node 和 Rust 跑过，输出与本站解释器一致。
 
-十八段Python、JavaScript、Rust对照已分别在本机Python 3.12.14、Node 24.19.0、Rust 1.97.0实际运行，输出与对应课程一致。内部运行证据在 `output/guide-language-check/evidence.json`，不据此宣称这些语言的类型、调用机制或调度相同。对照依据：[Python控制流教程](https://docs.python.org/3/tutorial/controlflow.html)、[JavaScript官方指南](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)、[Rust控制流](https://doc.rust-lang.org/book/ch03-05-control-flow.html)。
+下半页用一个最高分榜对比常见网站的三处代码和一段 Tolang（`src/board-code.js`、`src/board-scene.js`）。Tolang 那段在官方 TVM 上核对过，交 120 得 120，交 60 得 90。常见网站那一侧是简化写法，画面不联网，页面上写明了。
+
+## 前两页
+
+`/guide/note/`（`src/first-note.js`）讲什么是编程：写一张纸条，小环照着做，第三张换成代码。`/guide/signs/`（`src/signs.js`）讲十二个符号各管什么，可以拿掉一个看看结果，再补六个空。两页的进度存在浏览器的 `loopuff-first-steps-v1`，不进账号存档。
 
 ## 本轮吸收的教学方法与边界
 
 2026-11-03核对了Exercism的[学习与练习模式](https://exercism.org/docs/building/product/unlocking-exercises)和[概念练习设计](https://exercism.org/docs/building/tracks/concept-exercises)：采用可直接选择概念、进入独立任务、提示与目标对应的思路，不复制练习题或文字。Blockly Games的[官方介绍](https://blockly.games/about?lang=en)说明从循环、条件、函数逐步过渡到文本编程；这里采用可观察结果和逐步增加概念的组织方法，没有复制它的关卡。
 
-Grok三个调研任务已通过订阅路由派出。连续游戏子任务明确报告缺少可用联网工具，不能把命令成功退出算作玩法调查成功。报告中对 `7.log()` 的猜测未被采用，Tolang事实继续依据本项目已验证例子。产品文档核查与真实试玩、学习效果验证分开记录。
-
 ## 仍待完成
 
-学习路线（原概念地图）已改为五站路线，13项原有内容在第五站；造游戏工坊和策略擂台见[academy.md](academy.md)。连续追逐、九类多输入诊断及其兼容备份已接入主体验，十二项课程也加入[可回放的执行场景](program-scene.md)。玩家之间的策略排行和挑战见[strategy-ladder.md](strategy-ladder.md)。按表现撤除支架、更多具体任务世界、跨场景迁移评估和零基础玩家盲测仍须推进，盲测按[beginner-trial.md](beginner-trial.md)执行；`docs/experience-direction.md` 的全部契约继续有效。本页和自动检查不能替代完整网站完成或玩家掌握语言的证据。
+学习路线（原概念地图）已改为七站路线，13项原有内容在最后一站；造游戏工坊和策略擂台见[academy.md](academy.md)。连续追逐、九类多输入诊断及其兼容备份已接入主体验，十二项课程也加入[可回放的执行场景](program-scene.md)。玩家之间的策略排行和挑战见[strategy-ladder.md](strategy-ladder.md)。按表现撤除支架、更多具体任务世界、跨场景迁移评估和零基础玩家盲测仍须推进，盲测按[beginner-trial.md](beginner-trial.md)执行；`docs/experience-direction.md` 的全部契约继续有效。本页和自动检查不能替代完整网站完成或玩家掌握语言的证据。
 
 ## 2026-11-03 整段改写
 
