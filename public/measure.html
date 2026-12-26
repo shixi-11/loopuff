@@ -3,7 +3,7 @@ const q=new URLSearchParams(location.search),w=+(q.get('w')||1280),h=+(q.get('h'
 const all='guide guide/map guide/note guide/signs guide/start guide/start/change guide/advance guide/check guide/compare guide/tvm guide/agent guide/pet guide/build guide/arena learn/leap learn/leap/result learn/reply play play/vault play/lamps play/dispatch play/heist play/chase play/?game=snake leaderboard saves account'.split(' ');
 const pages=(q.get('p')||all.join(',')).split(','),full=q.has('d');
 const r=n=>Math.round(n);
-async function one(p){const f=document.createElement('iframe');f.style.width=w+'px';f.style.height=h+'px';f.src=`/${l}/${p.includes('?')?p:p+'/'}`;document.body.append(f);await new Promise(d=>f.onload=d);
+async function one(p){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.width=w+'px';f.style.height=h+'px';f.src=`/${l}/${p.includes('?')?p:p+'/'}`;document.body.append(f);await new Promise(d=>f.onload=d);
  const d=f.contentDocument;for(let i=0;i<40;i++){await new Promise(d=>setTimeout(d,120));if(d.querySelector('.learning-page h1'))break}await d.fonts.ready;await new Promise(d=>setTimeout(d,500));
  const vis=e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return b.width>1&&b.height>1&&s.visibility!='hidden'&&s.display!='none'&&s.opacity>0};
  const main=[...d.querySelectorAll('main')].find(m=>!m.hidden&&m.querySelector('h1'))||d.querySelector('.learning-page');if(!main){o.textContent+=`\n${p}: NO MAIN`;f.remove();return}
