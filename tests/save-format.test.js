@@ -45,3 +45,10 @@ test('stale results are invalidated without removing source or completion histor
  assert.equal(clean.data.vault.submitted,null);assert.equal(clean.data.chase.work.police.submitted,null);assert.equal(clean.data.dispatch.submitted.relay,null);
  assert.deepEqual(clean.data.course.state.completed,['signal']);assert.deepEqual(clean.data.vault.edited,[0]);
 });
+
+test('every page the browser may save under is one a save can hold',async()=>{
+ const {readFileSync}=await import('node:fs'),source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8'),server=readFileSync(new URL('../server/save-format.mjs',import.meta.url),'utf8');
+ const known=[...server.match(/const phases=\[(.*?)\]/)[1].matchAll(/'([a-z]+)'/g)].map(item=>item[1]),used=[...source.match(/if\(!\[('welcome'.*?)\]\.includes\(state\.phase\)\) state\.phase='welcome'/)[1].matchAll(/'([a-z]+)'/g)].map(item=>item[1]);
+ assert.deepEqual(used.filter(phase=>!known.includes(phase)),['lamps']);
+ assert.match(source,/storedPhase=\(\)=>state\.phase==='lamps'\?'play'/);assert.doesNotMatch(source,/resumePhase=state\.phase;state\.phase='guide'|\]\.includes\(state\.phase\)\)state\.resumePhase=state\.phase;(?!state\.phase=phase)/);
+});

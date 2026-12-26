@@ -39,6 +39,13 @@ test('what went wrong is named', () => {
   const wrong = runLamps('any', 'let lamp = 1\nlamb.log()'); assert.equal(wrong.code, 'name'); assert.equal(wrong.name, 'lamb'); assert.equal(wrong.line, 2);
 });
 
+test('long programs are judged by every lamp they print, not by what the picture has room for', () => {
+  assert.equal(runLamps('count', `let i = 0\nwhile i < 1500 {\n  i = i + 1\n}\n${solved.count}`).outcome, 'done');
+  const twice = runLamps('count', `for i in [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] {\n  i.log()\n}\n${solved.count}`);
+  assert.equal(twice.outcome, 'twice'); assert.ok(twice.steps.length <= 41);
+  assert.equal(runLamps('count', '// only a note').outcome, 'nothing');
+});
+
 test('lamps stand on the picture, and the walk visits the lamps that were printed', () => {
   for (const {streets} of Object.values(lampLevels)) for (const count of streets) { const places = lampPlaces(count); assert.equal(places.length, count); assert.ok(places[0] >= 30 && places.at(-1) <= 290); }
   const {steps} = runLamps('any', solved.any); assert.equal(steps.filter(step => step.kind === 'light').length, 19); assert.equal(steps.filter(step => step.kind === 'street').length, 1);

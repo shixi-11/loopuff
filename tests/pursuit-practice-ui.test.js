@@ -29,7 +29,7 @@ test('a new learner starts with one executable command, can reveal hints, and su
   assert.equal(model.practice.source,'1.log()');assert.ok(m.root.innerHTML.includes('>1.log()</textarea>'));
   m.click('check');assert.equal(model.practice.report.ready,false);assert.equal(m.root.querySelector('[data-pursuit-practice="stage"]').disabled,true);
   const replay=m.root.querySelector('[data-pursuit-practice-result]');replay.innerHTML='keep the selected replay frame';
-  m.click('hint');assert.equal(model.practice.hintLevel,1);assert.ok(m.root.querySelector('#pursuit-practice-hints').innerHTML.includes(copy.hint1));assert.equal(replay.innerHTML,'keep the selected replay frame');
+  m.click('hint');assert.equal(model.practice.hintLevel,1);assert.ok(m.root.querySelector('#pursuit-practice-hints').innerHTML.replace(/<\/?code[^>]*>/g,'`').includes(copy.hint1));assert.equal(replay.innerHTML,'keep the selected replay frame');
   m.click('hint');m.click('hint');assert.equal(model.practice.hintLevel,3);assert.equal(model.practice.source,'1.log()');
   m.edit(pursuitPracticeSource);m.click('check');assert.equal(model.practice.report.ready,true);assert.equal(model.practice.hintLevel,0);
   m.click('hint');assert.equal(model.practice.hintLevel,1);m.click('hideHints');assert.equal(model.practice.hintLevel,0);

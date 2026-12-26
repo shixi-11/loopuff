@@ -12,7 +12,8 @@ export const lampLevels = Object.freeze({
 });
 export const lampLevelIds = Object.freeze(Object.keys(lampLevels));
 export const lampPrograms = Object.freeze(Object.fromEntries(lampLevelIds.map(id => [id, lampLevels[id].source])));
-const mostLit = 30;
+// The picture shows this many steps of a street; judging looks at every lamp.
+const mostSteps = 40;
 
 /** Where each lamp of a street stands, on a stage 320 wide. */
 export function lampPlaces(count) {
@@ -27,15 +28,14 @@ function walk(level, count, events, first) {
   const push = (kind, length, more) => steps.push({kind, length, count, lit: [...lit], from: at, to: at, flip, ...more});
   push(first ? 'rest' : 'street', first ? 400 : 1300, {value: String(count)});
   for (const event of events) {
-    if (event.type === 'while' && event.value === 'false' && steps.at(-1).kind === 'light') { push('stop', 900, {start: event.start}); continue; }
+    if (event.type === 'while' && event.value === 'false' && steps.at(-1).kind === 'light' && steps.length < mostSteps) { push('stop', 900, {start: event.start}); continue; }
     if (event.type !== 'log') continue;
     const lamp = /^\d+$/.test(event.value) ? Number(event.value) : 0;
     if (lamp < 1 || lamp > count) { push('off', 1100, {start: event.start, value: event.value}); return {steps, lit, fault: {kind: 'off', value: event.value}}; }
     if (lamp !== at) flip = lamp < at;
     const from = at; at = lamp;
     if (!lit.includes(lamp)) lit.push(lamp); else if (!steps.fault) steps.fault = {kind: 'twice', value: lamp};
-    push('light', 260 + Math.min(700, 120 * Math.abs(lamp - from)), {start: event.start, value: lamp, from, to: lamp, flip});
-    if (steps.length > mostLit) break;
+    if (steps.length < mostSteps) push('light', 260 + Math.min(700, 120 * Math.abs(lamp - from)), {start: event.start, value: lamp, from, to: lamp, flip});
   }
   const extra = lit.find(lamp => !wanted.includes(lamp)), missing = wanted.filter(lamp => !lit.includes(lamp));
   const fault = !lit.length ? {kind: 'nothing'} : extra ? {kind: 'extra', value: extra} : missing.length ? {kind: 'dark', value: missing.length}
@@ -50,7 +50,7 @@ export function runLamps(id, source) {
   for (const [index, count] of level.streets.entries()) {
     const given = level.given ? `let ${level.given} = ${count}\n` : '';
     let events = [];
-    try { if (source.trim()) events = run(given + source, {services: true, trace: true, maxEvents: 2048}).recording.events; }
+    try { if (source.replace(/\/\/.*$/gm, '').trim()) events = run(given + source, {services: true, trace: true, maxEvents: 100000}).recording.events; }
     catch (error) {
       if (!error?.code) throw error;
       const position = Math.max(0, (error.position ?? 0) - given.length);

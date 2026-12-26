@@ -12,12 +12,12 @@ const prose=s=>esc(s).replace(/`([^`]+)`/g,'<code dir="ltr">$1</code>');
 const time=ms=>`${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}`;
 export function mountPursuit(root,{text:t,practiceText,roles,errors,reduced,saveUrl,saveLabel,model}){
  const session=model.session??=createPursuitSession();
- let world=session.world,history=session.history,badSave=session.badSave,scene=null,disposed=false,raf=0,lastHUD=0,lastSave=0,saveFailed=session.saveFailed,notice=badSave?t.badSave:world.status==='finished'?t[world.outcome]:session.restored||world.activeMs?t.savedPaused:t.ready,report=null,lastReport=null,ready=false,artFailed=false,confirmNew=false,keySprint=false,sprintPointer=null,jump=false,seenEvent=world.eventSerial;
+ let world=session.world,history=session.history,badSave=session.badSave,scene=null,disposed=false,raf=0,lastHUD=0,lastSave=0,saveFailed=session.saveFailed,notice=badSave?t.badSave:world.status==='finished'?t[world.outcome]:world.status!=='ready'&&(session.restored||world.activeMs)?t.savedPaused:t.ready,report=null,lastReport=null,ready=false,artFailed=false,confirmNew=false,keySprint=false,sprintPointer=null,jump=false,seenEvent=world.eventSerial;
  const el=selector=>root.querySelector(selector),button=name=>el(`[data-pursuit="${name}"]`);
  let clock,practice=null,stageWasPending=!!model.practice?.pending;
  function createClock(){clock=createPursuitClock({state:world,advance:elapsed=>{advancePursuit(world,elapsed,{sprint:keySprint||sprintPointer!==null,jump});jump=false;},pause:reason=>pause(reason)});}
  createClock();
- const persist=()=>session.persist();
+ const persist=()=>session.persist(),expanded=()=>!!el('.pursuit-theatre').classList?.contains('is-expanded');
  function pause(reason='paused'){
   if(world.status!=='running')return;pausePursuit(world);clock.reset();keySprint=false;sprintPointer=null;jump=false;notice=t[reason]||t.paused;updateHUD();persist();
  }
@@ -33,7 +33,7 @@ export function mountPursuit(root,{text:t,practiceText,roles,errors,reduced,save
   <div class="pursuit-controls"><div class="pursuit-actions"><button class="btn btn-side" type="button" data-pursuit="start" disabled>${esc(t.deploy)}</button><p class="pursuit-status" role="status" aria-live="polite" data-pursuit-status>${esc(notice)}</p></div><div class="pursuit-route" role="group" aria-label="${esc(t.route)}"><small>${esc(t.route)}</small>${[0,1].map(n=>`<button type="button" class="tab" data-pursuit-path="${n}" aria-pressed="${world.nextRoute===n}" title="${esc(n?t.alleyHint:t.wideHint)}">${esc(n?t.alley:t.wide)}</button>`).join('')}</div></div></section>
   <section class="pursuit-result" hidden><h2 data-pursuit-result></h2><p data-pursuit-outcome></p><p>${esc(t.resultNote)}</p><dl><div><dt>${esc(t.collisions)}</dt><dd data-pursuit-collisions></dd></div><div><dt>${esc(t.clears)}</dt><dd data-pursuit-clears></dd></div></dl></section>
   <section class="pursuit-strategy"><h2>${esc(t.strategy)}</h2><div class="bench"><div><form data-pursuit-form><label class="field-label" for="pursuit-editor">${esc(t.editor)}</label><textarea id="pursuit-editor" class="editor" dir="ltr" rows="5" maxlength="3000" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(world.draft)}</textarea><div class="pursuit-code-actions"><button class="btn btn-main" type="submit">${pixelIcon('run')}${esc(t.deploy)}</button><button type="button" class="btn btn-text" data-pursuit="inspect">${esc(t.inspect)}</button><button type="button" class="btn btn-text" data-pursuit="example">${esc(t.restoreExample)}</button></div></form><p role="status" aria-live="polite" data-pursuit-report>${esc(t.idlePlan)}</p><pre class="pursuit-code-trace" dir="ltr" hidden></pre></div><div class="pursuit-reading"><p>${esc(t.strategyNote)}</p><p>${esc(t.signals)}</p><dl class="pursuit-inputs" aria-label="${esc(t.inputValues)}">${Object.keys(pursuitInputs(world)).map(name=>`<div><dt>${esc(practiceText[name+'Meaning'])} <code dir="ltr">${name}</code></dt><dd data-pursuit-input="${name}" dir="ltr"></dd></div>`).join('')}</dl><p>${prose(practiceText.obstacleNote)} ${prose(practiceText.gapNote)}</p></div></div><div data-pursuit-practice-root></div></section>
-  <section class="pursuit-hand"><h2>${esc(t.hand)}</h2><p>${esc(t.handNote)}</p><div class="pursuit-actions"><button type="button" class="btn btn-side" data-pursuit="jump" disabled>${esc(t.jump)} <kbd>Space</kbd></button><button type="button" class="btn btn-side" data-pursuit="sprint" disabled>${esc(t.sprint)} <kbd>Shift</kbd></button></div></section>
+  <section class="pursuit-hand"><h2>${esc(t.hand)}</h2><p>${esc(t.handNote)}</p><div class="pursuit-actions pursuit-moves"><button type="button" class="btn btn-side" data-pursuit="jump" disabled>${esc(t.jump)} <kbd>Space</kbd></button><button type="button" class="btn btn-side" data-pursuit="sprint" disabled>${esc(t.sprint)} <kbd>Shift</kbd></button></div></section>
   <details class="pursuit-help"><summary>${esc(t.help)}</summary><p>${esc(t.controls)}</p><p>${esc(t.rules)}</p><p>${esc(t.minimum)}</p><p>${esc(t.wideHint)} · ${esc(t.alleyHint)}</p></details><details class="pursuit-history"><summary>${esc(t.history)}</summary><ol>${history.length?history.map(h=>`<li>${esc(roles[h.role])} · <bdi dir="ltr">${time(h.activeMs)}</bdi> · ${esc(h.outcome==='caught'?t.caught:t.escaped)}</li>`).join(''):`<li>${esc(t.noHistory)}</li>`}</ol></details><p data-pursuit-save role="status"></p></section>`;
   practice=mountPursuitPractice(el('[data-pursuit-practice-root]'),{text:practiceText,errors,model,getWorld:()=>world,pause,canStage:()=>!badSave&&!saveFailed,mountReplay:(root,options)=>mountPursuitPracticeReplay(root,{...options,text:practiceText,sceneText:t,roles}),onStage:async previous=>{const target=world,source=world.draft;report=null;lastReport=world.lastReport;showReport();notice=practiceText.saving;updateHUD();const saved=await persistPursuitPractice(session,target,source,previous);model.practice.pending=false;if(!disposed){notice=saved?practiceText.staged:practiceText.saveError;updateHUD();if(saved){const editor=el('#pursuit-editor');editor.focus({preventScroll:true});editor.scrollIntoView({block:'center',behavior:'instant'});}}return saved;}});
   attachScene();el('.pursuit-settings a').textContent=saveLabel;
@@ -55,7 +55,7 @@ export function mountPursuit(root,{text:t,practiceText,roles,errors,reduced,save
   button('start').disabled=artFailed?false:!ready||badSave||world.status==='finished'||saveFailed||staging;
   button('start').textContent=artFailed?roles.retryArt:world.status==='finished'?((world.outcome==='caught')===(world.role==='police')?t.won:t.lost):world.status==='running'?t.pause:world.draft!==world.strategy||world.status==='ready'?t.deploy:t.resume;
   // Before the first run the only way in is the strategy itself.
-  button('start').hidden=!artFailed&&world.status==='ready';el('[data-pursuit-form] [type=submit]').disabled=staging||badSave||saveFailed||!ready||world.status==='finished';
+  button('start').hidden=!artFailed&&world.status==='ready'&&!expanded();el('[data-pursuit-form] [type=submit]').disabled=staging||badSave||saveFailed||!ready||world.status==='finished';
   button('jump').disabled=button('sprint').disabled=world.status!=='running';
   el('[data-pursuit-status]').textContent=!ready?(artFailed?roles.artError:t.loading):notice;
   if(world.lastReport!==lastReport){lastReport=world.lastReport;if(lastReport){report=lastReport;showReport();}}
@@ -95,13 +95,15 @@ export function mountPursuit(root,{text:t,practiceText,roles,errors,reduced,save
   const action=target.dataset.pursuit;
   if(action==='start'){if(artFailed)attachScene();else resume();return;}
   if(action==='jump'){jump=true;el('.pursuit-scene').focus({preventScroll:true});return;}
-  if(action==='focus'){el('.pursuit-theatre').classList.toggle('is-expanded');target.textContent=el('.pursuit-theatre').classList.contains('is-expanded')?t.closeFocus:t.focus;scene?.resize();return;}
+  if(action==='focus'){el('.pursuit-theatre').classList.toggle('is-expanded');target.textContent=expanded()?t.closeFocus:t.focus;
+   // The buttons for playing by hand come along, or a finger could not reach them.
+   (expanded()?el('.pursuit-controls'):el('.pursuit-hand')).append(el('.pursuit-moves'));updateHUD();scene?.resize();return;}
   if(action==='inspect'){pause();report=inspectPursuit(world,world.draft);lastReport=world.lastReport;showReport();return;}
   if(action==='example'){if(model.practice?.pending)return;pause();world.draft='1.log()';el('#pursuit-editor').value=world.draft;report=null;showReport();persist();return;}
   if(action==='new'){
    if(model.practice?.pending)return;pause();if(!confirmNew&&(world.activeMs>0||badSave)&&world.status!=='finished'){confirmNew=true;target.textContent=t.confirmNew;return;}
    const role=el('[data-pursuit-role]').value,difficulty=el('[data-pursuit-difficulty]').value,draft=world.draft;
-   world=session.replace(role,difficulty,draft);badSave=false;saveFailed=false;report=null;lastReport=null;confirmNew=false;seenEvent=0;notice=t.ready;scene?.dispose();createClock();render();button('start').focus({preventScroll:true});persist();
+   world=session.replace(role,difficulty,draft);badSave=false;saveFailed=false;report=null;lastReport=null;confirmNew=false;seenEvent=0;notice=t.ready;scene?.dispose();createClock();render();el('#pursuit-editor').focus({preventScroll:true});persist();
   }
  }
  function submit(event){if(!event.target.matches('[data-pursuit-form]'))return;event.preventDefault();if(model.practice?.pending)return;pause();report=deployPursuit(world,world.draft);lastReport=world.lastReport;showReport();if(report.ok){resume();el('.pursuit-theatre').scrollIntoView({block:'start',behavior:reduced?.matches?'instant':'smooth'});}else{notice=t.error;updateHUD();persist();}}

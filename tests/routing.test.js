@@ -54,7 +54,7 @@ test('build emits localized entry points with canonical metadata',async()=>{
     assert.ok(!html.includes('?lang='));
     for(const suffix of ['levels/','guide/','guide/start/','guide/start/change/','guide/start/strategy/','guide/advance/','guide/compare/','guide/map/','guide/check/','guide/tvm/','guide/agent/','saves/','leaderboard/','play/','play/vault/','play/chase/','play/dispatch/','play/heist/','learn/signal/','learn/names/result/']){
       const page=await readFile(new URL(`../dist/${locale}/${suffix}index.html`,import.meta.url),'utf8');
-      assert.ok(page.includes(`https://shixilin.com/games/loopuff/${locale}/${suffix==='levels/'?'play/':suffix}`));
+      assert.ok(page.includes(`https://shixilin.com/games/loopuff/${locale}/${suffix==='levels/'?'guide/map/':suffix}`));
       const navigation=page.match(/<nav id="page-navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];
       const submenu=navigation.match(/id="learning-navigation-panel"[^>]*hidden[^>]*>([\s\S]*?)<\/div>/)?.[1];
       assert.ok(submenu,'learning submenu starts collapsed');assert.equal((submenu.match(/<a /g)||[]).length,5);

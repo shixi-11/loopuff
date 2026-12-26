@@ -78,8 +78,8 @@ export const rulePages = {
       return [];
     },
     beat: (t, mark) => prose(t.beats[mark.kind], {value: mark.value}),
-    ending: (t, told) => prose(t.ends[told.outcome === 'done' ? 'done' : told.again && ['dark', 'off'].includes(told.outcome) ? `${told.outcome}Again` : told.outcome], {value: told.value, street: told.street}),
-    label: (t, told) => told?.outcome === 'error' ? t.scene.error : t.scene.street,
+    ending: (t, told) => join([...told.again ? [prose(t.ends.second)] : [], prose(t.ends[told.outcome], {value: told.value, street: told.street})]),
+    label: (t, told) => told?.outcome === 'error' && told.code !== 'limit' ? t.scene.error : t.scene.street,
   },
 };
 

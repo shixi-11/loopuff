@@ -117,14 +117,14 @@ function readRoute(){
   }
   if(['play','vault','chase','dispatch','heist','lamps','account','saves','leaderboard'].includes(route?.view))state.phase=route.view;
   else if(route?.view==='result')state.phase='result';
-  else if(route?.view==='levels'){state.phase='play';const target=routeUrl(location.href,lang,'play');target.hash='missions';history.replaceState(null,'',target);}
-  else if(['guide','start','advance','compare','map','build','arena','pet','tvm','agent','note','signs','check'].includes(route?.view)){if(!['guide','welcome'].includes(state.phase))state.resumePhase=state.phase;state.phase='guide';guideView=route.view;}
+  else if(route?.view==='levels'){state.phase='guide';guideView='map';history.replaceState(null,'',routeUrl(location.href,lang,'map'));}
+  else if(['guide','start','advance','compare','map','build','arena','pet','tvm','agent','note','signs','check'].includes(route?.view)){if(!['guide','welcome'].includes(state.phase))state.resumePhase=storedPhase();state.phase='guide';guideView=route.view;}
   else if(route?.view==='lesson'){
     if(previousLesson!==state.lesson){if(state.phase==='result')state.phase='independent';}
     else if(state.phase==='result')state.phase='independent';
     else if(['welcome','levels','guide','play','vault','chase','dispatch','heist','lamps','account','saves','leaderboard'].includes(state.phase))Object.assign(state,lessonWork(state,course[state.lesson].id)||{phase:'brief'});
   }else{
-    if(!['welcome','guide'].includes(state.phase))state.resumePhase=state.phase;
+    if(!['welcome','guide'].includes(state.phase))state.resumePhase=storedPhase();
     state.phase='welcome';
   }
   if(route?.view==='lesson'){
@@ -138,7 +138,9 @@ function readRoute(){
 readRoute();
 const ui=key=>messages.ui[key], lesson=()=>course[state.lesson], copy=()=>messages.lessons[state.lesson];
 const fragments=()=>lesson().fragments;
-async function save(){rememberLesson(state,lesson().id);try{const raw=JSON.stringify({lang,state});await progressStorage().write(()=>browserStorage().setItem(storageKey,raw));$('save-status').textContent=ui('save');await savesPage?.localSaved();return true;}catch{$('save-status').textContent=ui(browserStorage()===unavailableStorage?'storageBlocked':'nosave');return false;}}
+// Saves know the pages they were made for; the lamps are kept as the arcade they belong to.
+const storedPhase=()=>state.phase==='lamps'?'play':state.phase;
+async function save(){rememberLesson(state,lesson().id);try{const raw=JSON.stringify({lang,state:{...state,phase:storedPhase()}});await progressStorage().write(()=>browserStorage().setItem(storageKey,raw));$('save-status').textContent=ui('save');await savesPage?.localSaved();return true;}catch{$('save-status').textContent=ui(browserStorage()===unavailableStorage?'storageBlocked':'nosave');return false;}}
 function canonicalUrl(){const route=parseRoute(location.pathname),view=route?.view||'home';return routeUrl('https://shixilin.com/games/loopuff/',lang,view,view==='start'?route.step:lesson().id).href;}
 async function changeLanguage(next){
   if(!validLocale(next))return;
@@ -520,7 +522,7 @@ document.addEventListener('click',event=>{
   if(action==='open-chase'){chaseLab=false;move('chase');return;}
   if(action==='chase-continuous'||action==='chase-lab'){chaseLab=action==='chase-lab';move('chase');return;}
   if(action==='open-levels'){move('play');return;}
-  if(['open-guide','open-start','open-advance','open-compare','open-map','open-build','open-arena','open-pet','open-tvm','open-agent','open-note','open-signs','open-check'].includes(action)){if(!['welcome','guide'].includes(state.phase))state.resumePhase=state.phase;guideView=action==='open-guide'?'guide':action.slice(5);move('guide');return;}
+  if(['open-guide','open-start','open-advance','open-compare','open-map','open-build','open-arena','open-pet','open-tvm','open-agent','open-note','open-signs','open-check'].includes(action)){if(!['welcome','guide'].includes(state.phase))state.resumePhase=storedPhase();guideView=action==='open-guide'?'guide':action.slice(5);move('guide');return;}
   if(action==='resume-course'){if(state.phase==='guide')enterLesson(state.lesson);else if(state.phase==='result')move('independent');return;}
   if(action==='rewrite-program'){openRewrite();return;}
   if(action==='lesson-diagnostic'){selectDiagnostic(lessonDiagnostic[lesson().id]);guideView='check';move('guide');return;}
