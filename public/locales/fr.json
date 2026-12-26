@@ -2554,7 +2554,7 @@
       "rival": "Choisir un adversaire",
       "rivals": {
         "rookie": "Programme débutant",
-        "coach": "Programme entraîneur"
+        "coach": "Programme expert"
       },
       "rivalNotes": {
         "rookie": "Ne connaît qu’une seule astuce toute simple.",
@@ -2639,7 +2639,7 @@
         },
         "arena": {
           "title": "Arène des stratégies",
-          "summary": "Écrivez des stratégies automatiques, laissez le programme jouer seul, puis affrontez le programme débutant et le programme entraîneur."
+          "summary": "Écrivez des stratégies automatiques, laissez le programme jouer seul, puis affrontez le programme débutant et le programme expert."
         },
         "deep": {
           "title": "Approfondir Tolang",
@@ -2755,7 +2755,7 @@
     "rival": "Adversaire",
     "rivals": {
       "rookie": "Compagnon débutant",
-      "coach": "Compagnon entraîneur"
+      "coach": "Compagnon expert"
     },
     "beaten": "Battu",
     "yourHpNote": "Points de vie actuels de Loopy : {hp} (selon l’endurance)",

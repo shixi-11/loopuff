@@ -2554,7 +2554,7 @@
       "rival": "选择对手",
       "rivals": {
         "rookie": "新手程序",
-        "coach": "教练程序"
+        "coach": "高手程序"
       },
       "rivalNotes": {
         "rookie": "只会最简单的一招。",
@@ -2639,7 +2639,7 @@
         },
         "arena": {
           "title": "策略擂台",
-          "summary": "写自动策略，让程序自己玩，再和新手程序、教练程序比分。"
+          "summary": "写自动策略，让程序自己玩，再和新手程序、高手程序比分。"
         },
         "deep": {
           "title": "深入 Tolang",
@@ -2755,7 +2755,7 @@
     "rival": "对手",
     "rivals": {
       "rookie": "新手宠物",
-      "coach": "教练宠物"
+      "coach": "高手宠物"
     },
     "beaten": "已战胜",
     "yourHpNote": "小环生命值 {hp}，由耐力决定。",

@@ -2554,7 +2554,7 @@
       "rival": "Gegner wählen",
       "rivals": {
         "rookie": "Anfängerprogramm",
-        "coach": "Trainerprogramm"
+        "coach": "Profiprogramm"
       },
       "rivalNotes": {
         "rookie": "Kennt nur einen einfachen Trick.",
@@ -2639,7 +2639,7 @@
         },
         "arena": {
           "title": "Strategie-Arena",
-          "summary": "Schreib automatische Strategien, lass das Programm selbst spielen und tritt gegen das Anfänger- und das Trainerprogramm an."
+          "summary": "Schreib automatische Strategien, lass das Programm selbst spielen und tritt gegen das Anfänger- und das Profiprogramm an."
         },
         "deep": {
           "title": "Tolang vertiefen",
@@ -2755,7 +2755,7 @@
     "rival": "Gegner",
     "rivals": {
       "rookie": "Anfänger-Tier",
-      "coach": "Trainer-Tier"
+      "coach": "Profi-Tier"
     },
     "beaten": "Besiegt",
     "yourHpNote": "Loopys Lebenspunkte jetzt: {hp} (hängen von Ausdauer ab)",

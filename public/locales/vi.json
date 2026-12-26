@@ -2554,7 +2554,7 @@
       "rival": "Chọn đối thủ",
       "rivals": {
         "rookie": "Chương trình tân binh",
-        "coach": "Chương trình huấn luyện viên"
+        "coach": "Chương trình cao thủ"
       },
       "rivalNotes": {
         "rookie": "Chỉ biết một chiêu đơn giản nhất.",
@@ -2639,7 +2639,7 @@
         },
         "arena": {
           "title": "Đấu trường chiến thuật",
-          "summary": "Viết chiến thuật tự động để chương trình tự chơi, rồi so điểm với chương trình tân binh và chương trình huấn luyện viên."
+          "summary": "Viết chiến thuật tự động để chương trình tự chơi, rồi so điểm với chương trình tân binh và chương trình cao thủ."
         },
         "deep": {
           "title": "Tìm hiểu sâu Tolang",
@@ -2755,7 +2755,7 @@
     "rival": "Đối thủ",
     "rivals": {
       "rookie": "Thú tập sự",
-      "coach": "Thú huấn luyện viên"
+      "coach": "Thú cao thủ"
     },
     "beaten": "Đã thắng",
     "yourHpNote": "Máu hiện tại của Loopy: {hp} (do bền bỉ quyết định)",

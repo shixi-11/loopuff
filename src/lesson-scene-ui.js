@@ -39,7 +39,7 @@ export function mountLessonScene(root,{text:t,errors,expected,getSource,locked=f
  const refused=()=>!!report?.ok&&!report.truncated&&!report.result.waiting&&cursor===report.events.length&&JSON.stringify(report.result.logs)!==JSON.stringify(expected);
  function picture(now=performance.now()){
   if(disposed||!plan||!images)return;
-  const still=reduced.matches,step=plan.steps[Math.min(cursor,plan.steps.length-1)],since=began===null?Infinity:now-began;
+  const still=reduced.matches,step=plan.steps[Math.min(cursor,plan.steps.length-1)],since=began===null?Infinity:Math.max(0,now-began);
   // The last pose follows the last step, also when the page opens on it.
   paintMail(root.querySelector('.mail-stage canvas').getContext('2d'),images,plan,cursor,still||since===Infinity?step.length+9999:since,still?0:now,refused());
  }
