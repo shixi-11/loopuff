@@ -81,7 +81,7 @@
   "lessons": [
     {
       "title": "Envía una señal",
-      "intro": "Escribe una línea para que el ordenador muestre un número.",
+      "intro": "Escribe una línea para que la computadora muestre un número.",
       "goal": "Muestra 7.",
       "result": ".log() ha mostrado el 7.",
       "question": "¿Qué hace .log() aquí?",
@@ -1197,10 +1197,10 @@
     "diagnostic": "El Patio de carga tiene datos nuevos, prueba lo que acabas de aprender.",
     "apply": "Probar {mission}",
     "protocols": {
-      "branch": "El puerto estelar proporciona cargo y threshold. Usa un único programa condicional para cargas por debajo del umbral, iguales a él y por encima de él.",
-      "manifest": "El puerto estelar proporciona docks y offset. Las listas pueden estar vacías, contener duplicados o cambiar de longitud y de orden; tu programa debe usar la lista de esta tanda.",
-      "fuel": "Define una función llamada fuel con dos parámetros. El puerto estelar la llama con cantidades cambiantes de cargo y reserve, y muestra su valor de retorno. No añadas otra llamada ni ninguna salida fuera de la función.",
-      "relay": "Une los informes de west y east, combina sus valores en una función y luego usa threshold y reserve para elegir la salida. El puerto estelar envía informes nuevos en cada tanda."
+      "branch": "El patio de carga proporciona cargo y threshold. Usa un único programa condicional para cargas por debajo del umbral, iguales a él y por encima de él.",
+      "manifest": "El patio de carga proporciona docks y offset. Las listas pueden estar vacías, contener duplicados o cambiar de longitud y de orden; tu programa debe usar la lista de esta tanda.",
+      "fuel": "Define una función llamada fuel con dos parámetros. El patio de carga la llama con cantidades cambiantes de cargo y reserve, y muestra su valor de retorno. No añadas otra llamada ni ninguna salida fuera de la función.",
+      "relay": "Une los informes de west y east, combina sus valores en una función y luego usa threshold y reserve para elegir la salida. El patio de carga envía informes nuevos en cada tanda."
     }
   },
   "beginner": {
@@ -1296,7 +1296,7 @@
     "enterAdvance": "Ya tengo base, ir a lo avanzado",
     "backGuide": "Aprender a programar",
     "backPath": "Volver a la ruta de aprendizaje",
-    "startIntro": "El código da instrucciones al ordenador. Primero verás un resultado y luego aprenderás a cambiarlo. Prueba cada paso y vuelve cuando necesites repasar.",
+    "startIntro": "El código da instrucciones a la computadora. Primero verás un resultado y luego aprenderás a cambiarlo. Prueba cada paso y vuelve cuando necesites repasar.",
     "step": "Paso actual",
     "verified": "Ejecutado y comprobado",
     "notVerified": "Pendiente de probar",
@@ -1338,8 +1338,8 @@
     ],
     "steps": {
       "run": {
-        "title": "Pide al ordenador que muestre un número",
-        "goal": "Ejecuta el programa inicial para que la zona de resultados muestre 7. Distingue las instrucciones que escribes del valor que produce el ordenador al ejecutarlas.",
+        "title": "Pide a la computadora que muestre un número",
+        "goal": "Ejecuta el programa inicial para que la zona de resultados muestre 7. Distingue las instrucciones que escribes del valor que produce la computadora al ejecutarlas.",
         "hint": "Deja el código como está y elige «Ejecutar y ver». 7 es el valor que quieres mostrar; .log() lo muestra."
       },
       "change": {
@@ -1353,7 +1353,7 @@
         "hint": "Compara el final del código con los paréntesis de .log(). Añade la parte que falta y ejecútalo de nuevo."
       },
       "calculate": {
-        "title": "Deja que el ordenador calcule",
+        "title": "Deja que la computadora calcule",
         "goal": "Usa una suma para calcular y mostrar 11. Puedes elegir distintos números, siempre que sumen 11.",
         "hint": "La suma entre paréntesis produce un valor y .log() lo muestra. Mostrar directamente el valor fijo 11 no completa este paso."
       },
@@ -1398,30 +1398,30 @@
   },
   "teaching": {
     "title": "De un valor a un resultado visible",
-    "intro": "Prueba los dos programas. Antes de ejecutar cada uno, piensa si le pide al ordenador que muestre algo.",
+    "intro": "Prueba los dos programas. Antes de ejecutar cada uno, piensa si le pide a la computadora que muestre algo.",
     "programTitle": "Elige un programa",
     "programText": "Un programa es un conjunto de instrucciones; Tolang es el lenguaje con el que las escribimos aquí. Esta página ejecuta programas cortos. Después de cambiar el número o elegir otra forma de escribirlo, pulsa Ejecutar para que se realice el programa actual. Modificarlo por sí solo no lo ejecuta; cada juego decide cómo usar sus resultados.",
     "syntaxTitle": "Línea por línea",
     "valueLabel": "El número con el que trabajar",
-    "valueText": "Este número es el valor con el que queremos trabajar. Escribir un número por sí solo no pide al ordenador que lo muestre.",
+    "valueText": "Este número es el valor con el que queremos trabajar. Escribir un número por sí solo no pide a la computadora que lo muestre.",
     "dotLabel": ". · conectar",
     "dotText": "El punto conecta el valor de la izquierda con la operación cuyo nombre aparece a la derecha.",
     "operationLabel": "log · registrar",
     "operationText": "log es el nombre de una operación que registra el valor anterior. Esta página muestra esos registros en la zona de resultados.",
     "callLabel": "() · realizar la operación",
-    "callText": "Los paréntesis llaman a la operación: indican al ordenador que la realice. Están vacíos porque esta llamada no necesita información adicional dentro.",
+    "callText": "Los paréntesis llaman a la operación: le indican a la computadora que la haga. Están vacíos porque esta llamada no necesita información adicional dentro.",
     "runLabel": "Ejecutar este programa",
     "bareLabel": "Escribir solo el número",
     "outputLabel": "Zona de resultados",
-    "noOutput": "Sin salida: este programa no pide al ordenador que registre ningún valor.",
+    "noOutput": "Sin salida: este programa no pide a la computadora que registre ningún valor.",
     "ready": "Elige un programa, predice el resultado y ejecútalo.",
     "changed": "El código ha cambiado. Vuelve a ejecutarlo para ver el nuevo resultado.",
-    "ran": "El ordenador ha ejecutado este programa. Compara el resultado con tu predicción.",
+    "ran": "La computadora ha ejecutado este programa. Compara el resultado con tu predicción.",
     "nextLabel": "Siguiente: escribir otro número por tu cuenta",
     "steps": {
-      "run": "En 7.log(), 7 es el valor y .log() pide al ordenador que lo registre. Al ejecutarlo aparece 7. Piensa qué parte tendrías que cambiar para mostrar 9.",
+      "run": "En 7.log(), 7 es el valor y .log() pide a la computadora que lo registre. Al ejecutarlo aparece 7. Piensa qué parte tendrías que cambiar para mostrar 9.",
       "change": "Sustituye solo el 7 por el número pedido y conserva .log(). Vuelve a ejecutar: el nuevo resultado procede de la instrucción modificada. Para el siguiente objetivo, piensa primero qué número necesitas.",
-      "repair": "A 7.log( le falta el paréntesis de cierre, por lo que el ordenador no puede leer la instrucción completa. Añade ) para formar 7.log(), vuelve a ejecutar y comprueba que aparezca 7.",
+      "repair": "A 7.log( le falta el paréntesis de cierre, por lo que la computadora no puede leer la instrucción completa. Añade ) para formar 7.log(), vuelve a ejecutar y comprueba que aparezca 7.",
       "calculate": "(2 + 3).log() suma primero 2 y 3 y registra 5. Tu objetivo es 11: elige dos números que sumen 11, escribe la operación y ejecútala para comprobar tu elección.",
       "name": "let energy = 5 da el nombre energy al valor 5. (energy + 2).log() lo usa, suma 2 y muestra 7. Tu objetivo es 14: elige un valor para energy y un número que sumar, y comprueba que el cálculo use realmente ese nombre.",
       "decide": "1.log() siempre registra 1, así que no puede elegir una acción según el obstáculo. Comprueba obstacle < 4: si es verdadero, registra 3 en el bloque then; si no, registra 1 en el bloque else. Antes de probar distintos casos, piensa en qué rama entra un obstáculo igual a 4."
@@ -2499,7 +2499,7 @@
     "saveFailed": "Este cambio no se guardó. Puede que otra página o una restauración haya cambiado tu progreso. Recarga esta página o abre la página de progreso."
   },
   "learningHub": {
-    "title": "Escribe unas líneas. Mira cómo el ordenador las sigue.",
+    "title": "Escribe unas líneas. Mira cómo la computadora las sigue.",
     "lead": "Los programas se escriben en Tolang y se ejecutan aquí mismo, en la página.",
     "begin": "Escribe tu primera nota",
     "route": "Seis paradas, y la primera es escribir una nota",

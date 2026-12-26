@@ -1056,8 +1056,8 @@
     "map": "整段走廊",
     "player": "你",
     "guard": "巡邏者",
-    "cover": "隱蔽處",
-    "hidden": "已隱蔽",
+    "cover": "暗處",
+    "hidden": "躲好了",
     "visible": "進入巡邏視野",
     "clear": "不在視野內",
     "use": "正在操作目標",
@@ -1197,10 +1197,10 @@
     "diagnostic": "貨場換了一批資料，用剛學的寫法試試。",
     "apply": "前往{mission}",
     "protocols": {
-      "branch": "星港會提供 cargo 和 threshold。用同一個條件程式，處理低於、等於和高於 threshold 的載重。",
-      "manifest": "星港會提供 docks 和 offset。清單可能是空的、可能有重複項，長度和順序也會改變；程式必須使用這一批的清單。",
-      "fuel": "定義一個名為 fuel、接收兩個參數的函式。星港會用不斷變化的 cargo 和 reserve 數量呼叫它，並顯示它的回傳值。不要在函式外另外呼叫或輸出。",
-      "relay": "匯合 west 與 east 的報告，在函式中合併它們的數值，再用 threshold 和 reserve 決定輸出。每一批，星港都會提供新的報告。"
+      "branch": "貨場會提供 cargo 和 threshold。用同一個條件程式，處理低於、等於和高於 threshold 的載重。",
+      "manifest": "貨場會提供 docks 和 offset。清單可能是空的、可能有重複項，長度和順序也會改變；程式必須使用這一批的清單。",
+      "fuel": "定義一個名為 fuel、接收兩個參數的函式。貨場會用不斷變化的 cargo 和 reserve 數量呼叫它，並顯示它的回傳值。不要在函式外另外呼叫或輸出。",
+      "relay": "匯合 west 與 east 的報告，在函式中合併它們的數值，再用 threshold 和 reserve 決定輸出。每一批，貨場都會提供新的報告。"
     }
   },
   "beginner": {

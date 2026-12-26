@@ -1197,10 +1197,10 @@
     "diagnostic": "Im Frachthof gibt es neue Daten, probier daran aus, was du gerade gelernt hast.",
     "apply": "{mission} ausprobieren",
     "protocols": {
-      "branch": "Der Raumhafen liefert cargo und threshold. Verwende ein einziges bedingtes Programm für Ladungen, die unter dem Schwellenwert liegen, ihm entsprechen oder darüber liegen.",
-      "manifest": "Der Raumhafen liefert docks und offset. Listen können leer sein, Duplikate enthalten oder ihre Länge und Reihenfolge ändern; dein Programm muss die Liste dieses Durchlaufs verwenden.",
-      "fuel": "Definiere eine Funktion namens fuel mit zwei Parametern. Der Raumhafen ruft sie mit wechselnden Werten für cargo und reserve auf und zeigt ihren Rückgabewert an. Füge außerhalb der Funktion keinen weiteren Aufruf und keine Ausgabe hinzu.",
-      "relay": "Führe die Berichte von west und east zusammen, fasse ihre Werte in einer Funktion zusammen und wähle dann anhand von threshold und reserve die Ausgabe. Der Raumhafen liefert für jeden Durchlauf neue Berichte."
+      "branch": "Der Frachthof liefert cargo und threshold. Verwende ein einziges bedingtes Programm für Ladungen, die unter dem Schwellenwert liegen, ihm entsprechen oder darüber liegen.",
+      "manifest": "Der Frachthof liefert docks und offset. Listen können leer sein, Duplikate enthalten oder ihre Länge und Reihenfolge ändern; dein Programm muss die Liste dieses Durchlaufs verwenden.",
+      "fuel": "Definiere eine Funktion namens fuel mit zwei Parametern. Der Frachthof ruft sie mit wechselnden Werten für cargo und reserve auf und zeigt ihren Rückgabewert an. Füge außerhalb der Funktion keinen weiteren Aufruf und keine Ausgabe hinzu.",
+      "relay": "Führe die Berichte von west und east zusammen, fasse ihre Werte in einer Funktion zusammen und wähle dann anhand von threshold und reserve die Ausgabe. Der Frachthof liefert für jeden Durchlauf neue Berichte."
     }
   },
   "beginner": {

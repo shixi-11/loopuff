@@ -186,6 +186,7 @@ summary:focus-visible{outline:2px solid #fff0be;outline-offset:3px}
 
 /* What a program can read: the meaning first, then the name and its value now. */
 .value-list{display:grid;gap:10px;margin:0 0 12px}
+.learning-page .value-list+details{margin-top:18px}
 .value-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline}
 .value-list dt{color:var(--ui-muted);font-size:15px;line-height:1.6}
 .learning-page .value-list dd{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 16px;max-width:220px;margin:0}

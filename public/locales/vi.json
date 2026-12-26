@@ -1197,10 +1197,10 @@
     "diagnostic": "Bãi hàng vừa đổi dữ liệu mới, thử dùng cách viết vừa học.",
     "apply": "Thử {mission}",
     "protocols": {
-      "branch": "Cảng vũ trụ cung cấp cargo và threshold. Dùng một chương trình điều kiện duy nhất cho các mức tải nhỏ hơn, bằng và lớn hơn threshold.",
-      "manifest": "Cảng vũ trụ cung cấp docks và offset. Danh sách có thể rỗng, có phần tử trùng lặp, hoặc thay đổi độ dài và thứ tự; chương trình của bạn phải dùng danh sách của lô này.",
-      "fuel": "Định nghĩa một hàm tên fuel nhận hai tham số. Cảng vũ trụ sẽ gọi hàm với các lượng cargo và reserve thay đổi, rồi hiển thị giá trị trả về. Đừng thêm lệnh gọi hay đầu ra nào khác bên ngoài hàm.",
-      "relay": "Kết hợp báo cáo từ west và east, gộp các giá trị của chúng trong một hàm, rồi dùng threshold và reserve để chọn đầu ra. Cảng vũ trụ cung cấp báo cáo mới cho mỗi lô."
+      "branch": "Bãi hàng cung cấp cargo và threshold. Dùng một chương trình điều kiện duy nhất cho các mức tải nhỏ hơn, bằng và lớn hơn threshold.",
+      "manifest": "Bãi hàng cung cấp docks và offset. Danh sách có thể rỗng, có phần tử trùng lặp, hoặc thay đổi độ dài và thứ tự; chương trình của bạn phải dùng danh sách của lô này.",
+      "fuel": "Định nghĩa một hàm tên fuel nhận hai tham số. Bãi hàng sẽ gọi hàm với các lượng cargo và reserve thay đổi, rồi hiển thị giá trị trả về. Đừng thêm lệnh gọi hay đầu ra nào khác bên ngoài hàm.",
+      "relay": "Kết hợp báo cáo từ west và east, gộp các giá trị của chúng trong một hàm, rồi dùng threshold và reserve để chọn đầu ra. Bãi hàng cung cấp báo cáo mới cho mỗi lô."
     }
   },
   "beginner": {
